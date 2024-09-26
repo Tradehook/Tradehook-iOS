@@ -1,0 +1,75 @@
+/*
+  Localizable.strings
+  cherie
+
+  Created by Macmini on 31/08/21.
+  
+*/
+
+//MARK: - LOGIN & REGISTER View Controller
+"WELCOME_TITLE"                                       = "Welcome to Skill House";
+"WELCOME_SUB_TITLE"                                   = "Connecting skilled trades of Australia to their community";
+"GET_STARTED"                                         = "Get Started";
+"HELLO_AGAIN"                                         = "Hello Again !";
+"LOGIN_SUBTITLE"                                      = "Welcome back you've been missed!";
+"COMAN_PASSWORD"                                      = "Password";
+"COMAN_ENTER_NEW_PASSWORD"                                = "Enter new password";
+"COMAN_ENTER_CONFIRM_PASSWORD"                                = "Enter confirm password";
+"COMAN_ENTER_PASSWORD"                                = "Enter password";
+"COMAN_EMAIL_ADDRESS"                                 = "Email Address";
+"COMAN_ENTER_EMAIL_ADDRESS"                           = "Enter email address";
+"FORGOT_PASSWORD"                                     = "Forgot Password?";
+"FORGOT_PASSWORD_SUB_TITLE"                                     = "No worries enter your email below and we will send you a reset code.";
+"COMAN_LOGIN"                                         = "Login";
+"COMAN_CREATE_ACCOUNT"                                = "Create Account";
+"DONT_HAVE_AN_ACCOUNT"                                = "Don’t have an Account?";
+"RECOVER_PASSWORD"                                    = "Recover Password";
+"COMAN_NEW_PASSWORD"                                  = "New Password";
+"COMAN_CONFIRM_PASSWORD"                              = "Confirm Password";
+"CREATE_NEW_PASSWORD"                                 = "Create New Password";
+"CREATE_NEW_PASSWORD_SUB_TITLE"                       = "Create strong and secure password that protect your account";
+"COMAN_CONTINUE"                                      = "Continue";
+"GET_YOUT_CODE"                                       = "Get Your Code";
+"GET_YOUT_CODE_SUB_TITLE"                             = "Please enter the 4 digit code that send to your email address";
+"RESEND_OTP_TEXT"                                     = "If you don't receive code Resend Code";
+"RESEND_CODE"                                         = "Resend Code";
+"FIRST_RANGE"                                         = "If you don't receive code";
+"VERIFY_AND_PROCEED"                                  = "Verify and Proceed";
+"HELLO_TEXT"                                          = "Hello !";
+"REGISTAION_SUBTITLE"                                 = "Create your account to continue";
+"COMAN_FIRST_NAME"                                    = "First Name";
+"COMAN_ENTER_FIRST_NAME"                              = "First Name";
+"COMAN_LAST_NAME"                                     = "Last Name";
+"COMAN_ENTER_LAST_NAME"                               = "Last Name";
+"COMAN_PHONE_NUMBERE"                                 = "Phone Number";
+"COMAN_ENTER_PHONE_NUMBER"                            = "Enter Phone Number";
+"COMAN_PHONE_NUMBERE"                                 = "Phone Number";
+"COMAN_ENTER_PHONE_NUMBER"                            = "Enter Phone Number";
+"COMAN_ADDRESS"                                       = "Address";
+"COMAN_ENTER_ADDRESS"                                 = "Enter Address";
+"COMAN_ABN"                                           = "ABN or ACN";
+"COMAN_ENTER_ABN"                                     = "Enter ABN or ACN";
+"COMAN_REGISTER"                                      = "Register";
+"ALREADY_SIGN_IN_MES"                                 = "Already have an Account ? Sign In";
+"COMEN_SIGN_IN"                                       = "Sign In";
+"COMEN_SIGN_IN_FIRST_TEXT"                            = "Already have an Account ?";
+
+// Home Section
+"SETTINGS"                                            = "Settings";
+"CONTACT_US"                                          = "Contact Us";
+"ABOUT_US"                                            = "About Us";
+"HELP_FEEDBACK"                                       = "Help & Feedback";
+"TERMS_CONDITIONS"                                    = "Terms & Conditions ";
+"ACCOUNT"                                             = "Account ";
+"DEACTIVATE_PROFILE"                                  = "Deactivate Profile ";
+"CHANGE_PASSWORD"                                     = "Change Password";
+"NOTIFICATION"                                        = "Notification";
+"MESSAGE_NOTIFICATION"                                = "Message Notifications";
+"CALL_US_ON"                                          = "Call us on";
+"MOBILE_NO"                                          = "789 756 9546";
+"E_MAIL_SUPPORT"                                          = "E-Mail Support";
+"SUPPORT_EMAIL"                                          = "support@skillhouse.com";
+"HOME"                                          = "Home";
+"MESSAGE"                                          = "Message";
+"WORK"                                          = "Work";
+"PROFILE"                                          = "Profile";

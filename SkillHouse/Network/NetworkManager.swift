@@ -1,0 +1,155 @@
+
+
+import UIKit
+import Moya
+import Alamofire
+
+/// Network Manager class
+/// Manage API call and callback with models
+class NetworkManager: NSObject {
+
+    static let share = NetworkManager()
+    let provider = MoyaProvider<API>()
+
+    /// Initialiser to setup the network manager
+    /**
+     Temporarily disabled the custom SSL Pinning
+     */
+    /*override init() {
+        let evaluator = PublicKeysTrustEvaluator()
+        let serverTrustManager = ServerTrustManager(evaluators: [APIUrl.serverDomian: evaluator])
+        let session = Session(startRequestsImmediately: false, serverTrustManager: serverTrustManager)
+        provider = MoyaProvider<API>(session: session)
+    }*/
+
+    //MARK: - Initiate the API call with help of Moya
+    /// - Parameters:
+    ///   - api: API in string
+    ///   - aliasName: aliasName in string
+    func send<T>(api: API, aliasName:String, completion: @escaping (Result<T,Error>)->Void) where T: Codable {
+        if isInternetAvailable() {
+            provider.request(api) { (result) in
+                self.handleDecode(result: result, aliasName: aliasName, valueToDecode: completion)
+            }
+        } else {
+            let error = MoyaError.underlying(NSError(domain: NSURLErrorDomain, code: NSURLErrorNotConnectedToInternet, userInfo: nil), nil)
+            self.handleDecode(result: .failure(error), aliasName: aliasName, valueToDecode: completion)
+        }
+    }
+
+    //MARK: - UserLogin API
+    func requestLogin(params: [String:Any], completion:@escaping(Result<LoginModel,Error>)->Void) {
+        provider.request(.login(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "login", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Decode data
+    func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {
+        switch result {
+        case .success(let response):
+            do{
+                printAPILog(response: response)
+                print("Status Code *****",response.statusCode)
+                switch response.statusCode {
+                case 200...299:
+                    
+                    let json = try JSONDecoder().decode(T.self, from: response.data)
+                    valueToDecode(.success(json)).self
+                    break
+                case 300...400:
+                    let jsonData = try JSONDecoder().decode(ErrorModel.self, from: response.data)
+                    let data = handleError(data: jsonData)
+                    valueToDecode(.failure(data))
+                    break
+                case 401:
+                    let errorModel = ErrorModel(status: false,message: "Authentication Failed\nPlease try again.",errorMessage: "Authentication Failed\nPlease try again.")
+                    let data = handleError(data: errorModel)
+                    valueToDecode(.failure(data))
+                    break
+                case 404:
+                    let jsonData = try JSONDecoder().decode(ErrorModel.self, from: response.data)
+                    let data = handleError(data: jsonData)
+                    valueToDecode(.failure(data))
+                    break
+                case 403...599:
+                    let jsonData = try JSONDecoder().decode(ErrorModel.self, from: response.data)
+                    let data = handleError(data: jsonData)
+                    valueToDecode(.failure(data))
+                    break
+                default:
+                    break
+                }
+            } catch let error {
+                Log("****JSON Parse Error: \(error)")
+                let _: [String : Any] = ["status_code" : response.response?.statusCode ?? 0,
+                                                  "error_msg" : error.localizedDescription]
+//                trackLog.trackAPI(eventName: aliasName ?? "" ,param: eventPrams)
+                valueToDecode(.failure(error))
+            }
+        case .failure(let error):
+            valueToDecode(.failure(error))
+            break
+        }
+    }
+
+    //MARK: - Handles error
+    func handleError(data : ErrorModel?) -> MoyaError {
+        var errMessage = data?.errorMessage
+        if errMessage == nil || errMessage == "" {
+            errMessage = data?.errorMessage
+        }
+        let errror = NSError.init(domain: "FSI", code: 0, userInfo: [NSLocalizedDescriptionKey: errMessage ?? ""])
+        let error = MoyaError.underlying(errror, nil)
+        return error
+    }
+
+    //MARK: - Prints the API Log
+    func printAPILog(response: Moya.Response) {
+#if DEBUG
+        let apiRequest = response.request
+
+        print("\n*------- RESPONSE -------*")
+        var logMessage: String = ""
+        logMessage.append("URL: \(apiRequest?.url?.absoluteString ?? "") \nSTATUS CODE: \(response.statusCode) \n")
+
+        if let httpHeaders = apiRequest?.allHTTPHeaderFields {
+            var headerLog = ""
+            for header in httpHeaders {
+                headerLog.append("\n  \(header.key): \(header.value)")
+            }
+            logMessage.append("Request HEADERS: \(headerLog) \n")
+        }
+
+        if let data = apiRequest?.httpBody, let body = String(data: data, encoding: .utf8) {
+            let formattedBody = body.removingPercentEncoding ?? body
+            logMessage.append("Request BODY: \(formattedBody) \n")
+        }
+
+        if let body = String(data: response.data, encoding: .utf8) {
+            let formattedBody = body.removingPercentEncoding ?? body
+            logMessage.append("Response BODY: \(formattedBody) \n")
+        }
+
+        if let headers = response.response?.allHeaderFields {
+            var headerLog = ""
+            for header in headers {
+                headerLog.append("\n  \(header.key): \(header.value)")
+            }
+            logMessage.append("Response Cookies: \(headerLog)")
+        }
+        print(logMessage)
+#endif
+    }
+
+    //MARK: - Shows the session expired alert
+    private func showSessionExpired() {
+        //Get top view-controller to present alert
+//        if let topVC = UIApplication.topViewController(){
+//            //To Check UIAlertController is already presented or not
+//            if !topVC.isKind(of: SessionExpiredViewController.self) {
+//                topVC.navigationController?.presentInCurrentContext(viewController: topVC.loadViewController(Storyboard: .setting, ViewController: .sessionExpiredViewController), animated: false)
+//            }
+//        }
+    }
+}

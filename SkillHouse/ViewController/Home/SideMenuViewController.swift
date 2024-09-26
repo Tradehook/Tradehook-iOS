@@ -1,0 +1,91 @@
+//
+//  SideMenuViewController.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 25/09/24.
+//
+
+import UIKit
+
+class SideMenuViewController: UIViewController {
+
+    @IBOutlet weak var logoutButton: UIButton!
+    @IBOutlet weak var sideMenuOptionTable: UITableView!
+    @IBOutlet weak var userNameLabel: UILabel!
+    @IBOutlet weak var userWorkLabel: UILabel!
+    @IBOutlet weak var userProfileHoldView: UIView!
+    @IBOutlet weak var userProfileImageView: UIImageView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+    }
+
+    func setupUI () {
+        logoutButton.layer.cornerRadius = logoutButton.frame.size.height / 2
+        userProfileHoldView.layer.cornerRadius = userProfileHoldView.frame.height / 2
+        userProfileImageView.layer.cornerRadius = userProfileImageView.frame.height / 2
+        userProfileImageView.layer.borderColor = UIColor.white.cgColor
+        userProfileImageView.layer.borderWidth = 2
+        
+        sideMenuOptionTable.delegate = self
+        sideMenuOptionTable.dataSource = self
+        sideMenuOptionTable.register(cellId: .sideMenuOptionCell)
+    }
+    
+    @IBAction func closeButtonAction(_ sender: Any) {
+        self.popViewController(animation: false)
+    }
+    
+    @IBAction func logoutButtonAction(_ sender: Any) {
+       
+    }
+}
+
+extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 5
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = sideMenuOptionTable.dequeue(cellId: .sideMenuOptionCell, indexPath: indexPath) as! SideMenuTableViewCell
+        cell.setupUI(indexPath: indexPath)
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 60
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if indexPath.row == 0 {
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SettingsViewController) as? SettingsViewController else {
+                return
+            }
+            self.navigationController?.pushViewController(vc, animated: true)
+        } else if indexPath.row == 1 {
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ContectUsViewController) as? ContectUsViewController else {
+                return
+            }
+            self.navigationController?.pushViewController(vc, animated: true)
+        } else if indexPath.row == 2 {
+            openURL(url: "https://www.google.com/")
+        } else if indexPath.row == 3 {
+            openURL(url: "https://www.google.com/")
+        } else if indexPath.row == 4 {
+            openURL(url: "https://www.google.com/")
+        }
+    }
+    
+    func openURL(url: String) {
+        if let url = URL(string: url) {
+            if UIApplication.shared.canOpenURL(url) {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            } else {
+                print("Cannot open URL")
+            }
+        } else {
+            print("Invalid URL")
+        }
+    }
+}

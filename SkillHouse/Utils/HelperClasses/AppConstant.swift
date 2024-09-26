@@ -1,0 +1,30 @@
+//
+//  AppConstant.swift
+//  FSI
+//
+//  Created by Jaykumar on 29/05/23.
+//
+
+import Foundation
+//import DGCharts
+import UIKit
+import Alamofire
+//import SVProgressHUD
+//import JDStatusBarNotification
+
+var userSelectedLanguage   = Language.ENGLISH.rawValue
+
+func Log(_ message: String?) {
+    #if DEBUG
+    print(message ?? "")
+    #endif
+    
+}
+
+func isInternetAvailable() -> Bool {
+    NetworkReachabilityManager.default?.isReachable ?? false
+}
+
+// SideMenu Icon & Name Array
+var sideMenuName = ["SETTINGS".localized,"CONTACT_US".localized,"ABOUT_US".localized,"HELP_FEEDBACK".localized,"TERMS_CONDITIONS".localized]
+var sideMenuIcon = ["ic_setting","ic_contect_us","ic_about_us","ic_help","ic_terms"]
