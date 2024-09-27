@@ -1,0 +1,60 @@
+//
+//  MessageViewController.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 27/09/24.
+//
+
+import UIKit
+
+class MessageViewController: UIViewController {
+
+    @IBOutlet weak var messageListTableView: UITableView!
+    @IBOutlet weak var searchTF: UITextField!
+    @IBOutlet weak var holdView: UIView!
+    @IBOutlet weak var searchBarHoldView: UIView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        setupUI()
+    }
+    
+    func setupUI () {
+        self.searchBarHoldView.layer.cornerRadius = self.searchBarHoldView.frame.height / 2
+        holdView.layer.cornerRadius = 30
+        holdView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
+        
+        messageListTableView.delegate = self
+        messageListTableView.dataSource = self
+        messageListTableView.register(cellId: .messageListTableViewCell)
+        
+        messageListTableView.showsVerticalScrollIndicator = false
+        messageListTableView.showsHorizontalScrollIndicator = false
+        
+        searchTF.attributedPlaceholder = NSAttributedString(
+            string: "SEARCH_PLACEHOLDER".localized,
+            attributes: [NSAttributedString.Key.foregroundColor: UIColor.appWhite ]
+        )
+    }
+
+    @IBAction func sideBarButtonAction(_ sender: Any) {
+        
+    }
+}
+
+extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 10
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = messageListTableView.dequeue(cellId: .messageListTableViewCell, indexPath: indexPath) as! MessageListTableViewCell
+        cell.setupUI(indexPath: indexPath)
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 105
+    }
+}

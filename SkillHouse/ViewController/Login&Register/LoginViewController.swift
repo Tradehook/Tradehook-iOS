@@ -64,7 +64,7 @@ class LoginViewController: UIViewController {
     
     @IBAction func loginButtonAction(_ sender: Any) {
         // Login API Call
-        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .HomeViewController) as? HomeViewController else {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
             return
         }
         self.navigationController?.pushViewController(vc, animated: true)

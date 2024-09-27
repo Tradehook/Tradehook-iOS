@@ -60,12 +60,22 @@ enum ViewControllerIdentifiers: String {
     case ForgetPasswordViewController                 = "ForgetPasswordViewController"
     case GetYourCodeViewController                    = "GetYourCodeViewController"
     case PasswordUpdateViewController                 = "PasswordUpdateViewController"
-    case HomeViewController                           = "HomeViewController"
+    case TabbarViewController                         = "TabbarViewController"
     case SideMenuViewController                       = "SideMenuViewController"
     
     
     case SettingsViewController                       = "SettingsViewController"
-    case ContectUsViewController                       = "ContectUsViewController"
+    case ContectUsViewController                      = "ContectUsViewController"
+    case HomeViewController                           = "HomeViewController"
+    case PostDetailsViewController                           = "PostDetailsViewController"
+    
+    case MessageViewController                        = "MessageViewController"
+    
+    case WorkViewController                           = "WorkViewController"
+    
+    case ProfileViewController                        = "ProfileViewController"
+    
+    case AddPostViewController                        = "AddPostViewController"
     
     
    
@@ -82,6 +92,9 @@ enum CollectionViewIdentifiers: String {
 enum TableViewCellIdentifiers: String {
     // Home storyboard
     case sideMenuOptionCell                              = "SideMenuTableViewCell"
+    case postTableViewCell                               = "PostTableViewCell"
+    case workListingTableViewCell                        = "WorkListingTableViewCell"
+    case messageListTableViewCell                        = "MessageListTableViewCell"
 }
 
 /// UserDefault keys (Bool, String, etc...)

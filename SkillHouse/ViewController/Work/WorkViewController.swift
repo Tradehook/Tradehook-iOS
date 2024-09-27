@@ -1,0 +1,107 @@
+//
+//  WorkViewController.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 27/09/24.
+//
+
+import UIKit
+
+class WorkViewController: UIViewController {
+
+    @IBOutlet weak var complatedLabel: UILabel!
+    @IBOutlet weak var newLabel: UILabel!
+    @IBOutlet weak var upcomingLabel: UILabel!
+    @IBOutlet weak var onGoingLabel: UILabel!
+    @IBOutlet weak var completedHoldView: UIView!
+    @IBOutlet weak var newHoldView: UIView!
+    @IBOutlet weak var upcomingHoldView: UIView!
+    @IBOutlet weak var onGoingHoldView: UIView!
+    @IBOutlet weak var workListingTableView: UITableView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        setupUI()
+    }
+    
+    func setupUI () {
+        self.workListingTableView.delegate = self
+        self.workListingTableView.dataSource = self
+        self.workListingTableView.register(cellId: .workListingTableViewCell)
+        
+        self.onGoingHoldView.layer.cornerRadius = self.onGoingHoldView.frame.height / 2
+        self.upcomingHoldView.layer.cornerRadius = self.upcomingHoldView.frame.height / 2
+        self.newHoldView.layer.cornerRadius = self.newHoldView.frame.height / 2
+        self.completedHoldView.layer.cornerRadius = self.completedHoldView.frame.height / 2
+        
+        self.onGoingLabel.text = "ONGOING".localized
+        self.upcomingLabel.text = "UPCOMING".localized
+        self.newLabel.text = "NEW".localized
+        self.complatedLabel.text = "COMPLATED".localized
+        
+        workListingTableView.showsVerticalScrollIndicator = false
+        workListingTableView.showsHorizontalScrollIndicator = false
+    }
+
+    @IBAction func sideMenuButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SideMenuViewController) as? SideMenuViewController else {
+            return
+        }
+        let transition = CATransition()
+        transition.duration = 0.3
+        transition.type = CATransitionType.moveIn
+        transition.subtype = CATransitionSubtype.fromLeft
+        self.navigationController?.view.layer.add(transition, forKey: nil)
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    @IBAction func onGoingButtonAction(_ sender: Any) {
+        setupTopTabbarUI(tabView: self.onGoingHoldView,tabLabel: onGoingLabel)
+    }
+    
+    @IBAction func upcomingButtonAction(_ sender: Any) {
+        setupTopTabbarUI(tabView: self.upcomingHoldView,tabLabel: upcomingLabel)
+    }
+    
+    @IBAction func newButtonAction(_ sender: Any) {
+        setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
+    }
+    
+    @IBAction func complatedButtonAction(_ sender: Any) {
+        setupTopTabbarUI(tabView: self.completedHoldView,tabLabel: complatedLabel)
+    }
+    
+    func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
+        UIView.animate(withDuration: 1.0) {
+            self.onGoingHoldView.backgroundColor = .white
+            self.upcomingHoldView.backgroundColor = .white
+            self.newHoldView.backgroundColor = .white
+            self.completedHoldView.backgroundColor = .white
+            tabView.backgroundColor = .appBlue
+            
+            self.onGoingLabel.textColor = .black
+            self.upcomingLabel.textColor = .black
+            self.newLabel.textColor = .black
+            self.complatedLabel.textColor = .black
+            
+            tabLabel.textColor = .white
+        }
+    }
+}
+
+extension WorkViewController: UITableViewDelegate , UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 10
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = workListingTableView.dequeue(cellId: .workListingTableViewCell, indexPath: indexPath) as! WorkListingTableViewCell
+        cell.setupUI(indexPath: indexPath)
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 105
+    }
+}

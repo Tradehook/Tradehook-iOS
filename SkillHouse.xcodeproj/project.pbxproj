@@ -12,6 +12,7 @@
 		C0788CC82C9D666700744297 /* ReactiveMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC72C9D666700744297 /* ReactiveMoya */; };
 		C0788CCA2C9D666700744297 /* RxMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC92C9D666700744297 /* RxMoya */; };
 		C0788D9A2C9D6A6300744297 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = C0788D992C9D6A6300744297 /* Alamofire */; };
+		C084A5BC2CA684D7006A37C9 /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = C084A5BB2CA684D7006A37C9 /* IQKeyboardManagerSwift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -78,6 +79,7 @@
 				C0788CC42C9D666700744297 /* CombineMoya in Frameworks */,
 				C0788CCA2C9D666700744297 /* RxMoya in Frameworks */,
 				C0788CC82C9D666700744297 /* ReactiveMoya in Frameworks */,
+				C084A5BC2CA684D7006A37C9 /* IQKeyboardManagerSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -143,6 +145,7 @@
 				C0788CC72C9D666700744297 /* ReactiveMoya */,
 				C0788CC92C9D666700744297 /* RxMoya */,
 				C0788D992C9D6A6300744297 /* Alamofire */,
+				C084A5BB2CA684D7006A37C9 /* IQKeyboardManagerSwift */,
 			);
 			productName = SkillHouse;
 			productReference = C00EF7FB2C9D27A600EB04A8 /* SkillHouse.app */;
@@ -229,6 +232,7 @@
 			packageReferences = (
 				C0788CC22C9D666700744297 /* XCRemoteSwiftPackageReference "Moya" */,
 				C0788D982C9D6A6300744297 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				C084A5BA2CA684D7006A37C9 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C00EF7FC2C9D27A600EB04A8 /* Products */;
@@ -613,6 +617,14 @@
 				minimumVersion = 5.9.1;
 			};
 		};
+		C084A5BA2CA684D7006A37C9 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hackiftekhar/IQKeyboardManager.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.1.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -640,6 +652,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C0788D982C9D6A6300744297 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		C084A5BB2CA684D7006A37C9 /* IQKeyboardManagerSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C084A5BA2CA684D7006A37C9 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */;
+			productName = IQKeyboardManagerSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

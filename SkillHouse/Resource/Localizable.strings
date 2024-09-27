@@ -66,10 +66,18 @@
 "NOTIFICATION"                                        = "Notification";
 "MESSAGE_NOTIFICATION"                                = "Message Notifications";
 "CALL_US_ON"                                          = "Call us on";
-"MOBILE_NO"                                          = "789 756 9546";
-"E_MAIL_SUPPORT"                                          = "E-Mail Support";
-"SUPPORT_EMAIL"                                          = "support@skillhouse.com";
-"HOME"                                          = "Home";
-"MESSAGE"                                          = "Message";
-"WORK"                                          = "Work";
-"PROFILE"                                          = "Profile";
+"MOBILE_NO"                                           = "789 756 9546";
+"E_MAIL_SUPPORT"                                      = "E-Mail Support";
+"SUPPORT_EMAIL"                                       = "support@skillhouse.com";
+"HOME"                                                = "Home";
+"MESSAGE"                                             = "Message";
+"WORK"                                                = "Work";
+"PROFILE"                                             = "Profile";
+
+// Work Section
+"ONGOING"                                             = "Ongoing";
+"UPCOMING"                                            = "Upcoming";
+"NEW"                                                 = "New";
+"COMPLATED"                                           = "Completed";
+"ENDROSE_POST"                                        = "Endrose Post";
+"SEARCH_PLACEHOLDER"                                  = "Search message, people...";
