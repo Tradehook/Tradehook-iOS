@@ -1,0 +1,133 @@
+//
+//  LoginViewModel.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 01/10/24.
+//
+
+import Foundation
+
+class LoginViewModule{
+    
+    //MARK: - Variables
+    static let shared = LoginViewModule()
+    var loginModel = LoginModel()
+    var userRegister = LoginModel()
+    var photoUploadModel = ProfilePhotoUploadModel()
+    
+    init() {
+        
+    }
+    
+    //MARK: - User Login API
+    func userLogin(params: [String: Any], completion: @escaping ( LoginModel? ,String? , String?) -> Void) {
+        NetworkManager.share.requestLogin(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                self.loginModel = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - User Logout API
+    func userLogout( completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.requestLogout { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - User Register API
+    func userRegister(params: [String: Any], completion: @escaping ( LoginModel? ,String? , String?) -> Void) {
+        NetworkManager.share.requestRegister(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                self.userRegister = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - User Edit API
+    func userProfileEdit(params: [String: Any], completion: @escaping ( LoginModel? ,String? , String?) -> Void) {
+        NetworkManager.share.userProfileEdit(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                self.userRegister = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - User Profile Photo Upload API
+    func userProfilePhotoUpload(imageData: Data, completion: @escaping ( ProfilePhotoUploadModel? ,String? , String?) -> Void) {
+        NetworkManager.share.userProfilePhotoUpload(imageData: imageData) { (response) in
+            switch response {
+            case .success(let response) :
+                self.photoUploadModel = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Forget Password API
+    func forgetPassword(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.forgetPassword(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Forget Password API
+    func otpVerfiy(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.otpVerify(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Update Password API
+    func updatePassword(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.updatePassword(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Fatch Setting API
+    func fatchSetting(completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
+        NetworkManager.share.fatchSetting { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+}

@@ -24,6 +24,9 @@ class LoginViewController: UIViewController {
     @IBOutlet weak var topHoldBGImageView: UIImageView!
     @IBOutlet weak var topHoldView: UIView!
     
+    //MARK: - Variables
+    var userLoginModule = LoginViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -61,24 +64,58 @@ class LoginViewController: UIViewController {
         
     }
     
+    // Login API Calling
+    func LoginAPI(email : String,password : String){
+        showLoder()
+        let param : [String : Any] = ["email" : email , "password" : password]
+        userLoginModule.userLogin(params : param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
+                    return
+                }
+                UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
+                self.navigationController?.pushViewController(vc, animated: true)
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
     
     @IBAction func loginButtonAction(_ sender: Any) {
         // Login API Call
-        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
+        if emailTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
             return
         }
-        self.navigationController?.pushViewController(vc, animated: true)
+        
+        if emailTF.text?.isValidEmail() == false {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
+            return
+        }
+        
+        if passwordTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PASSWORD_ADDRESS_EMPTY".localized)
+            return
+        }
+        
+        if passwordTF.text?.validatePassword() == false {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PASSWORD_VALIDATION".localized)
+            return
+        }
+        
+        LoginAPI(email: emailTF.text ?? "", password: passwordTF.text ?? "")
     }
     
     @IBAction func createAccountButton(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .RegisterViewController) as? RegisterViewController else {
+        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
             return
         }
         self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func forgetButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .ForgetPasswordViewController) as? ForgetPasswordViewController else {
+        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
             return
         }
         self.navigationController?.pushViewController(vc, animated: true)

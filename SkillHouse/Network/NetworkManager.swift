@@ -44,6 +44,62 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Logout API
+    func requestLogout( completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.logout) { (result) in
+            self.handleDecode(result: result, aliasName: "Logout", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Register API
+    func requestRegister(params: [String:Any], completion:@escaping(Result<LoginModel,Error>)->Void) {
+        provider.request(.register(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "register", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - User Profile Edit API
+    func userProfileEdit(params: [String:Any], completion:@escaping(Result<LoginModel,Error>)->Void) {
+        provider.request(.userProfileEdit(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "userProfileEdit", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - User Profile Photo Upload
+    func userProfilePhotoUpload(imageData: Data, completion:@escaping(Result<ProfilePhotoUploadModel,Error>)->Void) {
+        provider.request(.userProfileImageUpload(imageData: imageData)) { (result) in
+            self.handleDecode(result: result, aliasName: "userProfilePhotoUpload", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Forget Password API
+    func forgetPassword(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.forgetPassword(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "forgetPassword", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - OTP Verify API
+    func otpVerify(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.otpVerify(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "otpVerify", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - OTP Verify API
+    func updatePassword(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.updatePassword(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "updatePassword", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Fatch Setting API
+    func fatchSetting( completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+        provider.request(.fatchSetting) { (result) in
+            self.handleDecode(result: result, aliasName: "fatchSetting", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {
         switch result {
@@ -62,12 +118,7 @@ class NetworkManager: NSObject {
                     let data = handleError(data: jsonData)
                     valueToDecode(.failure(data))
                     break
-                case 401:
-                    let errorModel = ErrorModel(status: false,message: "Authentication Failed\nPlease try again.",errorMessage: "Authentication Failed\nPlease try again.")
-                    let data = handleError(data: errorModel)
-                    valueToDecode(.failure(data))
-                    break
-                case 404:
+                case 401...402:
                     let jsonData = try JSONDecoder().decode(ErrorModel.self, from: response.data)
                     let data = handleError(data: jsonData)
                     valueToDecode(.failure(data))
@@ -95,9 +146,9 @@ class NetworkManager: NSObject {
 
     //MARK: - Handles error
     func handleError(data : ErrorModel?) -> MoyaError {
-        var errMessage = data?.errorMessage
+        var errMessage = data?.message
         if errMessage == nil || errMessage == "" {
-            errMessage = data?.errorMessage
+            errMessage = data?.message
         }
         let errror = NSError.init(domain: "FSI", code: 0, userInfo: [NSLocalizedDescriptionKey: errMessage ?? ""])
         let error = MoyaError.underlying(errror, nil)

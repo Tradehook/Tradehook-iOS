@@ -57,6 +57,7 @@ enum ViewControllerIdentifiers: String {
     // Sign Up
     case LoginViewController                          = "LoginViewController"
     case RegisterViewController                       = "RegisterViewController"
+    case EditViewController                       = "EditViewController"
     case ForgetPasswordViewController                 = "ForgetPasswordViewController"
     case GetYourCodeViewController                    = "GetYourCodeViewController"
     case PasswordUpdateViewController                 = "PasswordUpdateViewController"
@@ -67,7 +68,7 @@ enum ViewControllerIdentifiers: String {
     case SettingsViewController                       = "SettingsViewController"
     case ContectUsViewController                      = "ContectUsViewController"
     case HomeViewController                           = "HomeViewController"
-    case PostDetailsViewController                           = "PostDetailsViewController"
+    case PostDetailsViewController                    = "PostDetailsViewController"
     
     case MessageViewController                        = "MessageViewController"
     
@@ -104,15 +105,7 @@ enum UserDefaultKeys : String {
 
 /// UserDefault keys to store model
 enum UserDefaultModelKeys : String{
-    case isLogin                                = "isLogin"
-    case isFirstTime                            = "isFirstTime"
-    case accessToken                            = "accessToken"
-    case refreshKey                             = "refreshKey"
-    case refreshToken                           = "refreshToken"
-    case userDetail                             = "userDetail"
-    case userLocalDetail                        = "userLocalDetail"
-    case userDeplinkToken                       = "userDeplinkToken"
-    case fcmToken                               = "fcmToken"
+    case userDetail                                = "userDetail"
 }
 
 /// User Language identifiers

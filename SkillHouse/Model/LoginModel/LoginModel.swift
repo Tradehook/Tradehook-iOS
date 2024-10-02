@@ -9,9 +9,19 @@ import Foundation
 
 //MARK: - User Login Info Model
 struct LoginModel : Codable {
-    var success : Bool?
+    var status : Bool?
     var message : String?
-    var errorMessage : String?
+    var data : UserDetails?
 }
 
+struct UserDetails: Codable {
+    var first_name: String?
+    var last_name: String?
+    var email: String?
+    var mobile: String?
+    var profile_picture: PhotoInfo?
+    var token: String?
+    var token_type: String?
+    var expires_at: String?
+}
 

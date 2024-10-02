@@ -18,6 +18,9 @@ class ForgetPasswordViewController: UIViewController {
     @IBOutlet weak var subTitleLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     
+    //MARK: - Variables
+    var userLoginModule = LoginViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -41,12 +44,38 @@ class ForgetPasswordViewController: UIViewController {
         emailHoldView.layer.borderWidth = 1
         emailHoldView.layer.borderColor = UIColor.borderColor?.cgColor
     }
+    
+    // Forget Password API
+    func forgetPassword(email: String){
+        showLoder()
+        let param = ["email": email]
+        userLoginModule.forgetPassword(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .GetYourCodeViewController) as? GetYourCodeViewController else {
+                    return
+                }
+                vc.userMail = email
+                self.navigationController?.pushViewController(vc, animated: true)
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
 
     @IBAction func recoverPasswordButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .GetYourCodeViewController) as? GetYourCodeViewController else {
+        if emailTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
             return
         }
-        self.navigationController?.pushViewController(vc, animated: true)
+        
+        if emailTF.text?.isValidEmail() == false {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
+            return
+        }
+        
+        forgetPassword(email: emailTF.text ?? "")
+        
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

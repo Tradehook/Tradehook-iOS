@@ -7,31 +7,14 @@ import UIKit
 
 /// APIUrl class provides API url details
 struct APIUrl {
-    /// Base Url for the FSI server
-
-    
-    
-    private static let infoDict: [String: Any] = {
-        guard let dict = Bundle.main.infoDictionary else {
-            fatalError("plist is not found")
-        }
-        return dict
-    }()
-    
-    static let rootURL: String = {
-        guard let urlString = infoDict["BASE_URL"] as? String else {
-            fatalError("Root_URL is not found")
-        }
-        return urlString
-    }()
     
     static var baseUrl: String {
-        return "https://\(rootURL)\(serverDomian)"
+        return serverDomian + "/api/v1/"
     }
     
-    /// FSI Server Domain
+    /// Skill House Server Domain
     static var serverDomian: String {
-        return "/api/v1"
+        return "https://shrirammandirteerth.com"
     }
     
 }
@@ -41,7 +24,14 @@ enum API {
     
     // MARK: - Login & Register
     case login(params : [String : Any])
-    
+    case logout
+    case register(params : [String : Any])
+    case userProfileEdit(params : [String : Any])
+    case forgetPassword(params : [String : Any])
+    case otpVerify(params : [String : Any])
+    case updatePassword(params : [String : Any])
+    case fatchSetting
+    case userProfileImageUpload(imageData : Data)
 }
 
 //MARK: - TargetType
@@ -54,10 +44,10 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .login:
-            return ["fsi-platform":"technician-ios","Content-Type":"application/json","Authorization": "Bearer " + ""]
-            //        case .signup:
-            //            return ["Content-Type":"multipart/form-data"]
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword:
+            return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
+        case .register,.login,.fatchSetting:
+            return ["Content-Type":"application/json"]
         }
         
     }
@@ -66,15 +56,33 @@ extension API : TargetType {
         switch self {
             //MARK: - Login
         case .login:
-            return "auth/login"
+            return "user/login"
+        case .logout:
+            return "user/logout"
+        case .register:
+            return "user/register"
+        case .userProfileEdit:
+            return "profile/update"
+        case .userProfileImageUpload:
+            return "user/profile-image"
+        case .forgetPassword:
+            return "password/forgot"
+        case .updatePassword:
+            return "password/update"
+        case .otpVerify:
+            return "email/otp-verify"
+        case .fatchSetting:
+            return "settings"
         }
     }
     
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login :
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword:
             return .post
+        case .logout ,.fatchSetting:
+            return .get
         }
     }
     
@@ -84,6 +92,23 @@ extension API : TargetType {
             //MARK: - Login & Logout
         case .login(let param):
             return .requestData(param.toJsonData())
+        case .register(let param):
+            return .requestData(param.toJsonData())
+        case .userProfileEdit(let param):
+            return .requestData(param.toJsonData())
+        case .forgetPassword(let param):
+            return .requestData(param.toJsonData())
+        case .otpVerify(let param):
+            return .requestData(param.toJsonData())
+        case .updatePassword(let param):
+            return .requestData(param.toJsonData())
+        case .fatchSetting:
+            return .requestPlain
+        case .userProfileImageUpload(let imageData):
+            let multipartData = MultipartFormData(provider: .data(imageData), name: "image", fileName: "profile-image.jpg", mimeType: "image/jpeg")
+            return .uploadMultipart([multipartData])
+        case .logout:
+            return .requestPlain
         }
     }
 }

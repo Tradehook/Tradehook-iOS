@@ -45,6 +45,9 @@ class RegisterViewController: UIViewController {
     @IBOutlet weak var topHoldBGImageView: UIImageView!
     @IBOutlet weak var topHoldView: UIView!
     
+    //MARK: - Variables
+    var userLoginModule = LoginViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -117,13 +120,81 @@ class RegisterViewController: UIViewController {
         signInLabel.isUserInteractionEnabled = true
     }
     
+    // Register API Calling
+    func userRegister(email : String,password : String,firstName : String,lastName : String,mobile: String,address: String,abn_acn:String){
+        showLoder()
+        let param : [String : Any] = ["email" : email , "password" : password,"first_name":firstName,"last_name": lastName,"mobile": mobile,"address": address,"abn_acn": abn_acn]
+        userLoginModule.userRegister(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                    return
+                }
+                UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
+                self.navigationController?.pushViewController(vc, animated: true)
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     // Function to handle the tap on the label
     @objc func handleTapOnLabel(_ gesture: UITapGestureRecognizer) {
         popViewController()
     }
 
     @IBAction func registerButtonAction(_ sender: Any) {
+        if firstNameTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_FIRSTNAME_EMPTY".localized)
+            return
+        }
         
+        if lastNameTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_LASTNAME_EMPTY".localized)
+            return
+        }
+        
+        if emailAddressTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
+            return
+        }
+        
+        if emailAddressTF.text?.isValidEmail() == false {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
+            return
+        }
+        
+        if phoneNumberTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHONE_NO_EMPTY".localized)
+            return
+        }
+        
+        if phoneNumberTF.text?.isValidPhone() == false {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHONE_NO_VALIDATION".localized)
+            return
+        }
+        
+        if addressTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ADDRESS_EPMTY".localized)
+            return
+        }
+        
+        if abnNumTF.text?.count == 14 {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ABN_NO_VALIDATION".localized)
+            return
+        }
+        
+        if passwordNumTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PASSWORD_ADDRESS_EMPTY".localized)
+            return
+        }
+        
+        if passwordNumTF.text?.validatePassword() == false {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PASSWORD_VALIDATION".localized)
+            return
+        }
+        
+        userRegister(email: emailAddressTF.text ?? "", password: passwordNumTF.text ?? "", firstName: firstNameTF.text ?? "", lastName: lastNameTF.text ?? "", mobile: phoneNumberTF.text ?? "", address: addressTF.text ?? "", abn_acn: abnNumTF.text ?? "")
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

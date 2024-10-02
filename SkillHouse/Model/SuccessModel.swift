@@ -9,7 +9,7 @@ import Foundation
 
 // MARK: - SuccessModel
 struct SuccessModel: Codable {
-    let success : Bool
+    let status : Bool
     let message :  String?
     let errorMessage :  String?
 }

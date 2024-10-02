@@ -5,193 +5,125 @@
 ////  Created by Jaykumar on 28/06/23.
 ////
 //
-//import Foundation
-//import UIKit
-//import AVKit
-//import Photos
-//
-///// PhotoSourceType enum defines the photo source
-//enum PhotoCategoryType {
-//    case photo
-//    case camera
-//    case photoAndCamera
-//}
-//
-///// PhotoLibraryHelper class provides functionality
-//class PhotoLibraryHelper: NSObject {
-//    typealias PhotoLibraryClosure = (UIImage?, Error?) -> Void
-//    
-//    //MARK: - Properties
-//    static let shared = PhotoLibraryHelper()
-//    
-//    private weak var viewcontroller: UIViewController?
-//    private var resultClosure: PhotoLibraryClosure?
-//    private var cameraDevice: UIImagePickerController.CameraDevice = .rear
-//    
-//    /// Capture/Select the image from the Camera/Photos
-//    /// - Parameters:
-//    /// - category: Image source category
-//    /// - viewController: Instance of viewcontroller request the image
-//    /// - completion: Closure to notify the Image selection
-//    func pickImage(category: PhotoCategoryType = .photoAndCamera , sourceView : UIView, viewController: UIViewController, completion: @escaping PhotoLibraryClosure) {
-//        self.viewcontroller = viewController
-//        self.resultClosure = completion
-//        cameraDevice = .rear
-//        if category == .photoAndCamera {
-//            openCameraAndPhotos(sourceView: sourceView)
-//        } else if category == .camera {
-//            showPhotoLibrary()
-//        } else if category == .photo {
-//            showCamera()
-//        }
-//    }
-//    
-//    /// Takes the selfie image
-//    /// - Parameters:
-//    /// - viewController: ViewController instance request the Image
-//    /// - completion: Closure to notify the image selection
-//    func takeSelfie(viewController: UIViewController, completion: @escaping PhotoLibraryClosure) {
-//        self.viewcontroller = viewController
-//        self.resultClosure = completion
-//        cameraDevice = .front
-//        showCamera()
-//    }
-//    
-//    /// Notifies the image selection
-//    /// - Parameters:
-//    /// - image: Selected image reference
-//    /// - error: Error occuered while selecting image
-//    private func notifyImageSelection(image: UIImage? = nil, error: Error? = nil) {
-//        DispatchQueue.main.async {
-//            self.resultClosure?(image, error)
-//            self.resultClosure = nil
-//            self.viewcontroller = nil
-//        }
-//    }
-//    
-//    /// Open camera & photo library sheet
-//    func openCameraAndPhotos(sourceView : UIView){
-//        let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
-//        alertController.view.tintColor = .black
-//        let galleryAction = UIAlertAction(title: Localizable.common.photoGallery, style: .default, handler: { (alert: UIAlertAction!) -> Void in
-//            self.showPhotoLibrary()
-//        })
-//        
-//        let cameraAction = UIAlertAction(title:  Localizable.common.camera , style: .default, handler: { (alert: UIAlertAction!) -> Void in
-//            self.showCamera()
-//        })
-//        
-//         alertController.addAction(galleryAction)
-//        alertController.addAction(cameraAction)
-//        viewcontroller?.present(alertController, animated: true, completion: nil)
-//        
-//        if let popoverController = alertController.popoverPresentationController {
-//            popoverController.sourceView = sourceView
-//        }
-//    }
-//    
-//    /// Check photo library permission and opens the photos
-//    private func showPhotoLibrary() {
-//        let status = PHPhotoLibrary.authorizationStatus()
-//        
-//        switch status {
-//        case .authorized:
-//            openPhotos()
-//            break
-//        case .denied, .restricted :
-////            DispatchQueue.main.async {  self.viewcontroller?.showAlert(message: Localizable.AssestVC.APPROVED) }
-//            
-//            break
-//        case .notDetermined:
-//            PHPhotoLibrary.requestAuthorization { status in
-//                switch status {
-//                case .authorized: self.openPhotos()
-//                    break
-//                case .denied, .restricted, .notDetermined:
-//                    DispatchQueue.main.async {
-////                        self.viewcontroller?.showAlert(message: Localizable.Photos.librayAccessIssue)
-//                        self.notifyImageSelection()
-//                    }
-//                    break
-//                default:
-//                    self.notifyImageSelection()
-//                    break
-//                }
-//            }
-//        default:
-//            break
-//        }
-//    }
-//    
-//    /// Check camera permission and opens the camera
-//    private func showCamera() {
-//        switch AVCaptureDevice.authorizationStatus(for: .video) {
-//        case .denied:
-//            DispatchQueue.main.async {
-////                self.viewcontroller?.showAlert(message: Localizable.Photos.cameraAccessIssue)
-//                self.notifyImageSelection()
-//            }
-//        case .restricted:
-//            DispatchQueue.main.async {
-////                self.viewcontroller?.showAlert(message: Localizable.Photos.cameraAccessIssue)
-//                self.notifyImageSelection()
-//            }
-//        case .authorized:
-//            self.openCamera()
-//        case .notDetermined:
-//            AVCaptureDevice.requestAccess(for: .video) { success in
-//                if success {
-//                    self.openCamera()
-//                }
-//            }
-//        @unknown default: break
-//        }
-//    }
-//    
-//    /// Open iPhone gallery
-//    func openPhotos(){
-//        DispatchQueue.main.async {
-//            let pickerController = UIImagePickerController()
-//            pickerController.delegate = self
-//            pickerController.allowsEditing = true
-//            pickerController.mediaTypes = ["public.image"]
-//            pickerController.sourceType = .photoLibrary
-//            self.viewcontroller?.present(pickerController, animated: true, completion: nil)
-//        }
-//    }
-//    
-//    /// Open Camera
-//    func openCamera(){
-//        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
-//            return
-//        }
-//        DispatchQueue.main.async {
-//            let pickerController = UIImagePickerController()
-//            pickerController.delegate = self
-//            pickerController.allowsEditing = true
-//            pickerController.mediaTypes = ["public.image"]
-//            pickerController.sourceType = .camera
-//            pickerController.cameraDevice = self.cameraDevice
-//            self.viewcontroller?.present(pickerController, animated: true, completion: nil)
-//        }
-//    }
-//}
-//
-////MARK: - UIImagePickerControllerDelegate & UINavigationControllerDelegate
-//extension PhotoLibraryHelper: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-//    /// Dismiss picker controller for gallery
-//    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-//        viewcontroller?.dismiss(animated: true, completion: nil)
-//        self.notifyImageSelection()
-//    }
-//    
-//    //MARK: - UIImagePicker Delegate
-//    /// Open picker controller for gallery
-//    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-//        let selectedImage: UIImage = info[UIImagePickerController.InfoKey.editedImage] as! UIImage
-//
-//        viewcontroller?.dismiss(animated: true, completion: nil)
-//        self.notifyImageSelection(image: selectedImage, error: nil)
-//    }
-//}
-//
+import UIKit
+import MobileCoreServices
+import Photos
+import AVFoundation
+
+protocol MediaPickerDelegate: AnyObject {
+    func selectedImages(_ images: UIImage)
+    func selectedFile(_ file: URL)
+}
+
+class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate, UIDocumentPickerDelegate {
+
+    static let shared = MediaPickerHelper()
+    
+    
+    private override init() {} // Singleton pattern
+    
+    var viewController: UIViewController?
+    var delegate : MediaPickerDelegate?
+    
+    func presentMediaOptions(on viewController: UIViewController) {
+        self.viewController = viewController
+        
+        let actionSheet = UIAlertController(title: "Choose Option", message: nil, preferredStyle: .actionSheet)
+        
+        // Take Photo
+        actionSheet.addAction(UIAlertAction(title: "Take Photo", style: .default, handler: { action in
+            self.openCamera()
+        }))
+        
+        // Photo Library
+        actionSheet.addAction(UIAlertAction(title: "Photo Library", style: .default, handler: { action in
+            self.openPhotoLibrary()
+        }))
+        
+        // Document Picker
+        actionSheet.addAction(UIAlertAction(title: "Open Document", style: .default, handler: { action in
+            self.openDocumentPicker()
+        }))
+        
+        // Cancel
+        actionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
+        // Present the action sheet
+        viewController.present(actionSheet, animated: true, completion: nil)
+    }
+    
+    func presentCamera(on viewController: UIViewController) {
+        self.viewController = viewController
+        
+        let actionSheet = UIAlertController(title: "Choose Option", message: nil, preferredStyle: .actionSheet)
+        
+        // Take Photo
+        actionSheet.addAction(UIAlertAction(title: "Take Photo", style: .default, handler: { action in
+            self.openCamera()
+        }))
+        
+        // Photo Library
+        actionSheet.addAction(UIAlertAction(title: "Photo Library", style: .default, handler: { action in
+            self.openPhotoLibrary()
+        }))
+        
+        // Present the action sheet
+        viewController.present(actionSheet, animated: true, completion: nil)
+    }
+    
+    // MARK: - Camera
+    func openCamera() {
+        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+            let imagePicker = UIImagePickerController()
+            imagePicker.sourceType = .camera
+            imagePicker.delegate = self
+            self.viewController?.present(imagePicker, animated: true, completion: nil)
+        } else {
+            print("Camera not available")
+        }
+    }
+    
+    // MARK: - Photo Library
+    func openPhotoLibrary() {
+        if UIImagePickerController.isSourceTypeAvailable(.photoLibrary) {
+            let imagePicker = UIImagePickerController()
+            imagePicker.sourceType = .photoLibrary
+            imagePicker.delegate = self
+            self.viewController?.present(imagePicker, animated: true, completion: nil)
+        }
+    }
+    
+    // MARK: - Document Picker
+    func openDocumentPicker() {
+        let documentPicker = UIDocumentPickerViewController(documentTypes: [kUTTypePDF as String, kUTTypePlainText as String], in: .import)
+        documentPicker.delegate = self
+        self.viewController?.present(documentPicker, animated: true, completion: nil)
+    }
+    
+    // MARK: - UIImagePickerControllerDelegate
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        if let image = info[.originalImage] as? UIImage {
+            // Handle selected image
+            print("Selected Image: \(image)")
+            delegate?.selectedImages(image)
+        }
+        picker.dismiss(animated: true, completion: nil)
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true, completion: nil)
+    }
+    
+    // MARK: - UIDocumentPickerDelegate
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        if let url = urls.first {
+            // Handle selected document
+            print("Selected Document: \(url)")
+            delegate?.selectedFile(url)
+        }
+    }
+    
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        controller.dismiss(animated: true, completion: nil)
+    }
+}

@@ -8,21 +8,18 @@
 import UIKit
 
 class GetYourCodeViewController: UIViewController {
-
-    @IBOutlet weak var oneTF: UITextField!
-    @IBOutlet weak var twoTF: UITextField!
-    @IBOutlet weak var threeTF: UITextField!
-    @IBOutlet weak var fourTF: UITextField!
-    @IBOutlet weak var oneView: UIView!
-    @IBOutlet weak var twoView: UIView!
-    @IBOutlet weak var threeView: UIView!
-    @IBOutlet weak var fourView: UIView!
+    
     @IBOutlet weak var resendLabel: UILabel!
     @IBOutlet weak var verifyProceedButton: UIButton!
     @IBOutlet weak var subTitleLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var topHoldBGImageView: UIImageView!
     @IBOutlet weak var topHoldView: UIView!
+    @IBOutlet weak var otpView: OTPView!
+    
+    //MARK: - Variables
+    var userLoginModule = LoginViewModule()
+    var userMail = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -35,28 +32,6 @@ class GetYourCodeViewController: UIViewController {
         topHoldView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
         topHoldBGImageView.layer.cornerRadius = 30
         topHoldBGImageView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
-        
-        // OTP View
-        oneView.layer.cornerRadius = 10
-        oneView.layer.borderColor = UIColor.borderColor?.cgColor
-        oneView.layer.borderWidth = 1
-        
-        twoView.layer.cornerRadius = 10
-        twoView.layer.borderColor = UIColor.borderColor?.cgColor
-        twoView.layer.borderWidth = 1
-        
-        threeView.layer.cornerRadius = 10
-        threeView.layer.borderColor = UIColor.borderColor?.cgColor
-        threeView.layer.borderWidth = 1
-        
-        fourView.layer.cornerRadius = 10
-        fourView.layer.borderColor = UIColor.borderColor?.cgColor
-        fourView.layer.borderWidth = 1
-        
-        oneTF.delegate = self
-        twoTF.delegate = self
-        threeTF.delegate = self
-        fourTF.delegate = self
         
         verifyProceedButton.layer.cornerRadius = verifyProceedButton.frame.height / 2
         titleLabel.text = "GET_YOUT_CODE".localized
@@ -71,22 +46,62 @@ class GetYourCodeViewController: UIViewController {
         attributedString.addAttribute(.foregroundColor, value: UIColor.blue, range: resendRange)
         attributedString.addAttribute(.foregroundColor, value: UIColor.appGrayColor?.cgColor ?? UIColor.black, range: firstRange)
         resendLabel.attributedText = attributedString
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTapOnLabel(_:)))
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(resendOTP(_:)))
         resendLabel.addGestureRecognizer(tapGesture)
         resendLabel.isUserInteractionEnabled = true
         
+        otpView.delegate = self
+        otpView.showKeyboard()
     }
     
-    // Function to handle the tap on the label
-    @objc func handleTapOnLabel(_ gesture: UITapGestureRecognizer) {
-        // RE SEND API
+    // Login API Calling
+    func getOTPVerification(otp : String){
+        showLoder()
+        let param : [String : Any] = ["otp" : otp]
+        userLoginModule.otpVerfiy(params : param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
+                    return
+                }
+                self.navigationController?.pushViewController(vc, animated: true)
+            }else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
+                    return
+                }
+                self.navigationController?.pushViewController(vc, animated: true)
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Forget Password API
+    func forgetPassword(email: String){
+        resendLabel.isUserInteractionEnabled = false
+        showLoder()
+        let param = ["email": email]
+        userLoginModule.forgetPassword(params: param) { data, status, mes in
+            hideLoader()
+            self.resendLabel.isUserInteractionEnabled = true
+            if data?.status ?? false {
+                
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Resend OTP Tapped in Label
+    @objc func resendOTP(_ gesture: UITapGestureRecognizer) {
+        forgetPassword(email: userMail)
     }
 
     @IBAction func verifyProceedButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
-            return
+        if otpView.otpText.count == 4 {
+            getOTPVerification(otp: otpView.otpText)
+        } else {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_VERIFY_OTP_ERROR_MESSAGE".localized)
         }
-        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -94,7 +109,11 @@ class GetYourCodeViewController: UIViewController {
     }
 }
 
-// OTP Textfield Delegate
-extension GetYourCodeViewController: UITextFieldDelegate {
-    
+// MARK: - OTPTextField delegate methods
+extension GetYourCodeViewController : OTPTextFieldDelegate {
+    func didChangeText(otp: String, codeview: UIStackView) {
+//        if otp.count == 4{
+//            getOTPVerification(otp: otp)
+//        }
+    }
 }

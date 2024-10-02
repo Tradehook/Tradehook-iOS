@@ -13,6 +13,7 @@
 "HELLO_AGAIN"                                         = "Hello Again !";
 "LOGIN_SUBTITLE"                                      = "Welcome back you've been missed!";
 "COMAN_PASSWORD"                                      = "Password";
+"COMAN_ENTER_CURRENT_PASSWORD"                                = "Enter Current password";
 "COMAN_ENTER_NEW_PASSWORD"                                = "Enter new password";
 "COMAN_ENTER_CONFIRM_PASSWORD"                                = "Enter confirm password";
 "COMAN_ENTER_PASSWORD"                                = "Enter password";
@@ -24,6 +25,7 @@
 "COMAN_CREATE_ACCOUNT"                                = "Create Account";
 "DONT_HAVE_AN_ACCOUNT"                                = "Don’t have an Account?";
 "RECOVER_PASSWORD"                                    = "Recover Password";
+"COMAN_CURRENT_PASSWORD"                              = "Current Password";
 "COMAN_NEW_PASSWORD"                                  = "New Password";
 "COMAN_CONFIRM_PASSWORD"                              = "Confirm Password";
 "CREATE_NEW_PASSWORD"                                 = "Create New Password";
@@ -53,6 +55,39 @@
 "ALREADY_SIGN_IN_MES"                                 = "Already have an Account ? Sign In";
 "COMEN_SIGN_IN"                                       = "Sign In";
 "COMEN_SIGN_IN_FIRST_TEXT"                            = "Already have an Account ?";
+"COMEN_SAVE"                                          = "Save";
+"COMEN_SKILL"                                         = "Skill";
+"COMEN_ENTER_SKILL"                                   = "Select your skill";
+"COMEN_EXPERINCE_RANGE"                               = "Experience Range";
+"COMEN_EXPERINCE_ENTER_RANGE"                         = "Select experince range";
+"COMEN_ABN_ACN_DETAILS"                               = "ABN or ACN Details";
+"COMEN_TRADE_LICENSE"                                 = "Trade License";
+"COMEN_EDIT_PROFILE"                                  = "Edit Picture";
+
+// Error Message
+"COMEN_ALERT"                                         = "Alert";
+"COMEN_EMAIL_VALIDATION"                              = "Please enter valid email address";
+"COMEN_EMAIL_ADDRESS_EMPTY"                           = "Please enter email address";
+"COMEN_PASSWORD_VALIDATION"                           = "Please enter valid password";
+"COMEN_PASSWORD_ADDRESS_EMPTY"                        = "Please enter password";
+"COMEN_FIRSTNAME_EMPTY"                               = "Please first name";
+"COMEN_LASTNAME_EMPTY"                                = "Please last name";
+"COMEN_PHONE_NO_EMPTY"                                = "Please phone number";
+"COMEN_PHONE_NO_VALIDATION"                           = "Please enter valid phone number";
+"COMEN_PHONE_EXPERIENCE_VALIDATION"                   = "Please select your experience range";
+"COMEN_TREADE_LICENSE"                                = "Please select your trade license";
+"COMEN_PHONE_SKILL_VALIDATION"                        = "Please select your skill";
+"COMEN_ADDRESS_EPMTY"                                 = "Please enter address";
+"COMEN_ABN_NO_EPMTY"                                  = "Please enter ABN or ACN No.";
+"COMEN_ABN_NO_VALIDATION"                             = "Please enter valid ABN or ACN No.";
+"COMEN_VERIFY_OTP_ERROR_MESSAGE"                      = "Please enter OTP";
+"COMEN_CURRENT_PASSWORD_VALIDATION"                   = "Please enter valid current password";
+"COMEN_CURRENT_PASSWORD_ADDRESS_EMPTY"                = "Please enter current password";
+"COMEN_NEW_PASSWORD_VALIDATION"                       = "Please enter valid new password";
+"COMEN_NEW_PASSWORD_ADDRESS_EMPTY"                    = "Please enter new password";
+"COMEN_CONFIRM_PASSWORD_VALIDATION"                   = "Please enter valid confirm password";
+"COMEN_CONFIRM_PASSWORD_ADDRESS_EMPTY"                = "Please enter confirm password";
+"COMEN_CONFIRM_PASSWORD_OR_NEWPASSWORD_ADDRESS_EMPTY" = "New password and Confirm password do not match.";
 
 // Home Section
 "SETTINGS"                                            = "Settings";

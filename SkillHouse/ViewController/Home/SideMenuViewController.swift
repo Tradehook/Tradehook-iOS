@@ -16,6 +16,9 @@ class SideMenuViewController: UIViewController {
     @IBOutlet weak var userProfileHoldView: UIView!
     @IBOutlet weak var userProfileImageView: UIImageView!
     
+    //MARK: - Variables
+    var userLoginModule = LoginViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -33,12 +36,29 @@ class SideMenuViewController: UIViewController {
         sideMenuOptionTable.register(cellId: .sideMenuOptionCell)
     }
     
+    // Logout API Calling
+    func logoutAPI(){
+        showLoder()
+        userLoginModule.userLogout { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
+                    return
+                }
+                UserDefaultsHelper.share.removeUserDefualtsModels(key: .userDetail)
+                self.navigationController?.pushViewController(vc, animated: true)
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     @IBAction func closeButtonAction(_ sender: Any) {
         self.popViewController(animation: false)
     }
     
     @IBAction func logoutButtonAction(_ sender: Any) {
-       
+        logoutAPI()
     }
 }
 
