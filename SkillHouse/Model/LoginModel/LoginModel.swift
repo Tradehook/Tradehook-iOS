@@ -19,6 +19,11 @@ struct UserDetails: Codable {
     var last_name: String?
     var email: String?
     var mobile: String?
+    var address: String?
+    var abn_acn: String?
+    var skill_category_id: String?
+    var badge_id: String?
+    var trader_licence: String?
     var profile_picture: PhotoInfo?
     var token: String?
     var token_type: String?

@@ -39,6 +39,10 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var firstNameLabel: UILabel!
     @IBOutlet weak var profileImage: UIImageView!
     
+    @IBOutlet weak var addressTF: UITextField!
+    @IBOutlet weak var addressHoldView: UIView!
+    @IBOutlet weak var addreseLabel: UILabel!
+    
     //MARK: - Variables
     var userLoginModule = LoginViewModule()
     var skillId = 0
@@ -52,6 +56,11 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     }
     
     func setupUI () {
+        addressTF.placeholder = "COMAN_ENTER_ADDRESS".localized
+        addreseLabel.text = "COMAN_ADDRESS".localized
+        addressHoldView.layer.cornerRadius = addressHoldView.frame.height / 2
+        addressHoldView.layer.borderColor = UIColor.borderColor?.cgColor
+        addressHoldView.layer.borderWidth = 1
         
         self.firstNameLabel.text = "COMAN_FIRST_NAME".localized
         self.lastNameLabel.text = "COMAN_LAST_NAME".localized
@@ -67,7 +76,6 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         self.lastNameTF.placeholder = "COMAN_ENTER_LAST_NAME".localized
         self.emailTF.placeholder = "COMAN_ENTER_ADDRESS".localized
         self.phoneNoTF.placeholder = "COMAN_ENTER_PHONE_NUMBER".localized
-//        self.experienceTF.text = "COMEN_EXPERINCE_ENTER_RANGE".localized
         self.abnNoTF.placeholder = "COMAN_ENTER_ABN".localized
         
         self.saveButton.layer.cornerRadius = self.saveButton.frame.height / 2
@@ -106,6 +114,7 @@ class EditViewController: UIViewController, UITextFieldDelegate {
             lastNameTF.text = userData.data?.last_name ?? ""
             emailTF.text = userData.data?.email ?? ""
             phoneNoTF.text = userData.data?.mobile ?? ""
+            addressTF.text = userData.data?.address ?? ""
             if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture?.profile_picture {
                 let placeholder = UIImage(named: "ic_profile")
                 self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
@@ -127,17 +136,25 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     }
     
     // User Profile Edit API Calling
-    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data){
+    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String){
         showLoder()
-        let param : [String : Any] = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"trader_licence": trader_licence]
+        let param : [String : Any] = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address]
         print(param)
-        userLoginModule.userProfileEdit(params: param) { data, status, mes in
+        userLoginModule.userProfileEdit(params: param,imageData: trader_licence) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .HomeViewController) as? HomeViewController else {
+                
+                var loginModel = LoginModel()
+                loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+                loginModel.data?.trader_licence = data?.data?.trader_licence
+                loginModel.data?.skill_category_id = data?.data?.skill_category_id
+                loginModel.data?.badge_id = data?.data?.badge_id
+                loginModel.data?.abn_acn = data?.data?.abn_acn
+                UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
+                
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .HomeViewController) as? HomeViewController else {
                     return
                 }
-                UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
                 self.navigationController?.pushViewController(vc, animated: true)
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -281,7 +298,12 @@ class EditViewController: UIViewController, UITextFieldDelegate {
             return
         }
         
-        userProfilEdit(email: emailTF.text ?? "", firstName: firstNameTF.text ?? "", lastName: lastNameTF.text ?? "", mobile: phoneNoTF.text ?? "", abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense)
+        if addressTF.text?.isEmpty == true {
+            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ADDRESS_EPMTY".localized)
+            return
+        }
+        
+        userProfilEdit(email: emailTF.text ?? "", firstName: firstNameTF.text ?? "", lastName: lastNameTF.text ?? "", mobile: phoneNoTF.text ?? "", abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "")
     }
 }
 

@@ -26,7 +26,7 @@ enum API {
     case login(params : [String : Any])
     case logout
     case register(params : [String : Any])
-    case userProfileEdit(params : [String : Any])
+    case userProfileEdit(params : [String : Any],imageData : Data)
     case forgetPassword(params : [String : Any])
     case otpVerify(params : [String : Any])
     case updatePassword(params : [String : Any])
@@ -66,7 +66,7 @@ extension API : TargetType {
         case .userProfileImageUpload:
             return "user/profile-image"
         case .forgetPassword:
-            return "password/forgot"
+            return "user/request/forgot-otp"
         case .updatePassword:
             return "password/update"
         case .otpVerify:
@@ -94,8 +94,9 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .register(let param):
             return .requestData(param.toJsonData())
-        case .userProfileEdit(let param):
-            return .requestData(param.toJsonData())
+        case .userProfileEdit(let param,let imagesData):
+            let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
+            return .uploadCompositeMultipart([multipartData], urlParameters: param)
         case .forgetPassword(let param):
             return .requestData(param.toJsonData())
         case .otpVerify(let param):

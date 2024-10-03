@@ -27,18 +27,18 @@ class SplashViewController: UIViewController {
         self.getStartHoldView.layer.cornerRadius = getStartHoldView.frame.size.height / 2
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-            guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
-                return
-            }
-            self.navigationController?.pushViewController(vc, animated: true)
+//            if let _ = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
+//                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .HomeViewController) as? HomeViewController else {
+//                    return
+//                }
+//                self.navigationController?.pushViewController(vc, animated: true)
+//            } else {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
+                    return
+                }
+                self.navigationController?.pushViewController(vc, animated: true)
+//            }
         }
     }
-    
-//    @IBAction func getStartButtonAction(_ sender: Any) {
-//        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
-//            return
-//        }
-//        self.navigationController?.pushViewController(vc, animated: true)
-//    }
 }
 

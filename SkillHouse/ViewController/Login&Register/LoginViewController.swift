@@ -108,7 +108,7 @@ class LoginViewController: UIViewController {
     }
     
     @IBAction func createAccountButton(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .RegisterViewController) as? RegisterViewController else {
             return
         }
         self.navigationController?.pushViewController(vc, animated: true)

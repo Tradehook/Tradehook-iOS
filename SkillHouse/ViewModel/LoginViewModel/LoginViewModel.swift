@@ -13,6 +13,7 @@ class LoginViewModule{
     static let shared = LoginViewModule()
     var loginModel = LoginModel()
     var userRegister = LoginModel()
+    var userModel = UserModel()
     var photoUploadModel = ProfilePhotoUploadModel()
     
     init() {
@@ -58,11 +59,11 @@ class LoginViewModule{
     }
     
     //MARK: - User Edit API
-    func userProfileEdit(params: [String: Any], completion: @escaping ( LoginModel? ,String? , String?) -> Void) {
-        NetworkManager.share.userProfileEdit(params: params) { (response) in
+    func userProfileEdit(params: [String: Any],imageData: Data, completion: @escaping ( UserModel? ,String? , String?) -> Void) {
+        NetworkManager.share.userProfileEdit(params: params,imageData: imageData) { (response) in
             switch response {
             case .success(let response) :
-                self.userRegister = response
+                self.userModel = response
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")
