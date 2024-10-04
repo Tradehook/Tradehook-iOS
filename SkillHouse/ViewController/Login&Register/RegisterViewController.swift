@@ -9,6 +9,7 @@ import UIKit
 
 class RegisterViewController: UIViewController {
 
+    @IBOutlet weak var passwordHideUnhideButton: UIButton!
     @IBOutlet weak var signInLabel: UILabel!
     @IBOutlet weak var registerButton: UIButton!
     @IBOutlet weak var firstNameHoldView: UIView!
@@ -127,10 +128,12 @@ class RegisterViewController: UIViewController {
         userLoginModule.userRegister(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .GetYourCodeViewController) as? GetYourCodeViewController else {
                     return
                 }
                 UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
+                vc.otpVerifyFlow = .register
+                vc.userMail = data?.data?.email ?? ""
                 self.navigationController?.pushViewController(vc, animated: true)
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -195,6 +198,16 @@ class RegisterViewController: UIViewController {
         }
         
         userRegister(email: emailAddressTF.text ?? "", password: passwordNumTF.text ?? "", firstName: firstNameTF.text ?? "", lastName: lastNameTF.text ?? "", mobile: phoneNumberTF.text ?? "", address: addressTF.text ?? "", abn_acn: abnNumTF.text ?? "")
+    }
+    
+    @IBAction func passwordHideUnhideButtonAction(_ sender: Any) {
+        if passwordHideUnhideButton.isSelected{
+            passwordHideUnhideButton.isSelected = false
+            passwordNumTF.isSecureTextEntry = true
+        }else{
+            passwordHideUnhideButton.isSelected = true
+            passwordNumTF.isSecureTextEntry = false
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

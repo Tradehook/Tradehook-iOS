@@ -28,7 +28,7 @@ class OTPTextField: UITextField {
 class OTPView: UIStackView {
  
     var textFieldArray = [OTPTextField]()
-    var numberOfOTPdigit = 4
+    var numberOfOTPdigit = 5
     var otpText = String()
     @IBInspectable var isSecure: Bool = false {
         didSet {

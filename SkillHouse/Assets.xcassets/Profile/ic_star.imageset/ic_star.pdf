@@ -1,0 +1,77 @@
+%PDF-1.7
+
+1 0 obj
+  << >>
+endobj
+
+2 0 obj
+  << /Length 3 0 R >>
+stream
+/DeviceRGB CS
+/DeviceRGB cs
+q
+1.000000 0.000000 -0.000000 1.000000 0.000000 0.000000 cm
+0.988235 0.678431 0.003922 scn
+2.861065 0.000013 m
+4.091630 5.272592 l
+0.000000 8.817415 l
+5.389679 9.283839 l
+7.500496 14.256714 l
+9.611313 9.284831 l
+15.000000 8.818407 l
+10.908370 5.273583 l
+12.139928 0.001005 l
+7.500496 2.799552 l
+2.861065 0.000013 l
+h
+f
+n
+Q
+
+endstream
+endobj
+
+3 0 obj
+  351
+endobj
+
+4 0 obj
+  << /Annots []
+     /Type /Page
+     /MediaBox [ 0.000000 0.000000 15.000000 14.256714 ]
+     /Resources 1 0 R
+     /Contents 2 0 R
+     /Parent 5 0 R
+  >>
+endobj
+
+5 0 obj
+  << /Kids [ 4 0 R ]
+     /Count 1
+     /Type /Pages
+  >>
+endobj
+
+6 0 obj
+  << /Pages 5 0 R
+     /Type /Catalog
+  >>
+endobj
+
+xref
+0 7
+0000000000 65535 f
+0000000010 00000 n
+0000000034 00000 n
+0000000441 00000 n
+0000000463 00000 n
+0000000636 00000 n
+0000000710 00000 n
+trailer
+<< /ID [ (some) (id) ]
+   /Root 6 0 R
+   /Size 7
+>>
+startxref
+769
+%%EOF

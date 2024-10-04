@@ -29,9 +29,11 @@ enum API {
     case userProfileEdit(params : [String : Any],imageData : Data)
     case forgetPassword(params : [String : Any])
     case otpVerify(params : [String : Any])
+    case emailOTPVerify(params : [String : Any])
     case updatePassword(params : [String : Any])
     case fatchSetting
     case userProfileImageUpload(imageData : Data)
+    case getUserProfile
 }
 
 //MARK: - TargetType
@@ -44,7 +46,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .register,.login,.fatchSetting:
             return ["Content-Type":"application/json"]
@@ -68,20 +70,24 @@ extension API : TargetType {
         case .forgetPassword:
             return "user/request/forgot-otp"
         case .updatePassword:
-            return "password/update"
+            return "user/set-new-password"
         case .otpVerify:
+            return "user/verify/forgot-otp"
+        case .emailOTPVerify:
             return "email/otp-verify"
         case .fatchSetting:
             return "settings"
+        case .getUserProfile:
+            return "user/profile"
         }
     }
     
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword,.emailOTPVerify:
             return .post
-        case .logout ,.fatchSetting:
+        case .logout ,.fatchSetting,.getUserProfile:
             return .get
         }
     }
@@ -101,9 +107,13 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .otpVerify(let param):
             return .requestData(param.toJsonData())
+        case .emailOTPVerify(let param):
+            return .requestData(param.toJsonData())
         case .updatePassword(let param):
             return .requestData(param.toJsonData())
         case .fatchSetting:
+            return .requestPlain
+        case .getUserProfile:
             return .requestPlain
         case .userProfileImageUpload(let imageData):
             let multipartData = MultipartFormData(provider: .data(imageData), name: "image", fileName: "profile-image.jpg", mimeType: "image/jpeg")

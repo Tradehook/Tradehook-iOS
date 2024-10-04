@@ -80,9 +80,23 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - OTP Verify API
-    func otpVerify(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
+    func otpVerify(params: [String:Any], completion:@escaping(Result<UserModel,Error>)->Void) {
         provider.request(.otpVerify(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "otpVerify", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Email OTP Verify API
+    func emailOTPVerify(params: [String:Any], completion:@escaping(Result<UserModel,Error>)->Void) {
+        provider.request(.emailOTPVerify(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "emailOTPVerify", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Get User Profile API
+    func getUserProfile(completion:@escaping(Result<UserModel,Error>)->Void) {
+        provider.request(.getUserProfile) { (result) in
+            self.handleDecode(result: result, aliasName: "getUserProfileAPI", valueToDecode: completion)
         }
     }
     

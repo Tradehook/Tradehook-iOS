@@ -85,7 +85,7 @@ enum ViewControllerIdentifiers: String {
 /// Collection view identifiers
 enum CollectionViewIdentifiers: String {
     
-    case monitoringPressureResistanceCollectionViewCell  = "MonitoringPressureResistanceCollectionViewCell"
+    case GridPhotoCollectionViewCell  = "GridPhotoCollectionViewCell"
     
 }
 
@@ -114,6 +114,10 @@ enum Language: String {
     case ENGLISH           = "Localizable"
 }
 
+enum OTPVerifyFlow {
+    case forgetPassword
+    case register
+}
 
 
 //MARK: - Use for remove duplication Notification Observer

@@ -27,17 +27,28 @@ class SplashViewController: UIViewController {
         self.getStartHoldView.layer.cornerRadius = getStartHoldView.frame.size.height / 2
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-//            if let _ = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
-//                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .HomeViewController) as? HomeViewController else {
-//                    return
-//                }
-//                self.navigationController?.pushViewController(vc, animated: true)
-//            } else {
+            if let userDetails = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
+                // User Profile Create
+                if userDetails.data?.status == 1 && userDetails.data?.skill_category_id != 0 {
+                    // User Profile Create and Verify & Done
+                    guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
+                        return
+                    }
+                    self.navigationController?.pushViewController(vc, animated: true)
+                } else {
+                    // User Profile Not Verify & Done
+                    guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
+                        return
+                    }
+                    self.navigationController?.pushViewController(vc, animated: true)
+                }
+            } else {
+                // User Profile not create (New User)
                 guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
                     return
                 }
                 self.navigationController?.pushViewController(vc, animated: true)
-//            }
+            }
         }
     }
 }

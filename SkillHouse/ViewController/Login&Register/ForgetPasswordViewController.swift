@@ -56,6 +56,7 @@ class ForgetPasswordViewController: UIViewController {
                     return
                 }
                 vc.userMail = email
+                vc.otpVerifyFlow = .forgetPassword
                 self.navigationController?.pushViewController(vc, animated: true)
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )

@@ -32,7 +32,7 @@
 "CREATE_NEW_PASSWORD_SUB_TITLE"                       = "Create strong and secure password that protect your account";
 "COMAN_CONTINUE"                                      = "Continue";
 "GET_YOUT_CODE"                                       = "Get Your Code";
-"GET_YOUT_CODE_SUB_TITLE"                             = "Please enter the 4 digit code that send to your email address";
+"GET_YOUT_CODE_SUB_TITLE"                             = "Please enter the 5 digit code that send to your email address";
 "RESEND_OTP_TEXT"                                     = "If you don't receive code Resend Code";
 "RESEND_CODE"                                         = "Resend Code";
 "FIRST_RANGE"                                         = "If you don't receive code";
@@ -116,3 +116,13 @@
 "COMPLATED"                                           = "Completed";
 "ENDROSE_POST"                                        = "Endrose Post";
 "SEARCH_PLACEHOLDER"                                  = "Search message, people...";
+
+// Profile Section
+"PHOTO"                                               = "Photos";
+"VIDEOS"                                              = "Videos";
+"POSTS"                                               = "Posts";
+"BADGE"                                               = "Badge";
+"SKILL"                                               = "Skill";
+"POST"                                               = "Post";
+"CONNECTIONS"                                               = "Connections";
+

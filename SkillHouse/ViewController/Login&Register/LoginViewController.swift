@@ -9,6 +9,7 @@ import UIKit
 
 class LoginViewController: UIViewController {
 
+    @IBOutlet weak var passwordHideUnhideButton: UIButton!
     @IBOutlet weak var dontHaveAccount: UILabel!
     @IBOutlet weak var createAccount: UIButton!
     @IBOutlet weak var loginButton: UIButton!
@@ -71,11 +72,33 @@ class LoginViewController: UIViewController {
         userLoginModule.userLogin(params : param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
-                    return
+                if data?.data?.status == 0 {
+                    // User not verify
+                    guard let vc = self.loadViewController(Storyboard: .main, ViewController: .GetYourCodeViewController) as? GetYourCodeViewController else {
+                        return
+                    }
+                    UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
+                    vc.userMail = data?.data?.email ?? ""
+                    vc.otpVerifyFlow = .register
+                    self.navigationController?.pushViewController(vc, animated: true)
+                } else {
+                    // User verify
+                    if data?.data?.skill_category_id != 0 {
+                        // User Profile Complated
+                        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
+                            return
+                        }
+                        UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
+                        self.navigationController?.pushViewController(vc, animated: true)
+                    } else {
+                        // User Profile Not Complatd
+                        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                            return
+                        }
+                        UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
+                        self.navigationController?.pushViewController(vc, animated: true)
+                    }
                 }
-                UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
-                self.navigationController?.pushViewController(vc, animated: true)
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -114,8 +137,18 @@ class LoginViewController: UIViewController {
         self.navigationController?.pushViewController(vc, animated: true)
     }
     
+    @IBAction func passwordHideUnhideButtonAction(_ sender: Any) {
+        if passwordHideUnhideButton.isSelected{
+            passwordHideUnhideButton.isSelected = false
+            passwordTF.isSecureTextEntry = true
+        }else{
+            passwordHideUnhideButton.isSelected = true
+            passwordTF.isSecureTextEntry = false
+        }
+    }
+    
     @IBAction func forgetButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
+        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .ForgetPasswordViewController) as? ForgetPasswordViewController else {
             return
         }
         self.navigationController?.pushViewController(vc, animated: true)

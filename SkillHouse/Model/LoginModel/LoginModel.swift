@@ -21,10 +21,11 @@ struct UserDetails: Codable {
     var mobile: String?
     var address: String?
     var abn_acn: String?
-    var skill_category_id: String?
-    var badge_id: String?
+    var skill_category_id: Int?
+    var badge_id: Int?
     var trader_licence: String?
-    var profile_picture: PhotoInfo?
+    var profile_picture: String?
+    var status: Int?
     var token: String?
     var token_type: String?
     var expires_at: String?

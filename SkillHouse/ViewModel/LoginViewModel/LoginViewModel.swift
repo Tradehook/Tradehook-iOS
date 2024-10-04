@@ -71,6 +71,19 @@ class LoginViewModule{
         }
     }
     
+    //MARK: - Get User Profile API
+    func getUserProfile(completion: @escaping ( UserModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getUserProfile { (response) in
+            switch response {
+            case .success(let response) :
+                self.userModel = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - User Profile Photo Upload API
     func userProfilePhotoUpload(imageData: Data, completion: @escaping ( ProfilePhotoUploadModel? ,String? , String?) -> Void) {
         NetworkManager.share.userProfilePhotoUpload(imageData: imageData) { (response) in
@@ -97,8 +110,20 @@ class LoginViewModule{
     }
     
     //MARK: - Forget Password API
-    func otpVerfiy(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+    func otpVerfiy(params: [String: Any], completion: @escaping ( UserModel? ,String? , String?) -> Void) {
         NetworkManager.share.otpVerify(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Forget Password API
+    func emailOTPVerify(params: [String: Any], completion: @escaping ( UserModel? ,String? , String?) -> Void) {
+        NetworkManager.share.emailOTPVerify(params: params) { (response) in
             switch response {
             case .success(let response) :
                 completion(response ,"","")

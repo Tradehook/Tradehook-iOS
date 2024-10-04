@@ -20,6 +20,7 @@ class GetYourCodeViewController: UIViewController {
     //MARK: - Variables
     var userLoginModule = LoginViewModule()
     var userMail = ""
+    var otpVerifyFlow : OTPVerifyFlow = .forgetPassword
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -54,22 +55,37 @@ class GetYourCodeViewController: UIViewController {
         otpView.showKeyboard()
     }
     
-    // Login API Calling
-    func getOTPVerification(otp : String){
+    // Email OTP Verify API
+    func emailOTPVerify(otp : String){
         showLoder()
         let param : [String : Any] = ["otp" : otp]
-        userLoginModule.otpVerfiy(params : param) { data, status, mes in
+        userLoginModule.emailOTPVerify(params : param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
                     return
                 }
                 self.navigationController?.pushViewController(vc, animated: true)
             }else {
-                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Forget password OTP Verify
+    func getOTPVerification(otp : String,email: String){
+        showLoder()
+        let param : [String : Any] = ["otp" : otp,"email": email]
+        userLoginModule.otpVerfiy(params : param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
                     return
                 }
+                vc.passwordToken = data?.data?.token ?? ""
+                vc.passwordEmail = data?.data?.email ?? ""
                 self.navigationController?.pushViewController(vc, animated: true)
+            }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
@@ -97,8 +113,12 @@ class GetYourCodeViewController: UIViewController {
     }
 
     @IBAction func verifyProceedButtonAction(_ sender: Any) {
-        if otpView.otpText.count == 4 {
-            getOTPVerification(otp: otpView.otpText)
+        if otpView.otpText.count == 5 {
+            if otpVerifyFlow == .forgetPassword {
+                getOTPVerification(otp: otpView.otpText,email: userMail)
+            } else {
+                emailOTPVerify(otp: otpView.otpText)
+            }
         } else {
             showAlert(title: "COMEN_ALERT".localized, message: "COMEN_VERIFY_OTP_ERROR_MESSAGE".localized)
         }

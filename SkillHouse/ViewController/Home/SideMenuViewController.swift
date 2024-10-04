@@ -34,6 +34,14 @@ class SideMenuViewController: UIViewController {
         sideMenuOptionTable.delegate = self
         sideMenuOptionTable.dataSource = self
         sideMenuOptionTable.register(cellId: .sideMenuOptionCell)
+        
+        if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
+            userNameLabel.text = (userData.data?.first_name ?? "") + " " + (userData.data?.last_name ?? "")
+            if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
+                let placeholder = UIImage(named: "ic_profile")
+                self.userProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+            }
+        }
     }
     
     // Logout API Calling

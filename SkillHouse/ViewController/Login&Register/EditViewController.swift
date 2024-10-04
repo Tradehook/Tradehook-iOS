@@ -115,7 +115,8 @@ class EditViewController: UIViewController, UITextFieldDelegate {
             emailTF.text = userData.data?.email ?? ""
             phoneNoTF.text = userData.data?.mobile ?? ""
             addressTF.text = userData.data?.address ?? ""
-            if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture?.profile_picture {
+            abnNoTF.text = userData.data?.abn_acn ?? ""
+            if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
                 let placeholder = UIImage(named: "ic_profile")
                 self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
@@ -152,7 +153,7 @@ class EditViewController: UIViewController, UITextFieldDelegate {
                 loginModel.data?.abn_acn = data?.data?.abn_acn
                 UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
                 
-                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .HomeViewController) as? HomeViewController else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
                     return
                 }
                 self.navigationController?.pushViewController(vc, animated: true)
@@ -224,10 +225,10 @@ class EditViewController: UIViewController, UITextFieldDelegate {
                 
                 var loginModel = LoginModel()
                 loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
-                loginModel.data?.profile_picture = data?.data
+                loginModel.data?.profile_picture = data?.data?.profile_picture
                 UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
                 
-                if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture?.profile_picture {
+                if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
                     let placeholder = UIImage(named: "ic_profile")
                     self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
                 }
