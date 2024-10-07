@@ -1,5 +1,5 @@
 {
-  "originHash" : "68b736c65d8b084752113b01604f3436b0ee1b1f23b8a7951f17a588fd34d171",
+  "originHash" : "4278e226af0ac94c68b8c9531196bfb35c0e2e7145e7655e15bc487d69da5967",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "f455c2975872ccd2d9c81594c658af65716e9b9a",
         "version" : "5.9.1"
+      }
+    },
+    {
+      "identity" : "ios-maps-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googlemaps/ios-maps-sdk",
+      "state" : {
+        "revision" : "3786e5028d868482ef88140117d33efd60828300",
+        "version" : "9.1.1"
       }
     },
     {

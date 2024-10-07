@@ -1,0 +1,86 @@
+//
+//  MapListingViewController.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 07/10/24.
+//
+
+import UIKit
+import GoogleMaps
+
+class MapListingViewController: UIViewController {
+
+    @IBOutlet weak var holdView: UIView!
+    @IBOutlet weak var jobListCollectionViewHoldView: UIView!
+    @IBOutlet weak var searchHoldView: UIView!
+    @IBOutlet weak var searchTF: UITextField!
+    @IBOutlet weak var jobListCollectionView: UICollectionView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        setupUI()
+    }
+    
+    func setupUI() {
+        self.searchHoldView.layer.cornerRadius = self.searchHoldView.frame.height / 2
+        self.searchHoldView.layer.borderColor = UIColor.borderColor?.cgColor
+        self.searchHoldView.layer.borderWidth = 1
+        self.searchTF.placeholder = "SEARCH_PLACEHOLDER".localized
+        DispatchQueue.main.async {
+            self.searchTF.font = UIFont().Bold(for: FontSize.size_16)
+        }
+        
+        self.jobListCollectionView.delegate = self
+        self.jobListCollectionView.dataSource = self
+        self.jobListCollectionView.register(cellId: .JobListCollectionViewCell)
+        
+//        setupMapView()
+    }
+    
+    func setupMapView() {
+        let options = GMSMapViewOptions()
+        options.camera = GMSCameraPosition.camera(withLatitude: -33.86, longitude: 151.20, zoom: 6.0)
+        options.frame = self.view.bounds
+        
+        let mapView = GMSMapView(options: options)
+        self.holdView.addSubview(mapView)
+        
+        // Creates a marker in the center of the map.
+        let marker = GMSMarker()
+        marker.position = CLLocationCoordinate2D(latitude: -33.86, longitude: 151.20)
+        marker.title = "Sydney"
+        marker.snippet = "Australia"
+        marker.map = mapView
+    }
+    
+    @IBAction func filterButtonAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func backButtonAction(_ sender: Any) {
+        popViewController()
+    }
+}
+
+extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDataSource , UICollectionViewDelegateFlowLayout {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return 5
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeue(cellId: .JobListCollectionViewCell, indexPath: indexPath) as! JobListCollectionViewCell
+        return cell
+    }
+
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        return CGSize(width: self.view.frame.size.width / 1.4, height: jobListCollectionView.frame.size.height)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "ic_backgroud_system.pdf",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

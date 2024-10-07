@@ -37,6 +37,7 @@ class ProfileViewController: UIViewController {
     
     @IBOutlet weak var collectionViewHeightConst: NSLayoutConstraint!
     @IBOutlet weak var gridCollectionView: UICollectionView!
+    @IBOutlet weak var postTableView: UITableView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -51,6 +52,14 @@ class ProfileViewController: UIViewController {
         gridCollectionView.delegate = self
         gridCollectionView.dataSource = self
         gridCollectionView.register(cellId: .GridPhotoCollectionViewCell)
+        
+        self.postTableView.delegate = self
+        self.postTableView.dataSource = self
+        postTableView.register(cellId: .postTableViewCell)
+        postTableView.rowHeight = UITableView.automaticDimension
+        postTableView.estimatedRowHeight = 100
+        postTableView.showsVerticalScrollIndicator = false
+        postTableView.showsHorizontalScrollIndicator = false
         
         topHoldView.layer.cornerRadius = 30
         topHoldView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
@@ -68,10 +77,43 @@ class ProfileViewController: UIViewController {
         self.skillLabel.text = "SKILL".localized
         self.postLabel.text = "POST".localized
         self.connectLabel.text = "CONNECTIONS".localized
+        self.ratingLabel.text = "RATING".localized
         
         DispatchQueue.main.async {
             let viewHeight = self.view.frame.size.height
             self.collectionViewHeightConst.constant = (viewHeight - 410)
+            
+            self.profileNameLabel.font = UIFont().Bold(for: FontSize.size_25)
+            self.ratingLabel.font = UIFont().Bold(for: FontSize.size_16)
+            
+            self.badgeLabel.font = UIFont().regular(for: FontSize.size_13)
+            self.skillLabel.font = UIFont().regular(for: FontSize.size_13)
+            self.postLabel.font = UIFont().regular(for: FontSize.size_13)
+            self.connectLabel.font = UIFont().regular(for: FontSize.size_13)
+            self.badgeTypeLabel.font = UIFont().Bold(for: FontSize.size_16)
+            self.skillTypeLabel.font = UIFont().Bold(for: FontSize.size_16)
+            self.postNumberLabel.font = UIFont().Bold(for: FontSize.size_16)
+            self.connectNumberLabel.font = UIFont().Bold(for: FontSize.size_16)
+            
+            self.photoLabel.font = UIFont().Bold(for: FontSize.size_13)
+            self.videoLabel.font = UIFont().Bold(for: FontSize.size_13)
+            self.postSectionLabel.font = UIFont().Bold(for: FontSize.size_13)
+        }
+        
+        if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
+            profileNameLabel.text = userData.data?.first_name ?? "" + " " + (userData.data?.last_name ?? "")
+           
+            if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
+                let placeholder = UIImage(named: "ic_profile")
+                self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+            }
+            
+            // Verify Profile Tag
+            if userData.data?.status != 0 {
+                verifyIcon.isHidden = false
+            } else {
+                verifyIcon.isHidden = true
+            }
         }
     }
     
@@ -118,7 +160,10 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
-        
+        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func sideMenuButtonAction(_ sender: Any) {
@@ -134,14 +179,20 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func postButtonAction(_ sender: Any) {
+        self.postTableView.isHidden = false
+        self.gridCollectionView.isHidden = true
         setupTopTabbarUI(tabView: self.postHoldView,tabLabel: postSectionLabel)
     }
     
     @IBAction func videoButtonAction(_ sender: Any) {
+        self.postTableView.isHidden = true
+        self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.videoHoldView,tabLabel: videoLabel)
     }
     
     @IBAction func photoButtonAction(_ sender: Any) {
+        self.postTableView.isHidden = true
+        self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.photoHoldView,tabLabel: photoLabel)
     }
 }
@@ -157,4 +208,27 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
         return cell
     }
     
+}
+
+extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 10
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
+        cell.setupUI(indexPath: indexPath)
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return UITableView.automaticDimension
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
 }

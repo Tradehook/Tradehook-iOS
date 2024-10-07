@@ -48,6 +48,7 @@ enum FontSize: CGFloat {
 enum StoryBoardIdentifiers: String {
     case main                                       = "Main"
     case home                                       = "Home"
+    case jobList                                    = "JobList"
 }
 
 
@@ -57,7 +58,7 @@ enum ViewControllerIdentifiers: String {
     // Sign Up
     case LoginViewController                          = "LoginViewController"
     case RegisterViewController                       = "RegisterViewController"
-    case EditViewController                       = "EditViewController"
+    case EditViewController                           = "EditViewController"
     case ForgetPasswordViewController                 = "ForgetPasswordViewController"
     case GetYourCodeViewController                    = "GetYourCodeViewController"
     case PasswordUpdateViewController                 = "PasswordUpdateViewController"
@@ -78,7 +79,9 @@ enum ViewControllerIdentifiers: String {
     
     case AddPostViewController                        = "AddPostViewController"
     
-    
+    case MapListingViewController                     = "MapListingViewController"
+    case JobListingDetailsViewController              = "JobListingDetailsViewController"
+    case JobListingViewController                     = "JobListingViewController"
    
 }
 
@@ -86,6 +89,7 @@ enum ViewControllerIdentifiers: String {
 enum CollectionViewIdentifiers: String {
     
     case GridPhotoCollectionViewCell  = "GridPhotoCollectionViewCell"
+    case JobListCollectionViewCell  = "JobListCollectionViewCell"
     
 }
 

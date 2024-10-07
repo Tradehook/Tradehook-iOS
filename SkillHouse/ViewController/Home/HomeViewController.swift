@@ -27,6 +27,18 @@ class HomeViewController: UIViewController {
         postTableView.showsHorizontalScrollIndicator = false
     }
     
+    
+    @IBAction func messageButtonAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func mapButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     @IBAction func sideMenuButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SideMenuViewController) as? SideMenuViewController else {
             return

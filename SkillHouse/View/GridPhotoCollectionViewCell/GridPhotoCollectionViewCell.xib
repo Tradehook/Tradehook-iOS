@@ -25,7 +25,7 @@
                                 <rect key="frame" x="0.0" y="0.0" width="135" height="142"/>
                             </imageView>
                         </subviews>
-                        <color key="backgroundColor" name="white"/>
+                        <color key="backgroundColor" name="clear"/>
                         <constraints>
                             <constraint firstItem="nKd-Vi-FvS" firstAttribute="leading" secondItem="9iV-gK-bkY" secondAttribute="leading" id="Nc9-QA-tk3"/>
                             <constraint firstItem="nKd-Vi-FvS" firstAttribute="top" secondItem="9iV-gK-bkY" secondAttribute="top" id="PnN-gJ-9oT"/>
@@ -54,9 +54,6 @@
         <image name="ic_test_post" width="365" height="307"/>
         <namedColor name="clear">
             <color red="1" green="1" blue="1" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="white">
-            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

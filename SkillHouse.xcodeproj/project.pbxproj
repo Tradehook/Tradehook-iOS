@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C01152252CB3EF0600BB42BE /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = C01152242CB3EF0600BB42BE /* GoogleMaps */; };
 		C0450B2F2CABF06E00F35153 /* SVProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = C0450B2E2CABF06E00F35153 /* SVProgressHUD */; };
 		C0788CC42C9D666700744297 /* CombineMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC32C9D666700744297 /* CombineMoya */; };
 		C0788CC62C9D666700744297 /* Moya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC52C9D666700744297 /* Moya */; };
@@ -79,6 +80,7 @@
 			files = (
 				C0788D9A2C9D6A6300744297 /* Alamofire in Frameworks */,
 				C0788CC62C9D666700744297 /* Moya in Frameworks */,
+				C01152252CB3EF0600BB42BE /* GoogleMaps in Frameworks */,
 				C0D5DA582CAD21C3009A2371 /* SDWebImage in Frameworks */,
 				C0EC5D302CAD5CDA0027ED4D /* iOSDropDown in Frameworks */,
 				C0788CC42C9D666700744297 /* CombineMoya in Frameworks */,
@@ -155,6 +157,7 @@
 				C0450B2E2CABF06E00F35153 /* SVProgressHUD */,
 				C0D5DA572CAD21C3009A2371 /* SDWebImage */,
 				C0EC5D2F2CAD5CDA0027ED4D /* iOSDropDown */,
+				C01152242CB3EF0600BB42BE /* GoogleMaps */,
 			);
 			productName = SkillHouse;
 			productReference = C00EF7FB2C9D27A600EB04A8 /* SkillHouse.app */;
@@ -245,6 +248,7 @@
 				C0450B2D2CABF06E00F35153 /* XCRemoteSwiftPackageReference "SVProgressHUD" */,
 				C0D5DA562CAD21C3009A2371 /* XCRemoteSwiftPackageReference "SDWebImage" */,
 				C0EC5D2E2CAD5CDA0027ED4D /* XCRemoteSwiftPackageReference "iOSDropDown" */,
+				C01152232CB3EF0600BB42BE /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C00EF7FC2C9D27A600EB04A8 /* Products */;
@@ -613,6 +617,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		C01152232CB3EF0600BB42BE /* XCRemoteSwiftPackageReference "ios-maps-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.1.1;
+			};
+		};
 		C0450B2D2CABF06E00F35153 /* XCRemoteSwiftPackageReference "SVProgressHUD" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SVProgressHUD/SVProgressHUD.git";
@@ -664,6 +676,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		C01152242CB3EF0600BB42BE /* GoogleMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C01152232CB3EF0600BB42BE /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
+			productName = GoogleMaps;
+		};
 		C0450B2E2CABF06E00F35153 /* SVProgressHUD */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C0450B2D2CABF06E00F35153 /* XCRemoteSwiftPackageReference "SVProgressHUD" */;

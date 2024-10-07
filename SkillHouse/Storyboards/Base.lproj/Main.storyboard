@@ -2034,6 +2034,7 @@
                         <outlet property="phoneNoTF" destination="1Te-VR-eWJ" id="I5a-x7-Yyl"/>
                         <outlet property="profileImage" destination="EDc-iL-Wft" id="CJ9-Iv-dt1"/>
                         <outlet property="saveButton" destination="MaE-TP-Ewh" id="5ib-gd-CZv"/>
+                        <outlet property="seletedFileLabel" destination="Uz3-PY-dLa" id="1jS-t3-hAN"/>
                         <outlet property="skillHoldView" destination="pGh-AR-k1A" id="Rlk-8Z-3Wo"/>
                         <outlet property="skillLabel" destination="lBS-gg-MUc" id="9wE-bv-NyM"/>
                         <outlet property="skillTF" destination="ETq-uC-K3S" id="oj4-2J-mnA"/>

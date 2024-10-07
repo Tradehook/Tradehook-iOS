@@ -11,6 +11,7 @@ import Alamofire
 import SVProgressHUD
 
 var userSelectedLanguage   = Language.ENGLISH.rawValue
+var GoogleMapAuthKey = ""
 
 func Log(_ message: String?) {
     #if DEBUG

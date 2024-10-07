@@ -4,10 +4,43 @@
 <dict>
 	<key>SchemeUserState</key>
 	<dict>
-		<key>SkillHouse.xcscheme_^#shared#^_</key>
+		<key>ReactiveSwift (Playground).xcscheme</key>
 		<dict>
 			<key>orderHint</key>
 			<integer>0</integer>
+		</dict>
+		<key>ReactiveSwift-UIExamples (Playground).xcscheme</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>3</integer>
+		</dict>
+		<key>Rx (Playground).xcscheme</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>2</integer>
+		</dict>
+		<key>SkillHouse.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>1</integer>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>C00EF7FA2C9D27A600EB04A8</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>C00EF8102C9D27A700EB04A8</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>C00EF81A2C9D27A700EB04A8</key>
+		<dict>
+			<key>primary</key>
+			<true/>
 		</dict>
 	</dict>
 </dict>

@@ -72,6 +72,17 @@ class WorkViewController: UIViewController {
         setupTopTabbarUI(tabView: self.completedHoldView,tabLabel: complatedLabel)
     }
     
+    @IBAction func messageButtonAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func mapButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
         UIView.animate(withDuration: 1.0) {
             self.onGoingHoldView.backgroundColor = .white

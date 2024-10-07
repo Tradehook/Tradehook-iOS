@@ -1,0 +1,65 @@
+//
+//  JobListingViewController.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 07/10/24.
+//
+
+import UIKit
+
+class JobListingViewController: UIViewController {
+    
+    @IBOutlet weak var searchHoldView: UIView!
+    @IBOutlet weak var searchTF: UITextField!
+    @IBOutlet weak var jobListTableView: UITableView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupUI()
+    }
+    
+    func setupUI () {
+        self.searchHoldView.layer.cornerRadius = self.searchHoldView.frame.height / 2
+        self.searchHoldView.layer.borderColor = UIColor.borderColor?.cgColor
+        self.searchHoldView.layer.borderWidth = 1
+        self.searchTF.placeholder = "SEARCH_PLACEHOLDER".localized
+        DispatchQueue.main.async {
+            self.searchTF.font = UIFont().Bold(for: FontSize.size_16)
+        }
+        
+        self.jobListTableView.delegate = self
+        self.jobListTableView.dataSource = self
+        self.jobListTableView.register(cellId: .workListingTableViewCell)
+    }
+    
+    @IBAction func filterButtonAction(_ sender: Any) {
+        
+    }
+    
+    @IBAction func backButtonAction(_ sender: Any) {
+        popViewController()
+    }
+}
+
+extension JobListingViewController: UITableViewDelegate , UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 10
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = jobListTableView.dequeue(cellId: .workListingTableViewCell, indexPath: indexPath) as! WorkListingTableViewCell
+        cell.setupUI(indexPath: indexPath)
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 105
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+}

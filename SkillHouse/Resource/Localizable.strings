@@ -123,6 +123,18 @@
 "POSTS"                                               = "Posts";
 "BADGE"                                               = "Badge";
 "SKILL"                                               = "Skill";
-"POST"                                               = "Post";
-"CONNECTIONS"                                               = "Connections";
+"POST"                                                = "Post";
+"CONNECTIONS"                                         = "Connections";
+"RATING"                                              = "Rating";
+
+// Map
+"START_DATE"                                          = "Start Date";
+"END_DATE"                                            = "End Date";
+"NO_EMPLOYESS"                                        = "No Employees";
+"APPLY_WORK"                                          = "Apply Work";
+"NO_OF_EMPLOYESS"                                     = "No. of Employees";
+"PAYMENT"                                             = "Payment";
+"JOB_STATUS"                                          = "Job Status";
+"JOB_DESCRIPTION"                                     = "Job Description";
+
 

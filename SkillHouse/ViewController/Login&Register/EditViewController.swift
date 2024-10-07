@@ -39,6 +39,7 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var firstNameLabel: UILabel!
     @IBOutlet weak var profileImage: UIImageView!
     
+    @IBOutlet weak var seletedFileLabel: UILabel!
     @IBOutlet weak var addressTF: UITextField!
     @IBOutlet weak var addressHoldView: UIView!
     @IBOutlet weak var addreseLabel: UILabel!
@@ -77,6 +78,10 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         self.emailTF.placeholder = "COMAN_ENTER_ADDRESS".localized
         self.phoneNoTF.placeholder = "COMAN_ENTER_PHONE_NUMBER".localized
         self.abnNoTF.placeholder = "COMAN_ENTER_ABN".localized
+        self.editProfileLabel.font = UIFont().Bold(for: FontSize.size_16)
+        self.skillTF.font = UIFont().Bold(for: FontSize.size_16)
+        self.experienceTF.font = UIFont().Bold(for: FontSize.size_16)
+        self.seletedFileLabel.font = UIFont().Bold(for: FontSize.size_16)
         
         self.saveButton.layer.cornerRadius = self.saveButton.frame.height / 2
         self.saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
@@ -121,7 +126,6 @@ class EditViewController: UIViewController, UITextFieldDelegate {
                 self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
         }
-//        imagePicker.delegate = self
         fatchSetting()
         
         MediaPickerHelper.shared.delegate = self
