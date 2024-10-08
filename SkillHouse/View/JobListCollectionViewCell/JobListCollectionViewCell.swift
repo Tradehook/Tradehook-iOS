@@ -35,22 +35,22 @@ class JobListCollectionViewCell: UICollectionViewCell {
         
         let skillLabelAttributedString = NSMutableAttributedString()
         skillLabelAttributedString.appendNormalText("SKILL".localized, size: .size_13,color: .black)
-        skillLabelAttributedString.appendBoldText("- Wall Painting", size: .size_13,color: .black)
+        skillLabelAttributedString.appendBoldText(" - Wall Painting", size: .size_13,color: .black)
         skillLabel.attributedText = skillLabelAttributedString
         
         let startDatelabelAttributedString = NSMutableAttributedString()
         startDatelabelAttributedString.appendNormalText("START_DATE".localized, size: .size_13,color: .black)
-        startDatelabelAttributedString.appendBoldText("- 25 July 2024", size: .size_13,color: .black)
+        startDatelabelAttributedString.appendBoldText(" - 25 July 2024", size: .size_13,color: .black)
         startDatelabel.attributedText = startDatelabelAttributedString
         
         let endDateLabelAttributedString = NSMutableAttributedString()
         endDateLabelAttributedString.appendNormalText("END_DATE".localized, size: .size_13,color: .black)
-        endDateLabelAttributedString.appendBoldText("- 30 July 2024", size: .size_13,color: .black)
+        endDateLabelAttributedString.appendBoldText(" - 30 July 2024", size: .size_13,color: .black)
         endDateLabel.attributedText = endDateLabelAttributedString
         
         let noEmployessLabelAttributedString = NSMutableAttributedString()
         noEmployessLabelAttributedString.appendNormalText("NO_EMPLOYESS".localized, size: .size_13,color: .black)
-        noEmployessLabelAttributedString.appendBoldText("- 30", size: .size_13,color: .black)
+        noEmployessLabelAttributedString.appendBoldText(" - 30", size: .size_13,color: .black)
         noEmployessLabel.attributedText = noEmployessLabelAttributedString
 //        applyShadow(to: holdView)
     }

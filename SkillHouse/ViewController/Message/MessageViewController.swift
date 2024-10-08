@@ -37,16 +37,31 @@ class MessageViewController: UIViewController {
             attributes: [NSAttributedString.Key.foregroundColor: UIColor.appWhite ]
         )
     }
+    
+    func mapFilterSetup (isMap: Bool) {
+        if isMap {
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
+                return
+            }
+            vc.modalPresentationStyle = .overFullScreen
+            vc.modalTransitionStyle = .coverVertical
+            self.present(vc, animated: false, completion: nil)
+        } else {
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingViewController) as? JobListingViewController else {
+                return
+            }
+            vc.modalPresentationStyle = .overFullScreen
+            vc.modalTransitionStyle = .coverVertical
+            self.present(vc, animated: false, completion: nil)
+        }
+    }
 
     @IBAction func messageButtonAction(_ sender: Any) {
         
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
-            return
-        }
-        self.navigationController?.pushViewController(vc, animated: true)
+        mapFilterSetup(isMap: isMapSelected)
     }
     
     @IBAction func sideBarButtonAction(_ sender: Any) {
@@ -75,5 +90,12 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 105
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
 }

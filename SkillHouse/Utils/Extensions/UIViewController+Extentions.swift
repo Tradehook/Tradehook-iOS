@@ -187,6 +187,11 @@ extension UIViewController {
         self.dismiss(animated: animated, completion: nil)
     }
     
+    /// Dismiss view controller
+    func dismissView(){
+        self.dismiss(animated: false, completion: nil)
+    }
+    
     /// Pop to root view controller
     func popToRootViewController(){
         self.navigationController?.popToRootViewController(animated: true)
@@ -982,5 +987,23 @@ extension UIViewController {
     
     @objc func dismissMediaBroswer(sender: UIButton) {
         dismiss(animated: true)
+    }
+    
+    func dismissAllPresentedControllers(from viewController: UIViewController? = UIApplication.shared.connectedScenes
+        .compactMap { $0 as? UIWindowScene }
+        .flatMap { $0.windows }
+        .first { $0.isKeyWindow }?.rootViewController, animated: Bool = false, completion: (() -> Void)? = nil) {
+
+        // Check if the current view controller has a presented view controller
+        if let presented = viewController?.presentedViewController {
+            // Recursively dismiss the topmost presented view controller
+            presented.dismiss(animated: animated) {
+                // After dismissal, check again for any more presented view controllers
+                self.dismissAllPresentedControllers(from: viewController, animated: animated, completion: completion)
+            }
+        } else {
+            // If no more presented view controllers, call completion
+            completion?()
+        }
     }
 }

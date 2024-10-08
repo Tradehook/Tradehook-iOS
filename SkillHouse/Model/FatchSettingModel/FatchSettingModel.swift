@@ -21,4 +21,5 @@ struct FatchSettingInfo : Codable {
 struct FatchSettingSubInfo : Codable {
     var id: Int?
     var name: String?
+    var isSelected: Bool?
 }

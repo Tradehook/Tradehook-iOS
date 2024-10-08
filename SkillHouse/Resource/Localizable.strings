@@ -136,5 +136,21 @@
 "PAYMENT"                                             = "Payment";
 "JOB_STATUS"                                          = "Job Status";
 "JOB_DESCRIPTION"                                     = "Job Description";
+"FILTER"                                              = "Filter";
+"LAYOUT_VIEW"                                         = "Layout View";
+"MAP_VIEW"                                            = "Map View";
+"LIST_VIEW"                                           = "List View";
+"SKILL_CATEGORY"                                      = "Skill Category";
+"APPLY"                                               = "Apply";
 
+// Add Post
+"POST_TITLE"                                          = "Post Title";
+"POST_TITLE_PLACEHOLDER"                              = "Enter Post Title";
+"POST_DESCRIPTION"                                    = "Post Description";
+"POST_DESCRIPTION_PLACEHOLDER"                        = "Enter Description";
+"LOCATION"                                            = "Location";
+"LOCATION_PLACEHOLDER"                                = "Enter Location";
+"SKILL_PLACEHOLDER"                                   = "Enter Your Skill";
+"TAG_ENDORESMENT"                                     = "Tag Agency/Connection for Endorsement";
+"TAG_ENDORESMENT_PLACEHOLDER"                         = "Enter Tag Agency/Connection for Endorsement";
 

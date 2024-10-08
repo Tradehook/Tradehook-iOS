@@ -34,7 +34,7 @@ class MapListingViewController: UIViewController {
         self.jobListCollectionView.delegate = self
         self.jobListCollectionView.dataSource = self
         self.jobListCollectionView.register(cellId: .JobListCollectionViewCell)
-        
+        self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
 //        setupMapView()
     }
     
@@ -55,11 +55,16 @@ class MapListingViewController: UIViewController {
     }
     
     @IBAction func filterButtonAction(_ sender: Any) {
-        
+        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .FilterViewController) as? FilterViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        present(vc, animated: false, completion: nil)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
-        popViewController()
+        dismissViewController(animated: false)
     }
 }
 

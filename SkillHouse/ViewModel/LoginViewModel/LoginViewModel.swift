@@ -15,6 +15,7 @@ class LoginViewModule{
     var userRegister = LoginModel()
     var userModel = UserModel()
     var photoUploadModel = ProfilePhotoUploadModel()
+    var fetchSettingDetails = FatchSettingModel()
     
     init() {
         
@@ -150,6 +151,7 @@ class LoginViewModule{
         NetworkManager.share.fatchSetting { (response) in
             switch response {
             case .success(let response) :
+                self.fetchSettingDetails = response
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

@@ -117,6 +117,24 @@ class ProfileViewController: UIViewController {
         }
     }
     
+    func mapFilterSetup (isMap: Bool) {
+        if isMap {
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
+                return
+            }
+            vc.modalPresentationStyle = .overFullScreen
+            vc.modalTransitionStyle = .coverVertical
+            self.present(vc, animated: false, completion: nil)
+        } else {
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingViewController) as? JobListingViewController else {
+                return
+            }
+            vc.modalPresentationStyle = .overFullScreen
+            vc.modalTransitionStyle = .coverVertical
+            self.present(vc, animated: false, completion: nil)
+        }
+    }
+    
     func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
         UIView.animate(withDuration: 1.0) {
             self.videoHoldView.backgroundColor = .white
@@ -156,14 +174,11 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func chatMessageAction(_ sender: Any) {
-        
+        messageButtonTappedCloaser?()
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
-            return
-        }
-        self.navigationController?.pushViewController(vc, animated: true)
+        mapFilterSetup(isMap: isMapSelected)
     }
     
     @IBAction func sideMenuButtonAction(_ sender: Any) {

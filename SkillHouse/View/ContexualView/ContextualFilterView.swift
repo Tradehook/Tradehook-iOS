@@ -10,6 +10,8 @@ import UIKit
 
 class ContextualFilterView: UIView {
     
+    @IBOutlet weak var applyFilter: UIButton!
+    @IBOutlet weak var skillCategoryLabel: UILabel!
     @IBOutlet weak var listViewCheckmarkButton: UIButton!
     @IBOutlet weak var mapViewCheckmarkButton: UIButton!
     @IBOutlet weak var mapViewLabel: UILabel!
@@ -20,8 +22,9 @@ class ContextualFilterView: UIView {
     @IBOutlet weak var filterCollectionView: UICollectionView!
     
     var dismiss:()->Void = {}
-    var filterTapped:(String)->Void = {_ in }
-//    var selectedFilterType = UserDefaults.hasFollowedFilter().statusString.uppercased()
+    var filterTapped:(Bool)->Void = {_ in }
+    var skillId = 0
+    var experienceId = 0
     
     convenience init(titleText: String,
                      subtitleText: String) {
@@ -42,20 +45,52 @@ class ContextualFilterView: UIView {
     
     //common func to init our view
     private func commonInit() {
-        Bundle.main.loadNibNamed("ContextualFilterView", owner: self, options: nil)
-        translatesAutoresizingMaskIntoConstraints = false
-        
-        if contentView != nil {
-            addSubview(contentView)
-//            fill(containerView: self, with: contentView)
+        DispatchQueue.main.async {
+            Bundle.main.loadNibNamed("ContextualFilterView", owner: self, options: nil)
+            self.addSubview(self.contentView)
+            self.contentView.frame = self.bounds
+            self.contentView.autoresizingMask = [.flexibleHeight , .flexibleWidth]
+            self.setupView()
         }
-        setupView()
     }
     
     private func setupView() {
-//        filterCollectionView.delegate = self
-//        filterCollectionView.dataSource = self
-//        filterCollectionView.register(UINib(nibName: "FilterCell", bundle: nil), forCellReuseIdentifier: "FilterCell")
+        self.contentView.layer.cornerRadius = 30
+        self.contentView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        self.filterLabel.text = "FILTER".localized
+        self.layoutLabel.text = "LAYOUT_VIEW".localized
+        self.mapViewLabel.text = "MAP_VIEW".localized
+        self.listViewLabel.text = "LIST_VIEW".localized
+        self.skillCategoryLabel.text = "SKILL_CATEGORY".localized
+        
+        self.applyFilter.setTitle("APPLY".localized, for: .normal)
+        self.applyFilter.titleLabel?.font = UIFont().Bold(for: FontSize.size_17)
+        self.applyFilter.layer.cornerRadius = self.applyFilter.frame.height / 2
+        
+        self.filterLabel.font = UIFont().Bold(for: FontSize.size_20)
+        self.layoutLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.mapViewLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.listViewLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.skillCategoryLabel.font = UIFont().regular(for: FontSize.size_16)
+        
+        // Create the collection view layout
+        let layout = UICollectionViewFlowLayout()
+        layout.minimumLineSpacing = 10
+        layout.minimumInteritemSpacing = 10
+        
+        // Initialize collection view
+        filterCollectionView.collectionViewLayout = layout
+        filterCollectionView.delegate = self
+        filterCollectionView.dataSource = self
+        filterCollectionView.register(cellId: .SkillCategoryCollectionView)
+        
+        if isMapSelected {
+            self.mapViewCheckmarkButton.setImage(UIImage(named: "ic_checkmark"), for: .normal)
+            self.listViewCheckmarkButton.setImage(UIImage(named: "ic_uncheckmark"), for: .normal)
+        } else {
+            self.mapViewCheckmarkButton.setImage(UIImage(named: "ic_uncheckmark"), for: .normal)
+            self.listViewCheckmarkButton.setImage(UIImage(named: "ic_checkmark"), for: .normal)
+        }
     }
     
     @IBAction func dismissTapped(_ sender: UIButton) {
@@ -63,49 +98,56 @@ class ContextualFilterView: UIView {
     }
     
     @IBAction func mapViewCheckmarkButton(_ sender: Any) {
-        
+        self.mapViewCheckmarkButton.setImage(UIImage(named: "ic_checkmark"), for: .normal)
+        self.listViewCheckmarkButton.setImage(UIImage(named: "ic_uncheckmark"), for: .normal)
+        isMapSelected = true
+    }
+    
+    @IBAction func applyFilterButtonAction(_ sender: Any) {
+        let filterdata = userLoginModule.fetchSettingDetails.data?.skills?.filter( { $0.isSelected == true })
+        filterTapped(isMapSelected)
     }
     
     @IBAction func listViewCheckmarkButtonAction(_ sender: Any) {
-        
+        self.mapViewCheckmarkButton.setImage(UIImage(named: "ic_uncheckmark"), for: .normal)
+        self.listViewCheckmarkButton.setImage(UIImage(named: "ic_checkmark"), for: .normal)
+        isMapSelected = false
     }
 }
 
-// TableView Delegate Setup
-//extension ContextualFilterView : UITableViewDelegate , UITableViewDataSource {
-//    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-//        return CampaignDisplayStatus.allCases.count - 1
-//    }
-//    
-//    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-//        let cell = tableView.dequeueReusableCell(withIdentifier: "FilterCell") as! FilterCell
-//        let filterType = CampaignDisplayStatus.allCases[indexPath.row].statusString
-//        if filterType == CampaignDisplayStatus.cancelled.statusString {
-//            cell.filterLabel.text = "CANCELED".localized()
-//        } else {
-//            cell.filterLabel.text = filterType
-//        }
-//        
-//        if selectedFilterType.capitalized == filterType {
-//            cell.holdView.backgroundColor = AppColors.gray5151
-//            cell.checkmarkImage.isHidden = false
-//            cell.filterLabel.font = .appFont(ofSize: 16,weight: .medium)
-//        } else {
-//            cell.holdView.backgroundColor = .white
-//            cell.checkmarkImage.isHidden = true
-//            cell.filterLabel.font = .appFont(ofSize: 16,weight: .regular)
-//        }
-//        return cell
-//    }
-//    
-//    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-//        filterTapped(CampaignDisplayStatus.allCases[indexPath.row].statusString.uppercased())
-//        selectedFilterType = CampaignDisplayStatus.allCases[indexPath.row].statusString.uppercased()
-//        filterTableList.reloadData()
-//        dismiss()
-//    }
-//    
-//    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-//        return 50
-//    }
-//}
+extension ContextualFilterView: UICollectionViewDelegate,UICollectionViewDataSource,UICollectionViewDelegateFlowLayout{
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return userLoginModule.fetchSettingDetails.data?.skills?.count ?? 0
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeue(cellId: .SkillCategoryCollectionView, indexPath: indexPath) as! SkillCategoryCollectionView
+        let skill = userLoginModule.fetchSettingDetails.data?.skills?[indexPath.row].name ?? ""
+        let isSelected = userLoginModule.fetchSettingDetails.data?.skills?[indexPath.row].isSelected ?? false
+        cell.setupUI(categoryName: skill, isSelected: isSelected)
+        return cell
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        // Calculate dynamic size based on text content
+        let skill = userLoginModule.fetchSettingDetails.data?.skills?[indexPath.row].name ?? ""
+        let width = skill.size(withAttributes: [NSAttributedString.Key.font : UIFont().regular(for: FontSize.size_16)]).width + 60 // Add padding to the cell
+        return CGSize(width: width, height: 40)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let isSelected = userLoginModule.fetchSettingDetails.data?.skills?[indexPath.row].isSelected ?? false
+        userLoginModule.fetchSettingDetails.data?.skills?[indexPath.row].isSelected = !isSelected
+        filterCollectionView.reloadData()
+    }
+    
+    // Set the minimum spacing between cells
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
+        return 10 // Space between items in the same row
+    }
+    
+    // Set the minimum line spacing (vertical) between rows
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        return 10 // Space between rows
+    }
+}

@@ -20,7 +20,7 @@ extension UIFont {
         {
             return font
         }
-        return UIFont()
+        return UIFont.boldSystemFont(ofSize: 16)
     }
 
     func semiBold(for size: FontSize) -> UIFont {
@@ -28,7 +28,7 @@ extension UIFont {
         {
             return font
         }
-        return UIFont()
+        return UIFont.boldSystemFont(ofSize: 16)
     }
 
     func Bold(for size: FontSize) -> UIFont {
@@ -36,7 +36,7 @@ extension UIFont {
         {
             return font
         }
-        return UIFont()
+        return UIFont.boldSystemFont(ofSize: 16)
     }
 
     func Black(for size: FontSize) -> UIFont {
@@ -44,7 +44,7 @@ extension UIFont {
         {
             return font
         }
-        return UIFont()
+        return UIFont.boldSystemFont(ofSize: 16)
     }
 
     func extraBold(for size: FontSize) -> UIFont {
@@ -52,7 +52,7 @@ extension UIFont {
         {
             return font
         }
-        return UIFont()
+        return UIFont.boldSystemFont(ofSize: 16)
     }
 //
 //        /// Provides the SFProText medium font

@@ -43,6 +43,41 @@ class WorkViewController: UIViewController {
         workListingTableView.showsVerticalScrollIndicator = false
         workListingTableView.showsHorizontalScrollIndicator = false
     }
+    
+    func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
+        UIView.animate(withDuration: 1.0) {
+            self.onGoingHoldView.backgroundColor = .white
+            self.upcomingHoldView.backgroundColor = .white
+            self.newHoldView.backgroundColor = .white
+            self.completedHoldView.backgroundColor = .white
+            tabView.backgroundColor = .appBlue
+            
+            self.onGoingLabel.textColor = .black
+            self.upcomingLabel.textColor = .black
+            self.newLabel.textColor = .black
+            self.complatedLabel.textColor = .black
+            
+            tabLabel.textColor = .white
+        }
+    }
+    
+    func mapFilterSetup (isMap: Bool) {
+        if isMap {
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
+                return
+            }
+            vc.modalPresentationStyle = .overFullScreen
+            vc.modalTransitionStyle = .coverVertical
+            self.present(vc, animated: false, completion: nil)
+        } else {
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingViewController) as? JobListingViewController else {
+                return
+            }
+            vc.modalPresentationStyle = .overFullScreen
+            vc.modalTransitionStyle = .coverVertical
+            self.present(vc, animated: false, completion: nil)
+        }
+    }
 
     @IBAction func sideMenuButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SideMenuViewController) as? SideMenuViewController else {
@@ -73,31 +108,11 @@ class WorkViewController: UIViewController {
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
-        
+        messageButtonTappedCloaser?()
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
-            return
-        }
-        self.navigationController?.pushViewController(vc, animated: true)
-    }
-    
-    func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
-        UIView.animate(withDuration: 1.0) {
-            self.onGoingHoldView.backgroundColor = .white
-            self.upcomingHoldView.backgroundColor = .white
-            self.newHoldView.backgroundColor = .white
-            self.completedHoldView.backgroundColor = .white
-            tabView.backgroundColor = .appBlue
-            
-            self.onGoingLabel.textColor = .black
-            self.upcomingLabel.textColor = .black
-            self.newLabel.textColor = .black
-            self.complatedLabel.textColor = .black
-            
-            tabLabel.textColor = .white
-        }
+        mapFilterSetup(isMap: isMapSelected)
     }
 }
 

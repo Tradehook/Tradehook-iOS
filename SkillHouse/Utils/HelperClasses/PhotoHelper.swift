@@ -67,6 +67,9 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
             self.openPhotoLibrary()
         }))
         
+        // Cancel
+        actionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
         // Present the action sheet
         viewController.present(actionSheet, animated: true, completion: nil)
     }

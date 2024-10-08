@@ -43,7 +43,7 @@ class TabbarViewController: UIViewController {
     
     func setupUI () {
         // Tabbar UI setup
-        
+        self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
         tabbarHoldView.layer.cornerRadius = self.tabbarHoldView.frame.height / 2
         homeHoldView.layer.cornerRadius = self.homeHoldView.frame.height / 2
         homeHoldView.backgroundColor = .white.withAlphaComponent(0.1)
@@ -84,6 +84,27 @@ class TabbarViewController: UIViewController {
         for childViewController in self.children {
             if let profileVC = childViewController as? ProfileViewController {
                 self.profileVC = profileVC
+            }
+        }
+        
+        // Message Button Tapped Handler
+        messageButtonTappedCloaser = {
+            self.setupTabbarView(tabView: self.messageHoldView)
+            self.messageIcon.image = UIImage(named: "ic_message_selected")
+            self.hideContainer(hideView: self.messageContainerView)
+        }
+        
+        fatchSetting()
+    }
+    
+    // Fatch Setting API
+    func fatchSetting(){
+//        showLoder()
+        userLoginModule.fatchSetting { data, status, mes in
+//            hideLoader()
+            if data?.status ?? false {
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
     }

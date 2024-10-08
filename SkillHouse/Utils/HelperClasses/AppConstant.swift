@@ -40,3 +40,9 @@ func showLoder(isUserInteractionEnabled:Bool = true) {
 func hideLoader(){
     SVProgressHUD.dismiss()
 }
+
+// Message Button Tapped Cloaser
+var messageButtonTappedCloaser: (() -> Void)?
+var filterTypeHandlerAndPresent:(Bool)->Void = {_ in }
+var isMapSelected = true
+var userLoginModule = LoginViewModule() // Filter Option Globle setup perpose

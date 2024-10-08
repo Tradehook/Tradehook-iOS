@@ -72,6 +72,7 @@ enum ViewControllerIdentifiers: String {
     case PostDetailsViewController                    = "PostDetailsViewController"
     
     case MessageViewController                        = "MessageViewController"
+    case MessageDetailsViewController                        = "MessageDetailsViewController"
     
     case WorkViewController                           = "WorkViewController"
     
@@ -81,6 +82,7 @@ enum ViewControllerIdentifiers: String {
     
     case MapListingViewController                     = "MapListingViewController"
     case JobListingDetailsViewController              = "JobListingDetailsViewController"
+    case FilterViewController                         = "FilterViewController"
     case JobListingViewController                     = "JobListingViewController"
    
 }
@@ -90,6 +92,7 @@ enum CollectionViewIdentifiers: String {
     
     case GridPhotoCollectionViewCell  = "GridPhotoCollectionViewCell"
     case JobListCollectionViewCell  = "JobListCollectionViewCell"
+    case SkillCategoryCollectionView  = "SkillCategoryCollectionView"
     
 }
 
