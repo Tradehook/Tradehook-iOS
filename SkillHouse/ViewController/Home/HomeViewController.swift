@@ -11,6 +11,8 @@ class HomeViewController: UIViewController {
 
     @IBOutlet weak var postTableView: UITableView!
     
+    var homeModule = JobViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -46,6 +48,20 @@ class HomeViewController: UIViewController {
             vc.modalPresentationStyle = .overFullScreen
             vc.modalTransitionStyle = .coverVertical
             self.present(vc, animated: false, completion: nil)
+        }
+    }
+    
+    // Home Feed Get API
+    func homeFeed(){
+        showLoder()
+        var param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
+        homeModule.homeFeed(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
         }
     }
     

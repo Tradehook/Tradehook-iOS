@@ -93,7 +93,7 @@ class TabbarViewController: UIViewController {
             self.messageIcon.image = UIImage(named: "ic_message_selected")
             self.hideContainer(hideView: self.messageContainerView)
         }
-        
+        print(UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")
         fatchSetting()
     }
     

@@ -34,6 +34,8 @@ enum API {
     case fatchSetting
     case userProfileImageUpload(imageData : Data)
     case getUserProfile
+    case jobListing(params : [String : Any])
+    case homeFeed(params : [String : Any])
 }
 
 //MARK: - TargetType
@@ -46,7 +48,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .register,.login,.fatchSetting:
             return ["Content-Type":"application/json"]
@@ -79,6 +81,10 @@ extension API : TargetType {
             return "settings"
         case .getUserProfile:
             return "user/profile"
+        case .jobListing:
+            return "trader/jobs"
+        case .homeFeed:
+            return "home/feeds"
         }
     }
     
@@ -87,7 +93,7 @@ extension API : TargetType {
         switch self {
         case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword,.emailOTPVerify:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.homeFeed:
             return .get
         }
     }
@@ -120,6 +126,10 @@ extension API : TargetType {
             return .uploadMultipart([multipartData])
         case .logout:
             return .requestPlain
+        case .jobListing(let param):
+            return .requestParameters(parameters: param, encoding: URLEncoding.default)
+        case .homeFeed(let param):
+            return .requestData(param.toJsonData())
         }
     }
 }

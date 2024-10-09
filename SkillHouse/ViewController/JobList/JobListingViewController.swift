@@ -13,6 +13,8 @@ class JobListingViewController: UIViewController {
     @IBOutlet weak var searchTF: UITextField!
     @IBOutlet weak var jobListTableView: UITableView!
     
+    var homeModule = JobViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -32,6 +34,22 @@ class JobListingViewController: UIViewController {
         self.jobListTableView.register(cellId: .workListingTableViewCell)
         self.jobListTableView.showsVerticalScrollIndicator = false
         self.jobListTableView.showsHorizontalScrollIndicator = false
+        getJobListing()
+    }
+    
+    // Home Feed Get API
+    func getJobListing(){
+        showLoder()
+        var param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
+        homeModule.jobListing(params: param) { data, status, mes in
+            hideLoader()
+//            if data?.status ?? false {
+//
+//            }else {
+//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+//            }
+            self.jobListTableView.reloadData()
+        }
     }
     
     @IBAction func filterButtonAction(_ sender: Any) {
@@ -50,12 +68,14 @@ class JobListingViewController: UIViewController {
 
 extension JobListingViewController: UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return homeModule.jobLists.data?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = jobListTableView.dequeue(cellId: .workListingTableViewCell, indexPath: indexPath) as! WorkListingTableViewCell
-        cell.setupUI(indexPath: indexPath)
+        if let job = homeModule.jobLists.data?[indexPath.row] {
+            cell.configure(with: job)
+        }
         return cell
     }
     

@@ -16,6 +16,8 @@ class MapListingViewController: UIViewController {
     @IBOutlet weak var searchTF: UITextField!
     @IBOutlet weak var jobListCollectionView: UICollectionView!
     
+    var homeModule = JobViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -36,6 +38,7 @@ class MapListingViewController: UIViewController {
         self.jobListCollectionView.register(cellId: .JobListCollectionViewCell)
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
 //        setupMapView()
+        getJobListing()
     }
     
     func setupMapView() {
@@ -54,6 +57,21 @@ class MapListingViewController: UIViewController {
         marker.map = mapView
     }
     
+    // Home Feed Get API
+    func getJobListing(){
+        showLoder()
+        var param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
+        homeModule.jobListing(params: param) { data, status, mes in
+            hideLoader()
+//            if data?.status ?? false {
+//                
+//            }else {
+//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+//            }
+            self.jobListCollectionView.reloadData()
+        }
+    }
+    
     @IBAction func filterButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .FilterViewController) as? FilterViewController else {
             return
@@ -70,11 +88,14 @@ class MapListingViewController: UIViewController {
 
 extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDataSource , UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 5
+        return homeModule.jobLists.data?.count ?? 0
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeue(cellId: .JobListCollectionViewCell, indexPath: indexPath) as! JobListCollectionViewCell
+        if let job = homeModule.jobLists.data?[indexPath.row] {
+            cell.configure(with: job)
+        }
         return cell
     }
 

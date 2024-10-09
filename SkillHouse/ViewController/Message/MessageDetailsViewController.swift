@@ -26,6 +26,7 @@ class MessageDetailsViewController: UIViewController {
         userNameLabel.text = "Ann Chovey"
         userNameLabel.font = UIFont().Bold(for: FontSize.size_16)
         onlineStatusLabel.font = UIFont().regular(for: FontSize.size_13)
+        onlineStatusLabel.text = "Online"
         
         topHoldView.layer.cornerRadius = 30
         topHoldView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]

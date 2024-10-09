@@ -19,6 +19,8 @@ class WorkViewController: UIViewController {
     @IBOutlet weak var onGoingHoldView: UIView!
     @IBOutlet weak var workListingTableView: UITableView!
     
+    var homeModule = JobViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -42,6 +44,8 @@ class WorkViewController: UIViewController {
         
         workListingTableView.showsVerticalScrollIndicator = false
         workListingTableView.showsHorizontalScrollIndicator = false
+        
+        getJobListing()
     }
     
     func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
@@ -76,6 +80,21 @@ class WorkViewController: UIViewController {
             vc.modalPresentationStyle = .overFullScreen
             vc.modalTransitionStyle = .coverVertical
             self.present(vc, animated: false, completion: nil)
+        }
+    }
+    
+    // Home Feed Get API
+    func getJobListing(){
+        showLoder()
+        var param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
+        homeModule.jobListing(params: param) { data, status, mes in
+            hideLoader()
+//            if data?.status ?? false {
+//
+//            }else {
+//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+//            }
+            self.workListingTableView.reloadData()
         }
     }
 
@@ -118,12 +137,14 @@ class WorkViewController: UIViewController {
 
 extension WorkViewController: UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return homeModule.jobLists.data?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = workListingTableView.dequeue(cellId: .workListingTableViewCell, indexPath: indexPath) as! WorkListingTableViewCell
-        cell.setupUI(indexPath: indexPath)
+        if let job = homeModule.jobLists.data?[indexPath.row] {
+            cell.configure(with: job)
+        }
         return cell
     }
     

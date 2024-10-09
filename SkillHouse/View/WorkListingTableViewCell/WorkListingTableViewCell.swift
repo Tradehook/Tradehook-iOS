@@ -14,6 +14,7 @@ class WorkListingTableViewCell: UITableViewCell {
     @IBOutlet weak var companyDetailLabel: UILabel!
     @IBOutlet weak var companyLogoImageView: UIImageView!
     @IBOutlet weak var holdView: UIView!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         setupUIForCell()
@@ -31,7 +32,14 @@ class WorkListingTableViewCell: UITableViewCell {
         self.holdView.layer.cornerRadius = 20
     }
     
-    func setupUI(indexPath: IndexPath) {
+    func configure(with job: JobListDetails) {
+        if let image = job.agency?.logo {
+            let placeholder = UIImage(named: "ic_profile")
+            self.companyLogoImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        }
         
+        self.companyDetailLabel.text = job.title ?? ""
+        self.locationLabel.text = job.location ?? ""
+        self.workTypeLabel.text = job.skill_category ?? ""
     }
 }

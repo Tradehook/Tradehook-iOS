@@ -27,16 +27,17 @@ extension String {
     func getFormattedDate(date_string:String, resultDateFormat: String)-> String{
         
         let dateFormatter = DateFormatter()
-        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
-        dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
+        
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        dateFormatter.timeZone = TimeZone(abbreviation: "UTC")
         
         let dateFromInputString = dateFormatter.date(from: date_string)
         dateFormatter.dateFormat = resultDateFormat
         
         if(dateFromInputString != nil){
-            if dateFromInputString?.timeAgo() != "" {
-                return dateFromInputString?.timeAgo() ?? ""
-            }
+//            if dateFromInputString?.timeAgo() != "" {
+//                return dateFromInputString?.timeAgo() ?? ""
+//            }
             return dateFormatter.string(from: dateFromInputString!)
         }
         else{

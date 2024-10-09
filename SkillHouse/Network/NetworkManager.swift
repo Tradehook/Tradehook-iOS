@@ -114,6 +114,20 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Job Listing API
+    func jobListing( params: [String:Any],completion:@escaping(Result<JobListModel,Error>)->Void) {
+        provider.request(.jobListing(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "jobListing", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Home Feed API
+    func homeFeed( params: [String:Any],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+        provider.request(.homeFeed(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "homeFeed", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {
         switch result {

@@ -1,0 +1,47 @@
+//
+//  JobListModel.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 09/10/24.
+//
+
+import Foundation
+
+//MARK: - User Login Info Model
+struct JobListModel : Codable {
+    var status : Bool?
+    var message : String?
+    var data : [JobListDetails]?
+}
+
+struct JobListDetails: Codable {
+    var id: Int?
+    var title: String?
+    var location: String?
+    var latitude: String?
+    var longitude: String?
+    var experiance_range: Int?
+    var number_of_employees: Int?
+    var maximum_price: String?
+    var minimum_price: String?
+    var start_date: String?
+    var end_date: String?
+    var note: String?
+    var image: String?
+    var skill_category: String?
+    var agency: JobDetailsAgency?
+}
+
+struct JobDetailsAgency : Codable {
+    var id: Int?
+    var first_name: String?
+    var last_name: String?
+    var user_type: Int?
+    var agency_name: String?
+    var email: String?
+    var mobile: String?
+    var address: String?
+    var abn_acn: String?
+    var over_all_rating: String?
+    var logo: String?
+}

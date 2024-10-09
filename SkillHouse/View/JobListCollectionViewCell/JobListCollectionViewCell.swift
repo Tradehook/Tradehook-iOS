@@ -29,30 +29,44 @@ class JobListCollectionViewCell: UICollectionViewCell {
         holdView.layer.borderColor = UIColor.borderColor?.cgColor
         
         descriptionLabel.font = UIFont().Bold(for: FontSize.size_16)
-        descriptionLabel.text = "Ironworks need 10 carpenter  skill workers... "
+        
         locationLabel.font = UIFont().regular(for: FontSize.size_13)
-        locationLabel.text = "Melbourne, Victoria"
+        
+        
+        
+        
+        
+//        applyShadow(to: holdView)
+    }
+    
+    func configure(with job: JobListDetails) {
+        descriptionLabel.text = job.title ?? ""
+        locationLabel.text = job.location ?? ""
         
         let skillLabelAttributedString = NSMutableAttributedString()
         skillLabelAttributedString.appendNormalText("SKILL".localized, size: .size_13,color: .black)
-        skillLabelAttributedString.appendBoldText(" - Wall Painting", size: .size_13,color: .black)
+        skillLabelAttributedString.appendBoldText(" - \(job.skill_category ?? "")", size: .size_13,color: .black)
         skillLabel.attributedText = skillLabelAttributedString
         
         let startDatelabelAttributedString = NSMutableAttributedString()
         startDatelabelAttributedString.appendNormalText("START_DATE".localized, size: .size_13,color: .black)
-        startDatelabelAttributedString.appendBoldText(" - 25 July 2024", size: .size_13,color: .black)
+        startDatelabelAttributedString.appendBoldText(" - \(job.start_date?.getFormattedDate(date_string: job.start_date ?? "", resultDateFormat: "dd MMM yyyy") ?? "")", size: .size_13,color: .black)
         startDatelabel.attributedText = startDatelabelAttributedString
         
         let endDateLabelAttributedString = NSMutableAttributedString()
         endDateLabelAttributedString.appendNormalText("END_DATE".localized, size: .size_13,color: .black)
-        endDateLabelAttributedString.appendBoldText(" - 30 July 2024", size: .size_13,color: .black)
+        endDateLabelAttributedString.appendBoldText(" - \(job.end_date?.getFormattedDate(date_string: job.end_date ?? "", resultDateFormat: "dd MMM yyyy") ?? "")", size: .size_13,color: .black)
         endDateLabel.attributedText = endDateLabelAttributedString
         
         let noEmployessLabelAttributedString = NSMutableAttributedString()
         noEmployessLabelAttributedString.appendNormalText("NO_EMPLOYESS".localized, size: .size_13,color: .black)
-        noEmployessLabelAttributedString.appendBoldText(" - 30", size: .size_13,color: .black)
+        noEmployessLabelAttributedString.appendBoldText(" - \(job.number_of_employees ?? 0)", size: .size_13,color: .black)
         noEmployessLabel.attributedText = noEmployessLabelAttributedString
-//        applyShadow(to: holdView)
+        
+        if let image = job.agency?.logo {
+            let placeholder = UIImage(named: "ic_profile")
+            self.companyImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        }
     }
     
     // Function to apply shadow
