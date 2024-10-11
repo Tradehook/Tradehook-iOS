@@ -20,6 +20,7 @@ class WorkViewController: UIViewController {
     @IBOutlet weak var workListingTableView: UITableView!
     
     var homeModule = JobViewModule()
+    var worktype: workType = .ongoing
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -45,7 +46,7 @@ class WorkViewController: UIViewController {
         workListingTableView.showsVerticalScrollIndicator = false
         workListingTableView.showsHorizontalScrollIndicator = false
         
-        getJobListing()
+        getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId)
     }
     
     func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
@@ -84,10 +85,10 @@ class WorkViewController: UIViewController {
     }
     
     // Home Feed Get API
-    func getJobListing(){
+    func getJobListing(status:String,pageId:Int){
         showLoder()
-        var param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
-        homeModule.jobListing(params: param) { data, status, mes in
+        let param = ["latitude":30.9010,"logitude":75.8573,"page":pageId,"page_size":self.homeModule.pageLimit,"status":status] as [String : Any]
+        homeModule.jobListing(params: param,statusType: worktype,isStatusFilter: true) { data, status, mes in
             hideLoader()
 //            if data?.status ?? false {
 //
@@ -111,18 +112,42 @@ class WorkViewController: UIViewController {
     }
     
     @IBAction func onGoingButtonAction(_ sender: Any) {
+        self.worktype = .ongoing
+        if homeModule.onGoingJobListDetails.count == 0 {
+            getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId)
+        } else {
+            self.workListingTableView.reloadData()
+        }
         setupTopTabbarUI(tabView: self.onGoingHoldView,tabLabel: onGoingLabel)
     }
     
     @IBAction func upcomingButtonAction(_ sender: Any) {
+        self.worktype = .upcomimg
+        if homeModule.upComingJobListDetails.count == 0 {
+            getJobListing(status: workType.upcomimg.rawValue,pageId: homeModule.upComingJobPageId)
+        } else {
+            self.workListingTableView.reloadData()
+        }
         setupTopTabbarUI(tabView: self.upcomingHoldView,tabLabel: upcomingLabel)
     }
     
     @IBAction func newButtonAction(_ sender: Any) {
+        self.worktype = .new
+        if homeModule.newJobListDetails.count == 0 {
+            getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId)
+        } else {
+            self.workListingTableView.reloadData()
+        }
         setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
     }
     
     @IBAction func complatedButtonAction(_ sender: Any) {
+        self.worktype = .completed
+        if homeModule.complatedJobListDetails.count == 0 {
+            getJobListing(status: workType.completed.rawValue,pageId: homeModule.complatedJobPageId)
+        } else {
+            self.workListingTableView.reloadData()
+        }
         setupTopTabbarUI(tabView: self.completedHoldView,tabLabel: complatedLabel)
     }
     
@@ -137,13 +162,51 @@ class WorkViewController: UIViewController {
 
 extension WorkViewController: UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return homeModule.jobLists.data?.count ?? 0
+        if worktype == .completed {
+            return homeModule.complatedJobListDetails.count
+        } else if worktype == .new {
+            return homeModule.newJobListDetails.count
+        } else if worktype == .ongoing {
+            return homeModule.onGoingJobListDetails.count
+        } else {
+            return homeModule.upComingJobListDetails.count
+        }
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = workListingTableView.dequeue(cellId: .workListingTableViewCell, indexPath: indexPath) as! WorkListingTableViewCell
-        if let job = homeModule.jobLists.data?[indexPath.row] {
-            cell.configure(with: job)
+        if worktype == .completed {
+            cell.configure(with: homeModule.complatedJobListDetails[indexPath.row])
+            if !homeModule.complatedAPILastPage {
+                if (indexPath.row + 1) == homeModule.complatedJobListDetails.count {
+                    homeModule.complatedJobPageId += 1
+                    getJobListing(status: self.worktype.rawValue, pageId: homeModule.complatedJobPageId)
+                }
+            }
+        } else if worktype == .new {
+            cell.configure(with: homeModule.newJobListDetails[indexPath.row])
+            if !homeModule.newJobAPILastPage {
+                if (indexPath.row + 1) == homeModule.newJobListDetails.count {
+                    homeModule.newJobPageId += 1
+                    getJobListing(status: self.worktype.rawValue, pageId: homeModule.newJobPageId)
+                }
+            }
+        } else if worktype == .ongoing {
+            cell.configure(with: homeModule.onGoingJobListDetails[indexPath.row])
+            if !homeModule.onGoingJobAPILastPage {
+                if (indexPath.row + 1) == homeModule.onGoingJobListDetails.count {
+                    homeModule.onGoingJobPageId += 1
+                    getJobListing(status: self.worktype.rawValue, pageId: homeModule.onGoingJobPageId)
+                }
+            }
+        } else {
+            cell.configure(with: homeModule.upComingJobListDetails[indexPath.row])
+            if !homeModule.upComingAPILastPage {
+                if (indexPath.row + 1) == homeModule.upComingJobListDetails.count {
+                    homeModule.upComingJobPageId += 1
+                    getJobListing(status: self.worktype.rawValue, pageId: homeModule.upComingJobPageId)
+                }
+            }
         }
         return cell
     }

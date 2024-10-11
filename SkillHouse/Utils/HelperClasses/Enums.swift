@@ -126,6 +126,13 @@ enum OTPVerifyFlow {
     case register
 }
 
+enum workType : String{
+    case ongoing = "ongoing"
+    case upcomimg = "upcomimg"
+    case new = "new"
+    case completed = "completed"
+}
+
 
 //MARK: - Use for remove duplication Notification Observer
 extension NotificationCenter {

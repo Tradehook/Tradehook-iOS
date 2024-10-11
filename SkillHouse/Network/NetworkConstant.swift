@@ -36,6 +36,9 @@ enum API {
     case getUserProfile
     case jobListing(params : [String : Any])
     case homeFeed(params : [String : Any])
+    case getPostListing
+    case addNewPost(params : [String : Any],imageData : Data)
+    case updateNewPost(params : [String : Any],imageData : Data,postId: Int)
 }
 
 //MARK: - TargetType
@@ -48,7 +51,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .register,.login,.fatchSetting:
             return ["Content-Type":"application/json"]
@@ -85,15 +88,21 @@ extension API : TargetType {
             return "trader/jobs"
         case .homeFeed:
             return "home/feeds"
+        case .getPostListing:
+            return "post/listing"
+        case .addNewPost:
+            return "post/add"
+        case .updateNewPost(_,_,let postId):
+            return "post/update/\(postId)"
         }
     }
     
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword,.emailOTPVerify:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.homeFeed:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.homeFeed,.getPostListing:
             return .get
         }
     }
@@ -130,6 +139,14 @@ extension API : TargetType {
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .homeFeed(let param):
             return .requestData(param.toJsonData())
+        case .getPostListing:
+            return .requestPlain
+        case .addNewPost(let param,let imagesData):
+            let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
+            return .uploadCompositeMultipart([multipartData], urlParameters: param)
+        case .updateNewPost(let param,let imagesData,_):
+            let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
+            return .uploadCompositeMultipart([multipartData], urlParameters: param)
         }
     }
 }

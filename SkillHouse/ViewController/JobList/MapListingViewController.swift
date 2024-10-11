@@ -60,7 +60,7 @@ class MapListingViewController: UIViewController {
     // Home Feed Get API
     func getJobListing(){
         showLoder()
-        var param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
+        let param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
         homeModule.jobListing(params: param) { data, status, mes in
             hideLoader()
 //            if data?.status ?? false {
@@ -88,13 +88,18 @@ class MapListingViewController: UIViewController {
 
 extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDataSource , UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return homeModule.jobLists.data?.count ?? 0
+        return homeModule.jobListDetails.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeue(cellId: .JobListCollectionViewCell, indexPath: indexPath) as! JobListCollectionViewCell
-        if let job = homeModule.jobLists.data?[indexPath.row] {
-            cell.configure(with: job)
+        cell.configure(with: homeModule.jobListDetails[indexPath.row])
+        
+        if !homeModule.thisAPILastPage {
+            if (indexPath.row + 1) == homeModule.jobListDetails.count {
+                homeModule.pageId += 1
+                getJobListing()
+            }
         }
         return cell
     }

@@ -9,9 +9,10 @@ import Foundation
 
 //MARK: - User Login Info Model
 struct JobListModel : Codable {
-    var status : Bool?
+//    var status : Bool?
     var message : String?
     var data : [JobListDetails]?
+    var meta : PaginationInfo?
 }
 
 struct JobListDetails: Codable {
@@ -20,7 +21,7 @@ struct JobListDetails: Codable {
     var location: String?
     var latitude: String?
     var longitude: String?
-    var experiance_range: Int?
+    var experiance_range: String?
     var number_of_employees: Int?
     var maximum_price: String?
     var minimum_price: String?
@@ -44,4 +45,13 @@ struct JobDetailsAgency : Codable {
     var abn_acn: String?
     var over_all_rating: String?
     var logo: String?
+}
+
+struct PaginationInfo : Codable {
+    var current_page: Int?
+    var from: Int?
+    var last_page: Int?
+    var per_page: Int?
+    var to: Int?
+    var total: Int?
 }

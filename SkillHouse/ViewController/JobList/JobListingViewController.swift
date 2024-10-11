@@ -40,7 +40,7 @@ class JobListingViewController: UIViewController {
     // Home Feed Get API
     func getJobListing(){
         showLoder()
-        var param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
+        let param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
         homeModule.jobListing(params: param) { data, status, mes in
             hideLoader()
 //            if data?.status ?? false {
@@ -68,13 +68,18 @@ class JobListingViewController: UIViewController {
 
 extension JobListingViewController: UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return homeModule.jobLists.data?.count ?? 0
+        return homeModule.jobListDetails.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = jobListTableView.dequeue(cellId: .workListingTableViewCell, indexPath: indexPath) as! WorkListingTableViewCell
-        if let job = homeModule.jobLists.data?[indexPath.row] {
-            cell.configure(with: job)
+        cell.configure(with: homeModule.jobListDetails[indexPath.row])
+        
+        if !homeModule.thisAPILastPage {
+            if (indexPath.row + 1) == homeModule.jobListDetails.count {
+                homeModule.pageId += 1
+                getJobListing()
+            }
         }
         return cell
     }
