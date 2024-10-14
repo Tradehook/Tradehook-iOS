@@ -28,18 +28,19 @@ class HomeViewController: UIViewController {
         postTableView.showsVerticalScrollIndicator = false
         postTableView.showsHorizontalScrollIndicator = false
         
-        filterTypeHandlerAndPresent = { isMap in
-            self.mapFilterSetup(isMap: isMap)
+        filterTypeHandlerAndPresent = { isMap, skils in
+            self.mapFilterSetup(isMap: isMap, skils: skils)
         }
     }
     
-    func mapFilterSetup (isMap: Bool) {
+    func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo]) {
         if isMap {
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
                 return
             }
             vc.modalPresentationStyle = .overFullScreen
             vc.modalTransitionStyle = .coverVertical
+            vc.skils = skils
             self.present(vc, animated: false, completion: nil)
         } else {
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingViewController) as? JobListingViewController else {
@@ -47,6 +48,7 @@ class HomeViewController: UIViewController {
             }
             vc.modalPresentationStyle = .overFullScreen
             vc.modalTransitionStyle = .coverVertical
+            vc.skils = skils
             self.present(vc, animated: false, completion: nil)
         }
     }
@@ -70,7 +72,7 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
-        mapFilterSetup(isMap: isMapSelected)
+        mapFilterSetup(isMap: isMapSelected, skils: [FatchSettingSubInfo]())
     }
     
     @IBAction func sideMenuButtonAction(_ sender: Any) {

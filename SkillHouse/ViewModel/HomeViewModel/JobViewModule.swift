@@ -36,6 +36,7 @@ class JobViewModule{
     
     func clearData() {
         pageId = 1
+        thisAPILastPage = false
         self.jobListDetails.removeAll()
     }
     

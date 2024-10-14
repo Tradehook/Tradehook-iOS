@@ -22,9 +22,9 @@ class FilterViewController: UIViewController {
         self.filterView.filterTapped = moveToFilterApplied
     }
     
-    func moveToFilterApplied (isMap: Bool) {
+    func moveToFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
         dismissAllPresentedControllers {
-            filterTypeHandlerAndPresent(isMap)
+            filterTypeHandlerAndPresent(isMap, skills)
         }
     }
 }

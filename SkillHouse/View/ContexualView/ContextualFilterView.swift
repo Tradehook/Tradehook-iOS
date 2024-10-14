@@ -22,7 +22,7 @@ class ContextualFilterView: UIView {
     @IBOutlet weak var filterCollectionView: UICollectionView!
     
     var dismiss:()->Void = {}
-    var filterTapped:(Bool)->Void = {_ in }
+    var filterTapped:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
     var skillId = 0
     var experienceId = 0
     
@@ -104,8 +104,8 @@ class ContextualFilterView: UIView {
     }
     
     @IBAction func applyFilterButtonAction(_ sender: Any) {
-        let filterdata = userLoginModule.fetchSettingDetails.data?.skills?.filter( { $0.isSelected == true })
-        filterTapped(isMapSelected)
+        let selectedSkills = userLoginModule.fetchSettingDetails.data?.skills?.filter( { $0.isSelected == true }) ?? [FatchSettingSubInfo]()
+        filterTapped(isMapSelected, selectedSkills)
     }
     
     @IBAction func listViewCheckmarkButtonAction(_ sender: Any) {

@@ -27,15 +27,12 @@ class JobListCollectionViewCell: UICollectionViewCell {
         holdView.layer.cornerRadius = 20
         holdView.layer.borderWidth = 1
         holdView.layer.borderColor = UIColor.borderColor?.cgColor
+        companyImageView.layer.borderWidth = 1
+        companyImageView.layer.cornerRadius = companyImageView.frame.height / 2
+        companyImageView.layer.borderColor = UIColor.borderColor?.cgColor
         
         descriptionLabel.font = UIFont().Bold(for: FontSize.size_16)
-        
         locationLabel.font = UIFont().regular(for: FontSize.size_13)
-        
-        
-        
-        
-        
 //        applyShadow(to: holdView)
     }
     

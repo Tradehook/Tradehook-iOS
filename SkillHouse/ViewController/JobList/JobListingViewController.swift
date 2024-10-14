@@ -14,6 +14,8 @@ class JobListingViewController: UIViewController {
     @IBOutlet weak var jobListTableView: UITableView!
     
     var homeModule = JobViewModule()
+    var WorkItem : DispatchWorkItem?
+    var skils = [FatchSettingSubInfo]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -34,13 +36,29 @@ class JobListingViewController: UIViewController {
         self.jobListTableView.register(cellId: .workListingTableViewCell)
         self.jobListTableView.showsVerticalScrollIndicator = false
         self.jobListTableView.showsHorizontalScrollIndicator = false
-        getJobListing()
+        getJobListing(search: searchTF.text ?? "")
+    }
+    
+    @objc func textFieldDidChange(textField: UITextField){
+        WorkItem?.cancel()
+        let NowWorkItem = DispatchWorkItem{
+            self.homeModule.clearData()
+            self.jobListTableView.reloadData()
+            self.getJobListing(search: self.searchTF.text ?? "")
+        }
+        WorkItem = NowWorkItem
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: NowWorkItem)
     }
     
     // Home Feed Get API
-    func getJobListing(){
+    func getJobListing(search:String){
         showLoder()
-        let param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
+        var param = [String:Any]()
+        if search.isEmpty {
+            param =  ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
+        } else {
+            param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search] as [String : Any]
+        }
         homeModule.jobListing(params: param) { data, status, mes in
             hideLoader()
 //            if data?.status ?? false {
@@ -78,7 +96,7 @@ extension JobListingViewController: UITableViewDelegate , UITableViewDataSource 
         if !homeModule.thisAPILastPage {
             if (indexPath.row + 1) == homeModule.jobListDetails.count {
                 homeModule.pageId += 1
-                getJobListing()
+                getJobListing(search: searchTF.text ?? "")
             }
         }
         return cell

@@ -30,6 +30,9 @@ class WorkListingTableViewCell: UITableViewCell {
         
         self.contentView.layer.cornerRadius = 20
         self.holdView.layer.cornerRadius = 20
+        self.companyLogoImageView.layer.cornerRadius = self.companyLogoImageView.frame.height / 2
+        self.companyLogoImageView.borderColor = UIColor.borderColor
+        self.companyLogoImageView.borderWidth = 1
     }
     
     func configure(with job: JobListDetails) {

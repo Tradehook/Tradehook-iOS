@@ -17,6 +17,8 @@ class MapListingViewController: UIViewController {
     @IBOutlet weak var jobListCollectionView: UICollectionView!
     
     var homeModule = JobViewModule()
+    var WorkItem : DispatchWorkItem?
+    var skils = [FatchSettingSubInfo]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -38,7 +40,9 @@ class MapListingViewController: UIViewController {
         self.jobListCollectionView.register(cellId: .JobListCollectionViewCell)
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
 //        setupMapView()
-        getJobListing()
+        let skillIds = self.skils.map { $0.id }
+        self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
+        searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
     }
     
     func setupMapView() {
@@ -57,10 +61,28 @@ class MapListingViewController: UIViewController {
         marker.map = mapView
     }
     
+    @objc func textFieldDidChange(textField: UITextField){
+        WorkItem?.cancel()
+        let NowWorkItem = DispatchWorkItem{
+            self.homeModule.clearData()
+            self.jobListCollectionView.reloadData()
+            let skillIds = self.skils.map { $0.id }
+            self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
+        }
+        WorkItem = NowWorkItem
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: NowWorkItem)
+    }
+    
     // Home Feed Get API
-    func getJobListing(){
+    func getJobListing(search:String,skillId:[Int?]){
         showLoder()
-        let param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
+        var param = [String:Any]()
+        if search.isEmpty {
+            param =  ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillId] as [String : Any]
+        } else {
+            param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search,"skill_id":skillId] as [String : Any]
+        }
+        
         homeModule.jobListing(params: param) { data, status, mes in
             hideLoader()
 //            if data?.status ?? false {
@@ -98,7 +120,8 @@ extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDa
         if !homeModule.thisAPILastPage {
             if (indexPath.row + 1) == homeModule.jobListDetails.count {
                 homeModule.pageId += 1
-                getJobListing()
+                let skillIds = self.skils.map { $0.id }
+                getJobListing(search: searchTF.text ?? "", skillId: skillIds)
             }
         }
         return cell
