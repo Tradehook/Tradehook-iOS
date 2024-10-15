@@ -39,6 +39,8 @@ class ProfileViewController: UIViewController {
     @IBOutlet weak var gridCollectionView: UICollectionView!
     @IBOutlet weak var postTableView: UITableView!
     
+    var postViewModule = PostViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -115,6 +117,8 @@ class ProfileViewController: UIViewController {
                 verifyIcon.isHidden = true
             }
         }
+        
+        getUserPosts()
     }
     
     func mapFilterSetup (isMap: Bool) {
@@ -167,6 +171,21 @@ class ProfileViewController: UIViewController {
         section.orthogonalScrollingBehavior = .none
         
         return UICollectionViewCompositionalLayout(section: section)
+    }
+    
+    // Get User All Post
+    func getUserPosts(){
+        showLoder()
+        let param = ["page":1,"page_size":10]
+        postViewModule.getPostList(params: param) { data, status, mes in
+            hideLoader()
+//            if data?.status ?? false {
+//                self.postTableView.reloadData()
+//            }else {
+//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+//            }
+            self.postTableView.reloadData()
+        }
     }
     
     @IBAction func editButtonAction(_ sender: Any) {
@@ -222,17 +241,18 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
         cell.backgroundColor = .lightGray
         return cell
     }
-    
 }
 
 extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return postViewModule.postDetails.data?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
-        cell.setupUI(indexPath: indexPath)
+        if let userPosts = postViewModule.postDetails.data?[indexPath.row] {
+            cell.userPostSetupUI(homeFeedDetails: userPosts)
+        }
         return cell
     }
     
@@ -243,6 +263,9 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
             return
+        }
+        if let homeFeed = postViewModule.postDetails.data?[indexPath.row] {
+            vc.homeFeedDetails.post = homeFeed
         }
         self.navigationController?.pushViewController(vc, animated: true)
     }

@@ -39,7 +39,7 @@
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oX2-4Q-m1M">
                                                 <rect key="frame" x="16" y="8" width="335" height="45"/>
                                                 <subviews>
-                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="z5q-h2-zl8">
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="z5q-h2-zl8">
                                                         <rect key="frame" x="0.0" y="5" width="35" height="35"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="z5q-h2-zl8" secondAttribute="height" multiplier="1:1" id="T1s-oI-V5j"/>
@@ -235,7 +235,7 @@
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zjF-1y-xss">
                                         <rect key="frame" x="0.0" y="458" width="367" height="110"/>
                                         <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="47s-i0-DxR">
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="47s-i0-DxR">
                                                 <rect key="frame" x="16" y="17.666666666666686" width="75" height="75"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="47s-i0-DxR" secondAttribute="height" multiplier="1:1" id="Hax-qs-YRw"/>
@@ -363,13 +363,14 @@
                 <outlet property="companyDetailLabel" destination="UCx-v4-K8M" id="MQc-Xn-tZo"/>
                 <outlet property="companyProfileImageView" destination="47s-i0-DxR" id="wSy-Wq-5nx"/>
                 <outlet property="holdView" destination="SYM-Vm-mxI" id="HmM-5A-u0E"/>
+                <outlet property="postDescriptionLabel" destination="UvS-nA-8gK" id="uyH-ea-jkT"/>
                 <outlet property="postHoldView" destination="e5Z-su-OG0" id="sld-zy-7FE"/>
                 <outlet property="postImageHoldView" destination="DZE-qK-w4h" id="mVE-UP-UhS"/>
                 <outlet property="postTimeLabel" destination="sKk-jF-aCp" id="dQJ-fq-0wJ"/>
                 <outlet property="postWorkTypeHoldView" destination="faH-kZ-OE2" id="Fad-M4-i15"/>
                 <outlet property="userNameLabel" destination="VWh-3i-HHj" id="wVA-GC-I2S"/>
                 <outlet property="userProfileImageView" destination="z5q-h2-zl8" id="Xer-E6-bND"/>
-                <outlet property="workTypeLabel" destination="Ne7-Qq-54x" id="c0J-nh-2d3"/>
+                <outlet property="workTypeLabel" destination="Ne7-Qq-54x" id="fhx-ej-xvt"/>
             </connections>
             <point key="canvasLocation" x="238.93129770992365" y="159.1549295774648"/>
         </tableViewCell>

@@ -31,6 +31,7 @@ class HomeViewController: UIViewController {
         filterTypeHandlerAndPresent = { isMap, skils in
             self.mapFilterSetup(isMap: isMap, skils: skils)
         }
+        getHomeFeed()
     }
     
     func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo]) {
@@ -54,13 +55,13 @@ class HomeViewController: UIViewController {
     }
     
     // Home Feed Get API
-    func homeFeed(){
+    func getHomeFeed(){
         showLoder()
-        var param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
+        let param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
         homeModule.homeFeed(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
+                self.postTableView.reloadData()
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -90,12 +91,14 @@ class HomeViewController: UIViewController {
 
 extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return  homeModule.homeFeedDetails.data?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
-        cell.setupUI(indexPath: indexPath)
+        if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
+            cell.setupUI(indexPath: indexPath,homeFeedDetails: homeFeed)
+        }
         return cell
     }
     
@@ -104,9 +107,27 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
-            return
+        
+        if homeModule.homeFeedDetails.data?[indexPath.row].type == 2 {  // type == 2 ( Post ) || type == 1 ( Job )
+            
+            // Post
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
+                return
+            }
+            if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
+                vc.homeFeedDetails = homeFeed
+            }
+            self.navigationController?.pushViewController(vc, animated: true)
+        } else {
+            
+            // Job
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+                return
+            }
+            if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row].job {
+                vc.jobDetails = homeFeed
+            }
+            self.navigationController?.pushViewController(vc, animated: true)
         }
-        self.navigationController?.pushViewController(vc, animated: true)
     }
 }

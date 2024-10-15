@@ -31,12 +31,16 @@ enum API {
     case otpVerify(params : [String : Any])
     case emailOTPVerify(params : [String : Any])
     case updatePassword(params : [String : Any])
+    
     case fatchSetting
     case userProfileImageUpload(imageData : Data)
     case getUserProfile
+    
     case jobListing(params : [String : Any])
     case homeFeed(params : [String : Any])
-    case getPostListing
+    case applyJob(params : [String : Any])
+    
+    case getPostListing(params : [String : Any])
     case addNewPost(params : [String : Any],imageData : Data)
     case updateNewPost(params : [String : Any],imageData : Data,postId: Int)
 }
@@ -51,7 +55,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .register,.login,.fatchSetting:
             return ["Content-Type":"application/json"]
@@ -80,14 +84,20 @@ extension API : TargetType {
             return "user/verify/forgot-otp"
         case .emailOTPVerify:
             return "email/otp-verify"
+            
         case .fatchSetting:
             return "settings"
         case .getUserProfile:
             return "user/profile"
+            
+            
         case .jobListing:
             return "trader/jobs"
         case .homeFeed:
             return "home/feeds"
+        case .applyJob:
+            return "job/apply"
+            
         case .getPostListing:
             return "post/listing"
         case .addNewPost:
@@ -100,9 +110,9 @@ extension API : TargetType {
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.homeFeed,.getPostListing:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed:
             return .get
         }
     }
@@ -135,12 +145,16 @@ extension API : TargetType {
             return .uploadMultipart([multipartData])
         case .logout:
             return .requestPlain
+            
         case .jobListing(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .homeFeed(let param):
+            return .requestParameters(parameters: param, encoding: URLEncoding.default)
+        case .applyJob(let param):
             return .requestData(param.toJsonData())
-        case .getPostListing:
-            return .requestPlain
+            
+        case .getPostListing(let param):
+            return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .addNewPost(let param,let imagesData):
             let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
             return .uploadCompositeMultipart([multipartData], urlParameters: param)

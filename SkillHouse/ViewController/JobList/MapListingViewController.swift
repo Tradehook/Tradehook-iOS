@@ -85,12 +85,11 @@ class MapListingViewController: UIViewController {
         
         homeModule.jobListing(params: param) { data, status, mes in
             hideLoader()
-//            if data?.status ?? false {
-//                
-//            }else {
-//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
-//            }
-            self.jobListCollectionView.reloadData()
+            if data?.status ?? false {
+                self.jobListCollectionView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
         }
     }
     
@@ -135,6 +134,10 @@ extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDa
         guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
             return
         }
-        self.navigationController?.pushViewController(vc, animated: true)
+        let navController = UINavigationController(rootViewController: vc)
+        navController.modalPresentationStyle = .fullScreen  // Optional
+        vc.isFlowMaping = true
+        vc.jobDetails = homeModule.jobListDetails[indexPath.row]
+        present(navController, animated: true, completion: nil)
     }
 }

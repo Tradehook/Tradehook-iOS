@@ -1135,7 +1135,7 @@
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oVa-eQ-MR8">
                                                                         <rect key="frame" x="16" y="55" width="361" height="400"/>
                                                                         <subviews>
-                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_test_post" translatesAutoresizingMaskIntoConstraints="NO" id="65P-KL-20b">
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_test_post" translatesAutoresizingMaskIntoConstraints="NO" id="65P-KL-20b">
                                                                                 <rect key="frame" x="0.0" y="0.0" width="361" height="400"/>
                                                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                             </imageView>
@@ -1229,7 +1229,7 @@
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DdE-G5-VGP">
                                                                         <rect key="frame" x="16" y="461" width="361" height="45"/>
                                                                         <subviews>
-                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="8a8-Lh-Rrr">
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="8a8-Lh-Rrr">
                                                                                 <rect key="frame" x="0.0" y="5" width="35" height="35"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="35" id="Mf2-eK-I9K"/>
@@ -1435,6 +1435,7 @@
                         <outlet property="endrosePostButton" destination="jK4-tW-ee4" id="iQ4-9M-V0a"/>
                         <outlet property="locationLabel" destination="QBH-zn-zgj" id="ZHM-YP-VNM"/>
                         <outlet property="postDescripationTextView" destination="jYI-qx-lgZ" id="7Cp-QU-A6M"/>
+                        <outlet property="postImages" destination="65P-KL-20b" id="T9l-kk-nZV"/>
                         <outlet property="postImagesHoldView" destination="oVa-eQ-MR8" id="Gst-1l-il1"/>
                         <outlet property="postTImeLabel" destination="iiX-rB-mks" id="L3b-V7-dZ8"/>
                         <outlet property="postTItleLabel" destination="ylb-AX-uzb" id="G5n-dA-VyC"/>

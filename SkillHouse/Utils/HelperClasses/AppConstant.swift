@@ -46,3 +46,43 @@ var messageButtonTappedCloaser: (() -> Void)?
 var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
 var isMapSelected = true
 var userLoginModule = LoginViewModule() // Filter Option Globle setup perpose
+
+
+// To Ago Post time 
+func timeAgoSince(dateString: String) -> String {
+    // Define the input date format (ISO8601 with fractional seconds)
+    let dateFormatter = ISO8601DateFormatter()
+    dateFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+
+    // Convert the input date string to a Date object
+    guard let date = dateFormatter.date(from: dateString) else {
+        return "Invalid date"
+    }
+
+    // Calculate the time difference in seconds
+    let timeDifference = Date().timeIntervalSince(date)
+
+    // Calculate days, hours, and minutes
+    let minutes = Int(timeDifference) / 60
+    let hours = minutes / 60
+    let days = hours / 24
+
+    let remainingHours = hours % 24
+    let remainingMinutes = minutes % 60
+
+    // Construct the output string based on the time difference
+    var result = "Posted "
+
+    if days > 0 {
+        result += "\(days)days "
+    }
+    if remainingHours > 0 {
+        result += "\(remainingHours)hrs "
+    }
+    if remainingMinutes > 0 {
+        result += "\(remainingMinutes)mins "
+    }
+
+    result += "ago"
+    return result
+}

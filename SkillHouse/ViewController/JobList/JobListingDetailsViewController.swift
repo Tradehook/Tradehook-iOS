@@ -11,6 +11,7 @@ class JobListingDetailsViewController: UIViewController {
 
     @IBOutlet weak var applyWorkButton: UIButton!
     
+    @IBOutlet weak var companyLogoImage: UIImageView!
     @IBOutlet weak var locationLabel: UILabel!
     @IBOutlet weak var companyNameLabel: UILabel!
     @IBOutlet weak var fiveStar: UIImageView!
@@ -53,6 +54,10 @@ class JobListingDetailsViewController: UIViewController {
     @IBOutlet weak var jobDescriptionLabel: UILabel!
     @IBOutlet weak var jobDescripationValueLabel: UILabel!
     
+    var jobDetails = JobListDetails()
+    var jobViewModule = JobViewModule()
+    var isFlowMaping = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -64,9 +69,9 @@ class JobListingDetailsViewController: UIViewController {
         applyWorkButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_17)
         applyWorkButton.layer.cornerRadius = applyWorkButton.frame.height / 2
         
-        companyNameLabel.text = "Ironworks Constructor"
+        companyNameLabel.text = jobDetails.agency?.agency_name ?? ""
         companyNameLabel.font = UIFont().Bold(for: FontSize.size_22)
-        locationLabel.text = "Melbourne, Victoria"
+        locationLabel.text = jobDetails.location ?? ""
         locationLabel.font = UIFont().regular(for: FontSize.size_15)
         
         skillHoldView.layer.cornerRadius = 20
@@ -78,45 +83,166 @@ class JobListingDetailsViewController: UIViewController {
         addressHoldView.layer.cornerRadius = 20
         jobDescripationHoldView.layer.cornerRadius = 20
         mapHoldView.layer.cornerRadius = 20
+        companyLogoImage.layer.cornerRadius = companyLogoImage.frame.height / 2
+        companyLogoImage.borderColor = UIColor.borderColor
+        companyLogoImage.borderWidth = 1
         
         skillLabel.text = "SKILL".localized
         skillLabel.font = UIFont().Bold(for: FontSize.size_16)
         skillTypeLabel.font = UIFont().regular(for: FontSize.size_16)
+        skillTypeLabel.text = jobDetails.skill_category ?? ""
         
         jobStatusLabel.text = "JOB_STATUS".localized
         jobStatusLabel.font = UIFont().Bold(for: FontSize.size_16)
         jobStatusTypeLabel.font = UIFont().regular(for: FontSize.size_16)
+//        jobStatusTypeLabel.text = jobDetails. ?? ""
         
         noEmployessLabel.text = "NO_OF_EMPLOYESS".localized
         noEmployessLabel.font = UIFont().Bold(for: FontSize.size_16)
         noEmployessValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        noEmployessValueLabel.text = "\(jobDetails.number_of_employees ?? 0)"
         
         paymentLabel.text = "PAYMENT".localized
         paymentLabel.font = UIFont().Bold(for: FontSize.size_16)
         paymentValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        paymentValueLabel.text = jobDetails.minimum_price ?? "" + " - " + "\(jobDetails.maximum_price ?? "")"
         
         startDateLabel.text = "START_DATE".localized
         startDateLabel.font = UIFont().Bold(for: FontSize.size_16)
         startDateDisplayLabel.font = UIFont().regular(for: FontSize.size_16)
+        startDateDisplayLabel.text = jobDetails.start_date?.getFormattedDate(date_string: jobDetails.start_date ?? "", resultDateFormat: "dd MMM yyyy") ?? ""
         
         endDateLabel.text = "END_DATE".localized
         endDateLabel.font = UIFont().Bold(for: FontSize.size_16)
         endDateDisplayLabel.font = UIFont().regular(for: FontSize.size_16)
+        endDateDisplayLabel.text = jobDetails.end_date?.getFormattedDate(date_string: jobDetails.end_date ?? "", resultDateFormat: "dd MMM yyyy") ?? ""
         
         addressLabel.text = "COMAN_ADDRESS".localized
         addressLabel.font = UIFont().Bold(for: FontSize.size_16)
         addressValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        addressValueLabel.text = jobDetails.agency?.address ?? ""
         
         jobDescriptionLabel.text = "JOB_DESCRIPTION".localized
         jobDescriptionLabel.font = UIFont().Bold(for: FontSize.size_16)
         jobDescripationValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        jobDescripationValueLabel.text = jobDetails.title ?? ""
+        
+        if let image = jobDetails.agency?.logo {
+            let placeholder = UIImage(named: "ic_profile")
+            self.companyLogoImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        }
+        
+        if let rating = jobDetails.agency?.over_all_rating {
+            self.setRating(rating: rating)
+        } else {
+            oneStar.isHidden = true
+            twoStar.isHidden = true
+            threeStar.isHidden = true
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        }
+    }
+    
+    func setRating(rating: String) {
+        let ratingValue = Double(rating) ?? 0
+        if ratingValue == 5.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = false
+            threeStar.isHidden = false
+            fourStar.isHidden = false
+            fiveStar.isHidden = false
+        } else if ratingValue == 4.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = false
+            threeStar.isHidden = false
+            fourStar.isHidden = false
+            fiveStar.isHidden = true
+        } else if ratingValue == 3.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = false
+            threeStar.isHidden = false
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        } else if ratingValue == 2.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = false
+            threeStar.isHidden = true
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        } else if ratingValue == 1.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = true
+            threeStar.isHidden = true
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        } else {
+            oneStar.isHidden = true
+            twoStar.isHidden = true
+            threeStar.isHidden = true
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        }
+    }
+    
+    func showInputAlert(on viewController: UIViewController) {
+        // Create the alert controller
+        let alert = UIAlertController(title: "ENTER_AMOUNT".localized,
+                                      message: "PLEASE_APPLY_JOB_BID_AMONUNT".localized,
+                                      preferredStyle: .alert)
+
+        // Add the text field
+        alert.addTextField { textField in
+            textField.placeholder = "APPLY_JOB_BID_AMONUNT".localized
+            textField.keyboardType = .numberPad
+        }
+
+        // Add the "Submit" action
+        let submitAction = UIAlertAction(title: "COMAN_SUBMIT".localized, style: .default) { _ in
+            // Get the value from the text field
+            let inputValue = alert.textFields?.first?.text ?? ""
+            if (Double(self.jobDetails.minimum_price ?? "") ?? 0.0) <= (Double(inputValue) ?? 0.0) && (Double(self.jobDetails.maximum_price ?? "") ?? 0.0) >= (Double(inputValue) ?? 0.0) {
+                self.applyJob(bid_amount: inputValue)
+            } else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: "BID_VALIDATION".localized)
+            }
+        }
+
+        // Add a "Cancel" action
+        let cancelAction = UIAlertAction(title: "COMAN_CANCEL".localized, style: .cancel)
+
+        // Add actions to the alert
+        alert.addAction(submitAction)
+        alert.addAction(cancelAction)
+
+        // Present the alert
+        viewController.present(alert, animated: true, completion: nil)
+    }
+    
+    // Apply Job API
+    func applyJob(bid_amount:String){
+        showLoder()
+        let param = ["job_id":"\(jobDetails.id ?? 0)","bid_amount":bid_amount] as [String : Any]
+        jobViewModule.applyJob(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "" )
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
     }
     
     @IBAction func applyWorkButtonAction(_ sender: Any) {
-        
+        showInputAlert(on: self)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
-        popViewController()
+        if isFlowMaping {
+            print("Don't go back")
+            dismissView()
+        } else {
+            print("back Done")
+            popViewController()
+        }
     }
 }

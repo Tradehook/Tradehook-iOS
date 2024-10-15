@@ -121,22 +121,29 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Apply Job API
+    func applyJob( params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.applyJob(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "applyJob", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Home Feed API
-    func homeFeed( params: [String:Any],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+    func homeFeed( params: [String:Any],completion:@escaping(Result<HomeFeedModel,Error>)->Void) {
         provider.request(.homeFeed(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "homeFeed", valueToDecode: completion)
         }
     }
     
     //MARK: - Get Post Listing
-    func getPostListing(completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
-        provider.request(.getPostListing) { (result) in
+    func getPostListing(params: [String:Any],completion:@escaping(Result<UserPostFeedModel,Error>)->Void) {
+        provider.request(.getPostListing(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "getPostListing", valueToDecode: completion)
         }
     }
     
     //MARK: - Add New Post
-    func addNewPost( params: [String:Any],imageData: Data,completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+    func addNewPost(params: [String:Any],imageData: Data,completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
         provider.request(.addNewPost(params: params, imageData: imageData)) { (result) in
             self.handleDecode(result: result, aliasName: "addNewPost", valueToDecode: completion)
         }

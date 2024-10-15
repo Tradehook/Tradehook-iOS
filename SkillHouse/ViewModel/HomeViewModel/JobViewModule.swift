@@ -12,6 +12,7 @@ class JobViewModule{
     static let shared = JobViewModule()
     
     var jobLists =  JobListModel()
+    var homeFeedDetails =  HomeFeedModel()
     var jobListDetails =  [JobListDetails]()
     
     // Using Working Page
@@ -114,8 +115,21 @@ class JobViewModule{
     }
     
     //MARK: - Home Feed API
-    func homeFeed(params: [String: Any], completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
+    func homeFeed(params: [String: Any], completion: @escaping ( HomeFeedModel? ,String? , String?) -> Void) {
         NetworkManager.share.homeFeed(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                self.homeFeedDetails = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Apply Job API
+    func applyJob(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.applyJob(params: params) { (response) in
             switch response {
             case .success(let response) :
                 completion(response ,"","")

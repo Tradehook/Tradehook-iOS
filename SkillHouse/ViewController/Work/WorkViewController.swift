@@ -90,12 +90,12 @@ class WorkViewController: UIViewController {
         let param = ["latitude":30.9010,"logitude":75.8573,"page":pageId,"page_size":self.homeModule.pageLimit,"status":status] as [String : Any]
         homeModule.jobListing(params: param,statusType: worktype,isStatusFilter: true) { data, status, mes in
             hideLoader()
-//            if data?.status ?? false {
-//
-//            }else {
-//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
-//            }
-            self.workListingTableView.reloadData()
+            if data?.status ?? false {
+                self.workListingTableView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+            
         }
     }
 
@@ -213,5 +213,21 @@ extension WorkViewController: UITableViewDelegate , UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 105
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+            return
+        }
+        if worktype == .completed {
+            vc.jobDetails = homeModule.complatedJobListDetails[indexPath.row]
+        } else if worktype == .upcomimg {
+            vc.jobDetails = homeModule.upComingJobListDetails[indexPath.row]
+        } else if worktype == .ongoing {
+            vc.jobDetails = homeModule.onGoingJobListDetails[indexPath.row]
+        } else if worktype == .new {
+            vc.jobDetails = homeModule.newJobListDetails[indexPath.row]
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
 }

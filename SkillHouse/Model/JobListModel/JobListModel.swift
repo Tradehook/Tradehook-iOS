@@ -9,7 +9,7 @@ import Foundation
 
 //MARK: - User Login Info Model
 struct JobListModel : Codable {
-//    var status : Bool?
+    var status : Bool?
     var message : String?
     var data : [JobListDetails]?
     var meta : PaginationInfo?

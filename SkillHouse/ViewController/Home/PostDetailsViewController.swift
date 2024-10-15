@@ -9,6 +9,7 @@ import UIKit
 
 class PostDetailsViewController: UIViewController {
 
+    @IBOutlet weak var postImages: UIImageView!
     @IBOutlet weak var postUserProfileImageView: UIImageView!
     @IBOutlet weak var postTImeLabel: UILabel!
     @IBOutlet weak var postUserNameLabel: UILabel!
@@ -20,9 +21,10 @@ class PostDetailsViewController: UIViewController {
     @IBOutlet weak var postImagesHoldView: UIView!
     @IBOutlet weak var endrosePostButton: UIButton!
     
+    var homeFeedDetails = HomeFeedDetailsModel()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
         setupUI()
     }
     
@@ -30,6 +32,26 @@ class PostDetailsViewController: UIViewController {
         self.endrosePostButton.setTitle("ENDROSE_POST".localized, for: .normal)
         self.endrosePostButton.layer.cornerRadius = self.endrosePostButton.frame.height / 2
         self.workTypeHoldView.layer.cornerRadius = self.workTypeHoldView.frame.height / 2
+        self.postUserProfileImageView.layer.cornerRadius = self.postUserProfileImageView.frame.height / 2
+        self.postImages.layer.cornerRadius = 20
+        
+        self.postTItleLabel.text = homeFeedDetails.post?.short_description
+        self.postDescripationTextView.text = homeFeedDetails.post?.content
+        self.workTypeLabel.text = "\(homeFeedDetails.post?.skill_id ?? 0)"
+        self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.updated_at ?? "")
+        self.postUserNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
+        
+        if let image = homeFeedDetails.post?.author?.logo {
+            let placeholder = UIImage(named: "ic_profile")
+            self.postUserProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        }
+        locationLabel.text = homeFeedDetails.post?.location
+        
+        if homeFeedDetails.post?.likes == 0 {
+            
+        } else {
+            
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

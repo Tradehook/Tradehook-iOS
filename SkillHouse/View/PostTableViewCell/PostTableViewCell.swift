@@ -9,9 +9,10 @@ import UIKit
 
 class PostTableViewCell: UITableViewCell {
 
+    @IBOutlet weak var postDescriptionLabel: UILabel!
     @IBOutlet weak var holdView: UIView!
     @IBOutlet weak var postHoldView: UIView!
-    @IBOutlet weak var workTypeLabel: UIView!
+    @IBOutlet weak var workTypeLabel: UILabel!
     @IBOutlet weak var postWorkTypeHoldView: UIView!
     @IBOutlet weak var postImageHoldView: UIView!
     @IBOutlet weak var userProfileImageView: UIImageView!
@@ -43,13 +44,55 @@ class PostTableViewCell: UITableViewCell {
         holdView.layer.cornerRadius = 30
     }
     
-    func setupUI(indexPath: IndexPath) {
-        if indexPath.row % 2 == 0 {
+    func setupUI(indexPath: IndexPath,homeFeedDetails:HomeFeedDetailsModel) {
+        if homeFeedDetails.type == 2 { // type == 2 ( Post ) || type == 1 ( Job )
             self.companyDetailHoldView.isHidden = true
             self.postHoldView.isHidden = false
+            // Post
+            self.postDescriptionLabel.text = homeFeedDetails.post?.short_description
+            self.workTypeLabel.text = "\(homeFeedDetails.post?.skill_id ?? 0)"
+            self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.updated_at ?? "")
+            self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
+            
+            if let image = homeFeedDetails.post?.author?.logo {
+                let placeholder = UIImage(named: "ic_profile")
+                self.userProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+            }
         } else {
+//            Steel Bilders required 10 painters experience range from 2-4 years
             self.companyDetailHoldView.isHidden = false
             self.postHoldView.isHidden = true
+            var description = ""
+            description.append(" required ")
+            description.append("\(homeFeedDetails.job?.number_of_employees ?? 0) ")
+            description.append(homeFeedDetails.job?.skill_category ?? "")
+            description.append(" experience range from ")
+            description.append(homeFeedDetails.job?.experiance_range ?? "")
+            
+            let noEmployessLabelAttributedString = NSMutableAttributedString()
+            noEmployessLabelAttributedString.appendBoldText(homeFeedDetails.job?.agency?.agency_name ?? "", size: .size_13,color: .black)
+            noEmployessLabelAttributedString.appendNormalText(description, size: .size_13,color: .black)
+            companyDetailLabel.attributedText = noEmployessLabelAttributedString
+            if let image = homeFeedDetails.job?.agency?.logo {
+                let placeholder = UIImage(named: "ic_profile")
+                self.companyProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+            }
+        }
+    }
+    
+    // User Post UI Setup
+    func userPostSetupUI(homeFeedDetails:HomeFeedPostDetails) {
+        self.companyDetailHoldView.isHidden = true
+        self.postHoldView.isHidden = false
+        // Post
+        self.postDescriptionLabel.text = homeFeedDetails.short_description
+        self.workTypeLabel.text = "\(homeFeedDetails.skill_id ?? 0)"
+        self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.updated_at ?? "")
+        self.userNameLabel.text = (homeFeedDetails.author?.first_name ?? "") + " " + (homeFeedDetails.author?.last_name ?? "")
+        
+        if let image = homeFeedDetails.author?.logo {
+            let placeholder = UIImage(named: "ic_profile")
+            self.userProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
         }
     }
     

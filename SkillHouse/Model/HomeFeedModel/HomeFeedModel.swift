@@ -1,0 +1,62 @@
+//
+//  HomeFeedModel.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 15/10/24.
+//
+
+import Foundation
+
+//MARK: - Home Feed Model
+struct HomeFeedModel : Codable {
+    var status : Bool?
+    var message : String?
+    var data : [HomeFeedDetailsModel]?
+    var meta : PaginationInfo?
+}
+
+//MARK: - User Post Feed Model
+struct UserPostFeedModel : Codable {
+    var status : Bool?
+    var message : String?
+    var data : [HomeFeedPostDetails]?
+    var meta : PaginationInfo?
+}
+
+struct HomeFeedDetailsModel: Codable {
+    var id: Int?
+    var type: Int?
+    var post: HomeFeedPostDetails?
+    var job: JobListDetails?
+}
+
+struct HomeFeedPostDetails: Codable {
+    var id: Int?
+    var title: String?
+    var location: String?
+    var short_description: String?
+    var content: String?
+    var skill_id: Int?
+    var post_type: Int?
+    var status: Int?
+    var created_at: String?
+    var updated_at: String?
+    var likes: Int?
+    var comments: Int?
+    var author: AuthorDetails?
+//    var galleries: AuthorDetails?
+}
+
+struct AuthorDetails: Codable {
+    var id: Int?
+    var first_name: String?
+    var last_name: String?
+    var email: String?
+    var address: String?
+    var abn_acn: String?
+    var over_all_rating: String?
+    var logo: String?
+    var agency_name: String?
+    var user_type: Int?
+    var mobile: String?
+}

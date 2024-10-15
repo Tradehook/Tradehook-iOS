@@ -11,16 +11,17 @@ class PostViewModule{
     //MARK: - Variables
     static let shared = PostViewModule()
     
-    
+    var postDetails = UserPostFeedModel()
     init() {
         
     }
     
     //MARK: - Get Post List API
-    func getPostList(params: [String: Any], completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
-        NetworkManager.share.getPostListing { (response) in
+    func getPostList(params: [String: Any], completion: @escaping ( UserPostFeedModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getPostListing(params: params) { (response) in
             switch response {
             case .success(let response) :
+                self.postDetails = response
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")
