@@ -119,7 +119,16 @@ class JobViewModule{
         NetworkManager.share.homeFeed(params: params) { (response) in
             switch response {
             case .success(let response) :
+                self.thisAPILastPage = response.data?.count != self.pageLimit ? true : false
                 self.homeFeedDetails = response
+                if self.pageId == 1 {
+                    self.homeFeedDetails.data?.removeAll()
+                    self.homeFeedDetails.data = response.data ?? [HomeFeedDetailsModel]()
+                } else {
+                    if let result = response.data {
+                        self.homeFeedDetails.data?.append(contentsOf: result)
+                    }
+                }
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

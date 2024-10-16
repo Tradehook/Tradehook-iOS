@@ -41,8 +41,8 @@ enum API {
     case applyJob(params : [String : Any])
     
     case getPostListing(params : [String : Any])
-    case addNewPost(params : [String : Any],imageData : Data)
-    case updateNewPost(params : [String : Any],imageData : Data,postId: Int)
+    case addNewPost(params : [String : Any],imageData : [Data],videoData : [Data])
+    case updateNewPost(params : [String : Any],imageData : [Data],videoData : [Data],postId: Int)
 }
 
 //MARK: - TargetType
@@ -102,7 +102,7 @@ extension API : TargetType {
             return "post/listing"
         case .addNewPost:
             return "post/add"
-        case .updateNewPost(_,_,let postId):
+        case .updateNewPost(_,_,_,let postId):
             return "post/update/\(postId)"
         }
     }
@@ -155,11 +155,11 @@ extension API : TargetType {
             
         case .getPostListing(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
-        case .addNewPost(let param,let imagesData):
-            let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
+        case .addNewPost(let param,let imagesData,let videoData):
+            let multipartData = MultipartFormData(provider: .data(imagesData[0]), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
             return .uploadCompositeMultipart([multipartData], urlParameters: param)
-        case .updateNewPost(let param,let imagesData,_):
-            let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
+        case .updateNewPost(let param,let imagesData,let videoData,_):
+            let multipartData = MultipartFormData(provider: .data(imagesData[0]), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
             return .uploadCompositeMultipart([multipartData], urlParameters: param)
         }
     }

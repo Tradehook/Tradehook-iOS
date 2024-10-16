@@ -160,4 +160,10 @@
 "COMAN_SUBMIT"                                        = "Submit";
 "COMAN_CANCEL"                                        = "Cancel";
 "BID_VALIDATION"                                      = "Please enter an amount between minimum and maximum.";
+"POST_TITLE_VALIDATION"                               = "Please enter post title";
+"POST_DESCRIOTION_VALIDATION"                         = "Please enter post description";
+"POST_LOCATION_VALIDATION"                            = "Please enter your location";
+"POST_SKILL_VALIDATION"                               = "Please select your skill";
+"POST_AGENCY_VALIDATION"                              = "Please select tag agency";
+"POST_DOCUMENT_VALIDATION"                            = "Please Attach document";
 

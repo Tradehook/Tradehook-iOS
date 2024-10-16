@@ -143,15 +143,15 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Add New Post
-    func addNewPost(params: [String:Any],imageData: Data,completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
-        provider.request(.addNewPost(params: params, imageData: imageData)) { (result) in
+    func addNewPost(params: [String:Any],imageData: [Data],videoData:[Data],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+        provider.request(.addNewPost(params: params, imageData: imageData,videoData:videoData)) { (result) in
             self.handleDecode(result: result, aliasName: "addNewPost", valueToDecode: completion)
         }
     }
     
     //MARK: - Update New Post
-    func updateNewPost( params: [String:Any],imageData: Data,postId:Int,completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
-        provider.request(.updateNewPost(params: params, imageData: imageData,postId: postId)) { (result) in
+    func updateNewPost( params: [String:Any],imageData: [Data],postId:Int,videoData:[Data],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+        provider.request(.updateNewPost(params: params, imageData: imageData,videoData:videoData, postId: postId)) { (result) in
             self.handleDecode(result: result, aliasName: "updateNewPost", valueToDecode: completion)
         }
     }

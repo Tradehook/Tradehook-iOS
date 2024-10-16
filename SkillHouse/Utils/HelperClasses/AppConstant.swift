@@ -56,7 +56,7 @@ func timeAgoSince(dateString: String) -> String {
 
     // Convert the input date string to a Date object
     guard let date = dateFormatter.date(from: dateString) else {
-        return "Invalid date"
+        return ""
     }
 
     // Calculate the time difference in seconds

@@ -9,6 +9,7 @@ import UIKit
 
 class PostTableViewCell: UITableViewCell {
 
+    @IBOutlet weak var likeButton: UIButton!
     @IBOutlet weak var postDescriptionLabel: UILabel!
     @IBOutlet weak var holdView: UIView!
     @IBOutlet weak var postHoldView: UIView!
@@ -50,13 +51,21 @@ class PostTableViewCell: UITableViewCell {
             self.postHoldView.isHidden = false
             // Post
             self.postDescriptionLabel.text = homeFeedDetails.post?.short_description
-            self.workTypeLabel.text = "\(homeFeedDetails.post?.skill_id ?? 0)"
-            self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.updated_at ?? "")
+            self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
+            self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
             self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
             
             if let image = homeFeedDetails.post?.author?.logo {
                 let placeholder = UIImage(named: "ic_profile")
                 self.userProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+            }
+            
+            if homeFeedDetails.post?.user_like == 1 {
+                // Like
+                likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+            } else {
+                // Unlike
+                likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
             }
         } else {
 //            Steel Bilders required 10 painters experience range from 2-4 years
@@ -77,6 +86,13 @@ class PostTableViewCell: UITableViewCell {
                 let placeholder = UIImage(named: "ic_profile")
                 self.companyProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
+            if homeFeedDetails.job?.user_like == 1 {
+                // Like
+                likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+            } else {
+                // Unlike
+                likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+            }
         }
     }
     
@@ -86,13 +102,21 @@ class PostTableViewCell: UITableViewCell {
         self.postHoldView.isHidden = false
         // Post
         self.postDescriptionLabel.text = homeFeedDetails.short_description
-        self.workTypeLabel.text = "\(homeFeedDetails.skill_id ?? 0)"
-        self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.updated_at ?? "")
+        self.workTypeLabel.text = homeFeedDetails.skill_id?.name ?? ""
+        self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.created_at ?? "")
         self.userNameLabel.text = (homeFeedDetails.author?.first_name ?? "") + " " + (homeFeedDetails.author?.last_name ?? "")
         
         if let image = homeFeedDetails.author?.logo {
             let placeholder = UIImage(named: "ic_profile")
             self.userProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        }
+        
+        if homeFeedDetails.user_like == 1 {
+            // Like
+            likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+        } else {
+            // Unlike
+            likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
         }
     }
     

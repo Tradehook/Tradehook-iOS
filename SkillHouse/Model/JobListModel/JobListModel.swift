@@ -23,6 +23,9 @@ struct JobListDetails: Codable {
     var longitude: String?
     var experiance_range: String?
     var number_of_employees: Int?
+    var user_like: Int?
+    var like_count: Int?
+    var comment_count: Int?
     var maximum_price: String?
     var minimum_price: String?
     var start_date: String?

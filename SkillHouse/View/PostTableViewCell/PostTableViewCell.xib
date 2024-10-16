@@ -363,6 +363,7 @@
                 <outlet property="companyDetailLabel" destination="UCx-v4-K8M" id="MQc-Xn-tZo"/>
                 <outlet property="companyProfileImageView" destination="47s-i0-DxR" id="wSy-Wq-5nx"/>
                 <outlet property="holdView" destination="SYM-Vm-mxI" id="HmM-5A-u0E"/>
+                <outlet property="likeButton" destination="LFB-x4-Ptu" id="PZz-JJ-byU"/>
                 <outlet property="postDescriptionLabel" destination="UvS-nA-8gK" id="uyH-ea-jkT"/>
                 <outlet property="postHoldView" destination="e5Z-su-OG0" id="sld-zy-7FE"/>
                 <outlet property="postImageHoldView" destination="DZE-qK-w4h" id="mVE-UP-UhS"/>

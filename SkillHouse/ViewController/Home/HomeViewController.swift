@@ -57,7 +57,7 @@ class HomeViewController: UIViewController {
     // Home Feed Get API
     func getHomeFeed(){
         showLoder()
-        let param = ["latitude":30.9010,"logitude":75.8573,"page":1,"page_size":10]
+        let param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
         homeModule.homeFeed(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
@@ -98,6 +98,13 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
         let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
         if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
             cell.setupUI(indexPath: indexPath,homeFeedDetails: homeFeed)
+        }
+        
+        if !homeModule.thisAPILastPage {
+            if (indexPath.row + 1) == homeModule.homeFeedDetails.data?.count {
+                homeModule.pageId += 1
+                getHomeFeed()
+            }
         }
         return cell
     }

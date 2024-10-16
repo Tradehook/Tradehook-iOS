@@ -36,13 +36,14 @@ struct HomeFeedPostDetails: Codable {
     var location: String?
     var short_description: String?
     var content: String?
-    var skill_id: Int?
+    var skill_id: FatchSettingSubInfo?
     var post_type: Int?
     var status: Int?
     var created_at: String?
-    var updated_at: String?
-    var likes: Int?
-    var comments: Int?
+//    var updated_at: String?
+    var like_count: Int?
+    var user_like: Int?
+    var comment_count: Int?
     var author: AuthorDetails?
 //    var galleries: AuthorDetails?
 }

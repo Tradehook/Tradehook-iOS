@@ -1433,6 +1433,7 @@
                     </view>
                     <connections>
                         <outlet property="endrosePostButton" destination="jK4-tW-ee4" id="iQ4-9M-V0a"/>
+                        <outlet property="likeButton" destination="pC7-oP-Bxs" id="sKb-kX-X1W"/>
                         <outlet property="locationLabel" destination="QBH-zn-zgj" id="ZHM-YP-VNM"/>
                         <outlet property="postDescripationTextView" destination="jYI-qx-lgZ" id="7Cp-QU-A6M"/>
                         <outlet property="postImages" destination="65P-KL-20b" id="T9l-kk-nZV"/>
@@ -2614,7 +2615,7 @@
                                                                         <rect key="frame" x="25" y="0.0" width="323" height="45.333333333333336"/>
                                                                         <color key="textColor" name="AppGray"/>
                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                        <textInputTraits key="textInputTraits" keyboardType="phonePad"/>
+                                                                        <textInputTraits key="textInputTraits"/>
                                                                     </textField>
                                                                 </subviews>
                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -2693,7 +2694,7 @@
                                                                         <rect key="frame" x="25" y="0.0" width="323" height="43.333333333333336"/>
                                                                         <color key="textColor" name="AppGray"/>
                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                        <textInputTraits key="textInputTraits" keyboardType="phonePad"/>
+                                                                        <textInputTraits key="textInputTraits"/>
                                                                     </textField>
                                                                 </subviews>
                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -2728,11 +2729,11 @@
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ppM-M2-gMJ">
                                                                 <rect key="frame" x="0.0" y="26.666666666666632" width="373" height="43.333333333333343"/>
                                                                 <subviews>
-                                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmc-rl-CTk">
+                                                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmc-rl-CTk" customClass="DropDown" customModule="iOSDropDown">
                                                                         <rect key="frame" x="25" y="0.0" width="323" height="43.333333333333336"/>
                                                                         <color key="textColor" name="AppGray"/>
                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                        <textInputTraits key="textInputTraits" keyboardType="phonePad"/>
+                                                                        <textInputTraits key="textInputTraits"/>
                                                                     </textField>
                                                                 </subviews>
                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -2771,7 +2772,7 @@
                                                                         <rect key="frame" x="25" y="0.0" width="323" height="43.333333333333336"/>
                                                                         <color key="textColor" name="AppGray"/>
                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                        <textInputTraits key="textInputTraits" keyboardType="phonePad"/>
+                                                                        <textInputTraits key="textInputTraits"/>
                                                                     </textField>
                                                                 </subviews>
                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -2878,7 +2879,7 @@
                         <outlet property="saveButton" destination="UI7-HW-K3H" id="faQ-r5-I2s"/>
                         <outlet property="skillHoldView" destination="ppM-M2-gMJ" id="Bqs-4A-axz"/>
                         <outlet property="skillLabel" destination="8nc-Ii-ewe" id="BT4-yR-Aic"/>
-                        <outlet property="skillTF" destination="tmc-rl-CTk" id="TqM-oh-Cm8"/>
+                        <outlet property="skillTF" destination="tmc-rl-CTk" id="vMW-49-tKd"/>
                         <outlet property="tagAgencyHoldView" destination="H7H-Gh-Ra1" id="I4I-xb-Ini"/>
                         <outlet property="tagAgencyLabel" destination="wdw-9C-KLO" id="7dQ-9g-vnW"/>
                         <outlet property="tagAgencyTF" destination="qNi-JN-cNC" id="MB6-zl-GVO"/>

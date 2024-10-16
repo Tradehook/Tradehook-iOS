@@ -176,15 +176,14 @@ class ProfileViewController: UIViewController {
     // Get User All Post
     func getUserPosts(){
         showLoder()
-        let param = ["page":1,"page_size":10]
+        let param = ["page":self.postViewModule.pageId,"page_size":self.postViewModule.pageLimit] as [String : Any]
         postViewModule.getPostList(params: param) { data, status, mes in
             hideLoader()
-//            if data?.status ?? false {
-//                self.postTableView.reloadData()
-//            }else {
-//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
-//            }
-            self.postTableView.reloadData()
+            if data?.status ?? false {
+                self.postTableView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
         }
     }
     
@@ -252,6 +251,13 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
         let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
         if let userPosts = postViewModule.postDetails.data?[indexPath.row] {
             cell.userPostSetupUI(homeFeedDetails: userPosts)
+        }
+        
+        if !postViewModule.thisAPILastPage {
+            if (indexPath.row + 1) == postViewModule.postDetails.data?.count {
+                postViewModule.pageId += 1
+                getUserPosts()
+            }
         }
         return cell
     }

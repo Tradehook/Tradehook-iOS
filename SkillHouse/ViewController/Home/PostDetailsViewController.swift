@@ -9,6 +9,7 @@ import UIKit
 
 class PostDetailsViewController: UIViewController {
 
+    @IBOutlet weak var likeButton: UIButton!
     @IBOutlet weak var postImages: UIImageView!
     @IBOutlet weak var postUserProfileImageView: UIImageView!
     @IBOutlet weak var postTImeLabel: UILabel!
@@ -37,8 +38,8 @@ class PostDetailsViewController: UIViewController {
         
         self.postTItleLabel.text = homeFeedDetails.post?.short_description
         self.postDescripationTextView.text = homeFeedDetails.post?.content
-        self.workTypeLabel.text = "\(homeFeedDetails.post?.skill_id ?? 0)"
-        self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.updated_at ?? "")
+        self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
+        self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
         self.postUserNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
         
         if let image = homeFeedDetails.post?.author?.logo {
@@ -47,10 +48,12 @@ class PostDetailsViewController: UIViewController {
         }
         locationLabel.text = homeFeedDetails.post?.location
         
-        if homeFeedDetails.post?.likes == 0 {
-            
+        if homeFeedDetails.post?.user_like == 1 {
+            // Like
+            likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
         } else {
-            
+            // Unlike
+            likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
         }
     }
     
