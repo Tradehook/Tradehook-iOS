@@ -158,4 +158,16 @@ class LoginViewModule{
             }
         }
     }
+    
+    //MARK: - Get Users List API
+    func getUserList(params: [String: Any],completion: @escaping ( UsersListModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getUserList(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
 }

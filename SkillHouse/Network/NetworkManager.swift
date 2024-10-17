@@ -142,6 +142,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Get Post Details
+    func getPostDetails(postId: Int,completion:@escaping(Result<UserPostFeedModel,Error>)->Void) {
+        provider.request(.getPostDetails(postId: postId)) { (result) in
+            self.handleDecode(result: result, aliasName: "getPostDetails", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Add New Post
     func addNewPost(params: [String:Any],imageData: [Data],videoData:[Data],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
         provider.request(.addNewPost(params: params, imageData: imageData,videoData:videoData)) { (result) in
@@ -155,6 +162,35 @@ class NetworkManager: NSObject {
             self.handleDecode(result: result, aliasName: "updateNewPost", valueToDecode: completion)
         }
     }
+    
+    //MARK: - Delete Post API
+    func deletePostAPI( params: [String:Any],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+        provider.request(.deletePost(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "deletePostAPI", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Post Like/Unlike API
+    func postLikeUnlike( params: [String:Any],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+        provider.request(.postLikeUnlike(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "postLikeUnlike", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Get Users List
+    func getUserList( params: [String:Any],completion:@escaping(Result<UsersListModel,Error>)->Void) {
+        provider.request(.getUsersList(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "getUserList", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Get User Video/Photo Lists
+    func getUserMediaListing( params: [String:Any],completion:@escaping(Result<UserMediaDetailModel,Error>)->Void) {
+        provider.request(.getUserMediaListing(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "getUserMediaListing", valueToDecode: completion)
+        }
+    }
+    
     
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {

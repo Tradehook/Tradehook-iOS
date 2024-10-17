@@ -18,5 +18,10 @@ class GridPhotoCollectionViewCell: UICollectionViewCell {
         self.profileImage.layer.cornerRadius = 20
         
     }
+    
+    func setupImages(image: String) {
+        let placeholder = UIImage(named: "ic_profile")
+        self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+    }
 
 }

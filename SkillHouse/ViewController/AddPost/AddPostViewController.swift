@@ -34,6 +34,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var addPhotoHoldView: UIView!
     
     var postViewModule = PostViewModule()
+    var userViewModule = LoginViewModule()
     var imagesData = [Data]()
     var videoData = [Data]()
     var skillId = 0
@@ -81,6 +82,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         MediaPickerHelper.shared.delegate = self
         
         fatchSetting()
+        getUsersList(search: "")
         
     }
     
@@ -122,6 +124,20 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
             return false
         } else {
             return true
+        }
+    }
+    
+    // Get Users List
+    func getUsersList(search:String){
+        showLoder()
+        let param = ["term":search] as [String : Any]
+        userViewModule.getUserList(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
         }
     }
     

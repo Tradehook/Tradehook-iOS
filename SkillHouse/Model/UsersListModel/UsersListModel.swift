@@ -1,0 +1,30 @@
+//
+//  UsersListModel.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 17/10/24.
+//
+
+import Foundation
+
+//MARK: - Users List Model
+struct UsersListModel : Codable {
+    var status : Bool?
+    var message : String?
+    var data : [UsersListInfo]?
+}
+
+struct UsersListInfo : Codable {
+    var id: Int?
+    var user_type: Int?
+    var first_name: String?
+    var last_name: String?
+    var agency_name: String?
+    var email: String?
+    var mobile: String?
+    var address: String?
+    var abn_acn: String?
+    var over_all_rating: String?
+    var logo: String?
+    
+}

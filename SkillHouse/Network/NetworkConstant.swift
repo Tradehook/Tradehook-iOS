@@ -31,6 +31,7 @@ enum API {
     case otpVerify(params : [String : Any])
     case emailOTPVerify(params : [String : Any])
     case updatePassword(params : [String : Any])
+    case getUsersList(params : [String : Any])
     
     case fatchSetting
     case userProfileImageUpload(imageData : Data)
@@ -41,8 +42,12 @@ enum API {
     case applyJob(params : [String : Any])
     
     case getPostListing(params : [String : Any])
+    case getUserMediaListing(params : [String : Any])
     case addNewPost(params : [String : Any],imageData : [Data],videoData : [Data])
     case updateNewPost(params : [String : Any],imageData : [Data],videoData : [Data],postId: Int)
+    case deletePost(params : [String : Any])
+    case postLikeUnlike(params : [String : Any])
+    case getPostDetails(postId: Int)
 }
 
 //MARK: - TargetType
@@ -55,9 +60,9 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPassword,.otpVerify,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
-        case .register,.login,.fatchSetting:
+        case .register,.login,.fatchSetting,.postLikeUnlike:
             return ["Content-Type":"application/json"]
         }
         
@@ -84,6 +89,8 @@ extension API : TargetType {
             return "user/verify/forgot-otp"
         case .emailOTPVerify:
             return "email/otp-verify"
+        case .getUsersList:
+            return "user/search"
             
         case .fatchSetting:
             return "settings"
@@ -100,19 +107,28 @@ extension API : TargetType {
             
         case .getPostListing:
             return "post/listing"
+        case .getUserMediaListing:
+            return "post/get-media"
+            
         case .addNewPost:
             return "post/add"
         case .updateNewPost(_,_,_,let postId):
             return "post/update/\(postId)"
+        case .deletePost:
+            return "post/delete"
+        case .postLikeUnlike:
+            return "post/like-dislike"
+        case .getPostDetails(let postId):
+            return "post/view/\(postId)"
         }
     }
     
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPassword ,.otpVerify,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails:
             return .get
         }
     }
@@ -145,6 +161,8 @@ extension API : TargetType {
             return .uploadMultipart([multipartData])
         case .logout:
             return .requestPlain
+        case .getUsersList(let param):
+            return .requestParameters(parameters: param, encoding: URLEncoding.default)
             
         case .jobListing(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
@@ -155,12 +173,21 @@ extension API : TargetType {
             
         case .getPostListing(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
+        case .getUserMediaListing(let param):
+            return .requestData(param.toJsonData())
+            
         case .addNewPost(let param,let imagesData,let videoData):
             let multipartData = MultipartFormData(provider: .data(imagesData[0]), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
             return .uploadCompositeMultipart([multipartData], urlParameters: param)
         case .updateNewPost(let param,let imagesData,let videoData,_):
             let multipartData = MultipartFormData(provider: .data(imagesData[0]), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
             return .uploadCompositeMultipart([multipartData], urlParameters: param)
+        case .deletePost(let param):
+            return .requestData(param.toJsonData())
+        case .postLikeUnlike(let param):
+            return .requestData(param.toJsonData())
+        case .getPostDetails:
+            return .requestPlain
         }
     }
 }

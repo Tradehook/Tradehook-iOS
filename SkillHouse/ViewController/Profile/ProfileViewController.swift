@@ -40,6 +40,7 @@ class ProfileViewController: UIViewController {
     @IBOutlet weak var postTableView: UITableView!
     
     var postViewModule = PostViewModule()
+    var type = 1
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -119,6 +120,8 @@ class ProfileViewController: UIViewController {
         }
         
         getUserPosts()
+        getUserMediaList(type: 2)
+        getUserMediaList(type: 1)
     }
     
     func mapFilterSetup (isMap: Bool) {
@@ -187,6 +190,25 @@ class ProfileViewController: UIViewController {
         }
     }
     
+    // Get User Media List Like - Video/Photo
+    func getUserMediaList(type:Int){ // Type : 1 = image,2=video
+        showLoder()
+        var param = [:] as [String : Any]
+        if type == 1 {
+            param = ["type":type,"page":self.postViewModule.imagePageId,"page_size":postViewModule.imagePageLimit] as [String : Any]
+        } else {
+            param = ["type":type,"page":self.postViewModule.videoPageId,"page_size":postViewModule.videoPageLimit] as [String : Any]
+        }
+        postViewModule.getUserMediaListing(params: param, type: type) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.gridCollectionView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     @IBAction func editButtonAction(_ sender: Any) {
         
     }
@@ -221,23 +243,52 @@ class ProfileViewController: UIViewController {
         self.postTableView.isHidden = true
         self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.videoHoldView,tabLabel: videoLabel)
+        type = 2
+        self.gridCollectionView.reloadData()
     }
     
     @IBAction func photoButtonAction(_ sender: Any) {
         self.postTableView.isHidden = true
         self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.photoHoldView,tabLabel: photoLabel)
+        type = 1
+        self.gridCollectionView.reloadData()
     }
 }
 
 extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDelegate,UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 10
+        if type == 1 {
+            return postViewModule.userImagesList.count
+        } else {
+            return postViewModule.userVideoList.count
+        }
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeue(cellId: .GridPhotoCollectionViewCell, indexPath: indexPath) as! GridPhotoCollectionViewCell
-        cell.backgroundColor = .lightGray
+        if type == 1 {
+            if let image = postViewModule.userImagesList[indexPath.row].path {
+                cell.setupImages(image: image)
+            }
+            
+            if !postViewModule.imageLastPage {
+                if (indexPath.row + 1) == postViewModule.userImagesList.count {
+                    postViewModule.imagePageId += 1
+                    getUserMediaList(type: 1)
+                }
+            }
+        } else {
+            if let image = postViewModule.userVideoList[indexPath.row].path {
+                cell.setupImages(image: image)
+            }
+            if !postViewModule.videoLastPage {
+                if (indexPath.row + 1) == postViewModule.userVideoList.count {
+                    postViewModule.videoPageId += 1
+                    getUserMediaList(type: 2)
+                }
+            }
+        }
         return cell
     }
 }

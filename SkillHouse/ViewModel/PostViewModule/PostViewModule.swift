@@ -12,6 +12,8 @@ class PostViewModule{
     static let shared = PostViewModule()
     
     var postDetails = UserPostFeedModel()
+    var userImagesList = [UserMediaInfo]()
+    var userVideoList = [UserMediaInfo]()
     init() {
         
     }
@@ -19,6 +21,14 @@ class PostViewModule{
     var pageId = 1
     var pageLimit = 10
     var thisAPILastPage:Bool = false
+    
+    var imagePageId = 1
+    var imagePageLimit = 10
+    var imageLastPage:Bool = false
+    
+    var videoPageId = 1
+    var videoPageLimit = 10
+    var videoLastPage:Bool = false
     
     //MARK: - Get Post List API
     func getPostList(params: [String: Any], completion: @escaping ( UserPostFeedModel? ,String? , String?) -> Void) {
@@ -33,6 +43,57 @@ class PostViewModule{
                 } else {
                     if let result = response.data {
                         self.postDetails.data?.append(contentsOf: result)
+                    }
+                }
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Get User All Video Photo List
+    func getPostDetails(postId: Int, completion: @escaping ( UserPostFeedModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getPostDetails(postId: postId) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Get User All Video Photo List
+    func getUserMediaListing(params: [String: Any],type:Int, completion: @escaping ( UserMediaDetailModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getUserMediaListing(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                if type == 1 { // Images
+                    if let images = response.data {
+                        self.imageLastPage = response.data?.count != self.imagePageId ? true : false
+                        self.userImagesList = images
+                        if self.imagePageId == 1 {
+                            self.userImagesList.removeAll()
+                            self.userImagesList = response.data ?? [UserMediaInfo]()
+                        } else {
+                            if let result = response.data {
+                                self.userImagesList.append(contentsOf: result)
+                            }
+                        }
+                    }
+                } else { // Video
+                    if let video = response.data {
+                        self.videoLastPage = response.data?.count != self.videoPageId ? true : false
+                        self.userVideoList = video
+                        if self.videoPageId == 1 {
+                            self.userVideoList.removeAll()
+                            self.userVideoList = response.data ?? [UserMediaInfo]()
+                        } else {
+                            if let result = response.data {
+                                self.userVideoList.append(contentsOf: result)
+                            }
+                        }
                     }
                 }
                 completion(response ,"","")
@@ -57,6 +118,30 @@ class PostViewModule{
     //MARK: - Update Post API
     func updatePost(params: [String: Any],imageData:[Data],videoData:[Data],postId:Int, completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
         NetworkManager.share.updateNewPost(params: params, imageData: imageData,postId: postId, videoData: videoData){ (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Delete Post API
+    func deletePost(params: [String: Any], completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
+        NetworkManager.share.deletePostAPI(params: params){ (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - POST Like Unlike API
+    func postLikeUnlike(params: [String: Any], completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
+        NetworkManager.share.postLikeUnlike(params: params){ (response) in
             switch response {
             case .success(let response) :
                 completion(response ,"","")
