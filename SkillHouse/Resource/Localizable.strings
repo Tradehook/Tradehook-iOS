@@ -159,6 +159,11 @@
 "PLEASE_APPLY_JOB_BID_AMONUNT"                        = "Please enter bid amount";
 "COMAN_SUBMIT"                                        = "Submit";
 "COMAN_CANCEL"                                        = "Cancel";
+"COMAN_COMMENTS"                                        = "Comments";
+"COMAN_UNFOLLOW"                                      = "Unfollow";
+"COMAN_REPORT"                                        = "Report";
+"COMAN_EDIT_POST"                                     = "Edit Post";
+"COMAN_DELETE_POST"                                   = "Delete Post";
 "BID_VALIDATION"                                      = "Please enter an amount between minimum and maximum.";
 "POST_TITLE_VALIDATION"                               = "Please enter post title";
 "POST_DESCRIOTION_VALIDATION"                         = "Please enter post description";

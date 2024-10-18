@@ -33,6 +33,7 @@ struct HomeFeedDetailsModel: Codable {
 struct HomeFeedPostDetails: Codable {
     var id: Int?
     var title: String?
+    var is_owner: Bool?
     var location: String?
     var short_description: String?
     var content: String?
@@ -42,10 +43,16 @@ struct HomeFeedPostDetails: Codable {
     var created_at: String?
 //    var updated_at: String?
     var like_count: Int?
-    var user_like: Int?
+    var user_like: UserLikeDetails?
     var comment_count: Int?
     var author: AuthorDetails?
-//    var galleries: AuthorDetails?
+    var galleries: [UserMediaInfo]?
+}
+
+struct UserLikeDetails: Codable {
+    var id: Int?
+    var user_id: Int?
+    var type: Int?
 }
 
 struct AuthorDetails: Codable {

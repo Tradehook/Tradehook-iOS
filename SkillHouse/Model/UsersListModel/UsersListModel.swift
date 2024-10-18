@@ -28,3 +28,19 @@ struct UsersListInfo : Codable {
     var logo: String?
     
 }
+
+// Post Like Models
+struct PostLikesModel: Codable {
+    var status: Bool?
+    var message: String?
+    var data: PostLikeDetailsModel?
+}
+
+struct PostLikeDetailsModel: Codable {
+    var post_id: Int?
+    var type: Int?
+    var user_id: Int?
+    var updated_at: String?
+    var created_at: String?
+    var id: Int?
+}

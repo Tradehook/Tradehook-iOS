@@ -7,10 +7,15 @@
 
 import UIKit
 
+protocol PostDetailsViewControllerDeleaget:AnyObject {
+    func updatedModel(_ model:HomeFeedDetailsModel)
+}
+
 class PostDetailsViewController: UIViewController {
 
+    @IBOutlet weak var pageController: UIPageControl!
+    @IBOutlet weak var postMediaCollectionView: UICollectionView!
     @IBOutlet weak var likeButton: UIButton!
-    @IBOutlet weak var postImages: UIImageView!
     @IBOutlet weak var postUserProfileImageView: UIImageView!
     @IBOutlet weak var postTImeLabel: UILabel!
     @IBOutlet weak var postUserNameLabel: UILabel!
@@ -23,6 +28,8 @@ class PostDetailsViewController: UIViewController {
     @IBOutlet weak var endrosePostButton: UIButton!
     
     var homeFeedDetails = HomeFeedDetailsModel()
+    var postViewModule = PostViewModule()
+    var delegate:PostDetailsViewControllerDeleaget?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -34,7 +41,12 @@ class PostDetailsViewController: UIViewController {
         self.endrosePostButton.layer.cornerRadius = self.endrosePostButton.frame.height / 2
         self.workTypeHoldView.layer.cornerRadius = self.workTypeHoldView.frame.height / 2
         self.postUserProfileImageView.layer.cornerRadius = self.postUserProfileImageView.frame.height / 2
-        self.postImages.layer.cornerRadius = 20
+        self.postMediaCollectionView.delegate = self
+        self.postMediaCollectionView.dataSource = self
+        self.postMediaCollectionView.register(cellId: .postMediaPlayerCollectionView)
+        self.postMediaCollectionView.layer.cornerRadius = 30
+        self.postMediaCollectionView.layer.borderColor = UIColor.borderColor?.cgColor
+        self.postMediaCollectionView.layer.borderWidth = 1
         
         self.postTItleLabel.text = homeFeedDetails.post?.short_description
         self.postDescripationTextView.text = homeFeedDetails.post?.content
@@ -48,16 +60,46 @@ class PostDetailsViewController: UIViewController {
         }
         locationLabel.text = homeFeedDetails.post?.location
         
-        if homeFeedDetails.post?.user_like == 1 {
+        if homeFeedDetails.post?.user_like?.type == 1 {
             // Like
             likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+            likeButton.isSelected = true
         } else {
             // Unlike
             likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+            likeButton.isSelected = false
+        }
+        
+        pageController.currentPage = 0              // Start at the first page
+        pageController.hidesForSinglePage = true
+        pageController.numberOfPages = homeFeedDetails.post?.galleries?.count ?? 0
+    }
+    
+    // Delete Post API
+    func likeUnlikePost(postId:Int,type:Int){
+        let param = ["post_id":postId,"type":type] as [String : Any]
+        postViewModule.postLikeUnlike(params: param) { data, status, mes in
+            if data?.status ?? false {
+                if let likeDetails = data?.data {
+                    if likeDetails.type == 1 {
+                        // Like
+                        self.likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+                        self.likeButton.isSelected = true
+                    } else {
+                        // Unlike
+                        self.likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+                        self.likeButton.isSelected = false
+                    }
+                    self.homeFeedDetails.post?.user_like?.type = type
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
         }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
+        delegate?.updatedModel(self.homeFeedDetails)
         popViewController()
     }
     
@@ -67,6 +109,17 @@ class PostDetailsViewController: UIViewController {
     
     @IBAction func likeButtonAction(_ sender: Any) {
         
+        if let postId = homeFeedDetails.post?.id {
+            if let type = homeFeedDetails.post?.user_like?.type {
+                if type == 2 {
+                    likeUnlikePost(postId: postId, type: 1)
+                } else {
+                    likeUnlikePost(postId: postId, type: 2)
+                }
+            } else {
+                likeUnlikePost(postId: postId, type: 1)
+            }
+        }
     }
     
     @IBAction func commentButtonAction(_ sender: Any) {
@@ -75,5 +128,32 @@ class PostDetailsViewController: UIViewController {
     
     @IBAction func shareButtonAction(_ sender: Any) {
         
+    }
+}
+
+extension PostDetailsViewController: UICollectionViewDelegateFlowLayout,UICollectionViewDataSource,UICollectionViewDelegate {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return homeFeedDetails.post?.galleries?.count ?? 0
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = postMediaCollectionView.dequeue(cellId: .postMediaPlayerCollectionView, indexPath: indexPath) as! PostMediaPlayerCollectionView
+        if let postMedia = homeFeedDetails.post?.galleries {
+            cell.player.pause()
+            cell.setupUI(postMedias: postMedia,indexPath: indexPath)
+        }
+        return cell
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        return CGSize(width: postMediaCollectionView.frame.width, height: postMediaCollectionView.frame.height)
+    }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let pageWidth = postMediaCollectionView.frame.size.width
+        let currentPage = Int((scrollView.contentOffset.x + pageWidth / 2) / pageWidth)
+        
+        // Update the page control
+        pageController.currentPage = currentPage
     }
 }

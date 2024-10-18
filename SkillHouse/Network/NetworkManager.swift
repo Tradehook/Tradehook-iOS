@@ -164,14 +164,14 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Delete Post API
-    func deletePostAPI( params: [String:Any],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+    func deletePostAPI( params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
         provider.request(.deletePost(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "deletePostAPI", valueToDecode: completion)
         }
     }
     
     //MARK: - Post Like/Unlike API
-    func postLikeUnlike( params: [String:Any],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+    func postLikeUnlike( params: [String:Any],completion:@escaping(Result<PostLikesModel,Error>)->Void) {
         provider.request(.postLikeUnlike(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "postLikeUnlike", valueToDecode: completion)
         }

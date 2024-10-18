@@ -14,6 +14,8 @@ class PostViewModule{
     var postDetails = UserPostFeedModel()
     var userImagesList = [UserMediaInfo]()
     var userVideoList = [UserMediaInfo]()
+    var postLikeDetails = PostLikesModel()
+    
     init() {
         
     }
@@ -128,7 +130,7 @@ class PostViewModule{
     }
     
     //MARK: - Delete Post API
-    func deletePost(params: [String: Any], completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
+    func deletePost(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
         NetworkManager.share.deletePostAPI(params: params){ (response) in
             switch response {
             case .success(let response) :
@@ -140,10 +142,11 @@ class PostViewModule{
     }
     
     //MARK: - POST Like Unlike API
-    func postLikeUnlike(params: [String: Any], completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
+    func postLikeUnlike(params: [String: Any], completion: @escaping ( PostLikesModel? ,String? , String?) -> Void) {
         NetworkManager.share.postLikeUnlike(params: params){ (response) in
             switch response {
-            case .success(let response) :
+            case .success(let response):
+                self.postLikeDetails = response
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

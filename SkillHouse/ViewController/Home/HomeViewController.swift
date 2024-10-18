@@ -12,6 +12,7 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var postTableView: UITableView!
     
     var homeModule = JobViewModule()
+    var postViewModule = PostViewModule()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -68,6 +69,39 @@ class HomeViewController: UIViewController {
         }
     }
     
+    // Delete Post API
+    func deletePost(postId:Int){
+        showLoder()
+        let param = ["post_id":postId] as [String : Any]
+        postViewModule.deletePost(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.postTableView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Delete Post API
+    func likeUnlikePost(postId:Int,type:Int){
+//        showLoder()
+        let param = ["post_id":postId,"type":type] as [String : Any]
+        postViewModule.postLikeUnlike(params: param) { data, status, mes in
+//            hideLoader()
+            if data?.status ?? false {
+                if let likeDetails = data?.data {
+                    if let index = self.homeModule.homeFeedDetails.data?.firstIndex(where: { $0.post?.id == postId }) {
+                        self.homeModule.homeFeedDetails.data?[index].post?.user_like?.type = likeDetails.type
+//                        self.postTableView.reloadData()
+                    }
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     @IBAction func messageButtonAction(_ sender: Any) {
         messageButtonTappedCloaser?()
     }
@@ -98,6 +132,7 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
         let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
         if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
             cell.setupUI(indexPath: indexPath,homeFeedDetails: homeFeed)
+            cell.delegate = self
         }
         
         if !homeModule.thisAPILastPage {
@@ -124,6 +159,7 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
             if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
                 vc.homeFeedDetails = homeFeed
             }
+            vc.delegate = self
             self.navigationController?.pushViewController(vc, animated: true)
         } else {
             
@@ -135,6 +171,99 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
                 vc.jobDetails = homeFeed
             }
             self.navigationController?.pushViewController(vc, animated: true)
+        }
+    }
+}
+
+extension HomeViewController:PostDetailsDelegate {
+    func postOptionTapped(indexPath: IndexPath,moreButton: UIButton) {
+        print("Post Option Tapped")
+        let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        
+        let cancelAction = UIAlertAction(title: "COMAN_CANCEL".localized, style: .cancel, handler: { (alert: UIAlertAction!) -> Void in
+            // cancelAction
+        })
+        
+        let unFollowAction = UIAlertAction(title: "COMAN_UNFOLLOW".localized, style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // unFollowAction
+        })
+        
+        let reportAction = UIAlertAction(title:  "COMAN_REPORT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // unFollowAction
+        })
+        
+        let editPostAction = UIAlertAction(title:  "COMAN_EDIT_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // editPostAction
+        })
+        
+        let deletePost = UIAlertAction(title:  "COMAN_DELETE_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // deletePost
+            if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+                if let postId = homeFeed.post?.id{
+                    self.deletePost(postId: postId)
+                }
+            }
+        })
+        
+        alertController.addAction(cancelAction)
+        if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
+            if homeFeed.post?.is_owner == true {
+                alertController.addAction(editPostAction)
+                alertController.addAction(deletePost)
+            } else {
+                alertController.addAction(unFollowAction)
+                alertController.addAction(reportAction)
+            }
+        }
+        
+        if let popoverController = alertController.popoverPresentationController {
+            popoverController.sourceView = moreButton
+        }
+        
+        self.present(alertController, animated: true, completion: nil)
+    }
+    
+    func postLikeTapped(indexPath: IndexPath) {
+        if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+            if let postId = homeFeed.post?.id{
+                // user_like = 1 :- Like
+                // user_like = 2 :- Unlike
+                if let userLike = homeFeed.post?.user_like {
+                    if userLike.type == 2 {
+                        likeUnlikePost(postId: postId, type: 1)
+                    } else {
+                        likeUnlikePost(postId: postId, type: 2)
+                    }
+                } else {
+                    likeUnlikePost(postId: postId, type: 1)
+                }
+            }
+        }
+    }
+    
+    func postCometTapped(indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .CommentViewController) as? CommentViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        present(vc, animated: false, completion: nil)
+    }
+    
+    func postShareTapped(indexPath: IndexPath) {
+        print("Post Share Tapped")
+    }
+}
+
+extension HomeViewController:PostDetailsViewControllerDeleaget {
+    func updatedModel(_ model: HomeFeedDetailsModel) {
+        if let models = homeModule.homeFeedDetails.data {
+            for index in 0...(models.count - 1) {
+                if models[index].post?.id == model.post?.id {
+                    homeModule.homeFeedDetails.data?[index] = model
+                    postTableView.reloadData()
+                }
+            }
         }
     }
 }

@@ -209,6 +209,39 @@ class ProfileViewController: UIViewController {
         }
     }
     
+    // Delete Post API
+    func deletePost(postId:Int){
+        showLoder()
+        let param = ["post_id":postId] as [String : Any]
+        postViewModule.deletePost(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.postTableView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Delete Post API
+    func likeUnlikePost(postId:Int,type:Int){
+//        showLoder()
+        let param = ["post_id":postId,"type":type] as [String : Any]
+        postViewModule.postLikeUnlike(params: param) { data, status, mes in
+//            hideLoader()
+            if data?.status ?? false {
+                if let likeDetails = data?.data {
+                    if let index = self.postViewModule.postDetails.data?.firstIndex(where: { $0.id == postId }) {
+                        self.postViewModule.postDetails.data?[index].user_like?.type = likeDetails.type
+//                        self.postTableView.reloadData()
+                    }
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     @IBAction func editButtonAction(_ sender: Any) {
         
     }
@@ -301,7 +334,8 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
         if let userPosts = postViewModule.postDetails.data?[indexPath.row] {
-            cell.userPostSetupUI(homeFeedDetails: userPosts)
+            cell.userPostSetupUI(homeFeedDetails: userPosts, indexPath: indexPath)
+            cell.delegate = self
         }
         
         if !postViewModule.thisAPILastPage {
@@ -324,6 +358,97 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
         if let homeFeed = postViewModule.postDetails.data?[indexPath.row] {
             vc.homeFeedDetails.post = homeFeed
         }
+        vc.delegate = self
         self.navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+extension ProfileViewController:PostDetailsDelegate {
+    func postOptionTapped(indexPath: IndexPath,moreButton: UIButton) {
+        print("Post Option Tapped")
+        let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        
+        let cancelAction = UIAlertAction(title: "COMAN_CANCEL".localized, style: .cancel, handler: { (alert: UIAlertAction!) -> Void in
+            // cancelAction
+        })
+        
+        let unFollowAction = UIAlertAction(title: "COMAN_UNFOLLOW".localized, style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // unFollowAction
+        })
+        
+        let reportAction = UIAlertAction(title:  "COMAN_REPORT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // unFollowAction
+        })
+        
+        let editPostAction = UIAlertAction(title:  "COMAN_EDIT_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // editPostAction
+        })
+        
+        let deletePost = UIAlertAction(title:  "COMAN_DELETE_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // deletePost
+            if let homeFeed = self.postViewModule.postDetails.data?[indexPath.row] {
+                if let postId = homeFeed.id{
+//                    self.deletePost(postId: postId)
+                }
+            }
+        })
+        
+        alertController.addAction(cancelAction)
+        if let homeFeed = postViewModule.postDetails.data?[indexPath.row] {
+            if homeFeed.is_owner == true {
+                alertController.addAction(editPostAction)
+                alertController.addAction(deletePost)
+            } else {
+                alertController.addAction(unFollowAction)
+                alertController.addAction(reportAction)
+            }
+        }
+        
+        if let popoverController = alertController.popoverPresentationController {
+            popoverController.sourceView = moreButton
+        }
+        
+        self.present(alertController, animated: true, completion: nil)
+    }
+    
+    func postLikeTapped(indexPath: IndexPath) {
+        if let homeFeed = self.postViewModule.postDetails.data?[indexPath.row] {
+            if let postId = homeFeed.id{
+                // user_like = 1 :- Like
+                // user_like = 2 :- Unlike
+                if let userLike = homeFeed.user_like {
+                    if userLike.type == 2 {
+                        likeUnlikePost(postId: postId, type: 1)
+                    } else {
+                        likeUnlikePost(postId: postId, type: 2)
+                    }
+                } else {
+                    likeUnlikePost(postId: postId, type: 1)
+                }
+            }
+        }
+    }
+    
+    func postCometTapped(indexPath: IndexPath) {
+        print("Post Comet Tapped")
+    }
+    
+    func postShareTapped(indexPath: IndexPath) {
+        print("Post Share Tapped")
+    }
+}
+
+extension ProfileViewController:PostDetailsViewControllerDeleaget {
+    func updatedModel(_ model: HomeFeedDetailsModel) {
+        if let models = postViewModule.postDetails.data {
+            for index in 0...(models.count - 1) {
+                if models[index].id == model.post?.id {
+                    if let post = model.post {
+                        postViewModule.postDetails.data?[index] = post
+                        postTableView.reloadData()
+                    }
+                }
+            }
+        }
     }
 }

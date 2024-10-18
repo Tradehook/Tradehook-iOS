@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="PostMediaPlayerCollectionView" id="gTV-IL-0wX" customClass="PostMediaPlayerCollectionView" customModule="SkillHouse" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="287" height="269"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="287" height="269"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9DZ-5d-uvs">
+                        <rect key="frame" x="0.0" y="0.0" width="287" height="269"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="7Tg-kz-irS">
+                                <rect key="frame" x="0.0" y="0.0" width="287" height="269"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="7Tg-kz-irS" firstAttribute="top" secondItem="9DZ-5d-uvs" secondAttribute="top" id="hH2-Y2-zSl"/>
+                            <constraint firstAttribute="bottom" secondItem="7Tg-kz-irS" secondAttribute="bottom" id="hvC-I2-dtp"/>
+                            <constraint firstItem="7Tg-kz-irS" firstAttribute="leading" secondItem="9DZ-5d-uvs" secondAttribute="leading" id="iaI-A9-nor"/>
+                            <constraint firstAttribute="trailing" secondItem="7Tg-kz-irS" secondAttribute="trailing" id="irj-bh-w82"/>
+                        </constraints>
+                    </view>
+                    <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hc0-iR-hAZ">
+                        <rect key="frame" x="0.0" y="0.0" width="287" height="269"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="9DZ-5d-uvs" secondAttribute="bottom" id="9MJ-V6-YH9"/>
+                <constraint firstItem="hc0-iR-hAZ" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="BGO-af-6gr"/>
+                <constraint firstItem="9DZ-5d-uvs" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="Bb9-Yb-CoR"/>
+                <constraint firstAttribute="trailing" secondItem="hc0-iR-hAZ" secondAttribute="trailing" id="D0P-Mh-HZK"/>
+                <constraint firstAttribute="trailing" secondItem="9DZ-5d-uvs" secondAttribute="trailing" id="Thx-PQ-b3Y"/>
+                <constraint firstAttribute="bottom" secondItem="hc0-iR-hAZ" secondAttribute="bottom" id="WSx-aB-Eux"/>
+                <constraint firstItem="hc0-iR-hAZ" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="jSu-PK-WaV"/>
+                <constraint firstItem="9DZ-5d-uvs" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="rse-pb-OK2"/>
+            </constraints>
+            <size key="customSize" width="287" height="269"/>
+            <connections>
+                <outlet property="postImageView" destination="7Tg-kz-irS" id="y0m-pp-Tp1"/>
+                <outlet property="postImagesHoldView" destination="9DZ-5d-uvs" id="ZnW-Bl-Ix2"/>
+                <outlet property="videoPlayerView" destination="hc0-iR-hAZ" id="BAM-be-u0Y"/>
+            </connections>
+            <point key="canvasLocation" x="266.41221374045801" y="44.718309859154935"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
