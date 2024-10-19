@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Proxima Nova Bold.otf">
+            <string>ProximaNova-Bold</string>
+        </array>
+        <array key="Proxima Nova Regular.otf">
+            <string>ProximaNova-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="UserTagTableViewCell" rowHeight="113" id="KGk-i7-Jjw" customClass="UserTagTableViewCell" customModule="SkillHouse" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="395" height="113"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="395" height="113"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5cA-2S-g7O">
+                        <rect key="frame" x="0.0" y="1" width="395" height="74"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="mN5-aZ-8hs">
+                                <rect key="frame" x="16" y="12" width="50" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="Wuk-Qq-RaQ"/>
+                                    <constraint firstAttribute="width" constant="50" id="dUW-SG-Ku3"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Holly Golightly" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0uS-Qo-RpE">
+                                <rect key="frame" x="75" y="17" width="106.66666666666669" height="19.666666666666671"/>
+                                <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="16"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Carpenter" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bar-nQ-AQZ">
+                                <rect key="frame" x="75" y="46" width="57.333333333333343" height="16"/>
+                                <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="13"/>
+                                <color key="textColor" name="GrayText"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="mN5-aZ-8hs" firstAttribute="centerY" secondItem="5cA-2S-g7O" secondAttribute="centerY" id="Ifg-Mh-SYX"/>
+                            <constraint firstItem="bar-nQ-AQZ" firstAttribute="leading" secondItem="0uS-Qo-RpE" secondAttribute="leading" id="T9o-em-Va5"/>
+                            <constraint firstItem="mN5-aZ-8hs" firstAttribute="leading" secondItem="5cA-2S-g7O" secondAttribute="leading" constant="16" id="W3A-pD-lye"/>
+                            <constraint firstItem="bar-nQ-AQZ" firstAttribute="bottom" secondItem="mN5-aZ-8hs" secondAttribute="bottom" id="X6t-zV-Eio"/>
+                            <constraint firstItem="0uS-Qo-RpE" firstAttribute="leading" secondItem="mN5-aZ-8hs" secondAttribute="trailing" constant="9" id="di3-wo-1OH"/>
+                            <constraint firstAttribute="height" constant="74" id="had-jt-SEc"/>
+                            <constraint firstItem="0uS-Qo-RpE" firstAttribute="top" secondItem="mN5-aZ-8hs" secondAttribute="top" constant="5" id="yRa-3M-Ot2"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" name="clear"/>
+                <constraints>
+                    <constraint firstItem="5cA-2S-g7O" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="1" id="IhR-qZ-mVh"/>
+                    <constraint firstItem="5cA-2S-g7O" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="O5b-6I-XGd"/>
+                    <constraint firstAttribute="bottom" secondItem="5cA-2S-g7O" secondAttribute="bottom" constant="10" id="OY9-Uf-1nE"/>
+                    <constraint firstAttribute="trailing" secondItem="5cA-2S-g7O" secondAttribute="trailing" id="usA-Nx-Xuy"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <color key="backgroundColor" name="clear"/>
+            <connections>
+                <outlet property="holdView" destination="5cA-2S-g7O" id="a2d-dO-vdJ"/>
+                <outlet property="profileImageView" destination="mN5-aZ-8hs" id="GaE-9A-s0e"/>
+                <outlet property="profileNameLabel" destination="0uS-Qo-RpE" id="MqN-gO-XCq"/>
+                <outlet property="userTypeLabel" destination="bar-nQ-AQZ" id="uM6-p8-aEH"/>
+            </connections>
+            <point key="canvasLocation" x="147.32824427480915" y="-8.0985915492957758"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="ic_profile" width="65" height="65"/>
+        <namedColor name="GrayText">
+            <color red="0.60000002384185791" green="0.60000002384185791" blue="0.60000002384185791" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="clear">
+            <color red="1" green="1" blue="1" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

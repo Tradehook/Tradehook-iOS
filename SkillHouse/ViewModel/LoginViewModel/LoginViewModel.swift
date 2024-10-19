@@ -16,9 +16,20 @@ class LoginViewModule{
     var userModel = UserModel()
     var photoUploadModel = ProfilePhotoUploadModel()
     var fetchSettingDetails = FatchSettingModel()
+    var allUserDetails = UsersListModel()
+    
+    var pageId = 1
+    var pageLimit = 10
+    var thisAPILastPage:Bool = false
     
     init() {
         
+    }
+    
+    func clearData() {
+        self.pageId = 1
+        thisAPILastPage = false
+        allUserDetails = UsersListModel()
     }
     
     //MARK: - User Login API
@@ -164,6 +175,16 @@ class LoginViewModule{
         NetworkManager.share.getUserList(params: params) { (response) in
             switch response {
             case .success(let response) :
+                self.thisAPILastPage = response.data?.count != self.pageLimit ? true : false
+//                self.allUserDetails = response
+                if self.pageId == 1 {
+                    self.allUserDetails = UsersListModel()
+                    self.allUserDetails.data = response.data
+                } else {
+                    if let result = response.data {
+                        self.allUserDetails.data?.append(contentsOf: result)
+                    }
+                }
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

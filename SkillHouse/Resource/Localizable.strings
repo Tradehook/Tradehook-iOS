@@ -171,4 +171,6 @@
 "POST_SKILL_VALIDATION"                               = "Please select your skill";
 "POST_AGENCY_VALIDATION"                              = "Please select tag agency";
 "POST_DOCUMENT_VALIDATION"                            = "Please Attach document";
+"TEXT_YOUR_MESSAGE"                                   = "Text your message";
+"SEARCH_FOR_A_PEOPLE"                                   = "Search for a people";
 

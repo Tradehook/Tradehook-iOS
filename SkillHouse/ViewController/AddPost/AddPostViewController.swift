@@ -38,6 +38,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     var imagesData = [Data]()
     var videoData = [Data]()
     var skillId = 0
+    var selectedUser = [UsersListInfo]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -82,7 +83,6 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         MediaPickerHelper.shared.delegate = self
         
         fatchSetting()
-        getUsersList(search: "")
         
     }
     
@@ -127,20 +127,6 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
-    // Get Users List
-    func getUsersList(search:String){
-        showLoder()
-        let param = ["term":search] as [String : Any]
-        userViewModule.getUserList(params: param) { data, status, mes in
-            hideLoader()
-            if data?.status ?? false {
-                
-            }else {
-                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
-            }
-        }
-    }
-    
     // Add New Post
     func addNewPost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:[Int],videoData:[Data]){
         showLoder()
@@ -169,6 +155,15 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         }
     }
 
+    @IBAction func tagUserButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
+            return
+        }
+        vc.delegate = self
+        vc.selectedUser = self.selectedUser
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     @IBAction func addPhotoButtonAction(_ sender: Any) {
         MediaPickerHelper.shared.presentCamera(on: self)
     }
@@ -227,5 +222,11 @@ extension AddPostViewController: MediaPickerDelegate {
         } catch {
             print("Error loading data: \(error)")
         }
+    }
+}
+
+extension AddPostViewController: TagUserViewControllerDelegate {
+    func didSelectUser(_ user: [UsersListInfo]) {
+        selectedUser = user
     }
 }

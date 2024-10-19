@@ -430,7 +430,12 @@ extension ProfileViewController:PostDetailsDelegate {
     }
     
     func postCometTapped(indexPath: IndexPath) {
-        print("Post Comet Tapped")
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .CommentViewController) as? CommentViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        present(vc, animated: false, completion: nil)
     }
     
     func postShareTapped(indexPath: IndexPath) {

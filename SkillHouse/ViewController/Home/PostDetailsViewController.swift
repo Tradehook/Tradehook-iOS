@@ -123,7 +123,12 @@ class PostDetailsViewController: UIViewController {
     }
     
     @IBAction func commentButtonAction(_ sender: Any) {
-        
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .CommentViewController) as? CommentViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        present(vc, animated: false, completion: nil)
     }
     
     @IBAction func shareButtonAction(_ sender: Any) {
