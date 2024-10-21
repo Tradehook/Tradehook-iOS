@@ -177,6 +177,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Job Like/Unlike API
+    func jobLikeUnlike( params: [String:Any],completion:@escaping(Result<PostLikesModel,Error>)->Void) {
+        provider.request(.jobLikeUnlike(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "jobLikeUnlike", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Get Users List
     func getUserList( params: [String:Any],completion:@escaping(Result<UsersListModel,Error>)->Void) {
         provider.request(.getUsersList(params: params)) { (result) in
@@ -191,6 +198,33 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Add Post Comment
+    func addPostComment( params: [String:Any],completion:@escaping(Result<AddCommentModel,Error>)->Void) {
+        provider.request(.addPostComment(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "addPostComment", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Get Post Comment
+    func getPostComment( postId: Int,completion:@escaping(Result<AllCommentModel,Error>)->Void) {
+        provider.request(.getPostCommentList(postId: postId)) { (result) in
+            self.handleDecode(result: result, aliasName: "getPostCommentList", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Post Comment Like or Unlike
+    func postCommentLikeUnlike( params: [String:Any],completion:@escaping(Result<AddCommentModel,Error>)->Void) {
+        provider.request(.commentLikeDislike(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "postCommentLikeUnlike", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - User Post Report
+    func userPostReport( params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.userReport(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "userPostReport", valueToDecode: completion)
+        }
+    }
     
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {

@@ -9,6 +9,8 @@ import UIKit
 
 class HomeViewController: UIViewController {
 
+    @IBOutlet weak var reportHoldView: UIView!
+    @IBOutlet weak var reportView: ReportView!
     @IBOutlet weak var postTableView: UITableView!
     
     var homeModule = JobViewModule()
@@ -32,7 +34,16 @@ class HomeViewController: UIViewController {
         filterTypeHandlerAndPresent = { isMap, skils in
             self.mapFilterSetup(isMap: isMap, skils: skils)
         }
+        self.reportView.layer.cornerRadius = 10
         getHomeFeed()
+        
+        reportView.dismiss =  {
+            self.reportHoldView.isHidden = true
+        }
+        
+        reportView.submitTapped =  { reportComment , postId in
+            self.userPostReport(modelId: postId, reportComment: reportComment)
+        }
     }
     
     func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo]) {
@@ -76,19 +87,35 @@ class HomeViewController: UIViewController {
         postViewModule.deletePost(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                self.postTableView.reloadData()
+                self.getHomeFeed()
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
     }
     
-    // Delete Post API
+    // User Post Report
+    func userPostReport(modelId:Int,reportComment:String){
+        showLoder()
+        let param = ["model_id":modelId,"type":1,"comment":reportComment] as [String : Any]
+        postViewModule.userPostReport(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.reportHoldView.isHidden = true
+                self.reportView.reportTextView.text = ""
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "" )
+            }else {
+                self.reportHoldView.isHidden = true
+                self.reportView.reportTextView.text = ""
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Like / Unlike Post API
     func likeUnlikePost(postId:Int,type:Int){
-//        showLoder()
         let param = ["post_id":postId,"type":type] as [String : Any]
         postViewModule.postLikeUnlike(params: param) { data, status, mes in
-//            hideLoader()
             if data?.status ?? false {
                 if let likeDetails = data?.data {
                     if let index = self.homeModule.homeFeedDetails.data?.firstIndex(where: { $0.post?.id == postId }) {
@@ -96,6 +123,23 @@ class HomeViewController: UIViewController {
 //                        self.postTableView.reloadData()
                     }
                 }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Like / Unlike Job API
+    func likeUnlikeJob(jobId:Int,type:Int){
+        let param = ["job_id":jobId,"type":type] as [String : Any]
+        postViewModule.jobLikeUnlike(params: param) { data, status, mes in
+            if data?.status ?? false {
+//                if let likeDetails = data?.data {
+//                    if let index = self.homeModule.homeFeedDetails.data?.firstIndex(where: { $0.post?.id == postId }) {
+//                        self.homeModule.homeFeedDetails.data?[index].post?.user_like?.type = likeDetails.type
+////                        self.postTableView.reloadData()
+//                    }
+//                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -176,6 +220,32 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
 }
 
 extension HomeViewController:PostDetailsDelegate {
+    func jobLikeTapped(indexPath: IndexPath) {
+        if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+            if let jobId = homeFeed.job?.id{
+                // user_like = 1 :- Like
+                // user_like = 2 :- Unlike
+                if let userLike = homeFeed.job?.user_like {
+                    if userLike.type == 2 {
+                        likeUnlikeJob(jobId: jobId, type: 1)
+                    } else {
+                        likeUnlikeJob(jobId: jobId, type: 2)
+                    }
+                } else {
+                    likeUnlikeJob(jobId: jobId, type: 1)
+                }
+            }
+        }
+    }
+    
+    func jobCometTapped(indexPath: IndexPath) {
+        
+    }
+    
+    func jobShareTapped(indexPath: IndexPath) {
+        
+    }
+    
     func postOptionTapped(indexPath: IndexPath,moreButton: UIButton) {
         print("Post Option Tapped")
         let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
@@ -189,7 +259,16 @@ extension HomeViewController:PostDetailsDelegate {
         })
         
         let reportAction = UIAlertAction(title:  "COMAN_REPORT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
-            // unFollowAction
+            // Report Action
+           
+            if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+                if let postId = homeFeed.post?.id{
+                    DispatchQueue.main.async {
+                        self.reportView.postId = postId
+                        self.reportHoldView.isHidden = false
+                    }
+                }
+            }
         })
         
         let editPostAction = UIAlertAction(title:  "COMAN_EDIT_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
@@ -247,6 +326,9 @@ extension HomeViewController:PostDetailsDelegate {
         }
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .coverVertical
+        if let postId = homeModule.homeFeedDetails.data?[indexPath.row].post?.id {
+            vc.postId = postId
+        }
         present(vc, animated: false, completion: nil)
     }
     

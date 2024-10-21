@@ -15,6 +15,7 @@ class PostViewModule{
     var userImagesList = [UserMediaInfo]()
     var userVideoList = [UserMediaInfo]()
     var postLikeDetails = PostLikesModel()
+    var allCommentDetails = AllCommentModel()
     
     init() {
         
@@ -147,6 +148,69 @@ class PostViewModule{
             switch response {
             case .success(let response):
                 self.postLikeDetails = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Job Like Unlike API
+    func jobLikeUnlike(params: [String: Any], completion: @escaping ( PostLikesModel? ,String? , String?) -> Void) {
+        NetworkManager.share.jobLikeUnlike(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                self.postLikeDetails = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - add Comment in Post
+    func addPostComment(params: [String: Any], completion: @escaping ( AddCommentModel? ,String? , String?) -> Void) {
+        NetworkManager.share.addPostComment(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Get Comment in Post
+    func getPostComment(postId: Int, completion: @escaping ( AllCommentModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getPostComment(postId: postId){ (response) in
+            switch response {
+            case .success(let response):
+                self.allCommentDetails = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Comment Like Unlike in Post
+    func commentLikeUnlikeInPost(params: [String: Any], completion: @escaping ( AddCommentModel? ,String? , String?) -> Void) {
+        NetworkManager.share.postCommentLikeUnlike(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - User Post Report
+    func userPostReport(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.userPostReport(params: params){ (response) in
+            switch response {
+            case .success(let response):
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

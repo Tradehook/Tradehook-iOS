@@ -75,7 +75,7 @@ class PostDetailsViewController: UIViewController {
         pageController.numberOfPages = homeFeedDetails.post?.galleries?.count ?? 0
     }
     
-    // Delete Post API
+    // Like Unlike Post API
     func likeUnlikePost(postId:Int,type:Int){
         let param = ["post_id":postId,"type":type] as [String : Any]
         postViewModule.postLikeUnlike(params: param) { data, status, mes in
@@ -128,6 +128,9 @@ class PostDetailsViewController: UIViewController {
         }
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .coverVertical
+        if let postId = homeFeedDetails.post?.id {
+            vc.postId = postId
+        }
         present(vc, animated: false, completion: nil)
     }
     

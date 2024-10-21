@@ -17,6 +17,9 @@ class CommentViewController: UIViewController {
     @IBOutlet weak var commentTableView: UITableView!
     @IBOutlet weak var holdView: UIView!
     
+    var postViewModule = PostViewModule()
+    var postId = 0
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -49,6 +52,64 @@ class CommentViewController: UIViewController {
         
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(viewTapped))
         self.view.addGestureRecognizer(tapGesture)
+        
+        getPostComment(post_id: postId)
+    }
+    
+    // Add Post Comment
+    func addPostComment(comment:String,post_id:Int){
+        let param = ["comment":comment,"post_id":post_id] as [String : Any]
+        postViewModule.addPostComment(params: param) { data, status, mes in
+            if data?.status ?? false {
+                if let postId = data?.data?.post_id {
+                    self.getPostComment(post_id: postId)
+                    self.sendCommentTF.text = ""
+                }
+            }else {
+                self.sendCommentTF.text = ""
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Get Post Comment
+    func getPostComment(post_id:Int){
+        postViewModule.getPostComment(postId: post_id) { data, status, mes in
+            if data?.status ?? false {
+                self.commentTableView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Delete Post API
+    func likeUnlikePost(comment_id:Int,type:Int){
+//        showLoder()
+        let param = ["comment_id":comment_id,"type":type] as [String : Any]
+        postViewModule.commentLikeUnlikeInPost(params: param) { data, status, mes in
+//            hideLoader()
+            if data?.status ?? false {
+                if let likeDetails = data?.data {
+                    if let index = self.postViewModule.allCommentDetails.data?.firstIndex(where: { $0.comment_id == likeDetails.comment_id }) {
+                        if likeDetails.type  == 1 {
+                            self.postViewModule.allCommentDetails.data?[index].user_like?.type = 2
+                            if let likeCount = self.postViewModule.allCommentDetails.data?[index].like_count {
+                                self.postViewModule.allCommentDetails.data?[index].like_count = likeCount + 1
+                            }
+                        } else {
+                            self.postViewModule.allCommentDetails.data?[index].user_like?.type = 1
+                            if let likeCount = self.postViewModule.allCommentDetails.data?[index].like_count {
+                                self.postViewModule.allCommentDetails.data?[index].like_count = likeCount - 1
+                            }
+                        }
+                        self.commentTableView.reloadData()
+                    }
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
     }
     
     @objc func viewTapped() {
@@ -60,21 +121,45 @@ class CommentViewController: UIViewController {
     }
     
     @IBAction func sendCommenButtonAction(_ sender: Any) {
-        
+        addPostComment(comment: sendCommentTF.text ?? "", post_id: postId)
     }
 }
 
 extension CommentViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return postViewModule.allCommentDetails.data?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = commentTableView.dequeue(cellId: .commentTableViewCell, indexPath: indexPath) as! CommentTableViewCell
+        if let commentInfo = postViewModule.allCommentDetails.data?[indexPath.row] {
+            cell.setComment(commentInfo: commentInfo,indexPath: indexPath)
+            cell.delegate = self
+        }
         return cell
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return UITableView.automaticDimension
+    }
+}
+
+extension CommentViewController: CommentTableViewCellDelegate {
+    func postLikeTapped(indexPath: IndexPath) {
+        if let commentDetails = self.postViewModule.allCommentDetails.data?[indexPath.row] {
+            if let comment_id = commentDetails.id{
+                // user_like = 1 :- Like
+                // user_like = 2 :- Unlike
+                if let userLike = commentDetails.user_like {
+                    if userLike.type == 2 {
+                        likeUnlikePost(comment_id: comment_id, type: 1)
+                    } else {
+                        likeUnlikePost(comment_id: comment_id, type: 2)
+                    }
+                } else {
+                    likeUnlikePost(comment_id: comment_id, type: 1)
+                }
+            }
+        }
     }
 }

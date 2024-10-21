@@ -364,6 +364,18 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
 }
 
 extension ProfileViewController:PostDetailsDelegate {
+    func jobLikeTapped(indexPath: IndexPath) {
+        
+    }
+    
+    func jobCometTapped(indexPath: IndexPath) {
+        
+    }
+    
+    func jobShareTapped(indexPath: IndexPath) {
+        
+    }
+    
     func postOptionTapped(indexPath: IndexPath,moreButton: UIButton) {
         print("Post Option Tapped")
         let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
@@ -435,6 +447,9 @@ extension ProfileViewController:PostDetailsDelegate {
         }
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .coverVertical
+        if let postId = postViewModule.postDetails.data?[indexPath.row].id {
+            vc.postId = postId
+        }
         present(vc, animated: false, completion: nil)
     }
     

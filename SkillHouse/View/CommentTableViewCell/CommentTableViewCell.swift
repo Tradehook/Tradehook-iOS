@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol CommentTableViewCellDelegate: AnyObject {
+    func postLikeTapped(indexPath: IndexPath)
+}
+
 class CommentTableViewCell: UITableViewCell {
 
     @IBOutlet weak var likeUnlikeButton: UIButton!
@@ -15,6 +19,10 @@ class CommentTableViewCell: UITableViewCell {
     @IBOutlet weak var userCommentLabel: UILabel!
     @IBOutlet weak var profileNameLabel: UILabel!
     @IBOutlet weak var profileImageView: UIImageView!
+    
+    var delegate: CommentTableViewCellDelegate?
+    var indexPath = IndexPath()
+    var commentInfo = CommentInfo()
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -26,10 +34,28 @@ class CommentTableViewCell: UITableViewCell {
         profileNameLabel.font = UIFont().Bold(for: FontSize.size_15)
         userCommentLabel.font = UIFont().regular(for: FontSize.size_12)
         likeCounteLabel.font = UIFont().regular(for: FontSize.size_10)
+    }
+    
+    func setComment(commentInfo:CommentInfo,indexPath:IndexPath) {
+        self.indexPath = indexPath
+        self.commentInfo = commentInfo
+        let placeholder = UIImage(named: "ic_profile")
+        if let profile = commentInfo.profile_picture {
+            self.profileImageView.sd_setImage(with: URL(string: profile), placeholderImage: placeholder, options: [], completed: nil)
+        }
+        profileNameLabel.text = commentInfo.user
+        userCommentLabel.text = commentInfo.comment
+        likeCounteLabel.text = "\(commentInfo.like_count ?? 0)"
         
-        profileNameLabel.text = "Rutvik Patel"
-        userCommentLabel.text = "like Un lai ke But ton lai kae U nl aik e aBuat ton lik aeUn likeB utton like Unlike Button lik eUnl ikeBut ton"
-        likeCounteLabel.text = "200"
+        if commentInfo.user_like?.type == 1 {
+            // Like
+            likeImages.image = UIImage(named: "ic_like")
+            likeUnlikeButton.isSelected = true
+        } else {
+            // Unlike
+            likeImages.image = UIImage(named: "ic_unlike")
+            likeUnlikeButton.isSelected = false
+        }
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
@@ -39,5 +65,19 @@ class CommentTableViewCell: UITableViewCell {
     }
     
     @IBAction func likeUnlikeButtonAction(_ sender: Any) {
+        if likeUnlikeButton.isSelected == true {
+            likeUnlikeButton.isSelected = false
+            likeImages.image = UIImage(named: "ic_unlike")
+            if let likeCount = commentInfo.like_count {
+                likeCounteLabel.text = "\(likeCount - 1)"
+            }
+        } else {
+            likeUnlikeButton.isSelected = true
+            likeImages.image = UIImage(named: "ic_like")
+            if let likeCount = commentInfo.like_count {
+                likeCounteLabel.text = "\(likeCount + 1)"
+            }
+        }
+        self.delegate?.postLikeTapped(indexPath: indexPath)
     }
 }

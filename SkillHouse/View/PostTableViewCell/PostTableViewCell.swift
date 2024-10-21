@@ -12,6 +12,10 @@ protocol PostDetailsDelegate: AnyObject {
     func postLikeTapped(indexPath: IndexPath)
     func postCometTapped(indexPath: IndexPath)
     func postShareTapped(indexPath: IndexPath)
+    
+    func jobLikeTapped(indexPath: IndexPath)
+    func jobCometTapped(indexPath: IndexPath)
+    func jobShareTapped(indexPath: IndexPath)
 }
 
 class PostTableViewCell: UITableViewCell {
@@ -31,6 +35,7 @@ class PostTableViewCell: UITableViewCell {
     @IBOutlet weak var userNameLabel: UILabel!
     
     
+    @IBOutlet weak var jobLikeButton: UIButton!
     @IBOutlet weak var companyDetailHoldView: UIView!
     @IBOutlet weak var companyDetailLabel: UILabel!
     @IBOutlet weak var companyProfileImageView: UIImageView!
@@ -117,7 +122,7 @@ class PostTableViewCell: UITableViewCell {
                 let placeholder = UIImage(named: "ic_profile")
                 self.companyProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
-            if homeFeedDetails.job?.user_like == 1 {
+            if homeFeedDetails.job?.user_like?.type == 1 {
                 // Like
                 likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
                 likeButton.isSelected = true
@@ -149,16 +154,17 @@ class PostTableViewCell: UITableViewCell {
         
         if homeFeedDetails.user_like?.type == 1 {
             // Like
-            likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
-            likeButton.isSelected = true
+            jobLikeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+            jobLikeButton.isSelected = true
         } else {
             // Unlike
-            likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
-            likeButton.isSelected = false
+            jobLikeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+            jobLikeButton.isSelected = false
         }
         self.postPhotoGridCollectionView.reloadData()
     }
     
+    // Post Action Handler
     @IBAction func shareButtonAction(_ sender: Any) {
         delegate?.postShareTapped(indexPath: indexPath)
     }
@@ -178,6 +184,27 @@ class PostTableViewCell: UITableViewCell {
         delegate?.postLikeTapped(indexPath: indexPath)
     }
     
+    // Job Action Handler
+    @IBAction func jobShareButtonAction(_ sender: Any) {
+        delegate?.jobShareTapped(indexPath: indexPath)
+    }
+    
+    @IBAction func jobCommentButtonAction(_ sender: Any) {
+        delegate?.jobCometTapped(indexPath: indexPath)
+    }
+    
+    @IBAction func jobLikeButtonAction(_ sender: Any) {
+        if jobLikeButton.isSelected == true {
+            jobLikeButton.isSelected = false
+            jobLikeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+        } else {
+            jobLikeButton.isSelected = true
+            jobLikeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+        }
+        delegate?.jobLikeTapped(indexPath: indexPath)
+    }
+    
+    // Post More Button Action
     @IBAction func moreButtonAction(_ sender: Any) {
         delegate?.postOptionTapped(indexPath: indexPath, moreButton: moreButton)
     }

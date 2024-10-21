@@ -159,9 +159,12 @@
 "PLEASE_APPLY_JOB_BID_AMONUNT"                        = "Please enter bid amount";
 "COMAN_SUBMIT"                                        = "Submit";
 "COMAN_CANCEL"                                        = "Cancel";
-"COMAN_COMMENTS"                                        = "Comments";
+"COMAN_COMMENTS"                                      = "Comments";
+"ADD_TAG"                                             = "Add Tag";
 "COMAN_UNFOLLOW"                                      = "Unfollow";
 "COMAN_REPORT"                                        = "Report";
+"COMAN_DESCRIPTION"                                   = "Description";
+"COMAN_REPORT_EMPTY"                                  = "Please enter report description";
 "COMAN_EDIT_POST"                                     = "Edit Post";
 "COMAN_DELETE_POST"                                   = "Delete Post";
 "BID_VALIDATION"                                      = "Please enter an amount between minimum and maximum.";
@@ -172,5 +175,5 @@
 "POST_AGENCY_VALIDATION"                              = "Please select tag agency";
 "POST_DOCUMENT_VALIDATION"                            = "Please Attach document";
 "TEXT_YOUR_MESSAGE"                                   = "Text your message";
-"SEARCH_FOR_A_PEOPLE"                                   = "Search for a people";
+"SEARCH_FOR_A_PEOPLE"                                 = "Search for a people";
 

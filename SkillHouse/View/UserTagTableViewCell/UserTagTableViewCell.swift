@@ -27,6 +27,7 @@ class UserTagTableViewCell: UITableViewCell {
     func setupUI () {
         holdView.layer.cornerRadius = 20
         profileImageView.layer.cornerRadius = profileImageView.frame.height / 2
+        holdView.layer.borderColor = UIColor.borderColor?.cgColor
     }
     
     func userDetails(users:UsersListInfo) {

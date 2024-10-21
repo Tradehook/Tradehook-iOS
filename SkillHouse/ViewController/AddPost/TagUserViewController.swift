@@ -42,6 +42,10 @@ class TagUserViewController: UIViewController {
         self.userListTableView.showsVerticalScrollIndicator = false
         self.userListTableView.showsHorizontalScrollIndicator = false
         
+        self.addTagButton.layer.cornerRadius = self.addTagButton.frame.height / 2
+        self.addTagButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_18)
+        self.addTagButton.setTitle("ADD_TAG".localized, for: .normal)
+        
         getUsersList(search: userSearchTF.text ?? "")
         userSearchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
     }
@@ -109,7 +113,9 @@ extension TagUserViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let userDetails = userViewModule.allUserDetails.data?[indexPath.row] {
-            selectedUser.append(userDetails)
+            if selectedUser.contains(where: { $0.first_name != userDetails.first_name }) {
+                selectedUser.append(userDetails)
+            }
         }
     }
 }

@@ -257,14 +257,14 @@
                                                     <constraint firstAttribute="width" constant="75" id="pd3-69-q3y"/>
                                                 </constraints>
                                             </imageView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Steel Bilders required 10 painters experience range from 2-4 years" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UCx-v4-K8M">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Steel Bilders required 10 painters experience range from 2-4 years" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UCx-v4-K8M">
                                                 <rect key="frame" x="101" y="20.666666666666686" width="250" height="39"/>
                                                 <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="16"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="Sne-UT-MLE">
-                                                <rect key="frame" x="101" y="62.666666666666629" width="100" height="30"/>
+                                                <rect key="frame" x="101" y="65" width="100" height="30"/>
                                                 <subviews>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SZg-80-i1H">
                                                         <rect key="frame" x="0.0" y="0.0" width="30" height="30"/>
@@ -276,9 +276,10 @@
                                                                     <constraint firstAttribute="height" constant="30" id="DI2-Dc-FQS"/>
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                                                <state key="normal" image="ic_like"/>
+                                                                <state key="normal" image="ic_unlike"/>
+                                                                <state key="selected" image="ic_like"/>
                                                                 <connections>
-                                                                    <action selector="likeButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="hTw-EV-tTz"/>
+                                                                    <action selector="jobLikeButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="buk-fm-bV3"/>
                                                                 </connections>
                                                             </button>
                                                         </subviews>
@@ -300,7 +301,7 @@
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="ic_comment"/>
                                                                 <connections>
-                                                                    <action selector="commentButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="eGu-Qp-ks8"/>
+                                                                    <action selector="jobCommentButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="7Kn-DH-ddo"/>
                                                                 </connections>
                                                             </button>
                                                         </subviews>
@@ -322,6 +323,7 @@
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="ic_share"/>
                                                                 <connections>
+                                                                    <action selector="jobShareButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="ljA-Ud-MJu"/>
                                                                     <action selector="likeButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="7bb-Ts-dR6"/>
                                                                 </connections>
                                                             </button>
@@ -347,8 +349,8 @@
                                             <constraint firstItem="UCx-v4-K8M" firstAttribute="leading" secondItem="47s-i0-DxR" secondAttribute="trailing" constant="10" id="Emj-m1-Z6s"/>
                                             <constraint firstItem="Sne-UT-MLE" firstAttribute="leading" secondItem="UCx-v4-K8M" secondAttribute="leading" id="NKH-IM-uG2"/>
                                             <constraint firstAttribute="trailing" secondItem="UCx-v4-K8M" secondAttribute="trailing" constant="16" id="Nck-Xq-vVo"/>
+                                            <constraint firstAttribute="bottom" secondItem="Sne-UT-MLE" secondAttribute="bottom" constant="15" id="Prf-cP-cbc"/>
                                             <constraint firstItem="UCx-v4-K8M" firstAttribute="top" secondItem="47s-i0-DxR" secondAttribute="top" constant="3" id="TU0-HF-hNA"/>
-                                            <constraint firstItem="Sne-UT-MLE" firstAttribute="bottom" secondItem="47s-i0-DxR" secondAttribute="bottom" id="lU3-jD-9I9"/>
                                         </constraints>
                                     </view>
                                 </subviews>
@@ -378,6 +380,7 @@
                 <outlet property="companyDetailLabel" destination="UCx-v4-K8M" id="MQc-Xn-tZo"/>
                 <outlet property="companyProfileImageView" destination="47s-i0-DxR" id="wSy-Wq-5nx"/>
                 <outlet property="holdView" destination="SYM-Vm-mxI" id="HmM-5A-u0E"/>
+                <outlet property="jobLikeButton" destination="HfR-KO-9wE" id="Vx2-ha-e6K"/>
                 <outlet property="likeButton" destination="LFB-x4-Ptu" id="PZz-JJ-byU"/>
                 <outlet property="moreButton" destination="FlG-jx-Bie" id="4BF-ZI-0IE"/>
                 <outlet property="pageController" destination="Kkk-gx-GIi" id="KFi-5a-UpI"/>
