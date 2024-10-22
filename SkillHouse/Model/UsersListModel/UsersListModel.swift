@@ -26,6 +26,7 @@ struct UsersListInfo : Codable {
     var abn_acn: String?
     var over_all_rating: String?
     var logo: String?
+    var skill_id: FatchSettingSubInfo?
     
 }
 

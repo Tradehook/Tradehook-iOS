@@ -120,8 +120,8 @@ class JobViewModule{
             switch response {
             case .success(let response) :
                 self.thisAPILastPage = response.data?.count != self.pageLimit ? true : false
-                self.homeFeedDetails = response
                 if self.pageId == 1 {
+                    self.homeFeedDetails = response
                     self.homeFeedDetails.data?.removeAll()
                     self.homeFeedDetails.data = response.data ?? [HomeFeedDetailsModel]()
                 } else {

@@ -64,6 +64,7 @@
 "COMEN_TRADE_LICENSE"                                 = "Trade License";
 "COMEN_EDIT_PROFILE"                                  = "Edit Picture";
 "COMEN_SUCCESS"                                       = "Success";
+"COMEN_POST_ADDED_SUCCESS"                            = "Post Added Successfully";
 
 // Error Message
 "COMEN_ALERT"                                         = "Alert";
@@ -153,7 +154,7 @@
 "LOCATION_PLACEHOLDER"                                = "Enter Location";
 "SKILL_PLACEHOLDER"                                   = "Enter Your Skill";
 "TAG_ENDORESMENT"                                     = "Tag Agency/Connection for Endorsement";
-"TAG_ENDORESMENT_PLACEHOLDER"                         = "Enter Tag Agency/Connection for Endorsement";
+"TAG_ENDORESMENT_PLACEHOLDER"                         = "  Select Tag Agency";
 "APPLY_JOB_BID_AMONUNT"                               = "Enter bid amount";
 "ENTER_AMOUNT"                                        = "Enter Amount";
 "PLEASE_APPLY_JOB_BID_AMONUNT"                        = "Please enter bid amount";

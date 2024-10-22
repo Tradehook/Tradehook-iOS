@@ -23,6 +23,13 @@ struct UserPostFeedModel : Codable {
     var meta : PaginationInfo?
 }
 
+//MARK: - Add Post Feed Model
+struct AddPostFeedModel : Codable {
+    var status : Bool?
+    var message : String?
+    var data : HomeFeedPostDetails?
+}
+
 struct HomeFeedDetailsModel: Codable {
     var id: Int?
     var type: Int?
@@ -39,7 +46,7 @@ struct HomeFeedPostDetails: Codable {
     var content: String?
     var skill_id: FatchSettingSubInfo?
     var post_type: Int?
-    var status: Int?
+//    var status: Int?
     var created_at: String?
 //    var updated_at: String?
     var like_count: Int?
@@ -67,4 +74,5 @@ struct AuthorDetails: Codable {
     var agency_name: String?
     var user_type: Int?
     var mobile: String?
+    var profile_picture: String?
 }

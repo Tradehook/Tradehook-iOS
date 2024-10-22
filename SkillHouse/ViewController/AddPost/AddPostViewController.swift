@@ -7,16 +7,25 @@
 
 import UIKit
 import iOSDropDown
+import PhotosUI
+import AVFoundation
 
 class AddPostViewController: UIViewController, UITextFieldDelegate {
 
+    @IBOutlet weak var pageController: UIPageControl!
+    @IBOutlet weak var postMediaCollectionView: UICollectionView!
+    @IBOutlet weak var tagCollectionHoldView: UIView!
+    @IBOutlet weak var collectionViewHeightConst: NSLayoutConstraint!
+    @IBOutlet weak var tagUserDisplayCollectionView: UICollectionView!
+    
+    @IBOutlet weak var tagAddButton: UIButton!
     @IBOutlet weak var addPhotoButton: UIButton!
     @IBOutlet weak var saveButton: UIButton!
     @IBOutlet weak var postTitleHoldView: UIView!
     @IBOutlet weak var postTitleTF: UITextField!
     @IBOutlet weak var postTitleLabel: UILabel!
     
-    @IBOutlet weak var tagAgencyTF: UITextField!
+//    @IBOutlet weak var tagAgencyTF: UITextField!
     @IBOutlet weak var tagAgencyHoldView: UIView!
     @IBOutlet weak var tagAgencyLabel: UILabel!
     
@@ -36,6 +45,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     var postViewModule = PostViewModule()
     var userViewModule = LoginViewModule()
     var imagesData = [Data]()
+    var displayImages = [UIImage]()
     var videoData = [Data]()
     var skillId = 0
     var selectedUser = [UsersListInfo]()
@@ -61,7 +71,8 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         postTitleHoldView.layer.cornerRadius = postTitleHoldView.frame.size.height / 2
         
         tagAgencyLabel.text = "TAG_ENDORESMENT".localized
-        tagAgencyTF.placeholder = "TAG_ENDORESMENT_PLACEHOLDER".localized
+        tagAddButton.setTitle("TAG_ENDORESMENT_PLACEHOLDER".localized, for: .normal)
+        tagAddButton.titleLabel?.font = UIFont().regular(for: FontSize.size_16)
         tagAgencyLabel.font = UIFont().regular(for: FontSize.size_16)
         tagAgencyHoldView.layer.cornerRadius = tagAgencyHoldView.frame.size.height / 2
         
@@ -84,6 +95,41 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         
         fatchSetting()
         
+        // Create the collection view layout
+        let layout = UICollectionViewFlowLayout()
+        layout.minimumLineSpacing = 10
+        layout.minimumInteritemSpacing = 10
+        
+        // Initialize collection view
+        tagUserDisplayCollectionView.collectionViewLayout = layout
+        tagUserDisplayCollectionView.delegate = self
+        tagUserDisplayCollectionView.dataSource = self
+        tagUserDisplayCollectionView.register(cellId: .SkillCategoryCollectionView)
+        
+        tagCollectionHoldView.layer.cornerRadius = 20
+        
+        self.postMediaCollectionView.delegate = self
+        self.postMediaCollectionView.dataSource = self
+        self.postMediaCollectionView.register(cellId: .postMediaPlayerCollectionView)
+        self.postMediaCollectionView.layer.cornerRadius = 30
+        self.postMediaCollectionView.layer.borderColor = UIColor.borderColor?.cgColor
+        self.postMediaCollectionView.layer.borderWidth = 1
+        
+        pageController.currentPage = 0              // Start at the first page
+        pageController.hidesForSinglePage = true
+        pageController.numberOfPages = displayImages.count
+        
+    }
+    
+    func setupEditPostDetails(homeFeed:HomeFeedDetailsModel) {
+        self.postTitleTF.text = homeFeed.post?.title
+        self.postDescriptionTF.text = homeFeed.post?.content
+        self.locationTF.text = homeFeed.post?.location
+        self.skillTF.text = homeFeed.post?.skill_id?.name
+        
+        if let postId = homeFeed.post?.id {
+            getPostDetails(postId: postId)
+        }
     }
     
     // Fatch Setting API
@@ -128,10 +174,36 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     }
     
     // Add New Post
-    func addNewPost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:[Int],videoData:[Data]){
+    func addNewPost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:String,videoData:[Data]){
         showLoder()
-        let param = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":users,"video":videoData] as [String : Any]
+        let param = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":users] as [String : Any]
+        print(param)
         postViewModule.addNewPost(params: param, imageData: imageData, videoData: videoData) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.postTitleTF.text = ""
+                self.postDescriptionTF.text = ""
+                self.imagesData.removeAll()
+                self.videoData.removeAll()
+                self.locationTF.text = ""
+                self.skillTF.text = ""
+                self.selectedUser.removeAll()
+                self.collectionViewHeightConst.constant = 0
+                self.tagCollectionHoldView.isHidden = true
+                self.tagUserDisplayCollectionView.isHidden = true
+                self.tagUserDisplayCollectionView.reloadData()
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized )
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Update Post
+    func updatePost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:String,videoData:[Data],postId:Int){
+        showLoder()
+        let param = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":users] as [String : Any]
+        postViewModule.updatePost(params: param, imageData: imageData, videoData: videoData, postId: postId) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 
@@ -142,10 +214,9 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     }
     
     // Update Post
-    func updatePost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:[Int],videoData:[Data],postId:Int){
+    func getPostDetails(postId:Int){
         showLoder()
-        let param = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":users,"video":videoData,"":imageData] as [String : Any]
-        postViewModule.updatePost(params: param, imageData: imageData, videoData: videoData, postId: postId) { data, status, mes in
+        postViewModule.getPostDetails(postId: postId) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 
@@ -165,7 +236,19 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     }
     
     @IBAction func addPhotoButtonAction(_ sender: Any) {
-        MediaPickerHelper.shared.presentCamera(on: self)
+//
+        if #available(iOS 14.0, *) {
+            var configuration = PHPickerConfiguration()
+            configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
+            configuration.filter = .any(of: [.images, .videos]) // Allow both photos and videos
+            
+            let picker = PHPickerViewController(configuration: configuration)
+            picker.delegate = self
+            self.present(picker, animated: true, completion: nil)
+        } else {
+//            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
+        }
+        
     }
     
     @IBAction func saveButtonAction(_ sender: Any) {
@@ -189,22 +272,24 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
             return
         }
         
-        if tagAgencyTF.text?.isEmpty == true {
+        if selectedUser.isEmpty {
             showAlert(title:  "COMEN_ALERT".localized, message: "POST_AGENCY_VALIDATION".localized)
             return
         }
         
-        if imagesData.isEmpty {
-            showAlert(title:  "COMEN_ALERT".localized, message: "POST_DOCUMENT_VALIDATION".localized)
-            return
-        }
+//        if imagesData.isEmpty {
+//            showAlert(title:  "COMEN_ALERT".localized, message: "POST_DOCUMENT_VALIDATION".localized)
+//            return
+//        }
+//        
+//        if videoData.isEmpty {
+//            showAlert(title:  "COMEN_ALERT".localized, message: "POST_DOCUMENT_VALIDATION".localized)
+//            return
+//        }
         
-        if videoData.isEmpty {
-            showAlert(title:  "COMEN_ALERT".localized, message: "POST_DOCUMENT_VALIDATION".localized)
-            return
-        }
-        
-        addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 0, users: [0,2], videoData: self.videoData)
+        let tagUserId = selectedUser.map { $0.id }
+        let tagsUserString = tagUserId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
+        addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData)
     }
 }
 
@@ -227,6 +312,189 @@ extension AddPostViewController: MediaPickerDelegate {
 
 extension AddPostViewController: TagUserViewControllerDelegate {
     func didSelectUser(_ user: [UsersListInfo]) {
-        selectedUser = user
+        if !user.isEmpty {
+            selectedUser = user
+            tagUserDisplayCollectionView.reloadData()
+            collectionViewHeightConst.constant = 200
+            tagUserDisplayCollectionView.isHidden = false
+            tagCollectionHoldView.isHidden = false
+        } else {
+            collectionViewHeightConst.constant = 0
+            tagUserDisplayCollectionView.isHidden = true
+            tagCollectionHoldView.isHidden = true
+        }
+    }
+}
+
+extension AddPostViewController: UICollectionViewDelegate,UICollectionViewDataSource,UICollectionViewDelegateFlowLayout{
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        if postMediaCollectionView == collectionView {
+            return displayImages.count
+        } else {
+            return selectedUser.count
+        }
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        if postMediaCollectionView == collectionView {
+            let cell = postMediaCollectionView.dequeue(cellId: .postMediaPlayerCollectionView, indexPath: indexPath) as! PostMediaPlayerCollectionView
+            cell.player.pause()
+            cell.postImageView.image = displayImages[indexPath.item]
+            return cell
+        } else {
+            let cell = collectionView.dequeue(cellId: .SkillCategoryCollectionView, indexPath: indexPath) as! SkillCategoryCollectionView
+            cell.categoryLabel.text = selectedUser[indexPath.item].first_name
+            cell.checkmarkImageView.image = UIImage(named: "ic_round_selected")
+            return cell
+        }
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        if postMediaCollectionView == collectionView {
+            return CGSize(width: postMediaCollectionView.frame.width, height: postMediaCollectionView.frame.height)
+        } else {
+            // Calculate dynamic size based on text content
+            let name = selectedUser[indexPath.item].first_name
+            let width = (name?.size(withAttributes: [NSAttributedString.Key.font : UIFont().regular(for: FontSize.size_16)]).width ?? 0) + 60 // Add padding to the cell
+            return CGSize(width: width, height: 40)
+        }
+    }
+    
+    // Set the minimum spacing between cells
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
+        if postMediaCollectionView != collectionView {
+            return 10 // Space between items in the same row
+        } else {
+            return 0
+        }
+    }
+    
+    // Set the minimum line spacing (vertical) between rows
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        if postMediaCollectionView != collectionView {
+            return 10 // Space between rows
+        } else {
+            return 0
+        }
+    }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let pageWidth = postMediaCollectionView.frame.size.width
+        let currentPage = Int((scrollView.contentOffset.x + pageWidth / 2) / pageWidth)
+        
+        // Update the page control
+        pageController.currentPage = currentPage
+    }
+}
+
+extension AddPostViewController: PHPickerViewControllerDelegate {
+    @available(iOS 14.0, *)
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        // Dismiss the picker when done
+        picker.dismiss(animated: true, completion: nil)
+        
+        // Process the selected items
+        for result in results {
+            // If the selected item is an image or video
+            result.itemProvider.loadFileRepresentation(forTypeIdentifier: "public.image") { url, error in
+                if let url = url {
+                    do {
+                        // Load the image from the URL
+                        let imageData = try Data(contentsOf: url)
+                        if let image = UIImage(data: imageData) {
+                            // Compress the image to 50% quality
+                            self.displayImages.append(image)
+//                            self.postMediaCollectionView.reloadData()
+                            if let compressedData = image.jpegData(compressionQuality: 0.5) {
+                                self.imagesData.append(compressedData)
+                            }
+                        } else {
+                            print("Failed to load image from data.")
+                        }
+                    } catch {
+                        print("Error loading image from URL: \(error)")
+                    }
+                }
+            }
+            
+            result.itemProvider.loadFileRepresentation(forTypeIdentifier: "public.movie") { url, error in
+                if let url = url {
+                    print("Picked video URL: \(url)")
+                    do {
+                        // Load the image from the URL
+                        print("Picked video URL: \(url)")
+                        let outputMp4URL = self.getDocumentsDirectory().appendingPathComponent("output.mp4")
+                        self.convertMovToMp4(inputURL: url, outputURL: outputMp4URL) { success, error in
+                            do {
+                                if success {
+                                    let videoData = try Data(contentsOf: outputMp4URL)
+                                    self.videoData.append(videoData)
+                                } else if let error = error {
+                                    print("Error converting video: \(error.localizedDescription)")
+                                }
+                            } catch {
+                                print("Error loading video data: \(error.localizedDescription)")
+                            }
+                        }
+                    } catch {
+                        print("Error loading image from URL: \(error)")
+                    }
+                }
+            }
+        }
+    }
+    
+    func convertMovToMp4(inputURL: URL, outputURL: URL, completion: @escaping (Bool, Error?) -> Void) {
+        let asset = AVAsset(url: inputURL)
+
+        // Check if the asset is playable
+        if !asset.isPlayable {
+            print("The asset is not playable, check the file format")
+            completion(false, nil)
+            return
+        }
+
+        guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else {
+            print("Could not create AVAssetExportSession")
+            completion(false, nil)
+            return
+        }
+
+        exportSession.outputURL = outputURL
+        exportSession.outputFileType = .mp4
+        exportSession.shouldOptimizeForNetworkUse = false // Optional, set to true if needed
+
+        // Remove existing file if necessary
+        if FileManager.default.fileExists(atPath: outputURL.path) {
+            do {
+                try FileManager.default.removeItem(at: outputURL)
+            } catch {
+                print("Error removing existing file: \(error.localizedDescription)")
+            }
+        }
+
+        exportSession.exportAsynchronously {
+            switch exportSession.status {
+            case .completed:
+                print("Conversion successful!")
+                completion(true, nil)
+            case .failed:
+                if let error = exportSession.error {
+                    print("Conversion failed with error: \(error.localizedDescription)")
+                    completion(false, error)
+                }
+            case .cancelled:
+                print("Conversion cancelled")
+                completion(false, nil)
+            default:
+                break
+            }
+        }
+    }
+    
+    // Helper function to get the documents directory
+    func getDocumentsDirectory() -> URL {
+        let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
+        return paths[0]
     }
 }

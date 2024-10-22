@@ -83,12 +83,12 @@ class PostTableViewCell: UITableViewCell {
             self.postHoldView.isHidden = false
             // Post
             pageController.numberOfPages = homeFeedDetails.post?.galleries?.count ?? 0
-            self.postDescriptionLabel.text = homeFeedDetails.post?.short_description
+            self.postDescriptionLabel.text = homeFeedDetails.post?.content
             self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
             self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
             self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
             
-            if let image = homeFeedDetails.post?.author?.logo {
+            if let image = homeFeedDetails.post?.author?.profile_picture {
                 let placeholder = UIImage(named: "ic_profile")
                 self.userProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
@@ -122,14 +122,14 @@ class PostTableViewCell: UITableViewCell {
                 let placeholder = UIImage(named: "ic_profile")
                 self.companyProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
-            if homeFeedDetails.job?.user_like?.type == 1 {
+            if homeFeedDetails.job?.user_likes?.type == 1 {
                 // Like
-                likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
-                likeButton.isSelected = true
+                jobLikeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+                jobLikeButton.isSelected = true
             } else {
                 // Unlike
-                likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
-                likeButton.isSelected = false
+                jobLikeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+                jobLikeButton.isSelected = false
             }
         }
     }
@@ -142,24 +142,24 @@ class PostTableViewCell: UITableViewCell {
         self.companyDetailHoldView.isHidden = true
         self.postHoldView.isHidden = false
         // Post
-        self.postDescriptionLabel.text = homeFeedDetails.short_description
+        self.postDescriptionLabel.text = homeFeedDetails.content
         self.workTypeLabel.text = homeFeedDetails.skill_id?.name ?? ""
         self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.created_at ?? "")
         self.userNameLabel.text = (homeFeedDetails.author?.first_name ?? "") + " " + (homeFeedDetails.author?.last_name ?? "")
         
-        if let image = homeFeedDetails.author?.logo {
+        if let image = homeFeedDetails.author?.profile_picture {
             let placeholder = UIImage(named: "ic_profile")
             self.userProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
         }
         
         if homeFeedDetails.user_like?.type == 1 {
             // Like
-            jobLikeButton.setImage(UIImage(named: "ic_like"), for: .normal)
-            jobLikeButton.isSelected = true
+            likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+            likeButton.isSelected = true
         } else {
             // Unlike
-            jobLikeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
-            jobLikeButton.isSelected = false
+            likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+            likeButton.isSelected = false
         }
         self.postPhotoGridCollectionView.reloadData()
     }

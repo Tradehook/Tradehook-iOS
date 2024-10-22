@@ -203,12 +203,52 @@ extension API : TargetType {
         case .userReport(let param):
             return .requestData(param.toJsonData())
             
-        case .addNewPost(let param,let imagesData,let videoData):
-            let multipartData = MultipartFormData(provider: .data(imagesData[0]), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
-            return .uploadCompositeMultipart([multipartData], urlParameters: param)
-        case .updateNewPost(let param,let imagesData,let videoData,_):
-            let multipartData = MultipartFormData(provider: .data(imagesData[0]), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
-            return .uploadCompositeMultipart([multipartData], urlParameters: param)
+        case .addNewPost(let param,let imagesData,let videosData):
+            var multiData: [Moya.MultipartFormData] = []
+            for imageData in imagesData {
+                let multipartData = Moya.MultipartFormData(provider: .data(imageData),
+                                                               name: "image[]",  // Name of the field
+                                                               fileName: "image\(UUID().uuidString).jpg",  // Unique file name
+                                                               mimeType: "image/jpeg")  // MIME type
+                    
+                    // Append the Moya.MultipartFormData to the multiData array
+                    multiData.append(multipartData)
+            }
+            
+            for videoData in videosData {
+                let multipartData = Moya.MultipartFormData(provider: .data(videoData),
+                                                               name: "video",  // Name of the field
+                                                               fileName: "video\(UUID().uuidString).mp4",  // Unique file name
+                                                               mimeType: "video/mp4")  // MIME type
+                    
+                    // Append the Moya.MultipartFormData to the multiData array
+                    multiData.append(multipartData)
+            }
+            
+            return .uploadCompositeMultipart(multiData, urlParameters: param)
+        case .updateNewPost(let param,let imagesData,let videosData,_):
+            var multiData: [Moya.MultipartFormData] = []
+            for imageData in imagesData {
+                let multipartData = Moya.MultipartFormData(provider: .data(imageData),
+                                                               name: "image[]",  // Name of the field
+                                                               fileName: "image\(UUID().uuidString).jpg",  // Unique file name
+                                                               mimeType: "image/jpeg")  // MIME type
+                    
+                    // Append the Moya.MultipartFormData to the multiData array
+                    multiData.append(multipartData)
+            }
+            
+            for videoData in videosData {
+                let multipartData = Moya.MultipartFormData(provider: .data(videoData),
+                                                               name: "video",  // Name of the field
+                                                               fileName: "video\(UUID().uuidString).mp4",  // Unique file name
+                                                               mimeType: "video/mp4")  // MIME type
+                    
+                    // Append the Moya.MultipartFormData to the multiData array
+                    multiData.append(multipartData)
+            }
+            
+            return .uploadCompositeMultipart(multiData, urlParameters: param)
         case .deletePost(let param):
             return .requestData(param.toJsonData())
         case .postLikeUnlike(let param):

@@ -23,7 +23,7 @@ struct JobListDetails: Codable {
     var longitude: String?
     var experiance_range: String?
     var number_of_employees: Int?
-    var user_like: UserLikeDetails?
+    var user_likes: UserLikeDetails?
     var like_count: Int?
     var comment_count: Int?
     var maximum_price: String?
@@ -48,6 +48,7 @@ struct JobDetailsAgency : Codable {
     var abn_acn: String?
     var over_all_rating: String?
     var logo: String?
+    var profile_picture: String?
 }
 
 struct PaginationInfo : Codable {

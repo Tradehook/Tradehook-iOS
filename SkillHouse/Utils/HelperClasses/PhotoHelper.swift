@@ -9,6 +9,7 @@ import UIKit
 import MobileCoreServices
 import Photos
 import AVFoundation
+import PhotosUI
 
 protocol MediaPickerDelegate: AnyObject {
     func selectedImages(_ images: UIImage)
@@ -52,7 +53,7 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
         viewController.present(actionSheet, animated: true, completion: nil)
     }
     
-    func presentCamera(on viewController: UIViewController) {
+    func presentCamera(on viewController: UIViewController,isBothSelecred:Bool = false) {
         self.viewController = viewController
         
         let actionSheet = UIAlertController(title: "Choose Option", message: nil, preferredStyle: .actionSheet)
@@ -64,7 +65,11 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
         
         // Photo Library
         actionSheet.addAction(UIAlertAction(title: "Photo Library", style: .default, handler: { action in
-            self.openPhotoLibrary()
+            if isBothSelecred {
+                self.openPhotoInBothLibrary() // Video or Image Both selected
+            } else {
+                self.openPhotoLibrary()
+            }
         }))
         
         // Cancel
@@ -83,6 +88,18 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
             self.viewController?.present(imagePicker, animated: true, completion: nil)
         } else {
             print("Camera not available")
+        }
+    }
+    
+    // MARK: - Photo Library
+    func openPhotoInBothLibrary() {
+        if UIImagePickerController.isSourceTypeAvailable(.photoLibrary) {
+            let imagePicker = UIImagePickerController()
+            imagePicker.sourceType = .photoLibrary
+            imagePicker.mediaTypes = [kUTTypeImage as String, kUTTypeMovie as String]
+            imagePicker.delegate = self
+            
+            self.viewController?.present(imagePicker, animated: true, completion: nil)
         }
     }
     

@@ -95,6 +95,14 @@ extension TagUserViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = userListTableView.dequeue(cellId: .userTagTableViewCell, indexPath: indexPath) as! UserTagTableViewCell
         if let userDetails = userViewModule.allUserDetails.data?[indexPath.row] {
+            let matchUsers = selectedUser.filter({ $0.id == userDetails.id})
+            
+            if matchUsers.isEmpty {
+                cell.holdView.layer.borderWidth = 0
+            } else {
+                cell.holdView.layer.borderWidth = 1
+            }
+            
             cell.userDetails(users: userDetails)
         }
         
@@ -113,9 +121,16 @@ extension TagUserViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let userDetails = userViewModule.allUserDetails.data?[indexPath.row] {
-            if selectedUser.contains(where: { $0.first_name != userDetails.first_name }) {
+            let matchUsers = selectedUser.filter({ $0.id == userDetails.id})
+            
+            if matchUsers.isEmpty {
                 selectedUser.append(userDetails)
+            } else {
+                if let index = selectedUser.firstIndex(where: { $0.id == userDetails.id }) {
+                    selectedUser.remove(at: index)
+                }
             }
+            userListTableView.reloadData()
         }
     }
 }

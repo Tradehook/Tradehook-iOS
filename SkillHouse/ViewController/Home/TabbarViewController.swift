@@ -95,6 +95,24 @@ class TabbarViewController: UIViewController {
         }
         print(UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")
         fatchSetting()
+        setupEditPostDetials()
+    }
+    
+    func setupEditPostDetials() {
+        moveToAddPost = {  homeFeedDetails in
+            self.profileIcon.image = UIImage(named: "ic_profile_unselected")
+            self.homeIcon.image = UIImage(named: "ic_unselected_home")
+            self.workIcon.image = UIImage(named: "ic_unselected_work")
+            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+            UIView.animate(withDuration: 1.0) {
+                self.homeHoldView.backgroundColor = .clear
+                self.profileHoldVIew.backgroundColor = .clear
+                self.messageHoldView.backgroundColor = .clear
+                self.workHoldView.backgroundColor = .clear
+            }
+            self.hideContainer(hideView: self.addPostContainersView)
+            self.addPostVC?.setupEditPostDetails(homeFeed: homeFeedDetails)
+        }
     }
     
     // Fatch Setting API

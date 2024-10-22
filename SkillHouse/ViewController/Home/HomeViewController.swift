@@ -134,12 +134,12 @@ class HomeViewController: UIViewController {
         let param = ["job_id":jobId,"type":type] as [String : Any]
         postViewModule.jobLikeUnlike(params: param) { data, status, mes in
             if data?.status ?? false {
-//                if let likeDetails = data?.data {
-//                    if let index = self.homeModule.homeFeedDetails.data?.firstIndex(where: { $0.post?.id == postId }) {
-//                        self.homeModule.homeFeedDetails.data?[index].post?.user_like?.type = likeDetails.type
-////                        self.postTableView.reloadData()
-//                    }
-//                }
+                if let likeDetails = data?.data {
+                    if let index = self.homeModule.homeFeedDetails.data?.firstIndex(where: { $0.job?.id == jobId }) {
+                        self.homeModule.homeFeedDetails.data?[index].job?.user_likes?.type = likeDetails.type
+//                        self.postTableView.reloadData()
+                    }
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -225,7 +225,7 @@ extension HomeViewController:PostDetailsDelegate {
             if let jobId = homeFeed.job?.id{
                 // user_like = 1 :- Like
                 // user_like = 2 :- Unlike
-                if let userLike = homeFeed.job?.user_like {
+                if let userLike = homeFeed.job?.user_likes {
                     if userLike.type == 2 {
                         likeUnlikeJob(jobId: jobId, type: 1)
                     } else {
@@ -273,6 +273,9 @@ extension HomeViewController:PostDetailsDelegate {
         
         let editPostAction = UIAlertAction(title:  "COMAN_EDIT_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
             // editPostAction
+            if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+                moveToAddPost(homeFeed)
+            }
         })
         
         let deletePost = UIAlertAction(title:  "COMAN_DELETE_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in

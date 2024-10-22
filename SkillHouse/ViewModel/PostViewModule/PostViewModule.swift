@@ -56,7 +56,7 @@ class PostViewModule{
     }
     
     //MARK: - Get User All Video Photo List
-    func getPostDetails(postId: Int, completion: @escaping ( UserPostFeedModel? ,String? , String?) -> Void) {
+    func getPostDetails(postId: Int, completion: @escaping ( AddPostFeedModel? ,String? , String?) -> Void) {
         NetworkManager.share.getPostDetails(postId: postId) { (response) in
             switch response {
             case .success(let response) :
@@ -107,7 +107,7 @@ class PostViewModule{
     }
     
     //MARK: - Add Post API
-    func addNewPost(params: [String: Any],imageData:[Data],videoData:[Data], completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
+    func addNewPost(params: [String: Any],imageData:[Data],videoData:[Data], completion: @escaping ( AddPostFeedModel? ,String? , String?) -> Void) {
         NetworkManager.share.addNewPost(params: params, imageData: imageData, videoData: videoData){ (response) in
             switch response {
             case .success(let response) :

@@ -31,7 +31,7 @@ class UserTagTableViewCell: UITableViewCell {
     }
     
     func userDetails(users:UsersListInfo) {
-//        self.userTypeLabel.text = users.
+        self.userTypeLabel.text = users.skill_id?.name
         self.profileNameLabel.text = (users.first_name ?? "") + " " + (users.last_name ?? "")
         if let image = users.logo {
             let placeholder = UIImage(named: "ic_profile")

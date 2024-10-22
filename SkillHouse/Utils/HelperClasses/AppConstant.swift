@@ -44,6 +44,7 @@ func hideLoader(){
 // Message Button Tapped Cloaser
 var messageButtonTappedCloaser: (() -> Void)?
 var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
+var moveToAddPost:(HomeFeedDetailsModel)->Void = {_ in }
 var isMapSelected = true
 var userLoginModule = LoginViewModule() // Filter Option Globle setup perpose
 

@@ -48,13 +48,13 @@ class PostDetailsViewController: UIViewController {
         self.postMediaCollectionView.layer.borderColor = UIColor.borderColor?.cgColor
         self.postMediaCollectionView.layer.borderWidth = 1
         
-        self.postTItleLabel.text = homeFeedDetails.post?.short_description
+        self.postTItleLabel.text = homeFeedDetails.post?.title
         self.postDescripationTextView.text = homeFeedDetails.post?.content
         self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
         self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
         self.postUserNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
         
-        if let image = homeFeedDetails.post?.author?.logo {
+        if let image = homeFeedDetails.post?.author?.profile_picture {
             let placeholder = UIImage(named: "ic_profile")
             self.postUserProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
         }

@@ -143,14 +143,14 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Get Post Details
-    func getPostDetails(postId: Int,completion:@escaping(Result<UserPostFeedModel,Error>)->Void) {
+    func getPostDetails(postId: Int,completion:@escaping(Result<AddPostFeedModel,Error>)->Void) {
         provider.request(.getPostDetails(postId: postId)) { (result) in
             self.handleDecode(result: result, aliasName: "getPostDetails", valueToDecode: completion)
         }
     }
     
     //MARK: - Add New Post
-    func addNewPost(params: [String:Any],imageData: [Data],videoData:[Data],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+    func addNewPost(params: [String:Any],imageData: [Data],videoData:[Data],completion:@escaping(Result<AddPostFeedModel,Error>)->Void) {
         provider.request(.addNewPost(params: params, imageData: imageData,videoData:videoData)) { (result) in
             self.handleDecode(result: result, aliasName: "addNewPost", valueToDecode: completion)
         }
