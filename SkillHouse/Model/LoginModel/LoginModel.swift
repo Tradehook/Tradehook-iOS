@@ -21,7 +21,7 @@ struct UserDetails: Codable {
     var mobile: String?
     var address: String?
     var abn_acn: String?
-    var skill_category_id: Int?
+    var skill_id: FatchSettingSubInfo?
     var badge_id: FatchSettingSubInfo?
     var trader_licence: String?
     var profile_picture: String?

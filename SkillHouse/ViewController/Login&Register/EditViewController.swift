@@ -152,8 +152,8 @@ class EditViewController: UIViewController, UITextFieldDelegate {
                 var loginModel = LoginModel()
                 loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
                 loginModel.data?.trader_licence = data?.data?.trader_licence
-                loginModel.data?.skill_category_id = data?.data?.skill_category_id
-                loginModel.data?.badge_id?.id = data?.data?.badge_id
+                loginModel.data?.skill_id = data?.data?.skill_id
+                loginModel.data?.badge_id = data?.data?.badge_id
                 loginModel.data?.abn_acn = data?.data?.abn_acn
                 UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
                 

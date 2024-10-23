@@ -7,9 +7,12 @@
 
 import UIKit
 import GoogleMaps
+import MapKit
+import CoreLocation
 
 class MapListingViewController: UIViewController {
 
+    @IBOutlet weak var mapView: GMSMapView!
     @IBOutlet weak var holdView: UIView!
     @IBOutlet weak var jobListCollectionViewHoldView: UIView!
     @IBOutlet weak var searchHoldView: UIView!
@@ -39,26 +42,27 @@ class MapListingViewController: UIViewController {
         self.jobListCollectionView.dataSource = self
         self.jobListCollectionView.register(cellId: .JobListCollectionViewCell)
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
-//        setupMapView()
+        setupMap()
         let skillIds = self.skils.map { $0.id }
         self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
         searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
     }
     
-    func setupMapView() {
-        let options = GMSMapViewOptions()
-        options.camera = GMSCameraPosition.camera(withLatitude: -33.86, longitude: 151.20, zoom: 6.0)
-        options.frame = self.view.bounds
-        
-        let mapView = GMSMapView(options: options)
-        self.holdView.addSubview(mapView)
-        
-        // Creates a marker in the center of the map.
-        let marker = GMSMarker()
-        marker.position = CLLocationCoordinate2D(latitude: -33.86, longitude: 151.20)
-        marker.title = "Sydney"
-        marker.snippet = "Australia"
-        marker.map = mapView
+    //MARK: - UI methods
+    func setupMap(lat: String? = "10.517280", long: String? = "-61.412504"){
+        let camera = GMSCameraPosition.camera(withLatitude: Double(lat ?? "") ?? 0.0 , longitude: Double(long ?? "") ?? 0.0, zoom: 10.5)
+        mapView.camera = camera
+        mapView.delegate = self
+        mapView.isMyLocationEnabled = true
+        do{
+            if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
+                mapView.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
+            } else {
+                print("Unable to find style.json")
+            }
+        } catch {
+            print("not working")
+        }
     }
     
     @objc func textFieldDidChange(textField: UITextField){
@@ -139,5 +143,16 @@ extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDa
         vc.isFlowMaping = true
         vc.jobDetails = homeModule.jobListDetails[indexPath.row]
         present(navController, animated: true, completion: nil)
+    }
+}
+
+extension MapListingViewController : GMSMapViewDelegate {
+    
+    func mapView(_ mapView: GMSMapView, didTapAt coordinate: CLLocationCoordinate2D) {
+        
+    }
+    
+    func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
+        return true
     }
 }

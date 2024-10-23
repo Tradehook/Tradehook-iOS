@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="GridVideoCollectionViewCell" id="gTV-IL-0wX" customClass="GridVideoCollectionViewCell" customModule="SkillHouse" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="210" height="190"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="210" height="190"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="v3D-vm-qqI">
+                        <rect key="frame" x="0.0" y="0.0" width="210" height="190"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bHl-H1-tVF">
+                        <rect key="frame" x="82.666666666666671" y="72.666666666666671" width="45" height="45"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="45" id="gMX-0c-3Kl"/>
+                            <constraint firstAttribute="height" constant="45" id="ytU-uR-6O3"/>
+                        </constraints>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" image="ic_play"/>
+                        <state key="selected" image="ic_pause"/>
+                        <connections>
+                            <action selector="playButtonAction:" destination="gTV-IL-0wX" eventType="touchUpInside" id="yzG-WZ-gsp"/>
+                        </connections>
+                    </button>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="bHl-H1-tVF" firstAttribute="centerY" secondItem="v3D-vm-qqI" secondAttribute="centerY" id="2pT-w5-slM"/>
+                <constraint firstItem="v3D-vm-qqI" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="EwM-OS-J6W"/>
+                <constraint firstAttribute="trailing" secondItem="v3D-vm-qqI" secondAttribute="trailing" id="NND-rr-McI"/>
+                <constraint firstItem="bHl-H1-tVF" firstAttribute="centerX" secondItem="v3D-vm-qqI" secondAttribute="centerX" id="aN1-xD-wjS"/>
+                <constraint firstItem="v3D-vm-qqI" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="gJz-Ib-pHG"/>
+                <constraint firstAttribute="bottom" secondItem="v3D-vm-qqI" secondAttribute="bottom" id="zX9-9Y-Xxv"/>
+            </constraints>
+            <size key="customSize" width="210" height="190"/>
+            <connections>
+                <outlet property="playButton" destination="bHl-H1-tVF" id="jbE-nn-WtN"/>
+                <outlet property="videoView" destination="v3D-vm-qqI" id="uMA-wj-oNP"/>
+            </connections>
+            <point key="canvasLocation" x="213.74045801526717" y="16.901408450704228"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="ic_pause" width="20" height="20"/>
+        <image name="ic_play" width="20" height="26"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

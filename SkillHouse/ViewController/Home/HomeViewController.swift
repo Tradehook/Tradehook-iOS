@@ -15,6 +15,7 @@ class HomeViewController: UIViewController {
     
     var homeModule = JobViewModule()
     var postViewModule = PostViewModule()
+    let refreshControl = UIRefreshControl()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -44,6 +45,18 @@ class HomeViewController: UIViewController {
         reportView.submitTapped =  { reportComment , postId in
             self.userPostReport(modelId: postId, reportComment: reportComment)
         }
+        
+        setupRefreshControl()
+    }
+    
+    func setupRefreshControl() {
+        refreshControl.addTarget(self, action: #selector(refreshData(_:)), for: .valueChanged)
+        postTableView.refreshControl = refreshControl
+    }
+    
+    @objc private func refreshData(_ sender: Any) {
+        homeModule.homeFeedClearData()
+        getHomeFeed()
     }
     
     func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo]) {
@@ -71,6 +84,7 @@ class HomeViewController: UIViewController {
         showLoder()
         let param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
         homeModule.homeFeed(params: param) { data, status, mes in
+            self.refreshControl.endRefreshing()
             hideLoader()
             if data?.status ?? false {
                 self.postTableView.reloadData()
@@ -274,7 +288,7 @@ extension HomeViewController:PostDetailsDelegate {
         let editPostAction = UIAlertAction(title:  "COMAN_EDIT_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
             // editPostAction
             if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
-                moveToAddPost(homeFeed)
+                moveToEditPost(homeFeed)
             }
         })
         

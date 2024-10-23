@@ -27,6 +27,10 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cMZ-QG-STM">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                 <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RWZ-Uc-pUz" customClass="GMSMapView">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                        <color key="backgroundColor" name="LightGray"/>
+                                    </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oIj-za-Twy">
                                         <rect key="frame" x="0.0" y="0.0" width="393" height="160"/>
                                         <subviews>
@@ -142,10 +146,14 @@
                                 <constraints>
                                     <constraint firstItem="oIj-za-Twy" firstAttribute="leading" secondItem="cMZ-QG-STM" secondAttribute="leading" id="3NH-4s-DLg"/>
                                     <constraint firstItem="oIj-za-Twy" firstAttribute="top" secondItem="cMZ-QG-STM" secondAttribute="top" id="8JS-Ym-IVp"/>
+                                    <constraint firstAttribute="trailing" secondItem="RWZ-Uc-pUz" secondAttribute="trailing" id="9MI-FF-TQy"/>
                                     <constraint firstAttribute="trailing" secondItem="oIj-za-Twy" secondAttribute="trailing" id="Daa-mC-ARP"/>
                                     <constraint firstAttribute="bottom" secondItem="xjr-Dj-BtP" secondAttribute="bottom" constant="50" id="GQC-Iw-3oR"/>
+                                    <constraint firstItem="RWZ-Uc-pUz" firstAttribute="top" secondItem="cMZ-QG-STM" secondAttribute="top" id="Ut5-Ej-ohe"/>
                                     <constraint firstAttribute="trailing" secondItem="xjr-Dj-BtP" secondAttribute="trailing" id="Xpk-R7-Sn5"/>
+                                    <constraint firstItem="RWZ-Uc-pUz" firstAttribute="leading" secondItem="cMZ-QG-STM" secondAttribute="leading" id="gFP-EI-iFo"/>
                                     <constraint firstItem="xjr-Dj-BtP" firstAttribute="leading" secondItem="cMZ-QG-STM" secondAttribute="leading" id="iTk-Z4-VdJ"/>
+                                    <constraint firstAttribute="bottom" secondItem="RWZ-Uc-pUz" secondAttribute="bottom" id="mdR-f5-jhw"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -163,6 +171,7 @@
                         <outlet property="holdView" destination="cMZ-QG-STM" id="ztB-ER-mve"/>
                         <outlet property="jobListCollectionView" destination="OLP-BL-ZNc" id="CTl-1J-bA3"/>
                         <outlet property="jobListCollectionViewHoldView" destination="xjr-Dj-BtP" id="TeP-bi-T5f"/>
+                        <outlet property="mapView" destination="RWZ-Uc-pUz" id="9wB-lf-7Et"/>
                         <outlet property="searchHoldView" destination="g5Q-Ax-qVR" id="QiY-N6-Bf0"/>
                         <outlet property="searchTF" destination="xjO-wC-NGp" id="meO-cn-n0f"/>
                     </connections>

@@ -41,6 +41,36 @@ class JobViewModule{
         self.jobListDetails.removeAll()
     }
     
+    func homeFeedClearData() {
+        homeFeedDetails =  HomeFeedModel()
+        pageId = 1
+        thisAPILastPage = false
+    }
+    
+    func onGoingClearData() {
+        onGoingJobListDetails.removeAll()
+        onGoingJobPageId = 1
+        onGoingJobAPILastPage = false
+    }
+    
+    func newClearData() {
+        newJobListDetails.removeAll()
+        newJobPageId = 1
+        newJobAPILastPage = false
+    }
+    
+    func upcomingClearData() {
+        upComingJobListDetails.removeAll()
+        upComingJobPageId = 1
+        upComingAPILastPage = false
+    }
+    
+    func complatedClearData() {
+        complatedJobListDetails.removeAll()
+        complatedJobPageId = 1
+        complatedAPILastPage = false
+    }
+    
     init() {
         
     }

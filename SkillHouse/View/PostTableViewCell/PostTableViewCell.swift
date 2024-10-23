@@ -35,6 +35,7 @@ class PostTableViewCell: UITableViewCell {
     @IBOutlet weak var userNameLabel: UILabel!
     
     
+    @IBOutlet weak var jobLocationLabel: UILabel!
     @IBOutlet weak var jobLikeButton: UIButton!
     @IBOutlet weak var companyDetailHoldView: UIView!
     @IBOutlet weak var companyDetailLabel: UILabel!
@@ -66,6 +67,7 @@ class PostTableViewCell: UITableViewCell {
         self.postPhotoGridCollectionView.layer.cornerRadius = 30
         self.postPhotoGridCollectionView.layer.borderColor = UIColor.borderColor?.cgColor
         self.postPhotoGridCollectionView.layer.borderWidth = 1
+        self.jobLocationLabel.font = UIFont().regular(for: FontSize.size_12)
         
         contentView.layer.cornerRadius = 30
         holdView.layer.cornerRadius = 30
@@ -122,6 +124,7 @@ class PostTableViewCell: UITableViewCell {
                 let placeholder = UIImage(named: "ic_profile")
                 self.companyProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
+            jobLocationLabel.text = homeFeedDetails.job?.location ?? ""
             if homeFeedDetails.job?.user_likes?.type == 1 {
                 // Like
                 jobLikeButton.setImage(UIImage(named: "ic_like"), for: .normal)

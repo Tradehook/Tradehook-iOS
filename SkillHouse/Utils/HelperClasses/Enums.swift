@@ -93,6 +93,7 @@ enum ViewControllerIdentifiers: String {
 enum CollectionViewIdentifiers: String {
     
     case GridPhotoCollectionViewCell  = "GridPhotoCollectionViewCell"
+    case GridVideoCollectionViewCell  = "GridVideoCollectionViewCell"
     case postMediaPlayerCollectionView  = "PostMediaPlayerCollectionView"
     case JobListCollectionViewCell  = "JobListCollectionViewCell"
     case SkillCategoryCollectionView  = "SkillCategoryCollectionView"

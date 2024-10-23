@@ -21,6 +21,7 @@ class WorkViewController: UIViewController {
     
     var homeModule = JobViewModule()
     var worktype: workType = .ongoing
+    let refreshControl = UIRefreshControl()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -47,6 +48,28 @@ class WorkViewController: UIViewController {
         workListingTableView.showsHorizontalScrollIndicator = false
         
         getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId)
+        setupRefreshControl()
+    }
+    
+    func setupRefreshControl() {
+        refreshControl.addTarget(self, action: #selector(refreshData(_:)), for: .valueChanged)
+        workListingTableView.refreshControl = refreshControl
+    }
+    
+    @objc private func refreshData(_ sender: Any) {
+        if self.worktype == .ongoing {
+            homeModule.onGoingClearData()
+            getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId)
+        } else if self.worktype == .completed {
+            homeModule.complatedClearData()
+            getJobListing(status: workType.completed.rawValue,pageId: homeModule.complatedJobPageId)
+        }  else if self.worktype == .new {
+            homeModule.newClearData()
+            getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId)
+        } else if self.worktype == .upcomimg {
+            homeModule.upcomingClearData()
+            getJobListing(status: workType.upcomimg.rawValue,pageId: homeModule.upComingJobPageId)
+        }
     }
     
     func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
@@ -90,6 +113,7 @@ class WorkViewController: UIViewController {
         let param = ["latitude":30.9010,"logitude":75.8573,"page":pageId,"page_size":self.homeModule.pageLimit,"status":status] as [String : Any]
         homeModule.jobListing(params: param,statusType: worktype,isStatusFilter: true) { data, status, mes in
             hideLoader()
+            self.refreshControl.endRefreshing()
             if data?.status ?? false {
                 self.workListingTableView.reloadData()
             }else {
@@ -168,8 +192,10 @@ extension WorkViewController: UITableViewDelegate , UITableViewDataSource {
             return homeModule.newJobListDetails.count
         } else if worktype == .ongoing {
             return homeModule.onGoingJobListDetails.count
-        } else {
+        } else if worktype == .upcomimg{
             return homeModule.upComingJobListDetails.count
+        } else {
+            return 0
         }
     }
     

@@ -37,6 +37,7 @@ class SideMenuViewController: UIViewController {
         
         if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
             userNameLabel.text = (userData.data?.first_name ?? "") + " " + (userData.data?.last_name ?? "")
+            userWorkLabel.text = userData.data?.skill_id?.name ?? ""
             if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
                 let placeholder = UIImage(named: "ic_profile")
                 self.userProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)

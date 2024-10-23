@@ -9,6 +9,7 @@ import UIKit
 
 class ProfileViewController: UIViewController {
 
+    @IBOutlet weak var addPostButton: UIButton!
     @IBOutlet weak var badgeLabel: UILabel!
     @IBOutlet weak var skillLabel: UILabel!
     @IBOutlet weak var postLabel: UILabel!
@@ -40,7 +41,11 @@ class ProfileViewController: UIViewController {
     @IBOutlet weak var postTableView: UITableView!
     
     var postViewModule = PostViewModule()
+    var userViewModule = LoginViewModule()
     var type = 1
+    var selectedType = 1
+    let refreshControl = UIRefreshControl()
+    let gridMediaControl = UIRefreshControl()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,6 +60,7 @@ class ProfileViewController: UIViewController {
         gridCollectionView.delegate = self
         gridCollectionView.dataSource = self
         gridCollectionView.register(cellId: .GridPhotoCollectionViewCell)
+        gridCollectionView.register(cellId: .GridVideoCollectionViewCell)
         
         self.postTableView.delegate = self
         self.postTableView.dataSource = self
@@ -103,25 +109,35 @@ class ProfileViewController: UIViewController {
             self.postSectionLabel.font = UIFont().Bold(for: FontSize.size_13)
         }
         
-        if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
-            profileNameLabel.text = userData.data?.first_name ?? "" + " " + (userData.data?.last_name ?? "")
-           
-            if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
-                let placeholder = UIImage(named: "ic_profile")
-                self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
-            }
-            
-            // Verify Profile Tag
-            if userData.data?.status != 0 {
-                verifyIcon.isHidden = false
-            } else {
-                verifyIcon.isHidden = true
-            }
-        }
         
         getUserPosts()
-        getUserMediaList(type: 2)
-        getUserMediaList(type: 1)
+        getUserMediaList(type: 2) // Image
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.getUserMediaList(type: 1) // Video
+        }
+        getUserDetails()
+        
+        setupRefreshControl()
+    }
+    
+    func setupRefreshControl() {
+        refreshControl.addTarget(self, action: #selector(refreshData(_:)), for: .valueChanged)
+        gridMediaControl.addTarget(self, action: #selector(refreshData(_:)), for: .valueChanged)
+        postTableView.refreshControl = refreshControl
+        gridCollectionView.refreshControl = gridMediaControl
+    }
+    
+    @objc private func refreshData(_ sender: Any) {
+        if selectedType == 1 { // Photo
+            postViewModule.clearPhotoData()
+            getUserMediaList(type: 1)
+        } else if selectedType == 2 { // Video
+            postViewModule.clearVideoData()
+            getUserMediaList(type: 2)
+        } else { // Post
+            postViewModule.clearPostData()
+            getUserPosts()
+        }
     }
     
     func mapFilterSetup (isMap: Bool) {
@@ -143,7 +159,7 @@ class ProfileViewController: UIViewController {
     }
     
     func setupTopTabbarUI (tabView: UIView,tabLabel: UILabel) {
-        UIView.animate(withDuration: 1.0) {
+        UIView.animate(withDuration: 0.5) {
             self.videoHoldView.backgroundColor = .white
             self.postHoldView.backgroundColor = .white
             self.photoHoldView.backgroundColor = .white
@@ -176,11 +192,84 @@ class ProfileViewController: UIViewController {
         return UICollectionViewCompositionalLayout(section: section)
     }
     
+    // Get User API
+    func getUserDetails(){
+        showLoder()
+        userViewModule.getUserProfile { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                if let userDetails = data?.data {
+                    self.profileNameLabel.text = (userDetails.first_name ?? "") + " " + (userDetails.last_name ?? "")
+                   
+                    if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
+                        let placeholder = UIImage(named: "ic_profile")
+                        self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+                    }
+                    self.badgeTypeLabel.text = userDetails.badge_id?.name ?? ""
+                    self.skillTypeLabel.text = userDetails.skill_id?.name ?? ""
+                    self.postNumberLabel.text = "\(userDetails.post_count ?? 0)"
+                    self.connectNumberLabel.text = "\(userDetails.connect_count ?? 0)"
+                    self.setRating(rating: userDetails.over_all_rating ?? "")
+                    // Verify Profile Tag
+                    if userDetails.status != 0 {
+                        self.verifyIcon.isHidden = false
+                    } else {
+                        self.verifyIcon.isHidden = true
+                    }
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    func setRating(rating: String) {
+        let ratingValue = Double(rating) ?? 0
+        if ratingValue == 5.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = false
+            threeStar.isHidden = false
+            fourStar.isHidden = false
+            fiveStar.isHidden = false
+        } else if ratingValue == 4.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = false
+            threeStar.isHidden = false
+            fourStar.isHidden = false
+            fiveStar.isHidden = true
+        } else if ratingValue == 3.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = false
+            threeStar.isHidden = false
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        } else if ratingValue == 2.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = false
+            threeStar.isHidden = true
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        } else if ratingValue == 1.0 {
+            oneStar.isHidden = false
+            twoStar.isHidden = true
+            threeStar.isHidden = true
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        } else {
+            oneStar.isHidden = true
+            twoStar.isHidden = true
+            threeStar.isHidden = true
+            fourStar.isHidden = true
+            fiveStar.isHidden = true
+        }
+    }
+    
     // Get User All Post
     func getUserPosts(){
         showLoder()
         let param = ["page":self.postViewModule.pageId,"page_size":self.postViewModule.pageLimit] as [String : Any]
         postViewModule.getPostList(params: param) { data, status, mes in
+            self.refreshControl.endRefreshing()
             hideLoader()
             if data?.status ?? false {
                 self.postTableView.reloadData()
@@ -201,6 +290,7 @@ class ProfileViewController: UIViewController {
         }
         postViewModule.getUserMediaListing(params: param, type: type) { data, status, mes in
             hideLoader()
+            self.gridMediaControl.endRefreshing()
             if data?.status ?? false {
                 self.gridCollectionView.reloadData()
             }else {
@@ -243,7 +333,7 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func editButtonAction(_ sender: Any) {
-        
+        moveToAddPost?()
     }
     
     @IBAction func chatMessageAction(_ sender: Any) {
@@ -267,12 +357,16 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func postButtonAction(_ sender: Any) {
+        selectedType = 3
+        self.addPostButton.isHidden = false
         self.postTableView.isHidden = false
         self.gridCollectionView.isHidden = true
         setupTopTabbarUI(tabView: self.postHoldView,tabLabel: postSectionLabel)
     }
     
     @IBAction func videoButtonAction(_ sender: Any) {
+        selectedType = 2
+        self.addPostButton.isHidden = true
         self.postTableView.isHidden = true
         self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.videoHoldView,tabLabel: videoLabel)
@@ -281,6 +375,8 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func photoButtonAction(_ sender: Any) {
+        selectedType = 1
+        self.addPostButton.isHidden = true
         self.postTableView.isHidden = true
         self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.photoHoldView,tabLabel: photoLabel)
@@ -299,8 +395,9 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeue(cellId: .GridPhotoCollectionViewCell, indexPath: indexPath) as! GridPhotoCollectionViewCell
+        
         if type == 1 {
+            let cell = collectionView.dequeue(cellId: .GridPhotoCollectionViewCell, indexPath: indexPath) as! GridPhotoCollectionViewCell
             if let image = postViewModule.userImagesList[indexPath.row].path {
                 cell.setupImages(image: image)
             }
@@ -311,9 +408,12 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
                     getUserMediaList(type: 1)
                 }
             }
+            return cell
         } else {
-            if let image = postViewModule.userVideoList[indexPath.row].path {
-                cell.setupImages(image: image)
+            let cell = collectionView.dequeue(cellId: .GridVideoCollectionViewCell, indexPath: indexPath) as! GridVideoCollectionViewCell
+            if let video = postViewModule.userVideoList[indexPath.row].path {
+                cell.player.pause()
+                cell.setupVideoView(videoURL: video)
             }
             if !postViewModule.videoLastPage {
                 if (indexPath.row + 1) == postViewModule.userVideoList.count {
@@ -321,8 +421,8 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
                     getUserMediaList(type: 2)
                 }
             }
+            return cell
         }
-        return cell
     }
 }
 

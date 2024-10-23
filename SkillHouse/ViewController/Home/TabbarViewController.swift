@@ -34,6 +34,7 @@ class TabbarViewController: UIViewController {
     var addPostVC : AddPostViewController?
     var workVC : WorkViewController?
     var profileVC : ProfileViewController?
+    var isAddPostSelected = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -96,10 +97,28 @@ class TabbarViewController: UIViewController {
         print(UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")
         fatchSetting()
         setupEditPostDetials()
+        setupAddPost()
+    }
+    
+    func setupAddPost() {
+        moveToAddPost = {
+            self.profileIcon.image = UIImage(named: "ic_profile_unselected")
+            self.homeIcon.image = UIImage(named: "ic_unselected_home")
+            self.workIcon.image = UIImage(named: "ic_unselected_work")
+            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+            UIView.animate(withDuration: 1.0) {
+                self.homeHoldView.backgroundColor = .clear
+                self.profileHoldVIew.backgroundColor = .clear
+                self.messageHoldView.backgroundColor = .clear
+                self.workHoldView.backgroundColor = .clear
+            }
+            self.hideContainer(hideView: self.addPostContainersView)
+            self.addPostVC?.setupUI()
+        }
     }
     
     func setupEditPostDetials() {
-        moveToAddPost = {  homeFeedDetails in
+        moveToEditPost = {  homeFeedDetails in
             self.profileIcon.image = UIImage(named: "ic_profile_unselected")
             self.homeIcon.image = UIImage(named: "ic_unselected_home")
             self.workIcon.image = UIImage(named: "ic_unselected_work")
@@ -128,10 +147,14 @@ class TabbarViewController: UIViewController {
     }
     
     @IBAction func addButtonAction(_ sender: Any) {
+       
         profileIcon.image = UIImage(named: "ic_profile_unselected")
         homeIcon.image = UIImage(named: "ic_unselected_home")
         workIcon.image = UIImage(named: "ic_unselected_work")
         messageIcon.image = UIImage(named: "ic_message_unselected")
+        if isAddPostSelected == false {
+            self.addPostVC?.freshPostDetailsSetup()
+        }
         UIView.animate(withDuration: 1.0) {
             self.homeHoldView.backgroundColor = .clear
             self.profileHoldVIew.backgroundColor = .clear
@@ -139,30 +162,35 @@ class TabbarViewController: UIViewController {
             self.workHoldView.backgroundColor = .clear
         }
         hideContainer(hideView: addPostContainersView)
+        isAddPostSelected = true // One to One tapped add post Button UI handler Flag
     }
     
     @IBAction func workButtonAction(_ sender: Any) {
         setupTabbarView(tabView: self.workHoldView)
         workIcon.image = UIImage(named: "ic_selected_work")
         hideContainer(hideView: workContainersView)
+        isAddPostSelected = false
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
         setupTabbarView(tabView: self.messageHoldView)
         messageIcon.image = UIImage(named: "ic_message_selected")
         hideContainer(hideView: messageContainerView)
+        isAddPostSelected = false
     }
     
     @IBAction func profileButtonAction(_ sender: Any) {
         setupTabbarView(tabView: self.profileHoldVIew)
         profileIcon.image = UIImage(named: "ic_selected_profile")
         hideContainer(hideView: profileContainerView)
+        isAddPostSelected = false
     }
     
     @IBAction func homeButtonAction(_ sender: Any) {
         setupTabbarView(tabView: self.homeHoldView)
         homeIcon.image = UIImage(named: "ic_home_selected")
         hideContainer(hideView: homeContainerView)
+        isAddPostSelected = false
     }
     
     func setupTabbarView(tabView: UIView) {

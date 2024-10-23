@@ -49,6 +49,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     var videoData = [Data]()
     var skillId = 0
     var selectedUser = [UsersListInfo]()
+    var isEditPost = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -118,15 +119,29 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         pageController.currentPage = 0              // Start at the first page
         pageController.hidesForSinglePage = true
         pageController.numberOfPages = displayImages.count
-        
+        self.isEditPost = false
+    }
+    
+    func freshPostDetailsSetup() {
+        self.postTitleTF.text = ""
+        self.postDescriptionTF.text = ""
+        self.imagesData.removeAll()
+        self.videoData.removeAll()
+        self.locationTF.text = ""
+        self.skillTF.text = ""
+        self.selectedUser.removeAll()
+        self.collectionViewHeightConst.constant = 0
+        self.tagCollectionHoldView.isHidden = true
+        self.tagUserDisplayCollectionView.isHidden = true
+        self.isEditPost = false
+        pageController.currentPage = 0              // Start at the first page
+        pageController.hidesForSinglePage = true
+        pageController.numberOfPages = displayImages.count
+        self.tagUserDisplayCollectionView.reloadData()
+        self.postMediaCollectionView.reloadData()
     }
     
     func setupEditPostDetails(homeFeed:HomeFeedDetailsModel) {
-        self.postTitleTF.text = homeFeed.post?.title
-        self.postDescriptionTF.text = homeFeed.post?.content
-        self.locationTF.text = homeFeed.post?.location
-        self.skillTF.text = homeFeed.post?.skill_id?.name
-        
         if let postId = homeFeed.post?.id {
             getPostDetails(postId: postId)
         }
@@ -181,17 +196,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         postViewModule.addNewPost(params: param, imageData: imageData, videoData: videoData) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                self.postTitleTF.text = ""
-                self.postDescriptionTF.text = ""
-                self.imagesData.removeAll()
-                self.videoData.removeAll()
-                self.locationTF.text = ""
-                self.skillTF.text = ""
-                self.selectedUser.removeAll()
-                self.collectionViewHeightConst.constant = 0
-                self.tagCollectionHoldView.isHidden = true
-                self.tagUserDisplayCollectionView.isHidden = true
-                self.tagUserDisplayCollectionView.reloadData()
+                self.freshPostDetailsSetup()
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized )
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -206,7 +211,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         postViewModule.updatePost(params: param, imageData: imageData, videoData: videoData, postId: postId) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized )
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -219,7 +224,17 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         postViewModule.getPostDetails(postId: postId) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
+                if let homeFeed = data?.data {
+                    self.postTitleTF.text = homeFeed.title
+                    self.postDescriptionTF.text = homeFeed.content
+                    self.locationTF.text = homeFeed.location
+                    self.skillTF.text = homeFeed.skill_id?.name
+                    self.isEditPost = true
+                    self.postMediaCollectionView.reloadData()
+                    self.pageController.currentPage = 0              // Start at the first page
+                    self.pageController.hidesForSinglePage = true
+                    self.pageController.numberOfPages = homeFeed.galleries?.count ?? 0
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -289,7 +304,11 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         
         let tagUserId = selectedUser.map { $0.id }
         let tagsUserString = tagUserId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
-        addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData)
+        if !isEditPost {
+            addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData)
+        } else {
+            updatePost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData, postId: postViewModule.postDetail.data?.id ?? 0)
+        }
     }
 }
 
@@ -329,7 +348,11 @@ extension AddPostViewController: TagUserViewControllerDelegate {
 extension AddPostViewController: UICollectionViewDelegate,UICollectionViewDataSource,UICollectionViewDelegateFlowLayout{
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         if postMediaCollectionView == collectionView {
-            return displayImages.count
+            if isEditPost {
+                return postViewModule.postDetail.data?.galleries?.count ?? 0
+            } else {
+                return displayImages.count
+            }
         } else {
             return selectedUser.count
         }
@@ -338,9 +361,17 @@ extension AddPostViewController: UICollectionViewDelegate,UICollectionViewDataSo
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         if postMediaCollectionView == collectionView {
             let cell = postMediaCollectionView.dequeue(cellId: .postMediaPlayerCollectionView, indexPath: indexPath) as! PostMediaPlayerCollectionView
-            cell.player.pause()
-            cell.postImageView.image = displayImages[indexPath.item]
-            return cell
+            if isEditPost {
+                if let postMedia = postViewModule.postDetail.data?.galleries {
+                    cell.player.pause()
+                    cell.setupUI(postMedias: postMedia,indexPath: indexPath)
+                }
+                return cell
+            } else {
+                cell.player.pause()
+                cell.postImageView.image = displayImages[indexPath.item]
+                return cell
+            }
         } else {
             let cell = collectionView.dequeue(cellId: .SkillCategoryCollectionView, indexPath: indexPath) as! SkillCategoryCollectionView
             cell.categoryLabel.text = selectedUser[indexPath.item].first_name
@@ -445,6 +476,18 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
     }
     
     func convertMovToMp4(inputURL: URL, outputURL: URL, completion: @escaping (Bool, Error?) -> Void) {
+        let fileSize = getFileSize(for: inputURL)
+        
+        // Check if the file size is greater than 10 MB (10 * 1024 * 1024 bytes)
+        if fileSize > 10 * 1024 * 1024 {
+            DispatchQueue.main.async {
+                self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 10 MB. Please select a smaller file.")
+            }
+            completion(false, nil) // Call completion with failure
+            return
+        }
+        
+        
         let asset = AVAsset(url: inputURL)
 
         // Check if the asset is playable
@@ -454,7 +497,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
             return
         }
 
-        guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else {
+        guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetLowQuality) else {
             print("Could not create AVAssetExportSession")
             completion(false, nil)
             return
@@ -489,6 +532,21 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
             default:
                 break
             }
+        }
+    }
+    
+    // Helper function to get the file size
+    func getFileSize(for url: URL) -> Int64 {
+        do {
+            let fileAttributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            if let fileSize = fileAttributes[FileAttributeKey.size] as? Int64 {
+                return fileSize
+            } else {
+                return 0
+            }
+        } catch {
+            print("Error retrieving file size: \(error.localizedDescription)")
+            return 0
         }
     }
     

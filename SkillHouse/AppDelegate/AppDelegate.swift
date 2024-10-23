@@ -16,7 +16,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         IQKeyboardManager.shared.enable = true
-        GMSServices.provideAPIKey("AIzaSyANW01BOj9CiPh-MrauC_OkukJ1LnuXJGw")
+        GMSServices.provideAPIKey("AIzaSyD_ZE8-ij-ny-ABES0B5Hlsf84yl6Byiio")
         return true
     }
 

@@ -16,6 +16,7 @@ class PostViewModule{
     var userVideoList = [UserMediaInfo]()
     var postLikeDetails = PostLikesModel()
     var allCommentDetails = AllCommentModel()
+    var postDetail = AddPostFeedModel()
     
     init() {
         
@@ -33,14 +34,32 @@ class PostViewModule{
     var videoPageLimit = 10
     var videoLastPage:Bool = false
     
+    func clearPostData() {
+        pageId = 1
+        thisAPILastPage = false
+        postDetails = UserPostFeedModel()
+    }
+    
+    func clearPhotoData() {
+        imagePageId = 1
+        imageLastPage = false
+        userImagesList.removeAll()
+    }
+    
+    func clearVideoData() {
+        videoPageId = 1
+        videoLastPage = false
+        userVideoList.removeAll()
+    }
+    
     //MARK: - Get Post List API
     func getPostList(params: [String: Any], completion: @escaping ( UserPostFeedModel? ,String? , String?) -> Void) {
         NetworkManager.share.getPostListing(params: params) { (response) in
             switch response {
             case .success(let response) :
                 self.thisAPILastPage = response.data?.count != self.pageLimit ? true : false
-                self.postDetails = response
                 if self.pageId == 1 {
+                    self.postDetails = response
                     self.postDetails.data?.removeAll()
                     self.postDetails.data = response.data ?? [HomeFeedPostDetails]()
                 } else {
@@ -60,6 +79,7 @@ class PostViewModule{
         NetworkManager.share.getPostDetails(postId: postId) { (response) in
             switch response {
             case .success(let response) :
+                self.postDetail = response
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")
@@ -75,8 +95,8 @@ class PostViewModule{
                 if type == 1 { // Images
                     if let images = response.data {
                         self.imageLastPage = response.data?.count != self.imagePageId ? true : false
-                        self.userImagesList = images
                         if self.imagePageId == 1 {
+                            self.userImagesList = images
                             self.userImagesList.removeAll()
                             self.userImagesList = response.data ?? [UserMediaInfo]()
                         } else {
@@ -88,8 +108,8 @@ class PostViewModule{
                 } else { // Video
                     if let video = response.data {
                         self.videoLastPage = response.data?.count != self.videoPageId ? true : false
-                        self.userVideoList = video
                         if self.videoPageId == 1 {
+                            self.userVideoList = video
                             self.userVideoList.removeAll()
                             self.userVideoList = response.data ?? [UserMediaInfo]()
                         } else {

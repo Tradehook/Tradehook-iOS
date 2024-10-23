@@ -29,7 +29,7 @@ class SplashViewController: UIViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
             if let userDetails = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
                 // User Profile Create
-                if userDetails.data?.status == 1 && userDetails.data?.skill_category_id != 0 {
+                if userDetails.data?.status == 1 && userDetails.data?.skill_id?.id != 0 {
                     // User Profile Create and Verify & Done
                     guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
                         return

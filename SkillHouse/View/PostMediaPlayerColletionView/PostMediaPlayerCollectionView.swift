@@ -62,7 +62,7 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
                         self.videoPlayerView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
                         self.videoPlayerView.layer.addSublayer(playerLayer)
                         self.player.volume = 1.0
-                        self.player.play()
+                        self.player.pause()
                     }
                 }
             }

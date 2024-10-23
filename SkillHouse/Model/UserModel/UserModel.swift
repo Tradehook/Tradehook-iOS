@@ -21,9 +21,13 @@ struct UserModelInfo: Codable {
     var mobile: String?
     var address: String?
     var abn_acn: String?
-    var skill_category_id: Int?
-    var badge_id: Int?
+    var skill_id: FatchSettingSubInfo?
+    var badge_id: FatchSettingSubInfo?
     var profile_picture: String?
+    var post_count: Int?
+    var connect_count: Int?
+    var over_all_rating: String?
     var trader_licence: String?
     var token: String?
+    var status: Int?
 }
