@@ -32,6 +32,7 @@ class PasswordUpdateViewController: UIViewController {
     var userLoginModule = LoginViewModule()
     var passwordToken = ""
     var passwordEmail = ""
+    var isChangePassword = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -68,19 +69,42 @@ class PasswordUpdateViewController: UIViewController {
         
         continueButton.layer.cornerRadius = continueButton.frame.height / 2
         
-        // Forget flow
-        currentPasswordView.isHidden = true
+        
+        if  isChangePassword {
+            // Change Password
+            currentPasswordView.isHidden = false
+        } else {
+            // Forget flow
+            currentPasswordView.isHidden = true
+        }
     }
     
     // Forget Password API
-    func updatePasswordAPI(currentPassword: String,confirmPassword: String){
+    func forgetpasswordAPI(currentPassword: String,confirmPassword: String){
         showLoder()
 //        let param = ["current_password": currentPassword,"password": confirmPassword,"confirm_password":confirmPassword]
         let param = ["password": confirmPassword,"confirm_password":confirmPassword,"email":passwordEmail,"token":passwordToken]
-        userLoginModule.updatePassword(params: param) { data, status, mes in
+        userLoginModule.forgetpassword(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
+                    return
+                }
+                self.navigationController?.pushViewController(vc, animated: true)
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Update Password API
+    func updatePasswordAPI(currentPassword: String,confirmPassword: String){
+        showLoder()
+        let param = ["current_password": currentPassword,"password":confirmPassword,"confirm_password":confirmPassword]
+        userLoginModule.updatepassword(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
                     return
                 }
                 self.navigationController?.pushViewController(vc, animated: true)
@@ -125,15 +149,17 @@ class PasswordUpdateViewController: UIViewController {
     }
     
     @IBAction func continueButtonAction(_ sender: Any) {
-//        if currentPasswordTF.text?.isEmpty == true {
-//            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CURRENT_PASSWORD_ADDRESS_EMPTY".localized)
-//            return
-//        }
-//        
-//        if currentPasswordTF.text?.validatePassword() == true {
-//            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CURRENT_PASSWORD_VALIDATION".localized)
-//            return
-//        }
+        if isChangePassword {
+            if currentPasswordTF.text?.isEmpty == true {
+                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CURRENT_PASSWORD_ADDRESS_EMPTY".localized)
+                return
+            }
+            
+            if currentPasswordTF.text?.validatePassword() == false {
+                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CURRENT_PASSWORD_VALIDATION".localized)
+                return
+            }
+        }
         
         if newPasswordTF.text?.isEmpty == true {
             showAlert(title: "COMEN_ALERT".localized, message: "COMEN_NEW_PASSWORD_ADDRESS_EMPTY".localized)
@@ -160,6 +186,10 @@ class PasswordUpdateViewController: UIViewController {
             return
         }
         
-        updatePasswordAPI(currentPassword: newPasswordTF.text ?? "", confirmPassword: confirmTF.text ?? "")
+        if isChangePassword {
+            updatePasswordAPI(currentPassword: currentPasswordTF.text ?? "", confirmPassword: confirmTF.text ?? "")
+        } else{
+            forgetpasswordAPI(currentPassword: newPasswordTF.text ?? "", confirmPassword: confirmTF.text ?? "")
+        }
     }
 }

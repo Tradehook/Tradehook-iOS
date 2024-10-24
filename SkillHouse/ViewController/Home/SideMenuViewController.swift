@@ -73,7 +73,7 @@ class SideMenuViewController: UIViewController {
 
 extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 5
+        return 6
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -87,22 +87,27 @@ extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if indexPath.row == 0 {
+        if indexPath.row == 0 { // Setting
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SettingsViewController) as? SettingsViewController else {
                 return
             }
             self.navigationController?.pushViewController(vc, animated: true)
-        } else if indexPath.row == 1 {
+        } else if indexPath.row == 1 { // Contect Us
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ContectUsViewController) as? ContectUsViewController else {
                 return
             }
             self.navigationController?.pushViewController(vc, animated: true)
-        } else if indexPath.row == 2 {
-            openURL(url: "https://www.google.com/")
+        } else if indexPath.row == 2 { // Notification
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .NotificationViewController) as? NotificationViewController else {
+                return
+            }
+            self.navigationController?.pushViewController(vc, animated: true)
         } else if indexPath.row == 3 {
-            openURL(url: "https://www.google.com/")
+            openURL(url: "https://www.google.com/") // About us
         } else if indexPath.row == 4 {
-            openURL(url: "https://www.google.com/")
+            openURL(url: "https://www.google.com/") // Help
+        } else if indexPath.row == 5 {
+            openURL(url: "https://www.google.com/") // T&C
         }
     }
     

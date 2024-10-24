@@ -46,10 +46,10 @@ class ForgetPasswordViewController: UIViewController {
     }
     
     // Forget Password API
-    func forgetPassword(email: String){
+    func forgetPasswordOTPRequest(email: String){
         showLoder()
         let param = ["email": email]
-        userLoginModule.forgetPassword(params: param) { data, status, mes in
+        userLoginModule.forgetPasswordOTPRequest(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 guard let vc = self.loadViewController(Storyboard: .main, ViewController: .GetYourCodeViewController) as? GetYourCodeViewController else {
@@ -75,7 +75,7 @@ class ForgetPasswordViewController: UIViewController {
             return
         }
         
-        forgetPassword(email: emailTF.text ?? "")
+        forgetPasswordOTPRequest(email: emailTF.text ?? "")
         
     }
     

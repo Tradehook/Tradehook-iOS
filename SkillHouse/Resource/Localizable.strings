@@ -56,6 +56,7 @@
 "COMEN_SIGN_IN"                                       = "Sign In";
 "COMEN_SIGN_IN_FIRST_TEXT"                            = "Already have an Account ?";
 "COMEN_SAVE"                                          = "Save";
+"COMEN_EDIT"                                          = "Edit";
 "COMEN_SKILL"                                         = "Skill";
 "COMEN_ENTER_SKILL"                                   = "Select your skill";
 "COMEN_EXPERINCE_RANGE"                               = "Experience Range";
@@ -94,6 +95,7 @@
 // Home Section
 "SETTINGS"                                            = "Settings";
 "CONTACT_US"                                          = "Contact Us";
+"NOTIFICATION"                                        = "Notification";
 "ABOUT_US"                                            = "About Us";
 "HELP_FEEDBACK"                                       = "Help & Feedback";
 "TERMS_CONDITIONS"                                    = "Terms & Conditions ";

@@ -210,6 +210,12 @@ class ProfileViewController: UIViewController {
                     self.postNumberLabel.text = "\(userDetails.post_count ?? 0)"
                     self.connectNumberLabel.text = "\(userDetails.connect_count ?? 0)"
                     self.setRating(rating: userDetails.over_all_rating ?? "")
+                    
+                    var loginModel = LoginModel()
+                    loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+                    loginModel.data?.notification_status = data?.data?.notification_status
+                    UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
+                    
                     // Verify Profile Tag
                     if userDetails.status != 0 {
                         self.verifyIcon.isHidden = false
@@ -292,7 +298,16 @@ class ProfileViewController: UIViewController {
             hideLoader()
             self.gridMediaControl.endRefreshing()
             if data?.status ?? false {
-                self.gridCollectionView.reloadData()
+                if self.selectedType == 0 {
+                    if self.postViewModule.userImagesList.count != 0 {
+                        self.gridCollectionView.reloadData()
+                    }
+                } else if self.selectedType == 1 {
+                    if self.postViewModule.userVideoList.count != 0 {
+                        self.gridCollectionView.reloadData()
+                    }
+                }
+                
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -306,7 +321,9 @@ class ProfileViewController: UIViewController {
         postViewModule.deletePost(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                self.postTableView.reloadData()
+                if let postDetails = self.postViewModule.postDetails.data {
+                    self.postTableView.reloadData()
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }

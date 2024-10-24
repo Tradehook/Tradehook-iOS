@@ -109,9 +109,9 @@ class LoginViewModule{
         }
     }
     
-    //MARK: - Forget Password API
-    func forgetPassword(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
-        NetworkManager.share.forgetPassword(params: params) { (response) in
+    //MARK: - Forget Password OTP Request API
+    func forgetPasswordOTPRequest(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.forgetPasswordOTPRequest(params: params) { (response) in
             switch response {
             case .success(let response) :
                 completion(response ,"","")
@@ -145,9 +145,45 @@ class LoginViewModule{
         }
     }
     
+    //MARK: - Forget Password API
+    func forgetpassword(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.forgetpassword(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - Update Password API
-    func updatePassword(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+    func updatepassword(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
         NetworkManager.share.updatePassword(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - User DeActivate Account
+    func userAccountDeActivate(completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.userAccountDeActivate() { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - User Notification Preferences
+    func userNotificationPreferences(completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.userNotificationPreferences() { (response) in
             switch response {
             case .success(let response) :
                 completion(response ,"","")

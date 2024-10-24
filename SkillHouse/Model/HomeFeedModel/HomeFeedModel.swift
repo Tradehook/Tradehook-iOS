@@ -54,6 +54,7 @@ struct HomeFeedPostDetails: Codable {
     var comment_count: Int?
     var author: AuthorDetails?
     var galleries: [UserMediaInfo]?
+    var users: [UsersListInfo]?
 }
 
 struct UserLikeDetails: Codable {

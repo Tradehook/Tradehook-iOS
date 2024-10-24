@@ -37,6 +37,19 @@
                         <rect key="frame" x="0.0" y="0.0" width="287" height="269"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="s5C-B1-4co">
+                        <rect key="frame" x="118.66666666666669" y="109.66666666666669" width="50" height="50"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="50" id="aLC-XH-pA8"/>
+                            <constraint firstAttribute="height" constant="50" id="tDw-v8-UWd"/>
+                        </constraints>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" image="ic_play"/>
+                        <state key="selected" image="ic_pause"/>
+                        <connections>
+                            <action selector="playButtonAction:" destination="gTV-IL-0wX" eventType="touchUpInside" id="gfp-TD-YFE"/>
+                        </connections>
+                    </button>
                 </subviews>
             </view>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
@@ -47,11 +60,14 @@
                 <constraint firstAttribute="trailing" secondItem="hc0-iR-hAZ" secondAttribute="trailing" id="D0P-Mh-HZK"/>
                 <constraint firstAttribute="trailing" secondItem="9DZ-5d-uvs" secondAttribute="trailing" id="Thx-PQ-b3Y"/>
                 <constraint firstAttribute="bottom" secondItem="hc0-iR-hAZ" secondAttribute="bottom" id="WSx-aB-Eux"/>
+                <constraint firstItem="s5C-B1-4co" firstAttribute="centerX" secondItem="hc0-iR-hAZ" secondAttribute="centerX" id="d8a-G8-BJR"/>
+                <constraint firstItem="s5C-B1-4co" firstAttribute="centerY" secondItem="hc0-iR-hAZ" secondAttribute="centerY" id="ehd-bl-ZQu"/>
                 <constraint firstItem="hc0-iR-hAZ" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="jSu-PK-WaV"/>
                 <constraint firstItem="9DZ-5d-uvs" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="rse-pb-OK2"/>
             </constraints>
             <size key="customSize" width="287" height="269"/>
             <connections>
+                <outlet property="playButton" destination="s5C-B1-4co" id="Ds9-JT-WuI"/>
                 <outlet property="postImageView" destination="7Tg-kz-irS" id="y0m-pp-Tp1"/>
                 <outlet property="postImagesHoldView" destination="9DZ-5d-uvs" id="ZnW-Bl-Ix2"/>
                 <outlet property="videoPlayerView" destination="hc0-iR-hAZ" id="BAM-be-u0Y"/>
@@ -60,6 +76,8 @@
         </collectionViewCell>
     </objects>
     <resources>
+        <image name="ic_pause" width="20" height="20"/>
+        <image name="ic_play" width="20" height="26"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

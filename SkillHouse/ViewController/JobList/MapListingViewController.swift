@@ -48,7 +48,7 @@ class MapListingViewController: UIViewController {
         searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
     }
     
-    //MARK: - UI methods
+    //MARK: - Map Method
     func setupMap(lat: String? = "10.517280", long: String? = "-61.412504"){
         let camera = GMSCameraPosition.camera(withLatitude: Double(lat ?? "") ?? 0.0 , longitude: Double(long ?? "") ?? 0.0, zoom: 10.5)
         mapView.camera = camera

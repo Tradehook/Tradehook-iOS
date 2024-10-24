@@ -11,6 +11,7 @@ import AVFoundation
 
 class PostMediaPlayerCollectionView: UICollectionViewCell {
 
+    @IBOutlet weak var playButton: UIButton!
     @IBOutlet weak var videoPlayerView: UIView!
     @IBOutlet weak var postImagesHoldView: UIView!
     @IBOutlet weak var postImageView: UIImageView!
@@ -23,7 +24,7 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
     }
 
     func setupUI(postMedias:[UserMediaInfo],indexPath:IndexPath) {
-        DispatchQueue.global(qos: .background).async {
+        DispatchQueue.main.async {
             // Set the audio session to playback mode
             do {
                 try AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback, options: [])
@@ -32,6 +33,7 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
                 print("Failed to set audio session category: \(error.localizedDescription)")
             }
             if postMedias[indexPath.item].type == 1 { // 1 = Images or 2 = Video
+                self.playButton.isHidden = true
                 self.videoPlayerView.isHidden = true
                 self.postImagesHoldView.isHidden = false
                 if let image = postMedias[indexPath.item].path {
@@ -39,6 +41,7 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
                     self.postImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
                 }
             } else {
+                self.playButton.isHidden = false
                 self.videoPlayerView.isHidden = false
                 self.postImagesHoldView.isHidden = true
                 DispatchQueue.main.async {
@@ -66,6 +69,16 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
                     }
                 }
             }
+        }
+    }
+    
+    @IBAction func playButtonAction(_ sender: Any) {
+        if playButton.isSelected {
+            self.player.pause()
+            playButton.isSelected = false
+        } else {
+            self.player.play()
+            playButton.isSelected = true
         }
     }
 }

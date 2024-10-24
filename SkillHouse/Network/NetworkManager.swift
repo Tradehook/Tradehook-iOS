@@ -73,9 +73,9 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Forget Password API
-    func forgetPassword(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
-        provider.request(.forgetPassword(params: params)) { (result) in
-            self.handleDecode(result: result, aliasName: "forgetPassword", valueToDecode: completion)
+    func forgetPasswordOTPRequest(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.forgetPasswordOTPRequest(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "forgetPasswordOTPRequest", valueToDecode: completion)
         }
     }
     
@@ -100,7 +100,28 @@ class NetworkManager: NSObject {
         }
     }
     
-    //MARK: - OTP Verify API
+    //MARK: - Forget Password
+    func forgetpassword(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.forgetpassword(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "updatePassword", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - User Account DeActivate
+    func userAccountDeActivate(completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.userAccountDeActivate) { (result) in
+            self.handleDecode(result: result, aliasName: "userAccountDeActivate", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - User Notification Preferences
+    func userNotificationPreferences(completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.userNotificationPreferences) { (result) in
+            self.handleDecode(result: result, aliasName: "userNotificationPreferences", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Update Password
     func updatePassword(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
         provider.request(.updatePassword(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "updatePassword", valueToDecode: completion)
@@ -223,6 +244,13 @@ class NetworkManager: NSObject {
     func userPostReport( params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
         provider.request(.userReport(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "userPostReport", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Post in Remove Media
+    func postInRemoveMedia( mediaId: Int,completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.removePostMedia(mediaId: mediaId)) { (result) in
+            self.handleDecode(result: result, aliasName: "postInRemoveMedia", valueToDecode: completion)
         }
     }
     

@@ -91,12 +91,12 @@ class GetYourCodeViewController: UIViewController {
         }
     }
     
-    // Forget Password API
-    func forgetPassword(email: String){
+    // Forget Password OTP Request API
+    func forgetPasswordOTPRequest(email: String){
         resendLabel.isUserInteractionEnabled = false
         showLoder()
         let param = ["email": email]
-        userLoginModule.forgetPassword(params: param) { data, status, mes in
+        userLoginModule.forgetPasswordOTPRequest(params: param) { data, status, mes in
             hideLoader()
             self.resendLabel.isUserInteractionEnabled = true
             if data?.status ?? false {
@@ -109,7 +109,7 @@ class GetYourCodeViewController: UIViewController {
     
     // Resend OTP Tapped in Label
     @objc func resendOTP(_ gesture: UITapGestureRecognizer) {
-        forgetPassword(email: userMail)
+        forgetPasswordOTPRequest(email: userMail)
     }
 
     @IBAction func verifyProceedButtonAction(_ sender: Any) {

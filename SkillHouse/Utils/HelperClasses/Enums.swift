@@ -66,6 +66,7 @@ enum ViewControllerIdentifiers: String {
     case SideMenuViewController                       = "SideMenuViewController"
     case CommentViewController                        = "CommentViewController"
     case TagUserViewController                        = "TagUserViewController"
+    case NotificationViewController                        = "NotificationViewController"
     
     
     case SettingsViewController                       = "SettingsViewController"
@@ -104,6 +105,7 @@ enum CollectionViewIdentifiers: String {
 enum TableViewCellIdentifiers: String {
     // Home storyboard
     case sideMenuOptionCell                              = "SideMenuTableViewCell"
+    case notificationListCell                            = "NotificationListCell"
     case postTableViewCell                               = "PostTableViewCell"
     case workListingTableViewCell                        = "WorkListingTableViewCell"
     case messageListTableViewCell                        = "MessageListTableViewCell"

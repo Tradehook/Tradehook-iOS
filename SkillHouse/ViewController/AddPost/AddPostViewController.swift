@@ -12,6 +12,7 @@ import AVFoundation
 
 class AddPostViewController: UIViewController, UITextFieldDelegate {
 
+    @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postMediaCollectionView: UICollectionView!
     @IBOutlet weak var tagCollectionHoldView: UIView!
@@ -92,6 +93,14 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         postDescriptionLabel.font = UIFont().regular(for: FontSize.size_16)
         postDescriptionHoldView.layer.cornerRadius = 20
         
+        addPhotoButton.layer.cornerRadius = 20
+        addPhotoButton.borderWidth = 1
+        addPhotoButton.layer.borderColor = UIColor.borderColor?.cgColor
+        
+        deleteButton.layer.cornerRadius = 20
+        deleteButton.borderWidth = 1
+        deleteButton.layer.borderColor = UIColor.borderColor?.cgColor
+        
         MediaPickerHelper.shared.delegate = self
         
         fatchSetting()
@@ -139,10 +148,13 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         pageController.numberOfPages = displayImages.count
         self.tagUserDisplayCollectionView.reloadData()
         self.postMediaCollectionView.reloadData()
+        saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
+        self.deleteButton.isHidden = true
     }
     
     func setupEditPostDetails(homeFeed:HomeFeedDetailsModel) {
         if let postId = homeFeed.post?.id {
+            self.saveButton.setTitle("COMEN_EDIT".localized, for: .normal)
             getPostDetails(postId: postId)
         }
     }
@@ -218,6 +230,19 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
+    // Remove Media
+    func removeMediaInPost(mediaId: Int){
+        showLoder()
+        postViewModule.removePostInMedia(mediaId: mediaId) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized )
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     // Update Post
     func getPostDetails(postId:Int){
         showLoder()
@@ -229,17 +254,103 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
                     self.postDescriptionTF.text = homeFeed.content
                     self.locationTF.text = homeFeed.location
                     self.skillTF.text = homeFeed.skill_id?.name
+                    self.skillId = homeFeed.skill_id?.id ?? 0
                     self.isEditPost = true
                     self.postMediaCollectionView.reloadData()
                     self.pageController.currentPage = 0              // Start at the first page
                     self.pageController.hidesForSinglePage = true
                     self.pageController.numberOfPages = homeFeed.galleries?.count ?? 0
+                    if let userList = homeFeed.users {
+                        self.selectedUser = userList
+                        self.tagUserDisplayCollectionView.reloadData()
+                        self.collectionViewHeightConst.constant = 200
+                        self.tagUserDisplayCollectionView.isHidden = false
+                        self.tagCollectionHoldView.isHidden = false
+                    } else {
+                        self.collectionViewHeightConst.constant = 0
+                        self.tagUserDisplayCollectionView.isHidden = true
+                        self.tagCollectionHoldView.isHidden = true
+                    }
+                    
+                    if let galleries = homeFeed.galleries {
+//                        for gallery in galleries {
+//                            if gallery.type == 1 {
+//                                // Images URL to Convert Data
+//                                self.urlToConvertData(from: gallery.path ?? "") { data in
+//                                    if let imageData = data {
+//                                        self.imagesData.append(imageData)
+//                                    }
+//                                }
+//                            } else {
+//                                // Video URL to Convert Data
+//                                self.downloadMP4Data(from: gallery.path ?? "") { data in
+//                                    if let videoData = data {
+//                                        self.videoData.append(videoData)
+//                                    }
+//                                }
+//                            }
+//                        }
+                        self.deleteButton.isHidden = false
+                    }
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
     }
+    
+//    func urlToConvertData(from urlString: String, completion: @escaping (Data?) -> Void) {
+//        // Convert the string into a URL object
+//        guard let url = URL(string: urlString) else {
+//            print("Invalid URL string.")
+//            completion(nil)
+//            return
+//        }
+//        
+//        // Start the download task
+//        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+//            // Check for errors
+//            if let error = error {
+//                print("Error downloading data: \(error.localizedDescription)")
+//                completion(nil)  // Pass nil to completion handler in case of an error
+//                return
+//            }
+//            
+//            // Pass the downloaded data to the completion handler
+//            completion(data)
+//        }
+//        task.resume()  // Start the download task
+//    }
+//    
+//    // Function to download MP4 data from the given URL string
+//    func downloadMP4Data(from urlString: String, completion: @escaping (Data?) -> Void) {
+//        // Convert the string into a URL object
+//        guard let url = URL(string: urlString) else {
+//            print("Invalid URL string.")
+//            completion(nil)
+//            return
+//        }
+//
+//        // Start the download task
+//        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+//            // Check for errors
+//            if let error = error {
+//                print("Error downloading data: \(error.localizedDescription)")
+//                completion(nil)
+//                return
+//            }
+//
+//            // Ensure the response is an HTTP response
+//            if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 {
+//                // Pass the downloaded data to the completion handler
+//                completion(data)
+//            } else {
+//                print("Failed to download file: Invalid response or status code")
+//                completion(nil)
+//            }
+//        }
+//        task.resume()  // Start the download task
+//    }
 
     @IBAction func tagUserButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
@@ -248,6 +359,10 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         vc.delegate = self
         vc.selectedUser = self.selectedUser
         self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    @IBAction func deleteButtonAction(_ sender: Any) {
+        
     }
     
     @IBAction func addPhotoButtonAction(_ sender: Any) {

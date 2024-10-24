@@ -237,4 +237,16 @@ class PostViewModule{
             }
         }
     }
+    
+    //MARK: - Post In remove Media
+    func removePostInMedia(mediaId: Int, completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.postInRemoveMedia(mediaId: mediaId){ (response) in
+            switch response {
+            case .success(let response):
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
 }

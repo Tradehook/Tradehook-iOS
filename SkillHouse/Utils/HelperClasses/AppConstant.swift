@@ -25,8 +25,8 @@ func isInternetAvailable() -> Bool {
 }
 
 // SideMenu Icon & Name Array
-var sideMenuName = ["SETTINGS".localized,"CONTACT_US".localized,"ABOUT_US".localized,"HELP_FEEDBACK".localized,"TERMS_CONDITIONS".localized]
-var sideMenuIcon = ["ic_setting","ic_contect_us","ic_about_us","ic_help","ic_terms"]
+var sideMenuName = ["SETTINGS".localized,"CONTACT_US".localized,"NOTIFICATION".localized,"ABOUT_US".localized,"HELP_FEEDBACK".localized,"TERMS_CONDITIONS".localized]
+var sideMenuIcon = ["ic_setting","ic_contect_us","ic_blue_chat_icon","ic_about_us","ic_help","ic_terms"]
 
 func showLoder(isUserInteractionEnabled:Bool = true) {
     if isUserInteractionEnabled == false{

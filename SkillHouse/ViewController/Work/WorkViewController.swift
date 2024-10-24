@@ -115,7 +115,9 @@ class WorkViewController: UIViewController {
             hideLoader()
             self.refreshControl.endRefreshing()
             if data?.status ?? false {
-                self.workListingTableView.reloadData()
+                if let details = data?.data {
+                    self.workListingTableView.reloadData()
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }

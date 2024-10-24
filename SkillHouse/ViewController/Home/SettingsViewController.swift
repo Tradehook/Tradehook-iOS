@@ -22,6 +22,8 @@ class SettingsViewController: UIViewController {
     @IBOutlet weak var profileImage: UIImageView!
     @IBOutlet weak var settingLabel: UILabel!
     
+    var userLoginModule = LoginViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -41,29 +43,91 @@ class SettingsViewController: UIViewController {
         changePasswordLabel.text = "CHANGE_PASSWORD".localized
         notificationLabel.text = "NOTIFICATION".localized
         messageNotificationLabel.text = "MESSAGE_NOTIFICATION".localized
+        
+        if let notityFlag = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.notification_status {
+            if notityFlag == 1 {
+                messageNotificationSwicth.isOn = true
+            } else {
+                messageNotificationSwicth.isOn = false
+            }
+        }
+    }
+    
+    // User Account De Activate
+    func userAccountDeActivate(){
+        showLoder()
+        userLoginModule.userAccountDeActivate { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
+                    return
+                }
+                UserDefaultsHelper.share.removeUserDefualtsModels(key: .userDetail)
+                self.navigationController?.pushViewController(vc, animated: true)
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // User Notification Preferences
+    func userNotificationPreferences(){
+        showLoder()
+        userLoginModule.userNotificationPreferences { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                var loginModel = LoginModel()
+                loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+                if self.messageNotificationSwicth.isOn {
+                    loginModel.data?.notification_status = 1
+                } else {
+                    loginModel.data?.notification_status = 0
+                }
+                UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "")
+            }else {
+                if let notityFlag = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.notification_status {
+                    if notityFlag == 1 {
+                        self.messageNotificationSwicth.isOn = true
+                    } else {
+                        self.messageNotificationSwicth.isOn = false
+                    }
+                }
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
     }
     
     @IBAction func sideMenuButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SideMenuViewController) as? SideMenuViewController else {
-            return
+        for controller in self.navigationController!.viewControllers as Array {
+            if controller.isKind(of: TabbarViewController.self) {
+                self.navigationController!.popToViewController(controller, animated: true)
+                break
+            }
         }
-        let transition = CATransition()
-        transition.duration = 0.3
-        transition.type = CATransitionType.moveIn
-        transition.subtype = CATransitionSubtype.fromLeft
-        self.navigationController?.view.layer.add(transition, forKey: nil)
-        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func changePasswordButtonAction(_ sender: Any) {
-        
+        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .PasswordUpdateViewController) as? PasswordUpdateViewController else {
+            return
+        }
+        vc.isChangePassword = true
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func deActivateProfileButtonAction(_ sender: Any) {
+        let alertController = UIAlertController(title: title, message: "Are you sure you want to deative your profile", preferredStyle: .alert)
+        let okAction = UIAlertAction(title: "OK", style: .default) { _ in
+            self.userAccountDeActivate()
+        }
         
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+        alertController.addAction(cancelAction)
+        alertController.addAction(okAction)
+        present(alertController, animated: true, completion: nil)
     }
     
     @IBAction func messageNotificationSwicthAction(_ sender: Any) {
-        
+        userNotificationPreferences()
     }
 }

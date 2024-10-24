@@ -29,5 +29,6 @@ struct UserDetails: Codable {
     var token: String?
     var token_type: String?
     var expires_at: String?
+    var notification_status: Int?
 }
 

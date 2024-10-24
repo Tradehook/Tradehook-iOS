@@ -30,4 +30,5 @@ struct UserModelInfo: Codable {
     var trader_licence: String?
     var token: String?
     var status: Int?
+    var notification_status: Int?
 }

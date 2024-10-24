@@ -31,9 +31,11 @@ class CommentTableViewCell: UITableViewCell {
     
     func setupUI() {
         profileImageView.layer.cornerRadius = profileImageView.frame.size.height / 2
-        profileNameLabel.font = UIFont().Bold(for: FontSize.size_15)
-        userCommentLabel.font = UIFont().regular(for: FontSize.size_12)
-        likeCounteLabel.font = UIFont().regular(for: FontSize.size_10)
+        DispatchQueue.main.async {
+            self.profileNameLabel.font = UIFont().Bold(for: FontSize.size_15)
+            self.userCommentLabel.font = UIFont().regular(for: FontSize.size_12)
+            self.likeCounteLabel.font = UIFont().regular(for: FontSize.size_10)
+        }
     }
     
     func setComment(commentInfo:CommentInfo,indexPath:IndexPath) {

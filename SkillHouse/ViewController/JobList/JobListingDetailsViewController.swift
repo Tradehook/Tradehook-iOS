@@ -6,6 +6,9 @@
 //
 
 import UIKit
+import GoogleMaps
+import MapKit
+import CoreLocation
 
 class JobListingDetailsViewController: UIViewController {
 
@@ -48,7 +51,7 @@ class JobListingDetailsViewController: UIViewController {
     @IBOutlet weak var addressLabel: UILabel!
     @IBOutlet weak var addressHoldView: UIView!
     
-    @IBOutlet weak var mapHoldView: UIView!
+    @IBOutlet weak var mapHoldView: GMSMapView!
     
     @IBOutlet weak var jobDescripationHoldView: UIView!
     @IBOutlet weak var jobDescriptionLabel: UILabel!
@@ -141,6 +144,8 @@ class JobListingDetailsViewController: UIViewController {
             fourStar.isHidden = true
             fiveStar.isHidden = true
         }
+        
+        setupMap()
     }
     
     func setRating(rating: String) {
@@ -181,6 +186,23 @@ class JobListingDetailsViewController: UIViewController {
             threeStar.isHidden = true
             fourStar.isHidden = true
             fiveStar.isHidden = true
+        }
+    }
+    
+    //MARK: - Map Method
+    func setupMap(lat: String? = "10.517280", long: String? = "-61.412504"){
+        let camera = GMSCameraPosition.camera(withLatitude: Double(lat ?? "") ?? 0.0 , longitude: Double(long ?? "") ?? 0.0, zoom: 10.5)
+        mapHoldView.camera = camera
+        mapHoldView.delegate = self
+        mapHoldView.isMyLocationEnabled = true
+        do{
+            if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
+                mapHoldView.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
+            } else {
+                print("Unable to find style.json")
+            }
+        } catch {
+            print("not working")
         }
     }
     
@@ -244,5 +266,16 @@ class JobListingDetailsViewController: UIViewController {
             print("back Done")
             popViewController()
         }
+    }
+}
+
+extension JobListingDetailsViewController : GMSMapViewDelegate {
+    
+    func mapView(_ mapView: GMSMapView, didTapAt coordinate: CLLocationCoordinate2D) {
+        
+    }
+    
+    func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
+        return true
     }
 }
