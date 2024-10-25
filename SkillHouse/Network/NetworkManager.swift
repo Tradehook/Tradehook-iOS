@@ -59,8 +59,8 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - User Profile Edit API
-    func userProfileEdit(params: [String:Any],imageData: Data, completion:@escaping(Result<UserModel,Error>)->Void) {
-        provider.request(.userProfileEdit(params: params,imageData: imageData)) { (result) in
+    func userProfileEdit(params: [String:Any],imageData: Data,isEditProfile:Bool, completion:@escaping(Result<UserModel,Error>)->Void) {
+        provider.request(.userProfileEdit(params: params,imageData: imageData, isEditProfile: isEditProfile)) { (result) in
             self.handleDecode(result: result, aliasName: "userProfileEdit", valueToDecode: completion)
         }
     }
@@ -178,7 +178,7 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Update New Post
-    func updateNewPost( params: [String:Any],imageData: [Data],postId:Int,videoData:[Data],completion:@escaping(Result<FatchSettingModel,Error>)->Void) {
+    func updateNewPost( params: [String:Any],imageData: [Data],postId:Int,videoData:[Data],completion:@escaping(Result<AddPostFeedModel,Error>)->Void) {
         provider.request(.updateNewPost(params: params, imageData: imageData,videoData:videoData, postId: postId)) { (result) in
             self.handleDecode(result: result, aliasName: "updateNewPost", valueToDecode: completion)
         }
@@ -248,9 +248,23 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Post in Remove Media
-    func postInRemoveMedia( mediaId: Int,completion:@escaping(Result<SuccessModel,Error>)->Void) {
-        provider.request(.removePostMedia(mediaId: mediaId)) { (result) in
+    func postInRemoveMedia(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.removePostMedia(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "postInRemoveMedia", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Get All Notification
+    func getAllNotification(params: [String:Any],completion:@escaping(Result<NotificationListModel,Error>)->Void) {
+        provider.request(.getNotificaionList(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "getAllNotification", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Remove Notification
+    func removeNotification(reference_id: Int,completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.removeNotificaion(reference_id: reference_id)) { (result) in
+            self.handleDecode(result: result, aliasName: "removeNotificaion", valueToDecode: completion)
         }
     }
     

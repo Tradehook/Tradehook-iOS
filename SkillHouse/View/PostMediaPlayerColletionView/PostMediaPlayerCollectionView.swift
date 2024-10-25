@@ -23,30 +23,83 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
         // Initialization code
     }
 
-    func setupUI(postMedias:[UserMediaInfo],indexPath:IndexPath) {
-        DispatchQueue.main.async {
-            // Set the audio session to playback mode
-            do {
-                try AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback, options: [])
-                try AVAudioSession.sharedInstance().setActive(false)
-            } catch {
-                print("Failed to set audio session category: \(error.localizedDescription)")
-            }
-            if postMedias[indexPath.item].type == 1 { // 1 = Images or 2 = Video
+    func setupUI(postMedias:[UserMediaInfo] = [UserMediaInfo]() ,indexPath:IndexPath,isPickMedia: Bool = false,pickedMedia: UserPickedMedia = UserPickedMedia()) {
+        if isPickMedia {
+            DispatchQueue.main.async {
+                do {
+                    try AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback, options: [])
+                    try AVAudioSession.sharedInstance().setActive(false)
+                } catch {
+                    print("Failed to set audio session category: \(error.localizedDescription)")
+                }
                 self.playButton.isHidden = true
                 self.videoPlayerView.isHidden = true
                 self.postImagesHoldView.isHidden = false
-                if let image = postMedias[indexPath.item].path {
-                    let placeholder = UIImage(named: "ic_profile")
-                    self.postImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+                if pickedMedia.type == 1 { // Images
+                    // Load the image from the URL
+                    if let photo = pickedMedia.photo {
+                        self.postImageView.image = photo
+                    }
+                } else { // Videos
+                    self.playButton.isHidden = false
+                    self.videoPlayerView.isHidden = false
+                    self.postImagesHoldView.isHidden = true
+                    DispatchQueue.main.async {
+                        if let url = pickedMedia.media {
+                            if let _ = self.videoPlayerView.layer.sublayers {
+                                self.videoPlayerView.layer.sublayers = nil
+                            }
+                            
+                            // Set the audio session to playback mode
+                            do {
+                                try AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback, options: [])
+                                try AVAudioSession.sharedInstance().setActive(true)
+                            } catch {
+                                print("Failed to set audio session category: \(error.localizedDescription)")
+                            }
+                            
+                            self.player = AVPlayer(url: url) // your video url
+                            let playerLayer = AVPlayerLayer(player: self.player)
+                            playerLayer.frame = self.videoPlayerView.bounds
+                            playerLayer.videoGravity = .resizeAspectFill
+                            self.videoPlayerView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+                            self.videoPlayerView.layer.addSublayer(playerLayer)
+                            self.player.volume = 1.0
+                            self.player.pause()
+                        }
+                    }
                 }
-            } else {
-                self.playButton.isHidden = false
-                self.videoPlayerView.isHidden = false
-                self.postImagesHoldView.isHidden = true
-                DispatchQueue.main.async {
-                    if let url = URL(string: postMedias[indexPath.item].path ?? "") {
-                        if let sublayers = self.videoPlayerView.layer.sublayers {
+            }
+        } else {
+            DispatchQueue.main.async {
+                // Set the audio session to playback mode
+                do {
+                    try AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback, options: [])
+                    try AVAudioSession.sharedInstance().setActive(false)
+                } catch {
+                    print("Failed to set audio session category: \(error.localizedDescription)")
+                }
+                if postMedias[indexPath.item].type == 1 { // 1 = Images or 2 = Video
+                    self.playButton.isHidden = true
+                    self.videoPlayerView.isHidden = true
+                    self.postImagesHoldView.isHidden = false
+                    if postMedias[indexPath.item].pickedImage == true {
+                        if let imageData = postMedias[indexPath.item].photoData {
+                            self.postImageView.image = UIImage(data: imageData)
+                        }
+                    } else {
+                        if let image = postMedias[indexPath.item].path {
+                            let placeholder = UIImage(named: "ic_profile")
+                            self.postImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+                        }
+                    }
+                } else {
+                    self.playButton.isHidden = false
+                    self.videoPlayerView.isHidden = false
+                    self.postImagesHoldView.isHidden = true
+                    DispatchQueue.main.async {
+                        
+                        if let _ = self.videoPlayerView.layer.sublayers {
                             self.videoPlayerView.layer.sublayers = nil
                         }
                         
@@ -58,7 +111,15 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
                             print("Failed to set audio session category: \(error.localizedDescription)")
                         }
                         
-                        self.player = AVPlayer(url: url) // your video url
+                        if postMedias[indexPath.item].pickedImage == true {
+                            if let url = postMedias[indexPath.item].media {
+                                self.player = AVPlayer(url:url) // your video url
+                            }
+                        } else {
+                            if let url = URL(string: postMedias[indexPath.item].path ?? "") {
+                                self.player = AVPlayer(url: url) // your video url
+                            }
+                        }
                         let playerLayer = AVPlayerLayer(player: self.player)
                         playerLayer.frame = self.videoPlayerView.bounds
                         playerLayer.videoGravity = .resizeAspectFill

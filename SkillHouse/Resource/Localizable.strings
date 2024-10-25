@@ -66,6 +66,7 @@
 "COMEN_EDIT_PROFILE"                                  = "Edit Picture";
 "COMEN_SUCCESS"                                       = "Success";
 "COMEN_POST_ADDED_SUCCESS"                            = "Post Added Successfully";
+"COMEN_POST_UPDATE_SUCCESS"                            = "Post Update Successfully";
 
 // Error Message
 "COMEN_ALERT"                                         = "Alert";

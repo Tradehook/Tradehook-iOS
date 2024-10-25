@@ -49,11 +49,14 @@ class ProfileViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+//        setupUI()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
         setupUI()
     }
     
-    func setupUI () {
+    func setupUI() {
         let layout = PinterestLayout()
         gridCollectionView.collectionViewLayout = layout
         gridCollectionView.backgroundColor = .clear
@@ -118,6 +121,8 @@ class ProfileViewController: UIViewController {
         getUserDetails()
         
         setupRefreshControl()
+        
+        MediaPickerHelper.shared.delegate = self
     }
     
     func setupRefreshControl() {
@@ -349,16 +354,50 @@ class ProfileViewController: UIViewController {
         }
     }
     
+    // User Profile Photo Upload API
+    func userProfilePhotoUpload(imageData:Data){
+        showLoder()
+        userViewModule.userProfilePhotoUpload(imageData: imageData) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                var loginModel = LoginModel()
+                loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+                loginModel.data?.profile_picture = data?.data?.profile_picture
+                UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
+                
+                if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
+                    let placeholder = UIImage(named: "ic_profile")
+                    self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    @IBAction func profileImagesTapped(_ sender: Any) {
+//        MediaPickerHelper.shared.presentCamera(on: self)
+    }
+    
     @IBAction func editButtonAction(_ sender: Any) {
         moveToAddPost?()
+        
     }
     
     @IBAction func chatMessageAction(_ sender: Any) {
-        messageButtonTappedCloaser?()
+//        messageButtonTappedCloaser?()
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .NotificationViewController) as? NotificationViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
-        mapFilterSetup(isMap: isMapSelected)
+        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+            return
+        }
+        vc.isEditProfile = true
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func sideMenuButtonAction(_ sender: Any) {
@@ -415,8 +454,10 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
         
         if type == 1 {
             let cell = collectionView.dequeue(cellId: .GridPhotoCollectionViewCell, indexPath: indexPath) as! GridPhotoCollectionViewCell
-            if let image = postViewModule.userImagesList[indexPath.row].path {
-                cell.setupImages(image: image)
+            if postViewModule.userImagesList.isEmpty == false {
+                if let image = postViewModule.userImagesList[indexPath.row].path {
+                    cell.setupImages(image: image)
+                }
             }
             
             if !postViewModule.imageLastPage {
@@ -428,9 +469,11 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
             return cell
         } else {
             let cell = collectionView.dequeue(cellId: .GridVideoCollectionViewCell, indexPath: indexPath) as! GridVideoCollectionViewCell
-            if let video = postViewModule.userVideoList[indexPath.row].path {
-                cell.player.pause()
-                cell.setupVideoView(videoURL: video)
+            if postViewModule.userVideoList.isEmpty == false {
+                if let video = postViewModule.userVideoList[indexPath.row].path {
+                    cell.player.pause()
+                    cell.setupVideoView(videoURL: video)
+                }
             }
             if !postViewModule.videoLastPage {
                 if (indexPath.row + 1) == postViewModule.userVideoList.count {
@@ -481,6 +524,21 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
 }
 
 extension ProfileViewController:PostDetailsDelegate {
+    func userProfileTapped(indexPath: IndexPath) {
+        func userProfileTapped(indexPath: IndexPath) {
+            if let homeFeed = postViewModule.postDetails.data?[indexPath.row] {
+                if homeFeed.is_owner == false {
+                    guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                        return
+                    }
+                    vc.userProfileVisit = true
+                    vc.userId = homeFeed.author?.id
+                    self.navigationController?.pushViewController(vc, animated: true)
+                }
+            }
+        }
+    }
+    
     func jobLikeTapped(indexPath: IndexPath) {
         
     }
@@ -586,6 +644,23 @@ extension ProfileViewController:PostDetailsViewControllerDeleaget {
                     }
                 }
             }
+        }
+    }
+}
+
+extension ProfileViewController: MediaPickerDelegate {
+    func selectedImages(_ images: UIImage) {
+        if let imageData = images.jpegData(compressionQuality: 0.5) {
+            userProfilePhotoUpload(imageData: imageData)
+        }
+    }
+    
+    func selectedFile(_ file: URL) {
+        do {
+            let data = try Data(contentsOf: file)
+//            tradeLicense = data
+        } catch {
+            print("Error loading data: \(error)")
         }
     }
 }

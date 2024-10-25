@@ -161,7 +161,11 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
-        messageButtonTappedCloaser?()
+//        messageButtonTappedCloaser?()
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .NotificationViewController) as? NotificationViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
@@ -234,6 +238,19 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
 }
 
 extension HomeViewController:PostDetailsDelegate {
+    func userProfileTapped(indexPath: IndexPath) {
+        if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
+            if homeFeed.post?.is_owner == false {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                    return
+                }
+                vc.userProfileVisit = true
+                vc.userId = homeFeed.post?.author?.id
+                self.navigationController?.pushViewController(vc, animated: true)
+            }
+        }
+    }
+    
     func jobLikeTapped(indexPath: IndexPath) {
         if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
             if let jobId = homeFeed.job?.id{

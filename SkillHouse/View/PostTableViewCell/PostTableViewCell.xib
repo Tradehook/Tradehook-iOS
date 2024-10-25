@@ -70,18 +70,29 @@
                                                             <action selector="moreButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="DIr-XM-4Ht"/>
                                                         </connections>
                                                     </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LTm-Lt-Qrc">
+                                                        <rect key="frame" x="0.0" y="0.0" width="83.333333333333329" height="45"/>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <connections>
+                                                            <action selector="userProfileButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="AIq-7e-uvh"/>
+                                                        </connections>
+                                                    </button>
                                                 </subviews>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
+                                                    <constraint firstItem="LTm-Lt-Qrc" firstAttribute="leading" secondItem="oX2-4Q-m1M" secondAttribute="leading" id="1CM-8Y-Izu"/>
                                                     <constraint firstItem="z5q-h2-zl8" firstAttribute="centerY" secondItem="oX2-4Q-m1M" secondAttribute="centerY" id="98b-aH-aWX"/>
                                                     <constraint firstAttribute="trailing" secondItem="FlG-jx-Bie" secondAttribute="trailing" id="AYY-Tp-bqi"/>
                                                     <constraint firstItem="FlG-jx-Bie" firstAttribute="centerY" secondItem="oX2-4Q-m1M" secondAttribute="centerY" id="BGX-0i-tJS"/>
                                                     <constraint firstAttribute="height" constant="45" id="HmC-22-5Hi"/>
+                                                    <constraint firstItem="LTm-Lt-Qrc" firstAttribute="top" secondItem="oX2-4Q-m1M" secondAttribute="top" id="LbZ-dk-4pC"/>
                                                     <constraint firstItem="sKk-jF-aCp" firstAttribute="top" secondItem="VWh-3i-HHj" secondAttribute="bottom" constant="2" id="Sk6-qf-kqa"/>
                                                     <constraint firstItem="z5q-h2-zl8" firstAttribute="leading" secondItem="oX2-4Q-m1M" secondAttribute="leading" id="Wbz-Ot-QMf"/>
                                                     <constraint firstItem="VWh-3i-HHj" firstAttribute="centerY" secondItem="z5q-h2-zl8" secondAttribute="centerY" constant="-5" id="XMT-3L-tIQ"/>
                                                     <constraint firstItem="sKk-jF-aCp" firstAttribute="leading" secondItem="VWh-3i-HHj" secondAttribute="leading" id="qnF-YZ-WH2"/>
                                                     <constraint firstItem="VWh-3i-HHj" firstAttribute="leading" secondItem="z5q-h2-zl8" secondAttribute="trailing" constant="8" symbolic="YES" id="rNM-dQ-9qB"/>
+                                                    <constraint firstAttribute="bottom" secondItem="LTm-Lt-Qrc" secondAttribute="bottom" id="wrc-rf-171"/>
+                                                    <constraint firstItem="LTm-Lt-Qrc" firstAttribute="trailing" secondItem="VWh-3i-HHj" secondAttribute="trailing" id="y5b-me-b5u"/>
                                                 </constraints>
                                             </view>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Completed framing requires attention to detail and accuracy..." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UvS-nA-8gK">
@@ -424,6 +435,7 @@
                 <outlet property="postWorkTypeHoldView" destination="faH-kZ-OE2" id="Fad-M4-i15"/>
                 <outlet property="userNameLabel" destination="VWh-3i-HHj" id="wVA-GC-I2S"/>
                 <outlet property="userProfileImageView" destination="z5q-h2-zl8" id="Xer-E6-bND"/>
+                <outlet property="userProfileTapped" destination="LTm-Lt-Qrc" id="lBG-Fe-WLi"/>
                 <outlet property="workTypeLabel" destination="Ne7-Qq-54x" id="fhx-ej-xvt"/>
             </connections>
             <point key="canvasLocation" x="251.90839694656486" y="205.63380281690141"/>

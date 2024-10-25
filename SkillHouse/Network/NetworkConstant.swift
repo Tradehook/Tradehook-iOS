@@ -26,7 +26,7 @@ enum API {
     case login(params : [String : Any])
     case logout
     case register(params : [String : Any])
-    case userProfileEdit(params : [String : Any],imageData : Data)
+    case userProfileEdit(params : [String : Any],imageData : Data,isEditProfile :Bool)
     case forgetPasswordOTPRequest(params : [String : Any])
     case otpVerify(params : [String : Any])
     case emailOTPVerify(params : [String : Any])
@@ -37,6 +37,9 @@ enum API {
     case fatchSetting
     case userProfileImageUpload(imageData : Data)
     case getUserProfile
+    
+    case getNotificaionList(params : [String : Any])
+    case removeNotificaion(reference_id : Int)
     
     case jobListing(params : [String : Any])
     case homeFeed(params : [String : Any])
@@ -53,7 +56,7 @@ enum API {
     case getUserMediaListing(params : [String : Any])
     case addNewPost(params : [String : Any],imageData : [Data],videoData : [Data])
     case updateNewPost(params : [String : Any],imageData : [Data],videoData : [Data],postId: Int)
-    case removePostMedia(mediaId: Int)
+    case removePostMedia(params : [String : Any])
     case deletePost(params : [String : Any])
     case postLikeUnlike(params : [String : Any])
     case jobLikeUnlike(params : [String : Any])
@@ -70,7 +73,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .register,.login,.fatchSetting:
             return ["Content-Type":"application/json"]
@@ -108,6 +111,10 @@ extension API : TargetType {
             return "settings"
         case .getUserProfile:
             return "user/profile"
+        case .getNotificaionList:
+            return "notification/listing"
+        case .removeNotificaion(let reference_id):
+            return "notification/delete/\(reference_id)"
             
         case .jobListing:
             return "trader/jobs"
@@ -138,8 +145,8 @@ extension API : TargetType {
             return "post/add"
         case .updateNewPost(_,_,_,let postId):
             return "post/update/\(postId)"
-        case .removePostMedia(let mediaId):
-            return "post/update/\(mediaId)"
+        case .removePostMedia:
+            return "post/media/delete"
         case .deletePost:
             return "post/delete"
         case .postLikeUnlike:
@@ -157,7 +164,7 @@ extension API : TargetType {
         switch self {
         case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion:
             return .get
         }
     }
@@ -170,9 +177,13 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .register(let param):
             return .requestData(param.toJsonData())
-        case .userProfileEdit(let param,let imagesData):
-            let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
-            return .uploadCompositeMultipart([multipartData], urlParameters: param)
+        case .userProfileEdit(let param,let imagesData,let isEditProfile):
+            if isEditProfile {
+                return .requestData(param.toJsonData())
+            } else {
+                let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
+                return .uploadCompositeMultipart([multipartData], urlParameters: param)
+            }
         case .forgetPasswordOTPRequest(let param):
             return .requestData(param.toJsonData())
         case .otpVerify(let param):
@@ -205,6 +216,10 @@ extension API : TargetType {
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .applyJob(let param):
             return .requestData(param.toJsonData())
+        case .getNotificaionList(let param):
+            return .requestParameters(parameters: param, encoding: URLEncoding.default)
+        case .removeNotificaion:
+            return .requestPlain
             
         case .getPostListing(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
@@ -215,8 +230,8 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .commentLikeDislike(let param):
             return .requestData(param.toJsonData())
-        case .removePostMedia:
-            return .requestPlain
+        case .removePostMedia(let param):
+            return .requestData(param.toJsonData())
         case .getPostCommentList:
             return .requestPlain
         case .userReport(let param):

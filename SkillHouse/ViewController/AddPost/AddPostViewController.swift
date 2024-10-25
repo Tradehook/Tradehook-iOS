@@ -47,6 +47,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     var userViewModule = LoginViewModule()
     var imagesData = [Data]()
     var displayImages = [UIImage]()
+    var userPickedMedia: [UserPickedMedia] = []
     var videoData = [Data]()
     var skillId = 0
     var selectedUser = [UsersListInfo]()
@@ -101,7 +102,6 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         deleteButton.borderWidth = 1
         deleteButton.layer.borderColor = UIColor.borderColor?.cgColor
         
-        MediaPickerHelper.shared.delegate = self
         
         fatchSetting()
         
@@ -121,14 +121,17 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         self.postMediaCollectionView.delegate = self
         self.postMediaCollectionView.dataSource = self
         self.postMediaCollectionView.register(cellId: .postMediaPlayerCollectionView)
+        self.postMediaCollectionView.register(cellId: .GridPhotoCollectionViewCell)
+        self.postMediaCollectionView.register(cellId: .GridVideoCollectionViewCell)
         self.postMediaCollectionView.layer.cornerRadius = 30
         self.postMediaCollectionView.layer.borderColor = UIColor.borderColor?.cgColor
         self.postMediaCollectionView.layer.borderWidth = 1
         
         pageController.currentPage = 0              // Start at the first page
         pageController.hidesForSinglePage = true
-        pageController.numberOfPages = displayImages.count
+        pageController.numberOfPages = 0
         self.isEditPost = false
+        userPickedMedia.removeAll()
     }
     
     func freshPostDetailsSetup() {
@@ -145,7 +148,8 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         self.isEditPost = false
         pageController.currentPage = 0              // Start at the first page
         pageController.hidesForSinglePage = true
-        pageController.numberOfPages = displayImages.count
+        pageController.numberOfPages = 0
+        userPickedMedia.removeAll()
         self.tagUserDisplayCollectionView.reloadData()
         self.postMediaCollectionView.reloadData()
         saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
@@ -223,7 +227,10 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         postViewModule.updatePost(params: param, imageData: imageData, videoData: videoData, postId: postId) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized )
+                if let homeFeed = data?.data {
+                    self.setPostDetails(homeFeed: homeFeed)
+                }
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_UPDATE_SUCCESS".localized )
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -231,12 +238,15 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     }
     
     // Remove Media
-    func removeMediaInPost(mediaId: Int){
+    func removeMediaInPost(mediaId: Int,postId:Int){
         showLoder()
-        postViewModule.removePostInMedia(mediaId: mediaId) { data, status, mes in
+        let param = ["post_id":postId,"gallery_id":mediaId] as [String : Any]
+        postViewModule.removePostInMedia(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized )
+                self.postViewModule.postDetail.data?.galleries?.remove(at: self.pageController.currentPage)
+                self.postMediaCollectionView.reloadData()
+                self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -250,48 +260,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
             hideLoader()
             if data?.status ?? false {
                 if let homeFeed = data?.data {
-                    self.postTitleTF.text = homeFeed.title
-                    self.postDescriptionTF.text = homeFeed.content
-                    self.locationTF.text = homeFeed.location
-                    self.skillTF.text = homeFeed.skill_id?.name
-                    self.skillId = homeFeed.skill_id?.id ?? 0
-                    self.isEditPost = true
-                    self.postMediaCollectionView.reloadData()
-                    self.pageController.currentPage = 0              // Start at the first page
-                    self.pageController.hidesForSinglePage = true
-                    self.pageController.numberOfPages = homeFeed.galleries?.count ?? 0
-                    if let userList = homeFeed.users {
-                        self.selectedUser = userList
-                        self.tagUserDisplayCollectionView.reloadData()
-                        self.collectionViewHeightConst.constant = 200
-                        self.tagUserDisplayCollectionView.isHidden = false
-                        self.tagCollectionHoldView.isHidden = false
-                    } else {
-                        self.collectionViewHeightConst.constant = 0
-                        self.tagUserDisplayCollectionView.isHidden = true
-                        self.tagCollectionHoldView.isHidden = true
-                    }
-                    
-                    if let galleries = homeFeed.galleries {
-//                        for gallery in galleries {
-//                            if gallery.type == 1 {
-//                                // Images URL to Convert Data
-//                                self.urlToConvertData(from: gallery.path ?? "") { data in
-//                                    if let imageData = data {
-//                                        self.imagesData.append(imageData)
-//                                    }
-//                                }
-//                            } else {
-//                                // Video URL to Convert Data
-//                                self.downloadMP4Data(from: gallery.path ?? "") { data in
-//                                    if let videoData = data {
-//                                        self.videoData.append(videoData)
-//                                    }
-//                                }
-//                            }
-//                        }
-                        self.deleteButton.isHidden = false
-                    }
+                    self.setPostDetails(homeFeed: homeFeed)
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -299,58 +268,33 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
-//    func urlToConvertData(from urlString: String, completion: @escaping (Data?) -> Void) {
-//        // Convert the string into a URL object
-//        guard let url = URL(string: urlString) else {
-//            print("Invalid URL string.")
-//            completion(nil)
-//            return
-//        }
-//        
-//        // Start the download task
-//        let task = URLSession.shared.dataTask(with: url) { data, response, error in
-//            // Check for errors
-//            if let error = error {
-//                print("Error downloading data: \(error.localizedDescription)")
-//                completion(nil)  // Pass nil to completion handler in case of an error
-//                return
-//            }
-//            
-//            // Pass the downloaded data to the completion handler
-//            completion(data)
-//        }
-//        task.resume()  // Start the download task
-//    }
-//    
-//    // Function to download MP4 data from the given URL string
-//    func downloadMP4Data(from urlString: String, completion: @escaping (Data?) -> Void) {
-//        // Convert the string into a URL object
-//        guard let url = URL(string: urlString) else {
-//            print("Invalid URL string.")
-//            completion(nil)
-//            return
-//        }
-//
-//        // Start the download task
-//        let task = URLSession.shared.dataTask(with: url) { data, response, error in
-//            // Check for errors
-//            if let error = error {
-//                print("Error downloading data: \(error.localizedDescription)")
-//                completion(nil)
-//                return
-//            }
-//
-//            // Ensure the response is an HTTP response
-//            if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 {
-//                // Pass the downloaded data to the completion handler
-//                completion(data)
-//            } else {
-//                print("Failed to download file: Invalid response or status code")
-//                completion(nil)
-//            }
-//        }
-//        task.resume()  // Start the download task
-//    }
+    func setPostDetails(homeFeed : HomeFeedPostDetails) {
+        self.postTitleTF.text = homeFeed.title
+        self.postDescriptionTF.text = homeFeed.content
+        self.locationTF.text = homeFeed.location
+        self.skillTF.text = homeFeed.skill_id?.name
+        self.skillId = homeFeed.skill_id?.id ?? 0
+        self.isEditPost = true
+        self.postMediaCollectionView.reloadData()
+        self.pageController.currentPage = 0              // Start at the first page
+        self.pageController.hidesForSinglePage = true
+        self.pageController.numberOfPages = homeFeed.galleries?.count ?? 0
+        if let userList = homeFeed.users {
+            self.selectedUser = userList
+            self.tagUserDisplayCollectionView.reloadData()
+            self.collectionViewHeightConst.constant = 200
+            self.tagUserDisplayCollectionView.isHidden = false
+            self.tagCollectionHoldView.isHidden = false
+        } else {
+            self.collectionViewHeightConst.constant = 0
+            self.tagUserDisplayCollectionView.isHidden = true
+            self.tagCollectionHoldView.isHidden = true
+        }
+        
+        if let galleries = homeFeed.galleries {
+            self.deleteButton.isHidden = false
+        }
+    }
 
     @IBAction func tagUserButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
@@ -362,7 +306,33 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     }
     
     @IBAction func deleteButtonAction(_ sender: Any) {
-        
+        if isEditPost == false {
+            if userPickedMedia.isEmpty == false {
+                userPickedMedia.remove(at: self.pageController.currentPage)
+                postMediaCollectionView.reloadData()
+                self.pageController.numberOfPages = userPickedMedia.count
+                if userPickedMedia.isEmpty == true {
+                    deleteButton.isHidden = true
+                } else {
+                    deleteButton.isHidden = false
+                }
+            } else {
+                postMediaCollectionView.reloadData()
+                self.pageController.numberOfPages = userPickedMedia.count
+            }
+        } else {
+            if postViewModule.postDetail.data?.galleries?.isEmpty == false {
+                if postViewModule.postDetail.data?.galleries?[pageController.currentPage].pickedImage == true {
+                    self.postViewModule.postDetail.data?.galleries?.remove(at: self.pageController.currentPage)
+                    self.postMediaCollectionView.reloadData()
+                    self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
+                } else {
+                    if let id = postViewModule.postDetail.data?.galleries?[pageController.currentPage].id {
+                        removeMediaInPost(mediaId: id,postId: postViewModule.postDetail.data?.id ?? 0)
+                    }
+                }
+            }
+        }
     }
     
     @IBAction func addPhotoButtonAction(_ sender: Any) {
@@ -407,15 +377,45 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
             return
         }
         
-//        if imagesData.isEmpty {
-//            showAlert(title:  "COMEN_ALERT".localized, message: "POST_DOCUMENT_VALIDATION".localized)
-//            return
-//        }
-//        
-//        if videoData.isEmpty {
-//            showAlert(title:  "COMEN_ALERT".localized, message: "POST_DOCUMENT_VALIDATION".localized)
-//            return
-//        }
+        if isEditPost == false {
+            for userMedia in userPickedMedia {
+                if userMedia.type == 1 {
+                    if let compressedData = userMedia.photo?.jpegData(compressionQuality: 0.5) {
+                        self.imagesData.append(compressedData)
+                    }
+                } else {
+                    do {
+                        if let media = userMedia.media {
+                            let videoData = try Data(contentsOf: userMedia.media ?? media)
+                            self.videoData.append(videoData)
+                        }
+                    } catch {
+                        print("Error loading video data: \(error.localizedDescription)")
+                    }
+                }
+            }
+        } else {
+            if let galleries = postViewModule.postDetail.data?.galleries {
+                for userMedia in galleries {
+                    if userMedia.pickedImage == true {
+                        if userMedia.type == 1 {
+                            if let compressedData = UIImage(data: userMedia.photoData ?? Data())?.jpegData(compressionQuality: 0.5) {
+                                self.imagesData.append(compressedData)
+                            }
+                        } else {
+                            do {
+                                if let media = userMedia.media {
+                                    let videoData = try Data(contentsOf: userMedia.media ?? media)
+                                    self.videoData.append(videoData)
+                                }
+                            } catch {
+                                print("Error loading video data: \(error.localizedDescription)")
+                            }
+                        }
+                    }
+                }
+            }
+        }
         
         let tagUserId = selectedUser.map { $0.id }
         let tagsUserString = tagUserId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
@@ -423,23 +423,6 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
             addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData)
         } else {
             updatePost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData, postId: postViewModule.postDetail.data?.id ?? 0)
-        }
-    }
-}
-
-extension AddPostViewController: MediaPickerDelegate {
-    func selectedImages(_ images: UIImage) {
-        if let imageData = images.jpegData(compressionQuality: 0.5) {
-            imagesData.append(imageData)
-        }
-    }
-    
-    func selectedFile(_ file: URL) {
-        do {
-            let data = try Data(contentsOf: file)
-            imagesData.append(data)
-        } catch {
-            print("Error loading data: \(error)")
         }
     }
 }
@@ -466,7 +449,7 @@ extension AddPostViewController: UICollectionViewDelegate,UICollectionViewDataSo
             if isEditPost {
                 return postViewModule.postDetail.data?.galleries?.count ?? 0
             } else {
-                return displayImages.count
+                return userPickedMedia.count
             }
         } else {
             return selectedUser.count
@@ -484,7 +467,7 @@ extension AddPostViewController: UICollectionViewDelegate,UICollectionViewDataSo
                 return cell
             } else {
                 cell.player.pause()
-                cell.postImageView.image = displayImages[indexPath.item]
+                cell.setupUI(indexPath: indexPath,isPickMedia: true,pickedMedia: userPickedMedia[indexPath.item])
                 return cell
             }
         } else {
@@ -545,17 +528,31 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
             result.itemProvider.loadFileRepresentation(forTypeIdentifier: "public.image") { url, error in
                 if let url = url {
                     do {
-                        // Load the image from the URL
-                        let imageData = try Data(contentsOf: url)
-                        if let image = UIImage(data: imageData) {
-                            // Compress the image to 50% quality
-                            self.displayImages.append(image)
-//                            self.postMediaCollectionView.reloadData()
-                            if let compressedData = image.jpegData(compressionQuality: 0.5) {
-                                self.imagesData.append(compressedData)
+                        if self.isEditPost == false { //  New Post Added
+                            var media = UserPickedMedia()
+                            let imageData = try Data(contentsOf: url)
+                            if let image = UIImage(data: imageData) {
+                                media.photo = image
+                            }
+                            media.type = 1
+                            self.userPickedMedia.append(media)
+                            DispatchQueue.main.async {
+                                self.postMediaCollectionView.reloadData()
+                                self.pageController.numberOfPages = self.userPickedMedia.count
+                                self.deleteButton.isHidden = false
                             }
                         } else {
-                            print("Failed to load image from data.")
+                            var media = UserMediaInfo()
+                            let imageData = try Data(contentsOf: url)
+                            media.photoData = imageData
+                            media.type = 1
+                            media.pickedImage = true
+                            self.postViewModule.postDetail.data?.galleries?.append(media)
+                            DispatchQueue.main.async {
+                                self.postMediaCollectionView.reloadData()
+                                self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
+                                self.deleteButton.isHidden = false
+                            }
                         }
                     } catch {
                         print("Error loading image from URL: \(error)")
@@ -573,8 +570,28 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                         self.convertMovToMp4(inputURL: url, outputURL: outputMp4URL) { success, error in
                             do {
                                 if success {
-                                    let videoData = try Data(contentsOf: outputMp4URL)
-                                    self.videoData.append(videoData)
+                                    if self.isEditPost == false { // Add Post
+                                        var media = UserPickedMedia()
+                                        media.media = outputMp4URL
+                                        media.type = 2
+                                        self.userPickedMedia.append(media)
+                                        DispatchQueue.main.async {
+                                            self.postMediaCollectionView.reloadData()
+                                            self.pageController.numberOfPages = self.userPickedMedia.count
+                                            self.deleteButton.isHidden = false
+                                        }
+                                    } else {
+                                        var media = UserMediaInfo()
+                                        media.media = outputMp4URL
+                                        media.type = 2
+                                        media.pickedImage = true
+                                        self.postViewModule.postDetail.data?.galleries?.append(media)
+                                        DispatchQueue.main.async {
+                                            self.postMediaCollectionView.reloadData()
+                                            self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
+                                            self.deleteButton.isHidden = false
+                                        }
+                                    }
                                 } else if let error = error {
                                     print("Error converting video: \(error.localizedDescription)")
                                 }

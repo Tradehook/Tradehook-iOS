@@ -1957,6 +1957,20 @@
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ovY-yc-H24">
+                                                        <rect key="frame" x="20" y="51.666666666666657" width="40" height="40"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="40" id="VWC-7N-gip"/>
+                                                            <constraint firstAttribute="width" constant="40" id="giU-0Y-72u"/>
+                                                        </constraints>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" image="ic_backButton"/>
+                                                        <connections>
+                                                            <action selector="backButtonAction:" destination="9gA-lX-3Ou" eventType="touchUpInside" id="07h-33-PFb"/>
+                                                            <action selector="backButtonAction:" destination="U7V-v1-lpu" eventType="touchUpInside" id="iWg-1t-U5f"/>
+                                                            <action selector="backButtonAction:" destination="cmp-bj-bTC" eventType="touchUpInside" id="srX-Ye-3Ys"/>
+                                                        </connections>
+                                                    </button>
                                                 </subviews>
                                                 <color key="backgroundColor" name="LightGray"/>
                                                 <constraints>
@@ -1971,9 +1985,11 @@
                                                     <constraint firstItem="k3a-id-YkV" firstAttribute="leading" secondItem="bGa-az-AuQ" secondAttribute="leading" constant="20" id="Ybd-B9-v3B"/>
                                                     <constraint firstAttribute="bottom" secondItem="f1E-zB-ikk" secondAttribute="bottom" constant="30" id="aBO-xQ-OMq"/>
                                                     <constraint firstItem="2NR-Nh-9rD" firstAttribute="top" secondItem="5Fs-4a-Duj" secondAttribute="bottom" constant="7" id="bPH-Mn-mWd"/>
+                                                    <constraint firstItem="ovY-yc-H24" firstAttribute="top" secondItem="bGa-az-AuQ" secondAttribute="top" constant="51.666666666666657" id="cNG-yl-HSR"/>
                                                     <constraint firstAttribute="trailing" secondItem="MaE-TP-Ewh" secondAttribute="trailing" constant="25" id="iXF-qT-d1W"/>
                                                     <constraint firstItem="f1E-zB-ikk" firstAttribute="trailing" secondItem="xfS-b0-XGE" secondAttribute="trailing" id="j9O-GM-MnY"/>
                                                     <constraint firstItem="k3a-id-YkV" firstAttribute="top" secondItem="0nZ-Lk-LEy" secondAttribute="bottom" constant="20" id="wNf-Qd-UUA"/>
+                                                    <constraint firstItem="ovY-yc-H24" firstAttribute="leading" secondItem="bGa-az-AuQ" secondAttribute="leading" constant="20" symbolic="YES" id="yeo-QG-tvp"/>
                                                 </constraints>
                                             </view>
                                         </subviews>
@@ -2010,16 +2026,19 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="abnDetailHoldView" destination="dqQ-C9-KJP" id="wwi-wU-CJI"/>
                         <outlet property="abnNoHoldView" destination="d0T-Bs-HtA" id="CTI-MY-xyM"/>
                         <outlet property="abnNoLabel" destination="zF8-Pc-TEG" id="1R8-Vd-hfK"/>
                         <outlet property="abnNoTF" destination="Dl3-XK-HqU" id="EpK-nH-tak"/>
                         <outlet property="addreseLabel" destination="Mtt-f0-l33" id="Mp2-zW-xmP"/>
                         <outlet property="addressHoldView" destination="vjM-Up-5WV" id="MW7-77-sBM"/>
                         <outlet property="addressTF" destination="Vh2-hW-WmU" id="pob-cV-Req"/>
+                        <outlet property="backButton" destination="ovY-yc-H24" id="lAi-PJ-Mjk"/>
                         <outlet property="editProfileLabel" destination="0a1-la-zfM" id="D7P-BY-29h"/>
                         <outlet property="emailHoldView" destination="rrs-O1-V9d" id="UhY-op-eYu"/>
                         <outlet property="emailLabel" destination="XjJ-7u-zeU" id="yzL-zg-dQc"/>
                         <outlet property="emailTF" destination="4E9-aV-2yx" id="rVs-NF-xMf"/>
+                        <outlet property="emailView" destination="bY7-hm-2e6" id="0d3-Sh-wQE"/>
                         <outlet property="experienceHoldView" destination="Ihy-1h-XaM" id="UOj-a4-7od"/>
                         <outlet property="experienceTF" destination="ogj-7M-dXv" id="dsK-LS-U1p"/>
                         <outlet property="experinceRangeLabel" destination="0DJ-HY-Qwl" id="UwR-b8-sMz"/>
@@ -2040,6 +2059,8 @@
                         <outlet property="skillTF" destination="ETq-uC-K3S" id="oj4-2J-mnA"/>
                         <outlet property="tradeLicenseHoldView" destination="2NR-Nh-9rD" id="sTi-3g-H1F"/>
                         <outlet property="tradeLicenseLabel" destination="5Fs-4a-Duj" id="qJy-Gb-Fi0"/>
+                        <outlet property="trandImagesHoldHeightConst" destination="jOv-Ad-pCC" id="q1A-mB-9Fz"/>
+                        <outlet property="trandImagesHoldView" destination="f1E-zB-ikk" id="sgd-O3-25p"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="e29-qK-BQ9" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

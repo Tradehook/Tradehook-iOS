@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 //MARK: - User Media Details Model
 struct UserMediaDetailModel : Codable {
@@ -19,4 +20,7 @@ struct UserMediaInfo : Codable {
     var id: Int?
     var type: Int?
     var path: String?
+    var pickedImage: Bool?
+    var media: URL?
+    var photoData: Data?
 }

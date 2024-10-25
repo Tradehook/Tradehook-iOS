@@ -13,6 +13,9 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     
     @IBOutlet weak var saveButton: UIButton!
     
+    @IBOutlet weak var emailView: UIView!
+    @IBOutlet weak var trandImagesHoldHeightConst: NSLayoutConstraint!
+    @IBOutlet weak var trandImagesHoldView: UIView!
     @IBOutlet weak var experienceTF: DropDown!
     @IBOutlet weak var skillTF: DropDown!
     @IBOutlet weak var editProfileLabel: UILabel!
@@ -39,10 +42,12 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var firstNameLabel: UILabel!
     @IBOutlet weak var profileImage: UIImageView!
     
+    @IBOutlet weak var abnDetailHoldView: UIView!
     @IBOutlet weak var seletedFileLabel: UILabel!
     @IBOutlet weak var addressTF: UITextField!
     @IBOutlet weak var addressHoldView: UIView!
     @IBOutlet weak var addreseLabel: UILabel!
+    @IBOutlet weak var backButton: UIButton!
     
     //MARK: - Variables
     var userLoginModule = LoginViewModule()
@@ -50,6 +55,9 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     var experienceId = 0
     var tradeLicense = Data()
     var isProfileUpdate = false
+    var isEditProfile = false
+    var userProfileVisit = false
+    var userId: Int?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -114,6 +122,8 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         abnNoHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         tradeLicenseHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         
+        self.backButton.isHidden = true
+        
         if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
             firstNameTF.text = userData.data?.first_name ?? ""
             lastNameTF.text = userData.data?.last_name ?? ""
@@ -121,6 +131,20 @@ class EditViewController: UIViewController, UITextFieldDelegate {
             phoneNoTF.text = userData.data?.mobile ?? ""
             addressTF.text = userData.data?.address ?? ""
             abnNoTF.text = userData.data?.abn_acn ?? ""
+            if isEditProfile {
+                skillId =  userData.data?.skill_id?.id ?? 0
+                skillTF.text =  userData.data?.skill_id?.name ?? ""
+                
+                experienceId =  userData.data?.badge_id?.id ?? 0
+                experienceTF.text =  userData.data?.badge_id?.name ?? ""
+                
+                self.abnDetailHoldView.isHidden = true
+                self.trandImagesHoldView.isHidden = true
+                self.trandImagesHoldHeightConst.constant = 0
+                self.emailView.isUserInteractionEnabled = false
+                self.backButton.isHidden = false
+            }
+            
             if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
                 let placeholder = UIImage(named: "ic_profile")
                 self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
@@ -129,7 +153,26 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         fatchSetting()
         
         MediaPickerHelper.shared.delegate = self
+        
+        if userProfileVisit {
+//            getUserDetails()
+        }
     }
+    
+//    // Get User API
+//    func getUserDetails(){
+//        showLoder()
+//        userLoginModule.getUserProfile { data, status, mes in
+//            hideLoader()
+//            if data?.status ?? false {
+//                if let userDetails = data?.data {
+//                    
+//                }
+//            }else {
+//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+//            }
+//        }
+//    }
     
     func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
         if experienceTF == textField || skillTF == textField{
@@ -145,22 +188,36 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         showLoder()
         let param : [String : Any] = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address]
         print(param)
-        userLoginModule.userProfileEdit(params: param,imageData: trader_licence) { data, status, mes in
+        userLoginModule.userProfileEdit(params: param,imageData: trader_licence, isEditProfile: isEditProfile) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
-                var loginModel = LoginModel()
-                loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
-                loginModel.data?.trader_licence = data?.data?.trader_licence
-                loginModel.data?.skill_id = data?.data?.skill_id
-                loginModel.data?.badge_id = data?.data?.badge_id
-                loginModel.data?.abn_acn = data?.data?.abn_acn
-                UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
-                
-                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
-                    return
+                if self.isEditProfile {
+                    var loginModel = LoginModel()
+                    loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+                    loginModel.data?.first_name = data?.data?.first_name
+                    loginModel.data?.last_name = data?.data?.last_name
+                    loginModel.data?.profile_picture = data?.data?.profile_picture
+                    loginModel.data?.email = data?.data?.email
+                    loginModel.data?.address = data?.data?.address
+                    loginModel.data?.mobile = data?.data?.mobile
+                    loginModel.data?.skill_id = data?.data?.skill_id
+                    loginModel.data?.badge_id = data?.data?.badge_id
+                    loginModel.data?.abn_acn = data?.data?.abn_acn
+                    UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
+                    self.popViewController()
+                } else {
+                    var loginModel = LoginModel()
+                    loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+                    loginModel.data?.trader_licence = data?.data?.trader_licence
+                    loginModel.data?.skill_id = data?.data?.skill_id
+                    loginModel.data?.badge_id = data?.data?.badge_id
+                    loginModel.data?.abn_acn = data?.data?.abn_acn
+                    UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
+                    guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
+                        return
+                    }
+                    self.navigationController?.pushViewController(vc, animated: true)
                 }
-                self.navigationController?.pushViewController(vc, animated: true)
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -242,6 +299,10 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
+    @IBAction func backButtonAction(_ sender: Any) {
+        self.popViewController()
+    }
+    
     @IBAction func tradeLicenseButtonAction(_ sender: Any) {
         isProfileUpdate = false
         MediaPickerHelper.shared.presentMediaOptions(on: self)
@@ -260,16 +321,6 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         
         if lastNameTF.text?.isEmpty == true {
             showAlert(title: "COMEN_ALERT".localized, message: "COMEN_LASTNAME_EMPTY".localized)
-            return
-        }
-        
-        if emailTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
-            return
-        }
-        
-        if emailTF.text?.isValidEmail() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
             return
         }
         
@@ -293,14 +344,26 @@ class EditViewController: UIViewController, UITextFieldDelegate {
             return
         }
         
-        if abnNoTF.text?.count == 14 {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ABN_NO_VALIDATION".localized)
-            return
-        }
-        
-        if tradeLicense.isEmpty {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_TREADE_LICENSE".localized)
-            return
+        if !isEditProfile {
+            if emailTF.text?.isEmpty == true {
+                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
+                return
+            }
+            
+            if emailTF.text?.isValidEmail() == false {
+                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
+                return
+            }
+            
+            if abnNoTF.text?.count == 14 {
+                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ABN_NO_VALIDATION".localized)
+                return
+            }
+            
+            if tradeLicense.isEmpty {
+                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_TREADE_LICENSE".localized)
+                return
+            }
         }
         
         if addressTF.text?.isEmpty == true {

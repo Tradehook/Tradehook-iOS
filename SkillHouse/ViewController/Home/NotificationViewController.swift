@@ -11,6 +11,9 @@ class NotificationViewController: UIViewController {
 
     @IBOutlet weak var notificationTableView: UITableView!
     
+    var notificaionViewModule = PostViewModule()
+    let refreshControl = UIRefreshControl()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -20,6 +23,56 @@ class NotificationViewController: UIViewController {
         self.notificationTableView.delegate = self
         self.notificationTableView.dataSource = self
         self.notificationTableView.register(cellId: .notificationListCell)
+        
+        self.notificationTableView.showsVerticalScrollIndicator = false
+        self.notificationTableView.showsHorizontalScrollIndicator = false
+        
+        getAllNotificationList()
+        setupRefreshControl()
+    }
+    
+    func setupRefreshControl() {
+        refreshControl.addTarget(self, action: #selector(refreshData(_:)), for: .valueChanged)
+        notificationTableView.refreshControl = refreshControl
+    }
+    
+    @objc private func refreshData(_ sender: Any) {
+        notificaionViewModule.clearNotificaionDetails()
+        getAllNotificationList()
+    }
+    
+    // Get All Notificaion List
+    func getAllNotificationList(){
+        showLoder()
+        let param = ["page":self.notificaionViewModule.notifyPageId,"page_size":notificaionViewModule.notifyPageLimit]
+        notificaionViewModule.getAllNotificationList(params: param) { data, status, mes in
+            hideLoader()
+            self.refreshControl.endRefreshing()
+            if data?.status ?? false {
+                self.self.notificationTableView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Remove Notification
+    func removeNotification(reference_id:Int,index: Int){
+        showLoder()
+        notificaionViewModule.removeNotification(reference_id: reference_id) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.notificaionViewModule.notifyDetails.remove(at: index)
+                self.notificationTableView.beginUpdates()
+                self.notificationTableView.deleteRows(at: [IndexPath(row: index, section: 0)], with: .left)
+                self.notificationTableView.endUpdates()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0 ) {
+                    self.notificationTableView.reloadData()
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -34,15 +87,32 @@ class NotificationViewController: UIViewController {
 
 extension NotificationViewController : UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10 
+        return notificaionViewModule.notifyDetails.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = notificationTableView.dequeue(cellId: .notificationListCell, indexPath: indexPath) as! NotificationListCell
+        cell.setupNotificationDetails(notifyInfo: notificaionViewModule.notifyDetails[indexPath.row],indexPath: indexPath)
+        cell.delegate = self
+        
+        if !notificaionViewModule.notifyLastPage {
+            if (indexPath.row + 1) == notificaionViewModule.notifyDetails.count {
+                notificaionViewModule.notifyPageId += 1
+                getAllNotificationList()
+            }
+        }
         return cell
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 90
+    }
+}
+
+extension NotificationViewController: NotificationListCellDelegate {
+    func removeNotification(index: Int) {
+        if let referenceId = notificaionViewModule.notifyDetails[index].reference_id {
+            self.removeNotification(reference_id: referenceId, index: index)
+        }
     }
 }

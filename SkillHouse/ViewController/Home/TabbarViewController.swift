@@ -113,7 +113,7 @@ class TabbarViewController: UIViewController {
                 self.workHoldView.backgroundColor = .clear
             }
             self.hideContainer(hideView: self.addPostContainersView)
-            self.addPostVC?.setupUI()
+            self.addPostVC?.freshPostDetailsSetup()
         }
     }
     

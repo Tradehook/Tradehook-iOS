@@ -178,7 +178,11 @@ class WorkViewController: UIViewController {
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
-        messageButtonTappedCloaser?()
+//        messageButtonTappedCloaser?()
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .NotificationViewController) as? NotificationViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {

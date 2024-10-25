@@ -12,6 +12,7 @@ class PostViewModule{
     static let shared = PostViewModule()
     
     var postDetails = UserPostFeedModel()
+    var notifyDetails = [NotificationInfo]()
     var userImagesList = [UserMediaInfo]()
     var userVideoList = [UserMediaInfo]()
     var postLikeDetails = PostLikesModel()
@@ -34,6 +35,10 @@ class PostViewModule{
     var videoPageLimit = 10
     var videoLastPage:Bool = false
     
+    var notifyPageId = 1
+    var notifyPageLimit = 10
+    var notifyLastPage:Bool = false
+    
     func clearPostData() {
         pageId = 1
         thisAPILastPage = false
@@ -50,6 +55,12 @@ class PostViewModule{
         videoPageId = 1
         videoLastPage = false
         userVideoList.removeAll()
+    }
+    
+    func clearNotificaionDetails() {
+        notifyPageId = 1
+        notifyLastPage = false
+        notifyDetails.removeAll()
     }
     
     //MARK: - Get Post List API
@@ -139,10 +150,11 @@ class PostViewModule{
     }
     
     //MARK: - Update Post API
-    func updatePost(params: [String: Any],imageData:[Data],videoData:[Data],postId:Int, completion: @escaping ( FatchSettingModel? ,String? , String?) -> Void) {
+    func updatePost(params: [String: Any],imageData:[Data],videoData:[Data],postId:Int, completion: @escaping ( AddPostFeedModel? ,String? , String?) -> Void) {
         NetworkManager.share.updateNewPost(params: params, imageData: imageData,postId: postId, videoData: videoData){ (response) in
             switch response {
             case .success(let response) :
+                self.postDetail = response
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")
@@ -239,8 +251,44 @@ class PostViewModule{
     }
     
     //MARK: - Post In remove Media
-    func removePostInMedia(mediaId: Int, completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
-        NetworkManager.share.postInRemoveMedia(mediaId: mediaId){ (response) in
+    func removePostInMedia(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.postInRemoveMedia(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Get All Notification List
+    func getAllNotificationList(params: [String: Any],completion: @escaping ( NotificationListModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getAllNotification(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                if let details = response.data {
+                    self.notifyLastPage = response.data?.count != self.notifyPageId ? true : false
+                    if self.notifyPageId == 1 {
+                        self.notifyDetails = details
+                        self.notifyDetails.removeAll()
+                        self.notifyDetails = details
+                    } else {
+                        if let result = response.data {
+                            self.notifyDetails.append(contentsOf: result)
+                        }
+                    }
+                }
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Remove Notification
+    func removeNotification(reference_id: Int, completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.removeNotification(reference_id: reference_id){ (response) in
             switch response {
             case .success(let response):
                 completion(response ,"","")

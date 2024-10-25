@@ -88,3 +88,11 @@ func timeAgoSince(dateString: String) -> String {
     result += "ago"
     return result
 }
+
+
+// User Picked Images Or Video Model
+struct UserPickedMedia  {
+    var type : Int?
+    var media: URL?
+    var photo: UIImage?
+}

@@ -12,6 +12,7 @@ protocol PostDetailsDelegate: AnyObject {
     func postLikeTapped(indexPath: IndexPath)
     func postCometTapped(indexPath: IndexPath)
     func postShareTapped(indexPath: IndexPath)
+    func userProfileTapped(indexPath: IndexPath)
     
     func jobLikeTapped(indexPath: IndexPath)
     func jobCometTapped(indexPath: IndexPath)
@@ -20,6 +21,7 @@ protocol PostDetailsDelegate: AnyObject {
 
 class PostTableViewCell: UITableViewCell {
     
+    @IBOutlet weak var userProfileTapped: UIButton!
     @IBOutlet weak var moreButton: UIButton!
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postPhotoGridCollectionView: UICollectionView!
@@ -165,6 +167,10 @@ class PostTableViewCell: UITableViewCell {
             likeButton.isSelected = false
         }
         self.postPhotoGridCollectionView.reloadData()
+    }
+    
+    @IBAction func userProfileButtonAction(_ sender: Any) {
+        delegate?.userProfileTapped(indexPath: indexPath)
     }
     
     // Post Action Handler

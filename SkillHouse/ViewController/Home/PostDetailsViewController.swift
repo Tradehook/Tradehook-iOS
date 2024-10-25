@@ -13,6 +13,7 @@ protocol PostDetailsViewControllerDeleaget:AnyObject {
 
 class PostDetailsViewController: UIViewController {
 
+    @IBOutlet weak var profileView: UIButton!
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postMediaCollectionView: UICollectionView!
     @IBOutlet weak var likeButton: UIButton!
@@ -94,6 +95,19 @@ class PostDetailsViewController: UIViewController {
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    @IBAction func profileViewButtonAction(_ sender: Any) {
+        if let homeFeed = homeFeedDetails.post {
+            if homeFeed.is_owner == false {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                    return
+                }
+                vc.userProfileVisit = true
+                vc.userId = homeFeed.author?.id
+                self.navigationController?.pushViewController(vc, animated: true)
             }
         }
     }
