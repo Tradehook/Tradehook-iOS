@@ -94,8 +94,8 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Get User Profile API
-    func getUserProfile(completion:@escaping(Result<UserModel,Error>)->Void) {
-        provider.request(.getUserProfile) { (result) in
+    func getUserProfile(params: [String:Any],completion:@escaping(Result<UserModel,Error>)->Void) {
+        provider.request(.getUserProfile(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "getUserProfileAPI", valueToDecode: completion)
         }
     }

@@ -74,9 +74,9 @@
 "COMEN_EMAIL_ADDRESS_EMPTY"                           = "Please enter email address";
 "COMEN_PASSWORD_VALIDATION"                           = "Please enter valid password";
 "COMEN_PASSWORD_ADDRESS_EMPTY"                        = "Please enter password";
-"COMEN_FIRSTNAME_EMPTY"                               = "Please first name";
-"COMEN_LASTNAME_EMPTY"                                = "Please last name";
-"COMEN_PHONE_NO_EMPTY"                                = "Please phone number";
+"COMEN_FIRSTNAME_EMPTY"                               = "Please enter first name";
+"COMEN_LASTNAME_EMPTY"                                = "Please enter last name";
+"COMEN_PHONE_NO_EMPTY"                                = "Please enter phone number";
 "COMEN_PHONE_NO_VALIDATION"                           = "Please enter valid phone number";
 "COMEN_PHONE_EXPERIENCE_VALIDATION"                   = "Please select your experience range";
 "COMEN_TREADE_LICENSE"                                = "Please select your trade license";

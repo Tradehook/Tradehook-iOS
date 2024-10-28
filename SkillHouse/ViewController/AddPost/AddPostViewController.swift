@@ -52,6 +52,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     var skillId = 0
     var selectedUser = [UsersListInfo]()
     var isEditPost = false
+    var mediaType = MediaPickerHelper()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -132,6 +133,8 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         pageController.numberOfPages = 0
         self.isEditPost = false
         userPickedMedia.removeAll()
+        
+        mediaType.delegate = self
     }
     
     func freshPostDetailsSetup() {
@@ -295,6 +298,33 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
             self.deleteButton.isHidden = false
         }
     }
+    
+    func presentTwoStepActionSheet(from viewController: UIViewController) {
+        // First Action Sheet
+        let firstActionSheet = UIAlertController(title: "", message: "Please select attchment type", preferredStyle: .actionSheet)
+        firstActionSheet.addAction(UIAlertAction(title: "Take Photo", style: .default) { _ in
+            // Second Action Sheet for Option One
+            self.mediaType.presentCamera(on: self)
+        })
+        firstActionSheet.addAction(
+            UIAlertAction(title: "Photo Library", style: .default) { _ in
+            if #available(iOS 14.0, *) {
+                var configuration = PHPickerConfiguration()
+                configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
+                configuration.filter = .any(of: [.images, .videos]) // Allow both photos and videos
+                
+                let picker = PHPickerViewController(configuration: configuration)
+                picker.delegate = self
+                self.present(picker, animated: true, completion: nil)
+            } else {
+                //            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
+            }
+            
+        })
+        firstActionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
+        viewController.present(firstActionSheet, animated: true, completion: nil)
+    }
 
     @IBAction func tagUserButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
@@ -336,19 +366,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     }
     
     @IBAction func addPhotoButtonAction(_ sender: Any) {
-//
-        if #available(iOS 14.0, *) {
-            var configuration = PHPickerConfiguration()
-            configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
-            configuration.filter = .any(of: [.images, .videos]) // Allow both photos and videos
-            
-            let picker = PHPickerViewController(configuration: configuration)
-            picker.delegate = self
-            self.present(picker, animated: true, completion: nil)
-        } else {
-//            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
-        }
-        
+        presentTwoStepActionSheet(from: self)
     }
     
     @IBAction func saveButtonAction(_ sender: Any) {
@@ -686,5 +704,45 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
     func getDocumentsDirectory() -> URL {
         let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
         return paths[0]
+    }
+}
+
+extension AddPostViewController: MediaPickerDelegate {
+    func selectedImages(_ images: UIImage) {
+        if let imageData = images.jpegData(compressionQuality: 0.5) {
+            if self.isEditPost == false { //  New Post Added
+                var media = UserPickedMedia()
+                if let image = UIImage(data: imageData) {
+                    media.photo = image
+                }
+                media.type = 1
+                self.userPickedMedia.append(media)
+                DispatchQueue.main.async {
+                    self.postMediaCollectionView.reloadData()
+                    self.pageController.numberOfPages = self.userPickedMedia.count
+                    self.deleteButton.isHidden = false
+                }
+            } else {
+                var media = UserMediaInfo()
+                media.photoData = imageData
+                media.type = 1
+                media.pickedImage = true
+                self.postViewModule.postDetail.data?.galleries?.append(media)
+                DispatchQueue.main.async {
+                    self.postMediaCollectionView.reloadData()
+                    self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
+                    self.deleteButton.isHidden = false
+                }
+            }
+        }
+    }
+    
+    func selectedFile(_ file: URL) {
+        do {
+            let data = try Data(contentsOf: file)
+//            tradeLicense = data
+        } catch {
+            print("Error loading data: \(error)")
+        }
     }
 }

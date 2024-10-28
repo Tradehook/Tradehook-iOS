@@ -84,8 +84,8 @@ class LoginViewModule{
     }
     
     //MARK: - Get User Profile API
-    func getUserProfile(completion: @escaping ( UserModel? ,String? , String?) -> Void) {
-        NetworkManager.share.getUserProfile { (response) in
+    func getUserProfile(params: [String:Any] = [String:Any](),completion: @escaping ( UserModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getUserProfile(params: params) { (response) in
             switch response {
             case .success(let response) :
                 self.userModel = response

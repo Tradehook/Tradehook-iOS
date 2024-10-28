@@ -124,55 +124,89 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         
         self.backButton.isHidden = true
         
-        if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
-            firstNameTF.text = userData.data?.first_name ?? ""
-            lastNameTF.text = userData.data?.last_name ?? ""
-            emailTF.text = userData.data?.email ?? ""
-            phoneNoTF.text = userData.data?.mobile ?? ""
-            addressTF.text = userData.data?.address ?? ""
-            abnNoTF.text = userData.data?.abn_acn ?? ""
-            if isEditProfile {
-                skillId =  userData.data?.skill_id?.id ?? 0
-                skillTF.text =  userData.data?.skill_id?.name ?? ""
-                
-                experienceId =  userData.data?.badge_id?.id ?? 0
-                experienceTF.text =  userData.data?.badge_id?.name ?? ""
-                
-                self.abnDetailHoldView.isHidden = true
-                self.trandImagesHoldView.isHidden = true
-                self.trandImagesHoldHeightConst.constant = 0
-                self.emailView.isUserInteractionEnabled = false
-                self.backButton.isHidden = false
-            }
-            
-            if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
-                let placeholder = UIImage(named: "ic_profile")
-                self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
-            }
-        }
+        
         fatchSetting()
         
         MediaPickerHelper.shared.delegate = self
         
         if userProfileVisit {
-//            getUserDetails()
+            getUserDetails()
+        } else {
+            if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
+                firstNameTF.text = userData.data?.first_name ?? ""
+                lastNameTF.text = userData.data?.last_name ?? ""
+                emailTF.text = userData.data?.email ?? ""
+                phoneNoTF.text = userData.data?.mobile ?? ""
+                addressTF.text = userData.data?.address ?? ""
+                abnNoTF.text = userData.data?.abn_acn ?? ""
+                if isEditProfile {
+                    skillId =  userData.data?.skill_id?.id ?? 0
+                    skillTF.text =  userData.data?.skill_id?.name ?? ""
+                    
+                    experienceId =  userData.data?.badge_id?.id ?? 0
+                    experienceTF.text =  userData.data?.badge_id?.name ?? ""
+                    
+                    self.abnDetailHoldView.isHidden = true
+                    self.trandImagesHoldView.isHidden = true
+                    self.trandImagesHoldHeightConst.constant = 0
+                    self.emailView.isUserInteractionEnabled = false
+                    self.backButton.isHidden = false
+                }
+                
+                if let image = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.profile_picture {
+                    let placeholder = UIImage(named: "ic_profile")
+                    self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+                }
+            }
         }
     }
     
-//    // Get User API
-//    func getUserDetails(){
-//        showLoder()
-//        userLoginModule.getUserProfile { data, status, mes in
-//            hideLoader()
-//            if data?.status ?? false {
-//                if let userDetails = data?.data {
-//                    
-//                }
-//            }else {
-//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
-//            }
-//        }
-//    }
+    // Get User API
+    func getUserDetails(){
+        showLoder()
+        let param : [String : Any] = ["user_id" : userId ?? 0]
+        userLoginModule.getUserProfile(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                if let userDetails = data?.data {
+                    self.firstNameTF.text = userDetails.first_name ?? ""
+                    self.lastNameTF.text = userDetails.last_name ?? ""
+                    self.emailTF.text = userDetails.email ?? ""
+                    self.phoneNoTF.text = userDetails.mobile ?? ""
+                    self.addressTF.text = userDetails.address ?? ""
+                    self.abnNoTF.text = userDetails.abn_acn ?? ""
+                    self.skillId =  userDetails.skill_id?.id ?? 0
+                    self.skillTF.text =  userDetails.skill_id?.name ?? ""
+                    
+                    self.experienceId =  userDetails.badge_id?.id ?? 0
+                    self.experienceTF.text =  userDetails.badge_id?.name ?? ""
+                    
+                    self.abnDetailHoldView.isHidden = true
+                    self.trandImagesHoldView.isHidden = true
+                    self.trandImagesHoldHeightConst.constant = 0
+                    
+                    self.emailView.isUserInteractionEnabled = false
+                    self.firstNameTF.isUserInteractionEnabled = false
+                    self.lastNameTF.isUserInteractionEnabled = false
+                    self.addressTF.isUserInteractionEnabled = false
+                    self.phoneNoTF.isUserInteractionEnabled = false
+                    self.skillHoldView.isUserInteractionEnabled = false
+                    self.experienceHoldView.isUserInteractionEnabled = false
+                    
+                    self.backButton.isHidden = false
+                    self.saveButton.isHidden = true
+                    self.editProfileLabel.isHidden = true
+                    
+                    if let image = userDetails.profile_picture {
+                        let placeholder = UIImage(named: "ic_profile")
+                        self.profileImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+                    }
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
     
     func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
         if experienceTF == textField || skillTF == textField{

@@ -111,7 +111,7 @@ extension NotificationViewController : UITableViewDelegate, UITableViewDataSourc
 
 extension NotificationViewController: NotificationListCellDelegate {
     func removeNotification(index: Int) {
-        if let referenceId = notificaionViewModule.notifyDetails[index].reference_id {
+        if let referenceId = notificaionViewModule.notifyDetails[index].id {
             self.removeNotification(reference_id: referenceId, index: index)
         }
     }

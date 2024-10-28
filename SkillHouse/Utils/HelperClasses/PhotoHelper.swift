@@ -21,7 +21,7 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
     static let shared = MediaPickerHelper()
     
     
-    private override init() {} // Singleton pattern
+    override init() {} // Singleton pattern
     
     var viewController: UIViewController?
     var delegate : MediaPickerDelegate?

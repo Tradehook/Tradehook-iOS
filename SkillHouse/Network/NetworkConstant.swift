@@ -36,7 +36,7 @@ enum API {
     
     case fatchSetting
     case userProfileImageUpload(imageData : Data)
-    case getUserProfile
+    case getUserProfile(params : [String : Any])
     
     case getNotificaionList(params : [String : Any])
     case removeNotificaion(reference_id : Int)
@@ -200,8 +200,12 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .fatchSetting:
             return .requestPlain
-        case .getUserProfile:
-            return .requestPlain
+        case .getUserProfile(let param):
+            if param.isEmpty == false {
+                return .requestParameters(parameters: param, encoding: URLEncoding.default)
+            } else {
+                return .requestPlain
+            }
         case .userProfileImageUpload(let imageData):
             let multipartData = MultipartFormData(provider: .data(imageData), name: "image", fileName: "profile-image.jpg", mimeType: "image/jpeg")
             return .uploadMultipart([multipartData])

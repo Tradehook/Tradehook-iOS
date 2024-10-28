@@ -18,4 +18,5 @@ struct NotificationInfo: Codable {
     var message: String?
     var type: String?
     var reference_id: Int?
+    var id: Int?
 }
