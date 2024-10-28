@@ -94,10 +94,21 @@ class TabbarViewController: UIViewController {
             self.messageIcon.image = UIImage(named: "ic_message_selected")
             self.hideContainer(hideView: self.messageContainerView)
         }
-        print(UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")
         fatchSetting()
         setupEditPostDetials()
         setupAddPost()
+        tokenExperied()
+    }
+    
+    func tokenExperied() {
+        // MultiUser Login Closer Handler
+        tokenExperiedCloser = {
+            guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
+                return
+            }
+            UserDefaultsHelper.share.removeUserDefualtsModels(key: .userDetail)
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
     }
     
     func setupAddPost() {

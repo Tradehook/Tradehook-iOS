@@ -286,12 +286,10 @@ class NetworkManager: NSObject {
                     let data = handleError(data: jsonData)
                     valueToDecode(.failure(data))
                     break
-                case 401...402:
-                    let jsonData = try JSONDecoder().decode(ErrorModel.self, from: response.data)
-                    let data = handleError(data: jsonData)
-                    valueToDecode(.failure(data))
+                case 401:
+                    tokenExperiedCloser?()
                     break
-                case 403...599:
+                case 4032...599:
                     let jsonData = try JSONDecoder().decode(ErrorModel.self, from: response.data)
                     let data = handleError(data: jsonData)
                     valueToDecode(.failure(data))
