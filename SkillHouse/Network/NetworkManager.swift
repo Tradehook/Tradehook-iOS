@@ -289,7 +289,7 @@ class NetworkManager: NSObject {
                 case 401:
                     tokenExperiedCloser?()
                     break
-                case 4032...599:
+                case 402...599:
                     let jsonData = try JSONDecoder().decode(ErrorModel.self, from: response.data)
                     let data = handleError(data: jsonData)
                     valueToDecode(.failure(data))

@@ -358,7 +358,7 @@
 				DEVELOPMENT_TEAM = 4FW45GV972;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkillHouse/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Skill House";
+				INFOPLIST_KEY_CFBundleDisplayName = Tradehook;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -388,7 +388,7 @@
 				DEVELOPMENT_TEAM = 4FW45GV972;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkillHouse/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Skill House";
+				INFOPLIST_KEY_CFBundleDisplayName = Tradehook;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;

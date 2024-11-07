@@ -9,8 +9,8 @@ import UIKit
 
 class SplashViewController: UIViewController {
 
-    @IBOutlet weak var getStartLabel: UILabel!
-    @IBOutlet weak var getStartHoldView: UIView!
+//    @IBOutlet weak var getStartLabel: UILabel!
+//    @IBOutlet weak var getStartHoldView: UIView!
     @IBOutlet weak var subTitleLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     
@@ -22,9 +22,13 @@ class SplashViewController: UIViewController {
     func setupUI() {
         self.subTitleLabel.text = "WELCOME_SUB_TITLE".localized
         self.titleLabel.text = "WELCOME_TITLE".localized
-        self.getStartLabel.text = "GET_STARTED".localized
         
-        self.getStartHoldView.layer.cornerRadius = getStartHoldView.frame.size.height / 2
+        self.titleLabel.font = UIFont().Bold(for: FontSize.size_30)
+        self.subTitleLabel.font = UIFont().semiBold(for: FontSize.size_18)
+        
+//        self.getStartLabel.text = "GET_STARTED".localized
+        
+//        self.getStartHoldView.layer.cornerRadius = getStartHoldView.frame.size.height / 2
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
             if let userDetails = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
