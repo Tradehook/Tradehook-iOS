@@ -21,15 +21,5 @@
 			</array>
 		</dict>
 	</dict>
-	<key>NSCameraUsageDescription</key>
-	<string>We need access to your camera to take photos.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>We need access to your photo library to choose photos.</string>
-    <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Your location is needed to show you on the map.</string>
-    <key>NSLocationAlwaysUsageDescription</key>
-    <string>Your location is needed for tracking purposes.</string>
-	<key>UIUserInterfaceStyle</key>
-	<string>Light</string>
 </dict>
 </plist>

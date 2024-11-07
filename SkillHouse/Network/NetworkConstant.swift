@@ -12,7 +12,7 @@ struct APIUrl {
         return serverDomian + "/api/v1/"
     }
     
-    /// Skill House Server Domain
+    /// Trade hook Server Domain
     static var serverDomian: String {
         return "https://shrirammandirteerth.com"
     }

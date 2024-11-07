@@ -7,7 +7,7 @@
 */
 
 //MARK: - LOGIN & REGISTER View Controller
-"WELCOME_TITLE"                                       = "Welcome to Skill House";
+"WELCOME_TITLE"                                       = "Welcome to Tradehook";
 "WELCOME_SUB_TITLE"                                   = "Connecting skilled trades of Australia to their community";
 "GET_STARTED"                                         = "Get Started";
 "HELLO_AGAIN"                                         = "Hello Again !";
