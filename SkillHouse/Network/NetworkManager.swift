@@ -268,6 +268,34 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Get Connection List
+    func getConnectionList(completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.getConnectionList) { (result) in
+            self.handleDecode(result: result, aliasName: "getConnectionList", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Connection Accept or Rejected
+    func connectionAcceptOrRejected(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.connectionAcceptOrReject(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "connectionAcceptOrRejected", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Remove Connection
+    func removeConnection(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.removeConnection(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "removeConnection", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Add Connection
+    func addConnection(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.addConnection(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "addConnection", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {
         switch result {
