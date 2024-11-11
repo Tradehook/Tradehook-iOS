@@ -86,7 +86,7 @@ extension String {
     /// Check Password Validation
     /// - Returns: passwordCheck in Bool
     public func validatePassword() -> Bool{
-        let passwordRegx = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[$@_$!%*?&#])[A-Za-z\\d$@_$!%*?&#]{8,12000}"
+        let passwordRegx = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[$@_$!%*?&#])[A-Za-z\\d$@_$!%*?&#]{8,32}"
         let passwordCheck = NSPredicate(format: "SELF MATCHES %@",passwordRegx)
         return passwordCheck.evaluate(with: self)
     }

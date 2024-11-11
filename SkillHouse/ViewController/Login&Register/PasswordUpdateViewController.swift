@@ -9,6 +9,10 @@ import UIKit
 
 class PasswordUpdateViewController: UIViewController {
 
+    @IBOutlet weak var confirmPasswordErrorLabel: UILabel!
+    @IBOutlet weak var newPasswordErrorLabel: UILabel!
+    @IBOutlet weak var currentPasswordErrorLabel: UILabel!
+    
     @IBOutlet weak var confirmPasswordHideUnhideButton: UIButton!
     @IBOutlet weak var newPasswordHideUnhideButton: UIButton!
     @IBOutlet weak var currentPasswordHideUnhideButton: UIButton!
@@ -46,10 +50,13 @@ class PasswordUpdateViewController: UIViewController {
         topHoldBGImageView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
         
         currentPasswordTF.placeholder = "COMAN_ENTER_CURRENT_PASSWORD".localized
+        currentPasswordTF.delegate = self
         currentPasswordLabel.text = "COMAN_CURRENT_PASSWORD".localized
         newPasswordTF.placeholder = "COMAN_ENTER_NEW_PASSWORD".localized
+        newPasswordTF.delegate = self
         newPasswordLabel.text = "COMAN_NEW_PASSWORD".localized
         confirmTF.placeholder = "COMAN_ENTER_CONFIRM_PASSWORD".localized
+        confirmTF.delegate = self
         confirmPasswordLabel.text = "COMAN_CONFIRM_PASSWORD".localized
         continueButton.setTitle("COMAN_CONTINUE".localized, for: .normal)
         titleLabel.text = "CREATE_NEW_PASSWORD".localized
@@ -69,6 +76,9 @@ class PasswordUpdateViewController: UIViewController {
         
         continueButton.layer.cornerRadius = continueButton.frame.height / 2
         
+        self.confirmPasswordErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.newPasswordErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.currentPasswordErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         
         if  isChangePassword {
             // Change Password
@@ -151,38 +161,51 @@ class PasswordUpdateViewController: UIViewController {
     @IBAction func continueButtonAction(_ sender: Any) {
         if isChangePassword {
             if currentPasswordTF.text?.isEmpty == true {
-                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CURRENT_PASSWORD_ADDRESS_EMPTY".localized)
-                return
+                self.currentPasswordErrorLabel.text = "COMEN_CURRENT_PASSWORD_ADDRESS_EMPTY".localized
+            } else {
+                self.currentPasswordErrorLabel.text = ""
             }
             
             if currentPasswordTF.text?.validatePassword() == false {
-                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CURRENT_PASSWORD_VALIDATION".localized)
-                return
+                self.currentPasswordErrorLabel.text = "COMEN_CURRENT_PASSWORD_VALIDATION".localized
+            } else {
+                self.currentPasswordErrorLabel.text = ""
             }
         }
         
         if newPasswordTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_NEW_PASSWORD_ADDRESS_EMPTY".localized)
-            return
+            self.newPasswordErrorLabel.text = "COMEN_NEW_PASSWORD_ADDRESS_EMPTY".localized
+        } else {
+            self.newPasswordErrorLabel.text = ""
         }
         
         if newPasswordTF.text?.validatePassword() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_NEW_PASSWORD_VALIDATION".localized)
-            return
+            self.newPasswordErrorLabel.text = "COMEN_NEW_PASSWORD_VALIDATION".localized
+        } else {
+            self.newPasswordErrorLabel.text = ""
         }
         
         if confirmTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CONFIRM_PASSWORD_ADDRESS_EMPTY".localized)
-            return
+            self.confirmPasswordErrorLabel.text = "COMEN_NEW_PASSWORD_VALIDATION".localized
+        } else {
+            self.confirmPasswordErrorLabel.text = ""
         }
         
         if confirmTF.text?.validatePassword() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CONFIRM_PASSWORD_VALIDATION".localized)
-            return
+            self.confirmPasswordErrorLabel.text = "COMEN_CONFIRM_PASSWORD_VALIDATION".localized
+        } else {
+            self.confirmPasswordErrorLabel.text = ""
         }
         
         if newPasswordTF.text != confirmTF.text {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_CONFIRM_PASSWORD_VALIDATION".localized)
+            self.confirmPasswordErrorLabel.text = "COMEN_CONFIRM_PASSWORD_VALIDATION".localized
+        } else {
+            self.confirmPasswordErrorLabel.text = ""
+        }
+        
+        if confirmPasswordErrorLabel.text?.isEmpty == false ||
+            newPasswordErrorLabel.text?.isEmpty == false ||
+            currentPasswordErrorLabel.text?.isEmpty == false {
             return
         }
         
@@ -190,6 +213,18 @@ class PasswordUpdateViewController: UIViewController {
             updatePasswordAPI(currentPassword: currentPasswordTF.text ?? "", confirmPassword: confirmTF.text ?? "")
         } else{
             forgetpasswordAPI(currentPassword: newPasswordTF.text ?? "", confirmPassword: confirmTF.text ?? "")
+        }
+    }
+}
+
+extension PasswordUpdateViewController : UITextFieldDelegate {
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        if confirmTF == textField {
+            confirmPasswordErrorLabel.text = ""
+        } else if newPasswordTF == textField {
+            newPasswordErrorLabel.text = ""
+        } else if currentPasswordTF == textField {
+            currentPasswordTF.text = ""
         }
     }
 }

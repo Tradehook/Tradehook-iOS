@@ -13,14 +13,14 @@
 "HELLO_AGAIN"                                         = "Hello Again !";
 "LOGIN_SUBTITLE"                                      = "Welcome back you've been missed!";
 "COMAN_PASSWORD"                                      = "Password";
-"COMAN_ENTER_CURRENT_PASSWORD"                                = "Enter Current password";
-"COMAN_ENTER_NEW_PASSWORD"                                = "Enter new password";
-"COMAN_ENTER_CONFIRM_PASSWORD"                                = "Enter confirm password";
+"COMAN_ENTER_CURRENT_PASSWORD"                        = "Enter Current password";
+"COMAN_ENTER_NEW_PASSWORD"                            = "Enter new password";
+"COMAN_ENTER_CONFIRM_PASSWORD"                        = "Enter confirm password";
 "COMAN_ENTER_PASSWORD"                                = "Enter password";
 "COMAN_EMAIL_ADDRESS"                                 = "Email Address";
 "COMAN_ENTER_EMAIL_ADDRESS"                           = "Enter email address";
 "FORGOT_PASSWORD"                                     = "Forgot Password?";
-"FORGOT_PASSWORD_SUB_TITLE"                                     = "No worries enter your email below and we will send you a reset code.";
+"FORGOT_PASSWORD_SUB_TITLE"                           = "No worries enter your email below and\n we will send you a reset code.";
 "COMAN_LOGIN"                                         = "Login";
 "COMAN_CREATE_ACCOUNT"                                = "Create Account";
 "DONT_HAVE_AN_ACCOUNT"                                = "Don’t have an Account?";
@@ -49,14 +49,14 @@
 "COMAN_ENTER_PHONE_NUMBER"                            = "Enter Phone Number";
 "COMAN_ADDRESS"                                       = "Address";
 "COMAN_ENTER_ADDRESS"                                 = "Enter Address";
-"COMAN_ABN"                                           = "ABN or ACN";
-"COMAN_ENTER_ABN"                                     = "Enter ABN or ACN";
+"COMAN_ABN"                                           = "ABN";
+"COMAN_ENTER_ABN"                                     = "Enter ABN";
 "COMAN_REGISTER"                                      = "Register";
 "ALREADY_SIGN_IN_MES"                                 = "Already have an Account ? Sign In";
 "COMEN_SIGN_IN"                                       = "Sign In";
 "COMEN_SIGN_IN_FIRST_TEXT"                            = "Already have an Account ?";
-"COMEN_SAVE"                                          = "Save";
-"COMEN_EDIT"                                          = "Edit";
+"COMEN_SAVE"                                          = "Add Post";
+"COMEN_EDIT"                                          = "Edit Post";
 "COMEN_SKILL"                                         = "Skill";
 "COMEN_ENTER_SKILL"                                   = "Select your skill";
 "COMEN_EXPERINCE_RANGE"                               = "Experience Range";
@@ -82,8 +82,8 @@
 "COMEN_TREADE_LICENSE"                                = "Please select your trade license";
 "COMEN_PHONE_SKILL_VALIDATION"                        = "Please select your skill";
 "COMEN_ADDRESS_EPMTY"                                 = "Please enter address";
-"COMEN_ABN_NO_EPMTY"                                  = "Please enter ABN or ACN No.";
-"COMEN_ABN_NO_VALIDATION"                             = "Please enter valid ABN or ACN No.";
+"COMEN_ABN_NO_EPMTY"                                  = "Please enter ABN No.";
+"COMEN_ABN_NO_VALIDATION"                             = "Please enter valid ABN No.";
 "COMEN_VERIFY_OTP_ERROR_MESSAGE"                      = "Please enter OTP";
 "COMEN_CURRENT_PASSWORD_VALIDATION"                   = "Please enter valid current password";
 "COMEN_CURRENT_PASSWORD_ADDRESS_EMPTY"                = "Please enter current password";
@@ -151,6 +151,7 @@
 // Add Post
 "POST_TITLE"                                          = "Post Title";
 "POST_TITLE_PLACEHOLDER"                              = "Enter Post Title";
+"POST_DESCRTIPTION_PLACEHOLDER"                       = "Enter Description";
 "POST_DESCRIPTION"                                    = "Post Description";
 "POST_DESCRIPTION_PLACEHOLDER"                        = "Enter Description";
 "LOCATION"                                            = "Location";

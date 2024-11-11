@@ -9,6 +9,7 @@ import UIKit
 
 class ForgetPasswordViewController: UIViewController {
 
+    @IBOutlet weak var emailErrorMessage: UILabel!
     @IBOutlet weak var recoverPasswordButton: UIButton!
     @IBOutlet weak var emailTF: UITextField!
     @IBOutlet weak var emailHoldView: UIView!
@@ -43,6 +44,8 @@ class ForgetPasswordViewController: UIViewController {
         emailHoldView.layer.cornerRadius = emailHoldView.frame.height / 2
         emailHoldView.layer.borderWidth = 1
         emailHoldView.layer.borderColor = UIColor.borderColor?.cgColor
+        emailTF.delegate = self
+        self.emailErrorMessage.font = UIFont().regular(for: FontSize.size_12)
     }
     
     // Forget Password API
@@ -66,12 +69,18 @@ class ForgetPasswordViewController: UIViewController {
 
     @IBAction func recoverPasswordButtonAction(_ sender: Any) {
         if emailTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
-            return
+            self.emailErrorMessage.text = "COMEN_EMAIL_ADDRESS_EMPTY".localized
+        } else {
+            self.emailErrorMessage.text = ""
         }
         
         if emailTF.text?.isValidEmail() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
+            self.emailErrorMessage.text = "COMEN_EMAIL_VALIDATION".localized
+        } else {
+            self.emailErrorMessage.text = ""
+        }
+        
+        if emailErrorMessage.text?.isEmpty == false  {
             return
         }
         
@@ -81,5 +90,13 @@ class ForgetPasswordViewController: UIViewController {
     
     @IBAction func backButtonAction(_ sender: Any) {
         self.popViewController()
+    }
+}
+
+extension ForgetPasswordViewController: UITextFieldDelegate {
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        if emailTF == textField {
+            emailErrorMessage.text = ""
+        }
     }
 }

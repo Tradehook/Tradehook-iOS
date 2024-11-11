@@ -8,7 +8,15 @@
 import UIKit
 
 class RegisterViewController: UIViewController {
-
+    
+    @IBOutlet weak var lastNameErrorLabel: UILabel!
+    @IBOutlet weak var passwordErrorLabel: UILabel!
+    @IBOutlet weak var abnErrorLabel: UILabel!
+    @IBOutlet weak var addressErrorLabel: UILabel!
+    @IBOutlet weak var phoneNumberErrorLabel: UILabel!
+    @IBOutlet weak var emailAddressErrorLabel: UILabel!
+    @IBOutlet weak var firstNameErrorLabel: UILabel!
+    
     @IBOutlet weak var passwordHideUnhideButton: UIButton!
     @IBOutlet weak var signInLabel: UILabel!
     @IBOutlet weak var registerButton: UIButton!
@@ -51,7 +59,7 @@ class RegisterViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         setupUI()
     }
     
@@ -65,42 +73,49 @@ class RegisterViewController: UIViewController {
         scrollView.setContentOffset(.zero, animated: false)
         
         firstNameTF.placeholder = "COMAN_ENTER_FIRST_NAME".localized
+        firstNameTF.delegate = self
         firstNameLabel.text = "COMAN_FIRST_NAME".localized
         firstNameHoldView.layer.cornerRadius = firstNameHoldView.frame.height / 2
         firstNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         firstNameHoldView.layer.borderWidth = 1
         
         lastNameTF.placeholder = "COMAN_ENTER_LAST_NAME".localized
+        lastNameTF.delegate = self
         lastNameLabel.text = "COMAN_LAST_NAME".localized
         lastNameHoldView.layer.cornerRadius = lastNameHoldView.frame.height / 2
         lastNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         lastNameHoldView.layer.borderWidth = 1
         
         emailAddressTF.placeholder = "COMAN_ENTER_EMAIL_ADDRESS".localized
+        emailAddressTF.delegate = self
         emailAddressLabel.text = "COMAN_EMAIL_ADDRESS".localized
         emailAddressHoldView.layer.cornerRadius = emailAddressHoldView.frame.height / 2
         emailAddressHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         emailAddressHoldView.layer.borderWidth = 1
         
         phoneNumberTF.placeholder = "COMAN_ENTER_PHONE_NUMBER".localized
+        phoneNumberTF.delegate = self
         phoneNumberLabel.text = "COMAN_PHONE_NUMBERE".localized
         phoneNumberHoldView.layer.cornerRadius = phoneNumberHoldView.frame.height / 2
         phoneNumberHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         phoneNumberHoldView.layer.borderWidth = 1
         
         addressTF.placeholder = "COMAN_ENTER_ADDRESS".localized
+        addressTF.delegate = self
         addressLabel.text = "COMAN_ADDRESS".localized
         addressHoldView.layer.cornerRadius = addressHoldView.frame.height / 2
         addressHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         addressHoldView.layer.borderWidth = 1
         
         abnNumTF.placeholder = "COMAN_ENTER_ABN".localized
+        abnNumTF.delegate = self
         abnNumLabel.text = "COMAN_ABN".localized
         abnNumHoldView.layer.cornerRadius = abnNumHoldView.frame.height / 2
         abnNumHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         abnNumHoldView.layer.borderWidth = 1
         
         passwordNumTF.placeholder = "COMAN_ENTER_PASSWORD".localized
+        passwordNumTF.delegate = self
         passwordLabel.text = "COMAN_PASSWORD".localized
         passwordHoldView.layer.cornerRadius = passwordHoldView.frame.height / 2
         passwordHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -119,6 +134,27 @@ class RegisterViewController: UIViewController {
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTapOnLabel(_:)))
         signInLabel.addGestureRecognizer(tapGesture)
         signInLabel.isUserInteractionEnabled = true
+        
+        self.firstNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.firstNameErrorLabel.text = "".localized
+        
+        self.lastNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.lastNameErrorLabel.text = "".localized
+        
+        self.emailAddressErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.emailAddressErrorLabel.text = "".localized
+        
+        self.phoneNumberErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.phoneNumberErrorLabel.text = "".localized
+        
+        self.addressErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.addressErrorLabel.text = "".localized
+        
+        self.abnErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.abnErrorLabel.text = "".localized
+        
+        self.passwordErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.passwordErrorLabel.text = "".localized
     }
     
     // Register API Calling
@@ -145,55 +181,75 @@ class RegisterViewController: UIViewController {
     @objc func handleTapOnLabel(_ gesture: UITapGestureRecognizer) {
         popViewController()
     }
-
+    
     @IBAction func registerButtonAction(_ sender: Any) {
         if firstNameTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_FIRSTNAME_EMPTY".localized)
-            return
+            self.firstNameErrorLabel.text = "COMEN_FIRSTNAME_EMPTY".localized
+        } else {
+            self.firstNameErrorLabel.text = ""
         }
         
         if lastNameTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_LASTNAME_EMPTY".localized)
-            return
+            self.lastNameErrorLabel.text = "COMEN_LASTNAME_EMPTY".localized
+        } else {
+            self.lastNameErrorLabel.text = ""
         }
         
         if emailAddressTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
-            return
+            emailAddressErrorLabel.text = "COMEN_EMAIL_ADDRESS_EMPTY".localized
+        } else {
+            self.emailAddressErrorLabel.text = ""
         }
         
         if emailAddressTF.text?.isValidEmail() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
-            return
+            emailAddressErrorLabel.text = "COMEN_EMAIL_VALIDATION".localized
+        } else {
+            self.emailAddressErrorLabel.text = ""
         }
         
         if phoneNumberTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHONE_NO_EMPTY".localized)
-            return
+            phoneNumberErrorLabel.text = "COMEN_PHONE_NO_EMPTY".localized
+        } else {
+            self.phoneNumberErrorLabel.text = ""
         }
         
         if phoneNumberTF.text?.isValidPhone() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHONE_NO_VALIDATION".localized)
-            return
+            phoneNumberErrorLabel.text = "COMEN_PHONE_NO_VALIDATION".localized
+        } else {
+            self.phoneNumberErrorLabel.text = ""
         }
         
         if addressTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ADDRESS_EPMTY".localized)
-            return
+            addressErrorLabel.text = "COMEN_ADDRESS_EPMTY".localized
+        } else {
+            self.addressErrorLabel.text = ""
         }
         
-        if abnNumTF.text?.count == 14 {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ABN_NO_VALIDATION".localized)
-            return
+        if abnNumTF.text?.count ?? 0 < 9 || abnNumTF.text?.count ?? 0 > 11 {
+            abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
+        } else {
+            self.abnErrorLabel.text = ""
         }
         
         if passwordNumTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PASSWORD_ADDRESS_EMPTY".localized)
-            return
+            passwordErrorLabel.text = "COMEN_PASSWORD_ADDRESS_EMPTY".localized
+        } else {
+            self.passwordErrorLabel.text = ""
         }
         
         if passwordNumTF.text?.validatePassword() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PASSWORD_VALIDATION".localized)
+            passwordErrorLabel.text = "COMEN_PASSWORD_VALIDATION".localized
+        } else {
+            self.passwordErrorLabel.text = ""
+        }
+        
+        if passwordErrorLabel.text?.isEmpty == false ||
+        abnErrorLabel.text?.isEmpty == false ||
+        addressErrorLabel.text?.isEmpty == false ||
+        phoneNumberErrorLabel.text?.isEmpty == false ||
+        emailAddressErrorLabel.text?.isEmpty == false ||
+        lastNameErrorLabel.text?.isEmpty == false ||
+        firstNameErrorLabel.text?.isEmpty == false  {
             return
         }
         
@@ -212,5 +268,25 @@ class RegisterViewController: UIViewController {
     
     @IBAction func backButtonAction(_ sender: Any) {
         popViewController()
+    }
+}
+
+extension RegisterViewController : UITextFieldDelegate {
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        if firstNameTF == textField {
+            self.firstNameErrorLabel.text = ""
+        } else if lastNameTF == textField {
+            lastNameErrorLabel.text = ""
+        } else if emailAddressTF == textField {
+            emailAddressErrorLabel.text = ""
+        } else if phoneNumberTF == textField {
+            phoneNumberErrorLabel.text = ""
+        } else if addressTF == textField {
+            addressErrorLabel.text = ""
+        } else if abnNumTF == textField {
+            abnErrorLabel.text = ""
+        } else if passwordNumTF == textField {
+            passwordErrorLabel.text = ""
+        }
     }
 }

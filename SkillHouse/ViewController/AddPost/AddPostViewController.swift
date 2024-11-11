@@ -10,8 +10,14 @@ import iOSDropDown
 import PhotosUI
 import AVFoundation
 
-class AddPostViewController: UIViewController, UITextFieldDelegate {
-
+class AddPostViewController: UIViewController {
+    
+    @IBOutlet weak var tagAgencyErrorLabel: UILabel!
+    @IBOutlet weak var skillErrorLabel: UILabel!
+    @IBOutlet weak var locationErrorLabel: UILabel!
+    @IBOutlet weak var postDescriptionErrorLabel: UILabel!
+    @IBOutlet weak var postTitleErrorLabel: UILabel!
+    @IBOutlet weak var backButton: UIButton!
     @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postMediaCollectionView: UICollectionView!
@@ -26,7 +32,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var postTitleTF: UITextField!
     @IBOutlet weak var postTitleLabel: UILabel!
     
-//    @IBOutlet weak var tagAgencyTF: UITextField!
+    //    @IBOutlet weak var tagAgencyTF: UITextField!
     @IBOutlet weak var tagAgencyHoldView: UIView!
     @IBOutlet weak var tagAgencyLabel: UILabel!
     
@@ -56,7 +62,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         DispatchQueue.main.async {
             self.setupUI()
         }
@@ -71,6 +77,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         
         postTitleLabel.text = "POST_TITLE".localized
         postTitleTF.placeholder = "POST_TITLE_PLACEHOLDER".localized
+        postTitleTF.delegate = self
         postTitleLabel.font = UIFont().regular(for: FontSize.size_16)
         postTitleHoldView.layer.cornerRadius = postTitleHoldView.frame.size.height / 2
         
@@ -82,16 +89,17 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         
         skillLabel.text = "SKILL".localized
         skillTF.placeholder = "SKILL_PLACEHOLDER".localized
+        skillTF.delegate = self
         skillLabel.font = UIFont().regular(for: FontSize.size_16)
         skillHoldView.layer.cornerRadius = skillHoldView.frame.size.height / 2
         
         locationLabel.text = "LOCATION".localized
         locationTF.placeholder = "LOCATION_PLACEHOLDER".localized
+        locationTF.delegate = self
         locationLabel.font = UIFont().regular(for: FontSize.size_16)
         locationHoldView.layer.cornerRadius = locationHoldView.frame.size.height / 2
         
         postDescriptionLabel.text = "POST_DESCRIPTION".localized
-//        postDescriptionTF.text = "POST_DESCRIPTION_PLACEHOLDER".localized
         postDescriptionLabel.font = UIFont().regular(for: FontSize.size_16)
         postDescriptionHoldView.layer.cornerRadius = 20
         
@@ -135,15 +143,33 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         userPickedMedia.removeAll()
         
         mediaType.delegate = self
+        
+        postDescriptionTF.delegate = self
+        postDescriptionTF.text = "POST_DESCRTIPTION_PLACEHOLDER".localized
+        postDescriptionTF.font = UIFont().Bold(for: FontSize.size_16)
+        postDescriptionTF.textColor = UIColor.grayText.withAlphaComponent(0.7)
+        
+        self.postTitleErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.postDescriptionErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.locationErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.skillErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.tagAgencyErrorLabel.font = UIFont().regular(for: FontSize.size_12)
     }
     
     func freshPostDetailsSetup() {
         self.postTitleTF.text = ""
-        self.postDescriptionTF.text = ""
+        self.postDescriptionTF.text = "POST_DESCRTIPTION_PLACEHOLDER".localized
+        postDescriptionTF.textColor = UIColor.grayText.withAlphaComponent(0.7)
+        self.postTitleErrorLabel.text = ""
+        self.postDescriptionErrorLabel.text = ""
+        self.locationErrorLabel.text = ""
+        self.skillErrorLabel.text = ""
+        self.tagAgencyErrorLabel.text = ""
         self.imagesData.removeAll()
         self.videoData.removeAll()
         self.locationTF.text = ""
         self.skillTF.text = ""
+        self.backButton.isHidden = true
         self.selectedUser.removeAll()
         self.collectionViewHeightConst.constant = 0
         self.tagCollectionHoldView.isHidden = true
@@ -157,6 +183,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         self.postMediaCollectionView.reloadData()
         saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
         self.deleteButton.isHidden = true
+        self.skillId = 0
     }
     
     func setupEditPostDetails(homeFeed:HomeFeedDetailsModel) {
@@ -168,9 +195,9 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     
     // Fatch Setting API
     func fatchSetting(){
-//        showLoder()
+        //        showLoder()
         userLoginModule.fatchSetting { data, status, mes in
-//            hideLoader()
+            //            hideLoader()
             if data?.status ?? false {
                 
                 let skillsValue = data?.data?.skills?.map { $0.name }
@@ -189,21 +216,13 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
                 self.skillTF.didSelect { selectedText, index, id in
                     if let skillId = skillsIds?[index] {
                         self.skillId = skillId
+                        self.skillErrorLabel.text = ""
                         print("Experience ID: \(skillId)")
                     }
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
-        }
-    }
-    
-    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
-        if skillTF == textField{
-            // Return false to prevent the text field from becoming the first responder
-            return false
-        } else {
-            return true
         }
     }
     
@@ -282,6 +301,7 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         self.pageController.currentPage = 0              // Start at the first page
         self.pageController.hidesForSinglePage = true
         self.pageController.numberOfPages = homeFeed.galleries?.count ?? 0
+        self.backButton.isHidden = false
         if let userList = homeFeed.users {
             self.selectedUser = userList
             self.tagUserDisplayCollectionView.reloadData()
@@ -308,25 +328,30 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
         })
         firstActionSheet.addAction(
             UIAlertAction(title: "Photo Library", style: .default) { _ in
-            if #available(iOS 14.0, *) {
-                var configuration = PHPickerConfiguration()
-                configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
-                configuration.filter = .any(of: [.images, .videos]) // Allow both photos and videos
+                if #available(iOS 14.0, *) {
+                    var configuration = PHPickerConfiguration()
+                    configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
+                    configuration.filter = .any(of: [.images, .videos]) // Allow both photos and videos
+                    
+                    let picker = PHPickerViewController(configuration: configuration)
+                    picker.delegate = self
+                    self.present(picker, animated: true, completion: nil)
+                } else {
+                    //            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
+                }
                 
-                let picker = PHPickerViewController(configuration: configuration)
-                picker.delegate = self
-                self.present(picker, animated: true, completion: nil)
-            } else {
-                //            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
-            }
-            
-        })
+            })
         firstActionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
         
         viewController.present(firstActionSheet, animated: true, completion: nil)
     }
-
+    
+    @IBAction func backButtonAction(_ sender: Any) {
+        moveToHome?()
+    }
+    
     @IBAction func tagUserButtonAction(_ sender: Any) {
+        self.tagAgencyErrorLabel.text = ""
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
             return
         }
@@ -371,27 +396,36 @@ class AddPostViewController: UIViewController, UITextFieldDelegate {
     
     @IBAction func saveButtonAction(_ sender: Any) {
         if postTitleTF.text?.isEmpty == true {
-            showAlert(title:  "COMEN_ALERT".localized, message: "POST_TITLE_VALIDATION".localized)
-            return
+            postTitleErrorLabel.text = "POST_TITLE_VALIDATION".localized
+        } else {
+            postTitleErrorLabel.text = ""
         }
         
-        if postDescriptionTF.text?.isEmpty == true {
-            showAlert(title:  "COMEN_ALERT".localized, message: "POST_DESCRIOTION_VALIDATION".localized)
-            return
+        if postDescriptionTF.text?.isEmpty == true || postDescriptionTF.text == "POST_DESCRTIPTION_PLACEHOLDER".localized{
+            postDescriptionErrorLabel.text = "POST_DESCRIOTION_VALIDATION".localized
+        } else {
+            postDescriptionErrorLabel.text = ""
         }
         
         if locationTF.text?.isEmpty == true {
-            showAlert(title:  "COMEN_ALERT".localized, message: "POST_LOCATION_VALIDATION".localized)
-            return
+            locationErrorLabel.text = "POST_LOCATION_VALIDATION".localized
+        } else {
+            locationErrorLabel.text = ""
         }
         
-        if skillTF.text?.isEmpty == true {
-            showAlert(title:  "COMEN_ALERT".localized, message: "POST_SKILL_VALIDATION".localized)
-            return
+        if skillId == 0 {
+            skillErrorLabel.text = "POST_SKILL_VALIDATION".localized
+        } else {
+            skillErrorLabel.text = ""
         }
         
         if selectedUser.isEmpty {
-            showAlert(title:  "COMEN_ALERT".localized, message: "POST_AGENCY_VALIDATION".localized)
+            tagAgencyErrorLabel.text = "POST_AGENCY_VALIDATION".localized
+        } else {
+            tagAgencyErrorLabel.text = ""
+        }
+        
+        if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || skillErrorLabel.text?.isEmpty == false || tagAgencyErrorLabel.text?.isEmpty == false {
             return
         }
         
@@ -743,6 +777,52 @@ extension AddPostViewController: MediaPickerDelegate {
 //            tradeLicense = data
         } catch {
             print("Error loading data: \(error)")
+        }
+    }
+}
+
+extension AddPostViewController : UITextViewDelegate {
+    // UITextViewDelegate method called when the user begins editing
+    func textViewDidBeginEditing(_ textView: UITextView) {
+        // Remove placeholder text when the user starts typing
+        if postDescriptionTF == textView {
+            postDescriptionErrorLabel.text = ""
+        }
+        
+        if postDescriptionTF.text == "POST_DESCRTIPTION_PLACEHOLDER".localized {
+            postDescriptionTF.text = ""
+            postDescriptionTF.textColor = UIColor.appGray
+        }
+    }
+    
+    // UITextViewDelegate method called when the user finishes editing
+    func textViewDidEndEditing(_ textView: UITextView) {
+        // If the text view is empty, display the placeholder
+        if postDescriptionTF.text?.isEmpty == true {
+            postDescriptionTF.text = "POST_DESCRTIPTION_PLACEHOLDER".localized
+            postDescriptionTF.textColor = UIColor.grayText.withAlphaComponent(0.7)
+        }
+    }
+    
+}
+
+extension AddPostViewController : UITextFieldDelegate {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        if skillTF == textField{
+            // Return false to prevent the text field from becoming the first responder
+            return false
+        } else {
+            return true
+        }
+    }
+    
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        if postTitleTF == textField{
+            self.postTitleErrorLabel.text = ""
+        } else if skillTF == textField{
+            skillErrorLabel.text = ""
+        } else if locationTF == textField{
+            locationErrorLabel.text = ""
         }
     }
 }

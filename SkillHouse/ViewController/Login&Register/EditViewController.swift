@@ -9,7 +9,7 @@ import UIKit
 import SDWebImage
 import iOSDropDown
 
-class EditViewController: UIViewController, UITextFieldDelegate {
+class EditViewController: UIViewController {
     
     @IBOutlet weak var saveButton: UIButton!
     
@@ -49,6 +49,15 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var addreseLabel: UILabel!
     @IBOutlet weak var backButton: UIButton!
     
+    @IBOutlet weak var firstNameErrorLabel: UILabel!
+    @IBOutlet weak var lastNameErrorLabel: UILabel!
+    @IBOutlet weak var selectedFileErrorLabel: UILabel!
+    @IBOutlet weak var abnErrorLabel: UILabel!
+    @IBOutlet weak var experienceErrorLabel: UILabel!
+    @IBOutlet weak var skillErrorLabel: UILabel!
+    @IBOutlet weak var phoneNoErrorLabel: UILabel!
+    @IBOutlet weak var addressErrorLabel: UILabel!
+    @IBOutlet weak var emailErrorLabel: UILabel!
     //MARK: - Variables
     var userLoginModule = LoginViewModule()
     var skillId = 0
@@ -82,10 +91,16 @@ class EditViewController: UIViewController, UITextFieldDelegate {
         self.editProfileLabel.text = "COMEN_EDIT_PROFILE".localized
         
         self.firstNameTF.placeholder = "COMAN_ENTER_FIRST_NAME".localized
+        self.firstNameTF.delegate = self
         self.lastNameTF.placeholder = "COMAN_ENTER_LAST_NAME".localized
+        self.lastNameTF.delegate = self
         self.emailTF.placeholder = "COMAN_ENTER_ADDRESS".localized
+        self.emailTF.delegate = self
         self.phoneNoTF.placeholder = "COMAN_ENTER_PHONE_NUMBER".localized
+        self.phoneNoTF.delegate = self
         self.abnNoTF.placeholder = "COMAN_ENTER_ABN".localized
+        self.abnNoTF.delegate = self
+        
         self.editProfileLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.skillTF.font = UIFont().Bold(for: FontSize.size_16)
         self.experienceTF.font = UIFont().Bold(for: FontSize.size_16)
@@ -159,6 +174,16 @@ class EditViewController: UIViewController, UITextFieldDelegate {
                 }
             }
         }
+        self.firstNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.lastNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.selectedFileErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.abnErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.experienceErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.skillErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.phoneNoErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.addressErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.emailErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        
     }
     
     // Get User API
@@ -207,15 +232,7 @@ class EditViewController: UIViewController, UITextFieldDelegate {
             }
         }
     }
-    
-    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
-        if experienceTF == textField || skillTF == textField{
-            // Return false to prevent the text field from becoming the first responder
-            return false
-        } else {
-            return true
-        }
-    }
+
     
     // User Profile Edit API Calling
     func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String){
@@ -284,6 +301,7 @@ class EditViewController: UIViewController, UITextFieldDelegate {
                     self.experienceTF.didSelect { selectedText, index, id in
                         if let experienceId = experienceIds?[index] {
                             self.experienceId = experienceId
+                            self.experienceErrorLabel.text = ""
                             print("Experience ID: \(experienceId)")
                         }
                     }
@@ -301,6 +319,7 @@ class EditViewController: UIViewController, UITextFieldDelegate {
                     self.skillTF.didSelect { selectedText, index, id in
                         if let skillId = skillsIds?[index] {
                             self.skillId = skillId
+                            self.skillErrorLabel.text = ""
                             print("Experience ID: \(skillId)")
                         }
                     }
@@ -339,6 +358,7 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     
     @IBAction func tradeLicenseButtonAction(_ sender: Any) {
         isProfileUpdate = false
+        selectedFileErrorLabel.text = ""
         MediaPickerHelper.shared.presentMediaOptions(on: self)
     }
     
@@ -349,59 +369,82 @@ class EditViewController: UIViewController, UITextFieldDelegate {
     
     @IBAction func saveButtonAction(_ sender: Any) {
         if firstNameTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_FIRSTNAME_EMPTY".localized)
-            return
+            self.firstNameErrorLabel.text = "COMEN_FIRSTNAME_EMPTY".localized
+        } else {
+            self.firstNameErrorLabel.text = ""
         }
         
         if lastNameTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_LASTNAME_EMPTY".localized)
-            return
+            self.lastNameErrorLabel.text = "COMEN_LASTNAME_EMPTY".localized
+        } else {
+            self.lastNameErrorLabel.text = ""
         }
         
         if phoneNoTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHONE_NO_EMPTY".localized)
-            return
+            self.phoneNoErrorLabel.text = "COMEN_PHONE_NO_EMPTY".localized
+        } else {
+            self.phoneNoErrorLabel.text = ""
         }
         
         if phoneNoTF.text?.isValidPhone() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHONE_NO_VALIDATION".localized)
-            return
+            self.phoneNoErrorLabel.text = "COMEN_PHONE_NO_VALIDATION".localized
+        } else {
+            self.phoneNoErrorLabel.text = ""
         }
         
         if skillId == 0 {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHONE_SKILL_VALIDATION".localized)
-            return
+            self.skillErrorLabel.text = "COMEN_PHONE_SKILL_VALIDATION".localized
+        } else {
+            self.skillErrorLabel.text = ""
         }
         
         if experienceId == 0 {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHONE_EXPERIENCE_VALIDATION".localized)
-            return
+            self.experienceErrorLabel.text = "COMEN_PHONE_EXPERIENCE_VALIDATION".localized
+        } else {
+            self.experienceErrorLabel.text = ""
         }
         
         if !isEditProfile {
             if emailTF.text?.isEmpty == true {
-                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
-                return
+                self.emailErrorLabel.text = "COMEN_EMAIL_ADDRESS_EMPTY".localized
+            } else {
+                self.emailErrorLabel.text = ""
             }
             
             if emailTF.text?.isValidEmail() == false {
-                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
-                return
+                self.emailErrorLabel.text = "COMEN_EMAIL_VALIDATION".localized
+            } else {
+                self.emailErrorLabel.text = ""
             }
             
             if abnNoTF.text?.count == 14 {
-                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ABN_NO_VALIDATION".localized)
-                return
+                self.abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
+            } else {
+                self.abnErrorLabel.text = ""
             }
             
             if tradeLicense.isEmpty {
-                showAlert(title: "COMEN_ALERT".localized, message: "COMEN_TREADE_LICENSE".localized)
-                return
+                self.selectedFileErrorLabel.text = "COMEN_TREADE_LICENSE".localized
+            } else {
+                self.selectedFileErrorLabel.text = ""
             }
         }
         
         if addressTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ADDRESS_EPMTY".localized)
+            self.addressErrorLabel.text = "COMEN_ADDRESS_EPMTY".localized
+        } else {
+            self.addressErrorLabel.text = ""
+        }
+        
+        if  addressErrorLabel.text?.isEmpty == false ||
+            selectedFileErrorLabel.text?.isEmpty == false ||
+            abnErrorLabel.text?.isEmpty == false ||
+            emailErrorLabel.text?.isEmpty == false ||
+            experienceErrorLabel.text?.isEmpty == false ||
+            skillErrorLabel.text?.isEmpty == false ||
+            phoneNoErrorLabel.text?.isEmpty == false ||
+            lastNameErrorLabel.text?.isEmpty == false ||
+            firstNameErrorLabel.text?.isEmpty == false  {
             return
         }
         
@@ -426,6 +469,35 @@ extension EditViewController: MediaPickerDelegate {
             tradeLicense = data
         } catch {
             print("Error loading data: \(error)")
+        }
+    }
+}
+
+extension EditViewController : UITextFieldDelegate {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        if experienceTF == textField || skillTF == textField{
+            // Return false to prevent the text field from becoming the first responder
+            return false
+        } else {
+            return true
+        }
+    }
+    
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        if firstNameTF == textField {
+            self.firstNameErrorLabel.text = ""
+        } else if lastNameTF == textField {
+            self.lastNameErrorLabel.text = ""
+        } else if emailTF == textField {
+            self.emailErrorLabel.text = ""
+        } else if abnNoTF == textField {
+            abnErrorLabel.text = ""
+        } else if addressTF == textField {
+            addressErrorLabel.text = ""
+        } else if experienceTF == textField {
+            experienceErrorLabel.text = ""
+        } else if skillTF == textField {
+            skillErrorLabel.text = ""
         }
     }
 }

@@ -98,6 +98,7 @@ class TabbarViewController: UIViewController {
         setupEditPostDetials()
         setupAddPost()
         tokenExperied()
+        homeTabSelection()
     }
     
     func tokenExperied() {
@@ -142,6 +143,15 @@ class TabbarViewController: UIViewController {
             }
             self.hideContainer(hideView: self.addPostContainersView)
             self.addPostVC?.setupEditPostDetails(homeFeed: homeFeedDetails)
+        }
+    }
+    
+    func homeTabSelection() {
+        moveToHome = {
+            self.setupTabbarView(tabView: self.homeHoldView)
+            self.homeIcon.image = UIImage(named: "ic_home_selected")
+            self.hideContainer(hideView: self.homeContainerView)
+            self.isAddPostSelected = false
         }
     }
     

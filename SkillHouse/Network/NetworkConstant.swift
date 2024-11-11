@@ -256,28 +256,32 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
             
         case .addNewPost(let param,let imagesData,let videosData):
-            var multiData: [Moya.MultipartFormData] = []
-            for imageData in imagesData {
-                let multipartData = Moya.MultipartFormData(provider: .data(imageData),
+            if imagesData.isEmpty && videosData.isEmpty {
+                return .requestData(param.toJsonData())
+            } else {
+                var multiData: [Moya.MultipartFormData] = []
+                for imageData in imagesData {
+                    let multipartData = Moya.MultipartFormData(provider: .data(imageData),
                                                                name: "image[]",  // Name of the field
                                                                fileName: "image\(UUID().uuidString).jpg",  // Unique file name
                                                                mimeType: "image/jpeg")  // MIME type
                     
                     // Append the Moya.MultipartFormData to the multiData array
                     multiData.append(multipartData)
-            }
-            
-            for videoData in videosData {
-                let multipartData = Moya.MultipartFormData(provider: .data(videoData),
+                }
+                
+                for videoData in videosData {
+                    let multipartData = Moya.MultipartFormData(provider: .data(videoData),
                                                                name: "video",  // Name of the field
                                                                fileName: "video\(UUID().uuidString).mp4",  // Unique file name
                                                                mimeType: "video/mp4")  // MIME type
                     
                     // Append the Moya.MultipartFormData to the multiData array
                     multiData.append(multipartData)
+                }
+                
+                return .uploadCompositeMultipart(multiData, urlParameters: param)
             }
-            
-            return .uploadCompositeMultipart(multiData, urlParameters: param)
         case .updateNewPost(let param,let imagesData,let videosData,_):
             
             if imagesData.isEmpty && videosData.isEmpty {

@@ -9,6 +9,8 @@ import UIKit
 
 class LoginViewController: UIViewController {
 
+    @IBOutlet weak var passwordErrorLabel: UILabel!
+    @IBOutlet weak var emailErrorLabel: UILabel!
     @IBOutlet weak var passwordHideUnhideButton: UIButton!
     @IBOutlet weak var dontHaveAccount: UILabel!
     @IBOutlet weak var createAccount: UIButton!
@@ -44,7 +46,9 @@ class LoginViewController: UIViewController {
         emileLabel.text = "COMAN_EMAIL_ADDRESS".localized
         passwordLabel.text = "COMAN_PASSWORD".localized
         passwordTF.placeholder = "COMAN_ENTER_PASSWORD".localized
+        passwordTF.delegate = self
         emailTF.placeholder = "COMAN_ENTER_EMAIL_ADDRESS".localized
+        emailTF.delegate = self
         forgetButton.setTitle("FORGOT_PASSWORD".localized, for: .normal)
         loginButton.setTitle("COMAN_LOGIN".localized, for: .normal)
         createAccount.setTitle("COMAN_CREATE_ACCOUNT".localized, for: .normal)
@@ -62,6 +66,9 @@ class LoginViewController: UIViewController {
         passwordHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
+        
+        self.emailErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.passwordErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         
     }
     
@@ -83,13 +90,22 @@ class LoginViewController: UIViewController {
                     self.navigationController?.pushViewController(vc, animated: true)
                 } else {
                     // User verify
-                    if data?.data?.skill_id?.id != 0 {
-                        // User Profile Complated
-                        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
-                            return
+                    if let skillInfo = data?.data?.skill_id {
+                        if skillInfo.id != 0 {
+                            // User Profile Complated
+                            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
+                                return
+                            }
+                            UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
+                            self.navigationController?.pushViewController(vc, animated: true)
+                        } else {
+                            // User Profile Not Complatd
+                            guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                                return
+                            }
+                            UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
+                            self.navigationController?.pushViewController(vc, animated: true)
                         }
-                        UserDefaultsHelper.share.storeModelToUserDefault(userData: data, key: .userDetail)
-                        self.navigationController?.pushViewController(vc, animated: true)
                     } else {
                         // User Profile Not Complatd
                         guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
@@ -108,22 +124,31 @@ class LoginViewController: UIViewController {
     @IBAction func loginButtonAction(_ sender: Any) {
         // Login API Call
         if emailTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_ADDRESS_EMPTY".localized)
-            return
+            self.emailErrorLabel.text = "COMEN_EMAIL_ADDRESS_EMPTY".localized
+        } else {
+            self.emailErrorLabel.text = ""
         }
         
         if emailTF.text?.isValidEmail() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_EMAIL_VALIDATION".localized)
-            return
+            self.emailErrorLabel.text = "COMEN_EMAIL_VALIDATION".localized
+        } else {
+            self.emailErrorLabel.text = ""
         }
         
         if passwordTF.text?.isEmpty == true {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PASSWORD_ADDRESS_EMPTY".localized)
-            return
+            self.passwordErrorLabel.text = "COMEN_PASSWORD_ADDRESS_EMPTY".localized
+        } else {
+            self.passwordErrorLabel.text = ""
         }
         
         if passwordTF.text?.validatePassword() == false {
-            showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PASSWORD_VALIDATION".localized)
+            self.passwordErrorLabel.text = "COMEN_PASSWORD_VALIDATION".localized
+        } else {
+            self.passwordErrorLabel.text = ""
+        }
+        
+        if passwordErrorLabel.text?.isEmpty == false ||
+            emailErrorLabel.text?.isEmpty == false {
             return
         }
         
@@ -154,4 +179,14 @@ class LoginViewController: UIViewController {
         self.navigationController?.pushViewController(vc, animated: true)
     }
     
+}
+
+extension LoginViewController: UITextFieldDelegate {
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        if passwordTF == textField {
+            passwordErrorLabel.text = ""
+        } else if emailTF == textField {
+            emailErrorLabel.text = ""
+        }
+    }
 }
