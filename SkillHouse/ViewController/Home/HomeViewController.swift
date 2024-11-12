@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import CoreLocation
 
 class HomeViewController: UIViewController {
 
@@ -16,6 +17,7 @@ class HomeViewController: UIViewController {
     var homeModule = JobViewModule()
     var postViewModule = PostViewModule()
     let refreshControl = UIRefreshControl()
+    var locationManagerHalper = LocationManager()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -36,8 +38,6 @@ class HomeViewController: UIViewController {
             self.mapFilterSetup(isMap: isMap, skils: skils)
         }
         self.reportView.layer.cornerRadius = 10
-        getHomeFeed()
-        
         reportView.dismiss =  {
             self.reportHoldView.isHidden = true
         }
@@ -47,6 +47,13 @@ class HomeViewController: UIViewController {
         }
         
         setupRefreshControl()
+        locationManagerHalper.delegate = self
+        locationManagerHalper.requestLocationPermission()
+        locationManagerHalper.startUpdatingLocation()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            self.getHomeFeed()
+        }
     }
     
     func setupRefreshControl() {
@@ -81,16 +88,20 @@ class HomeViewController: UIViewController {
     
     // Home Feed Get API
     func getHomeFeed(){
-        showLoder()
-        let param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
-        homeModule.homeFeed(params: param) { data, status, mes in
-            self.refreshControl.endRefreshing()
-            hideLoader()
-            if data?.status ?? false {
-                self.postTableView.reloadData()
-            }else {
-                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+        if let location = locationManagerHalper.currentLocation {
+            showLoder()
+            let param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
+            homeModule.homeFeed(params: param) { data, status, mes in
+                self.refreshControl.endRefreshing()
+                hideLoader()
+                if data?.status ?? false {
+                    self.postTableView.reloadData()
+                }else {
+                    self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+                }
             }
+        } else {
+            self.refreshControl.endRefreshing()
         }
     }
     
@@ -381,5 +392,11 @@ extension HomeViewController:PostDetailsViewControllerDeleaget {
                 }
             }
         }
+    }
+}
+
+extension HomeViewController: LocationManagerDelegate {
+    func locationUpdated(_ location: CLLocation) {
+        
     }
 }

@@ -67,6 +67,16 @@ class JobListingDetailsViewController: UIViewController {
         setupUI()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.navigationController?.setNavigationBarHidden(true, animated: animated)
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        self.navigationController?.setNavigationBarHidden(false, animated: animated)
+    }
+    
     func setupUI() {
         applyWorkButton.setTitle("APPLY_WORK".localized, for: .normal)
         applyWorkButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_17)
@@ -108,7 +118,7 @@ class JobListingDetailsViewController: UIViewController {
         paymentLabel.text = "PAYMENT".localized
         paymentLabel.font = UIFont().Bold(for: FontSize.size_16)
         paymentValueLabel.font = UIFont().regular(for: FontSize.size_16)
-        paymentValueLabel.text = jobDetails.minimum_price ?? "" + " - " + "\(jobDetails.maximum_price ?? "")"
+        paymentValueLabel.text = (jobDetails.minimum_price ?? "") + " - " + (jobDetails.maximum_price ?? "")
         
         startDateLabel.text = "START_DATE".localized
         startDateLabel.font = UIFont().Bold(for: FontSize.size_16)

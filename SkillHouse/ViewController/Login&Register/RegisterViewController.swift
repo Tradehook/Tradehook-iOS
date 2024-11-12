@@ -253,7 +253,7 @@ class RegisterViewController: UIViewController {
             return
         }
         
-        userRegister(email: emailAddressTF.text ?? "", password: passwordNumTF.text ?? "", firstName: firstNameTF.text ?? "", lastName: lastNameTF.text ?? "", mobile: phoneNumberTF.text ?? "", address: addressTF.text ?? "", abn_acn: abnNumTF.text ?? "")
+        userRegister(email: emailAddressTF.text ?? "", password: passwordNumTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized , lastName: (lastNameTF.text ?? "").capitalized , mobile: phoneNumberTF.text ?? "", address: addressTF.text ?? "", abn_acn: abnNumTF.text ?? "")
     }
     
     @IBAction func passwordHideUnhideButtonAction(_ sender: Any) {

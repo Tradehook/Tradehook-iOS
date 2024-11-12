@@ -649,7 +649,7 @@ extension ProfileViewController:PostDetailsViewControllerDeleaget {
 }
 
 extension ProfileViewController: MediaPickerDelegate {
-    func selectedImages(_ images: UIImage) {
+    func selectedImages(_ images: UIImage, fileName: String) {
         if let imageData = images.jpegData(compressionQuality: 0.5) {
             userProfilePhotoUpload(imageData: imageData)
         }

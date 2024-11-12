@@ -243,6 +243,7 @@
                                                                         </constraints>
                                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                         <state key="normal" image="ic_eye"/>
+                                                                        <state key="selected" image="ic_eye_hide"/>
                                                                         <connections>
                                                                             <action selector="passwordHideUnhideButtonAction:" destination="fgf-Ki-sbt" eventType="touchUpInside" id="ZYL-st-czK"/>
                                                                         </connections>
@@ -488,7 +489,7 @@
                                                                                         <rect key="frame" x="25.000000000000007" y="0.0" width="106.66666666666669" height="40"/>
                                                                                         <color key="textColor" name="AppGray"/>
                                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                                        <textInputTraits key="textInputTraits"/>
+                                                                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                                                     </textField>
                                                                                 </subviews>
                                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -538,7 +539,7 @@
                                                                                         <rect key="frame" x="24.999999999999993" y="0.0" width="106.33333333333331" height="40"/>
                                                                                         <color key="textColor" name="AppGray"/>
                                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                                        <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
+                                                                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                                                     </textField>
                                                                                 </subviews>
                                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -1387,6 +1388,7 @@
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="ic_eye"/>
+                                                                <state key="selected" image="ic_eye_hide"/>
                                                                 <connections>
                                                                     <action selector="currentPasswordHideUnhideButtonAction:" destination="cmp-bj-bTC" eventType="touchUpInside" id="T5p-c2-m5r"/>
                                                                 </connections>
@@ -1451,6 +1453,7 @@
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="ic_eye"/>
+                                                                <state key="selected" image="ic_eye_hide"/>
                                                                 <connections>
                                                                     <action selector="newPasswordHideUnhideButtonAction:" destination="cmp-bj-bTC" eventType="touchUpInside" id="Ggp-9K-Ovw"/>
                                                                 </connections>
@@ -1515,6 +1518,7 @@
                                                                 </constraints>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <state key="normal" image="ic_eye"/>
+                                                                <state key="selected" image="ic_eye_hide"/>
                                                                 <connections>
                                                                     <action selector="confrimPasswordHideUnhideButtonAction:" destination="cmp-bj-bTC" eventType="touchUpInside" id="UY7-n9-l2a"/>
                                                                 </connections>
@@ -1633,7 +1637,7 @@
                                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bGa-az-AuQ">
-                                                <rect key="frame" x="0.0" y="0.0" width="393" height="1306.3333333333333"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="393" height="1301.3333333333333"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MaE-TP-Ewh">
                                                         <rect key="frame" x="298" y="55" width="70" height="33"/>
@@ -1713,7 +1717,7 @@
                                                                                         <rect key="frame" x="25" y="0.0" width="303" height="40"/>
                                                                                         <color key="textColor" name="AppGray"/>
                                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                                        <textInputTraits key="textInputTraits" keyboardType="emailAddress"/>
+                                                                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                                                     </textField>
                                                                                 </subviews>
                                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -1763,7 +1767,7 @@
                                                                                         <rect key="frame" x="25" y="0.0" width="303" height="40"/>
                                                                                         <color key="textColor" name="AppGray"/>
                                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                                        <textInputTraits key="textInputTraits" keyboardType="emailAddress"/>
+                                                                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                                                     </textField>
                                                                                 </subviews>
                                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -2104,10 +2108,19 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="f1E-zB-ikk">
-                                                        <rect key="frame" x="20" y="1116" width="353" height="160.33333333333326"/>
+                                                        <rect key="frame" x="20" y="1111" width="353" height="160.33333333333326"/>
                                                         <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Fs-4a-Duj">
+                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="20" id="S0X-FN-c11"/>
+                                                                </constraints>
+                                                                <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="16"/>
+                                                                <nil key="textColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2NR-Nh-9rD">
-                                                                <rect key="frame" x="0.0" y="27" width="353" height="108"/>
+                                                                <rect key="frame" x="0.0" y="30" width="353" height="105"/>
                                                                 <subviews>
                                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_selected_file" translatesAutoresizingMaskIntoConstraints="NO" id="zjQ-CZ-G8K">
                                                                         <rect key="frame" x="165.66666666666666" y="20" width="22" height="22"/>
@@ -2116,14 +2129,14 @@
                                                                             <constraint firstAttribute="width" constant="22" id="sgF-0o-zZk"/>
                                                                         </constraints>
                                                                     </imageView>
-                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select File" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Uz3-PY-dLa">
-                                                                        <rect key="frame" x="137.33333333333334" y="48" width="78.666666666666657" height="20.333333333333329"/>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select File" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Uz3-PY-dLa">
+                                                                        <rect key="frame" x="15" y="48" width="323" height="37"/>
                                                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                         <color key="textColor" name="AppGray"/>
                                                                         <nil key="highlightedColor"/>
                                                                     </label>
                                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9di-ph-4EN">
-                                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="108"/>
+                                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="105"/>
                                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                         <connections>
                                                                             <action selector="tradeLicenseButtonAction:" destination="U7V-v1-lpu" eventType="touchUpInside" id="4yL-pv-WWz"/>
@@ -2133,10 +2146,13 @@
                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                                 <constraints>
                                                                     <constraint firstItem="9di-ph-4EN" firstAttribute="leading" secondItem="2NR-Nh-9rD" secondAttribute="leading" id="1Q3-uT-cOe"/>
-                                                                    <constraint firstAttribute="height" constant="108" id="2k0-aL-reC"/>
                                                                     <constraint firstItem="Uz3-PY-dLa" firstAttribute="top" secondItem="zjQ-CZ-G8K" secondAttribute="bottom" constant="6" id="3EX-Ec-1G1"/>
+                                                                    <constraint firstAttribute="bottom" secondItem="Uz3-PY-dLa" secondAttribute="bottom" constant="20" id="4vC-Zp-UH0"/>
                                                                     <constraint firstAttribute="trailing" secondItem="9di-ph-4EN" secondAttribute="trailing" id="B0s-x1-d3E"/>
+                                                                    <constraint firstAttribute="trailing" secondItem="Uz3-PY-dLa" secondAttribute="trailing" constant="15" id="G7k-ub-t0c"/>
                                                                     <constraint firstItem="9di-ph-4EN" firstAttribute="top" secondItem="2NR-Nh-9rD" secondAttribute="top" id="Phf-W2-ZPo"/>
+                                                                    <constraint firstAttribute="height" constant="105" id="PiJ-cu-YSJ"/>
+                                                                    <constraint firstItem="Uz3-PY-dLa" firstAttribute="leading" secondItem="2NR-Nh-9rD" secondAttribute="leading" constant="15" id="jvf-vp-2cP"/>
                                                                     <constraint firstItem="zjQ-CZ-G8K" firstAttribute="centerX" secondItem="2NR-Nh-9rD" secondAttribute="centerX" id="my9-Re-WPP"/>
                                                                     <constraint firstItem="zjQ-CZ-G8K" firstAttribute="top" secondItem="2NR-Nh-9rD" secondAttribute="top" constant="20" id="pxb-kX-I4K"/>
                                                                     <constraint firstAttribute="bottom" secondItem="9di-ph-4EN" secondAttribute="bottom" id="zc6-dS-sJe"/>
@@ -2154,21 +2170,15 @@
                                                         <constraints>
                                                             <constraint firstItem="2NR-Nh-9rD" firstAttribute="leading" secondItem="f1E-zB-ikk" secondAttribute="leading" id="4v8-73-BNp"/>
                                                             <constraint firstItem="ftm-cQ-rNt" firstAttribute="leading" secondItem="9di-ph-4EN" secondAttribute="leading" id="I9e-Jl-7RT"/>
-                                                            <constraint firstAttribute="height" constant="160.33333333333326" id="Uup-gu-b1w"/>
+                                                            <constraint firstAttribute="height" constant="160.33000000000001" id="Uup-gu-b1w"/>
+                                                            <constraint firstItem="5Fs-4a-Duj" firstAttribute="leading" secondItem="f1E-zB-ikk" secondAttribute="leading" id="XzU-Ie-2rZ"/>
                                                             <constraint firstAttribute="bottom" secondItem="ftm-cQ-rNt" secondAttribute="bottom" id="aZQ-3g-b2c"/>
+                                                            <constraint firstItem="2NR-Nh-9rD" firstAttribute="top" secondItem="5Fs-4a-Duj" secondAttribute="bottom" constant="10" id="cih-wU-PfG"/>
+                                                            <constraint firstItem="5Fs-4a-Duj" firstAttribute="top" secondItem="f1E-zB-ikk" secondAttribute="top" id="qyC-ad-svJ"/>
                                                             <constraint firstItem="ftm-cQ-rNt" firstAttribute="top" secondItem="9di-ph-4EN" secondAttribute="bottom" constant="5" id="tMz-oN-ZnJ"/>
                                                             <constraint firstAttribute="trailing" secondItem="2NR-Nh-9rD" secondAttribute="trailing" id="vkb-8n-HAW"/>
                                                         </constraints>
                                                     </view>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Fs-4a-Duj">
-                                                        <rect key="frame" x="20.000000000000004" y="1116" width="38.333333333333343" height="20"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="height" constant="20" id="S0X-FN-c11"/>
-                                                        </constraints>
-                                                        <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="16"/>
-                                                        <nil key="textColor"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ovY-yc-H24">
                                                         <rect key="frame" x="20" y="51.666666666666657" width="40" height="40"/>
                                                         <constraints>
@@ -2186,20 +2196,17 @@
                                                 </subviews>
                                                 <color key="backgroundColor" name="LightGray"/>
                                                 <constraints>
-                                                    <constraint firstItem="5Fs-4a-Duj" firstAttribute="leading" secondItem="f1E-zB-ikk" secondAttribute="leading" id="58R-zd-XCS"/>
+                                                    <constraint firstItem="f1E-zB-ikk" firstAttribute="top" secondItem="k3a-id-YkV" secondAttribute="bottom" constant="15" id="4nO-aJ-Hta"/>
                                                     <constraint firstItem="MaE-TP-Ewh" firstAttribute="top" secondItem="bGa-az-AuQ" secondAttribute="top" constant="55" id="8hu-AX-iju"/>
-                                                    <constraint firstItem="5Fs-4a-Duj" firstAttribute="top" secondItem="f1E-zB-ikk" secondAttribute="top" id="FdK-5v-pET"/>
                                                     <constraint firstItem="0nZ-Lk-LEy" firstAttribute="centerX" secondItem="bGa-az-AuQ" secondAttribute="centerX" id="J5J-6G-Yr5"/>
                                                     <constraint firstItem="f1E-zB-ikk" firstAttribute="leading" secondItem="xfS-b0-XGE" secondAttribute="leading" id="JHI-DR-J3u"/>
                                                     <constraint firstItem="0nZ-Lk-LEy" firstAttribute="top" secondItem="MaE-TP-Ewh" secondAttribute="bottom" id="S8P-2t-ODB"/>
                                                     <constraint firstAttribute="trailing" secondItem="k3a-id-YkV" secondAttribute="trailing" constant="20" id="U1j-WO-7DC"/>
                                                     <constraint firstItem="k3a-id-YkV" firstAttribute="leading" secondItem="bGa-az-AuQ" secondAttribute="leading" constant="20" id="Ybd-B9-v3B"/>
                                                     <constraint firstAttribute="bottom" secondItem="f1E-zB-ikk" secondAttribute="bottom" constant="30" id="aBO-xQ-OMq"/>
-                                                    <constraint firstItem="2NR-Nh-9rD" firstAttribute="top" secondItem="5Fs-4a-Duj" secondAttribute="bottom" constant="7" id="bPH-Mn-mWd"/>
                                                     <constraint firstItem="ovY-yc-H24" firstAttribute="top" secondItem="bGa-az-AuQ" secondAttribute="top" constant="51.666666666666657" id="cNG-yl-HSR"/>
                                                     <constraint firstAttribute="trailing" secondItem="MaE-TP-Ewh" secondAttribute="trailing" constant="25" id="iXF-qT-d1W"/>
                                                     <constraint firstItem="f1E-zB-ikk" firstAttribute="trailing" secondItem="xfS-b0-XGE" secondAttribute="trailing" id="j9O-GM-MnY"/>
-                                                    <constraint firstItem="5Fs-4a-Duj" firstAttribute="top" secondItem="bda-hB-iiU" secondAttribute="bottom" constant="20" id="peH-kg-0Mk"/>
                                                     <constraint firstItem="k3a-id-YkV" firstAttribute="top" secondItem="0nZ-Lk-LEy" secondAttribute="bottom" constant="20" id="wNf-Qd-UUA"/>
                                                     <constraint firstItem="ovY-yc-H24" firstAttribute="leading" secondItem="bGa-az-AuQ" secondAttribute="leading" constant="20" symbolic="YES" id="yeo-QG-tvp"/>
                                                 </constraints>
@@ -2239,7 +2246,7 @@
                     </view>
                     <connections>
                         <outlet property="abnDetailHoldView" destination="dqQ-C9-KJP" id="wwi-wU-CJI"/>
-                        <outlet property="abnErrorLabel" destination="zF8-Pc-TEG" id="8p4-aQ-Ujw"/>
+                        <outlet property="abnErrorLabel" destination="bda-hB-iiU" id="bUP-te-gOM"/>
                         <outlet property="abnNoHoldView" destination="d0T-Bs-HtA" id="CTI-MY-xyM"/>
                         <outlet property="abnNoLabel" destination="zF8-Pc-TEG" id="1R8-Vd-hfK"/>
                         <outlet property="abnNoTF" destination="Dl3-XK-HqU" id="EpK-nH-tak"/>
@@ -2309,12 +2316,13 @@
     <resources>
         <image name="ic_backButton" width="40" height="40"/>
         <image name="ic_eye" width="22" height="15"/>
+        <image name="ic_eye_hide" width="22" height="18"/>
         <image name="ic_half_bg" width="428" height="413"/>
         <image name="ic_profile" width="65" height="65"/>
         <image name="ic_selected_file" width="22" height="22"/>
         <image name="ic_splash_bg" width="428" height="926"/>
         <image name="ic_splash_logo" width="307" height="110"/>
-        <image name="ic_white_logo" width="265" height="94"/>
+        <image name="ic_white_logo" width="512" height="182"/>
         <namedColor name="AppBlue">
             <color red="0.0" green="0.28999999165534973" blue="0.67799997329711914" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
@@ -2334,7 +2342,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemRedColor">
-            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

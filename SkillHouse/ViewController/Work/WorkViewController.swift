@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import CoreLocation
 
 class WorkViewController: UIViewController {
 
@@ -22,6 +23,7 @@ class WorkViewController: UIViewController {
     var homeModule = JobViewModule()
     var worktype: workType = .ongoing
     let refreshControl = UIRefreshControl()
+    var locationManagerHalper = LocationManager()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -47,8 +49,14 @@ class WorkViewController: UIViewController {
         workListingTableView.showsVerticalScrollIndicator = false
         workListingTableView.showsHorizontalScrollIndicator = false
         
-        getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId)
         setupRefreshControl()
+        locationManagerHalper.delegate = self
+        locationManagerHalper.requestLocationPermission()
+        locationManagerHalper.startUpdatingLocation()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            self.getJobListing(status: workType.ongoing.rawValue,pageId: self.homeModule.onGoingJobPageId)
+        }
     }
     
     func setupRefreshControl() {
@@ -109,19 +117,24 @@ class WorkViewController: UIViewController {
     
     // Home Feed Get API
     func getJobListing(status:String,pageId:Int){
-        showLoder()
-        let param = ["latitude":30.9010,"logitude":75.8573,"page":pageId,"page_size":self.homeModule.pageLimit,"status":status] as [String : Any]
-        homeModule.jobListing(params: param,statusType: worktype,isStatusFilter: true) { data, status, mes in
-            hideLoader()
-            self.refreshControl.endRefreshing()
-            if data?.status ?? false {
-                if let details = data?.data {
-                    self.workListingTableView.reloadData()
-                }
-            }else {
-                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
-            }
+        if let location = locationManagerHalper.currentLocation {
+            showLoder()
+            let param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":pageId,"page_size":self.homeModule.pageLimit,"status":status] as [String : Any]
             
+            homeModule.jobListing(params: param,statusType: worktype,isStatusFilter: true) { data, status, mes in
+                hideLoader()
+                self.refreshControl.endRefreshing()
+                if data?.status ?? false {
+                    if let _ = data?.data {
+                        self.workListingTableView.reloadData()
+                    }
+                }else {
+                    hideLoader()
+                    self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+                }
+            }
+        } else {
+            self.refreshControl.endRefreshing()
         }
     }
 
@@ -261,5 +274,11 @@ extension WorkViewController: UITableViewDelegate , UITableViewDataSource {
             vc.jobDetails = homeModule.newJobListDetails[indexPath.row]
         }
         self.navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+extension WorkViewController: LocationManagerDelegate {
+    func locationUpdated(_ location: CLLocation) {
+        
     }
 }

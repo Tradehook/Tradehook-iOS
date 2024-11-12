@@ -12,7 +12,7 @@ import AVFoundation
 import PhotosUI
 
 protocol MediaPickerDelegate: AnyObject {
-    func selectedImages(_ images: UIImage)
+    func selectedImages(_ images: UIImage,fileName: String)
     func selectedFile(_ file: URL)
 }
 
@@ -123,9 +123,10 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
     // MARK: - UIImagePickerControllerDelegate
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         if let image = info[.originalImage] as? UIImage {
+            let imageURL = info[.imageURL] as? URL
             // Handle selected image
             print("Selected Image: \(image)")
-            delegate?.selectedImages(image)
+            delegate?.selectedImages(image, fileName: imageURL?.lastPathComponent ?? "")
         }
         picker.dismiss(animated: true, completion: nil)
     }

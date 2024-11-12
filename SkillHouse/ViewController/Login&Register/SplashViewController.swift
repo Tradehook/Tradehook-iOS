@@ -33,12 +33,20 @@ class SplashViewController: UIViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
             if let userDetails = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
                 // User Profile Create
-                if userDetails.data?.status == 1 && userDetails.data?.skill_id?.id != 0 {
+                if userDetails.data?.status == 1 {
                     // User Profile Create and Verify & Done
-                    guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
-                        return
+                    if let skillInfo = userDetails.data?.skill_id {
+                        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
+                            return
+                        }
+                        self.navigationController?.pushViewController(vc, animated: true)
+                    } else {
+                        // User Profile Not Verify & Done
+                        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {
+                            return
+                        }
+                        self.navigationController?.pushViewController(vc, animated: true)
                     }
-                    self.navigationController?.pushViewController(vc, animated: true)
                 } else {
                     // User Profile Not Verify & Done
                     guard let vc = self.loadViewController(Storyboard: .main, ViewController: .LoginViewController) as? LoginViewController else {

@@ -417,7 +417,7 @@ class EditViewController: UIViewController {
                 self.emailErrorLabel.text = ""
             }
             
-            if abnNoTF.text?.count == 14 {
+            if abnNoTF.text?.count ?? 0 < 9 || abnNoTF.text?.count ?? 0 > 11 {
                 self.abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
             } else {
                 self.abnErrorLabel.text = ""
@@ -448,17 +448,22 @@ class EditViewController: UIViewController {
             return
         }
         
-        userProfilEdit(email: emailTF.text ?? "", firstName: firstNameTF.text ?? "", lastName: lastNameTF.text ?? "", mobile: phoneNoTF.text ?? "", abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "")
+        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: phoneNoTF.text ?? "", abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "")
     }
 }
 
 extension EditViewController: MediaPickerDelegate {
-    func selectedImages(_ images: UIImage) {
+    func selectedImages(_ images: UIImage, fileName: String) {
         if let imageData = images.jpegData(compressionQuality: 0.5) {
             if isProfileUpdate {
                 userProfilePhotoUpload(imageData: imageData)
             } else {
                 tradeLicense = imageData
+                if fileName.isEmpty == true {
+                    self.seletedFileLabel.text = "captured_photo_\(UUID().uuidString).jpg"
+                } else {
+                    self.seletedFileLabel.text = fileName
+                }
             }
         }
     }
@@ -467,6 +472,7 @@ extension EditViewController: MediaPickerDelegate {
         do {
             let data = try Data(contentsOf: file)
             tradeLicense = data
+            self.seletedFileLabel.text = file.lastPathComponent
         } catch {
             print("Error loading data: \(error)")
         }

@@ -22,6 +22,7 @@ class MapListingViewController: UIViewController {
     var homeModule = JobViewModule()
     var WorkItem : DispatchWorkItem?
     var skils = [FatchSettingSubInfo]()
+    var locationManagerHalper = LocationManager()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -44,8 +45,15 @@ class MapListingViewController: UIViewController {
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
         setupMap()
         let skillIds = self.skils.map { $0.id }
-        self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
         searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
+        
+        locationManagerHalper.delegate = self
+        locationManagerHalper.requestLocationPermission()
+        locationManagerHalper.startUpdatingLocation()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
+        }
     }
     
     //MARK: - Map Method
@@ -79,20 +87,22 @@ class MapListingViewController: UIViewController {
     
     // Home Feed Get API
     func getJobListing(search:String,skillId:[Int?]){
-        showLoder()
-        var param = [String:Any]()
-        if search.isEmpty {
-            param =  ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillId] as [String : Any]
-        } else {
-            param = ["latitude":30.9010,"logitude":75.8573,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search,"skill_id":skillId] as [String : Any]
-        }
-        
-        homeModule.jobListing(params: param) { data, status, mes in
-            hideLoader()
-            if data?.status ?? false {
-                self.jobListCollectionView.reloadData()
-            }else {
-                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+        if let location = locationManagerHalper.currentLocation {
+            showLoder()
+            var param = [String:Any]()
+            if search.isEmpty {
+                param =  ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillId] as [String : Any]
+            } else {
+                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search,"skill_id":skillId] as [String : Any]
+            }
+            
+            homeModule.jobListing(params: param) { data, status, mes in
+                hideLoader()
+                if data?.status ?? false {
+                    self.jobListCollectionView.reloadData()
+                }else {
+                    self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+                }
             }
         }
     }
@@ -154,5 +164,11 @@ extension MapListingViewController : GMSMapViewDelegate {
     
     func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
         return true
+    }
+}
+
+extension MapListingViewController: LocationManagerDelegate {
+    func locationUpdated(_ location: CLLocation) {
+        
     }
 }

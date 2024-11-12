@@ -71,7 +71,7 @@ class AddPostViewController: UIViewController {
     func setupUI () {
         addPhotoHoldView.layer.cornerRadius = 30
         
-        saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
+        saveButton.setTitle("COMEN_ADD_POST".localized, for: .normal)
         saveButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
         saveButton.layer.cornerRadius = saveButton.frame.size.height / 2
         
@@ -181,7 +181,7 @@ class AddPostViewController: UIViewController {
         userPickedMedia.removeAll()
         self.tagUserDisplayCollectionView.reloadData()
         self.postMediaCollectionView.reloadData()
-        saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
+        saveButton.setTitle("COMEN_ADD_POST".localized, for: .normal)
         self.deleteButton.isHidden = true
         self.skillId = 0
     }
@@ -742,7 +742,8 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
 }
 
 extension AddPostViewController: MediaPickerDelegate {
-    func selectedImages(_ images: UIImage) {
+    
+    func selectedImages(_ images: UIImage, fileName: String) {
         if let imageData = images.jpegData(compressionQuality: 0.5) {
             if self.isEditPost == false { //  New Post Added
                 var media = UserPickedMedia()
