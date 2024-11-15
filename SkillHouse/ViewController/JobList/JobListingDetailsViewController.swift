@@ -177,12 +177,13 @@ class JobListingDetailsViewController: UIViewController {
         }
         
         if jobDetails.status == "Open" {
-            applyWorkButton.isHidden = false
-            messageButton.isHidden = false
             if jobDetails.is_applied == 1 {
+                applyWorkButton.isHidden = false
+                messageButton.isHidden = false
                 applyWorkButton.setTitle("UPDATE_BID_PRICE".localized, for: .normal)
             } else {
                 applyWorkButton.setTitle("APPLY_WORK".localized, for: .normal)
+                messageButton.isHidden = true
             }
         } else if jobDetails.status == "Ongoing" {
             applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)

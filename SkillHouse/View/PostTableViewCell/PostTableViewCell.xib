@@ -278,7 +278,7 @@
                                                 <rect key="frame" x="101" y="166" width="267" height="22"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_location_pin_blue" translatesAutoresizingMaskIntoConstraints="NO" id="Rv4-hD-TAN">
-                                                        <rect key="frame" x="0.0" y="3" width="16" height="16"/>
+                                                        <rect key="frame" x="0.0" y="1" width="16" height="16"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="16" id="V0c-QE-cg2"/>
                                                             <constraint firstAttribute="width" constant="16" id="x6q-Yp-UHw"/>
@@ -297,7 +297,7 @@
                                                     <constraint firstAttribute="bottom" secondItem="g0J-lb-eqJ" secondAttribute="bottom" id="MtG-nP-dW3"/>
                                                     <constraint firstItem="Rv4-hD-TAN" firstAttribute="leading" secondItem="DSz-ag-zSF" secondAttribute="leading" id="OEz-HZ-hfB"/>
                                                     <constraint firstItem="g0J-lb-eqJ" firstAttribute="leading" secondItem="Rv4-hD-TAN" secondAttribute="trailing" constant="10" id="aQE-MR-BGj"/>
-                                                    <constraint firstItem="Rv4-hD-TAN" firstAttribute="top" secondItem="DSz-ag-zSF" secondAttribute="top" constant="3" id="fY8-zo-itK"/>
+                                                    <constraint firstItem="Rv4-hD-TAN" firstAttribute="top" secondItem="DSz-ag-zSF" secondAttribute="top" constant="1" id="fY8-zo-itK"/>
                                                     <constraint firstAttribute="trailing" secondItem="g0J-lb-eqJ" secondAttribute="trailing" id="xda-ws-G9o"/>
                                                 </constraints>
                                             </view>

@@ -141,7 +141,7 @@
 "SKILL"                                               = "Skill";
 "POST"                                                = "Post";
 "CONNECTIONS"                                         = "Connections";
-"RATING"                                              = "Rating";
+"RATING"                                              = "Rating :";
 
 // Map
 "START_DATE"                                          = "Start Date";
