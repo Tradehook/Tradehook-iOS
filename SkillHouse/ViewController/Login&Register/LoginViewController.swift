@@ -141,11 +141,11 @@ class LoginViewController: UIViewController {
             self.passwordErrorLabel.text = ""
         }
         
-        if passwordTF.text?.validatePassword() == false {
-            self.passwordErrorLabel.text = "COMEN_PASSWORD_VALIDATION".localized
-        } else {
-            self.passwordErrorLabel.text = ""
-        }
+//        if passwordTF.text?.validatePassword() == false {
+//            self.passwordErrorLabel.text = "COMEN_PASSWORD_VALIDATION".localized
+//        } else {
+//            self.passwordErrorLabel.text = ""
+//        }
         
         if passwordErrorLabel.text?.isEmpty == false ||
             emailErrorLabel.text?.isEmpty == false {

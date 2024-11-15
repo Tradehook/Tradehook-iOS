@@ -41,8 +41,18 @@ class WorkListingTableViewCell: UITableViewCell {
             self.companyLogoImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
         }
         
-        self.companyDetailLabel.text = job.title ?? ""
-        self.locationLabel.text = job.location ?? ""
+        
+        var description = ""
+        description.append(job.agency?.agency_name ?? "")
+        description.append(" need ")
+        description.append("\(job.number_of_employees ?? 0) ")
+        description.append(job.skill_category ?? "")
+        description.append(" skill workers ")
+        
+        self.companyDetailLabel.text = description
+        if let firstPart = job.location?.components(separatedBy: ",").first {
+            self.locationLabel.text = firstPart
+        }
         self.workTypeLabel.text = job.skill_category ?? ""
     }
 }

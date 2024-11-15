@@ -91,18 +91,19 @@ class CommentViewController: UIViewController {
 //            hideLoader()
             if data?.status ?? false {
                 if let likeDetails = data?.data {
-                    if let index = self.postViewModule.allCommentDetails.data?.firstIndex(where: { $0.comment_id == likeDetails.comment_id }) {
-                        if likeDetails.type  == 1 {
-                            self.postViewModule.allCommentDetails.data?[index].user_like?.type = 2
-                            if let likeCount = self.postViewModule.allCommentDetails.data?[index].like_count {
-                                self.postViewModule.allCommentDetails.data?[index].like_count = likeCount + 1
-                            }
-                        } else {
-                            self.postViewModule.allCommentDetails.data?[index].user_like?.type = 1
-                            if let likeCount = self.postViewModule.allCommentDetails.data?[index].like_count {
-                                self.postViewModule.allCommentDetails.data?[index].like_count = likeCount - 1
-                            }
-                        }
+                    if let index = self.postViewModule.allCommentDetails.data?.firstIndex(where: { $0.id == likeDetails.comment_id }) {
+//                        if likeDetails.type  == 1 {
+//                            self.postViewModule.allCommentDetails.data?[index].user_like?.type = 1
+//                            if let likeCount = self.postViewModule.allCommentDetails.data?[index].like_count {
+//                                self.postViewModule.allCommentDetails.data?[index].like_count = likeCount + 1
+//                            }
+//                        } else {
+//                            self.postViewModule.allCommentDetails.data?[index].user_like?.type = 2
+//                            if let likeCount = self.postViewModule.allCommentDetails.data?[index].like_count {
+//                                self.postViewModule.allCommentDetails.data?[index].like_count = likeCount - 1
+//                            }
+//                        }
+                        self.getPostComment(post_id: self.postId)
                         self.commentTableView.reloadData()
                     }
                 }

@@ -44,6 +44,7 @@ func hideLoader(){
 // Message Button Tapped Cloaser
 var messageButtonTappedCloaser: (() -> Void)?
 var moveToAddPost: (() -> Void)?
+var moveToProfile: (() -> Void)?
 var tokenExperiedCloser: (() -> Void)?
 var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
 var moveToEditPost:(HomeFeedDetailsModel)->Void = {_ in }

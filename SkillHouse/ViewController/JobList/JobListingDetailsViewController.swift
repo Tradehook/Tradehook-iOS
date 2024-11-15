@@ -14,6 +14,7 @@ class JobListingDetailsViewController: UIViewController {
 
     @IBOutlet weak var applyWorkButton: UIButton!
     
+    @IBOutlet weak var messageButton: UIButton!
     @IBOutlet weak var companyLogoImage: UIImageView!
     @IBOutlet weak var locationLabel: UILabel!
     @IBOutlet weak var companyNameLabel: UILabel!
@@ -60,6 +61,7 @@ class JobListingDetailsViewController: UIViewController {
     var jobDetails = JobListDetails()
     var jobViewModule = JobViewModule()
     var isFlowMaping = false
+    var locationManagerHalper = LocationManager()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -71,18 +73,21 @@ class JobListingDetailsViewController: UIViewController {
         super.viewWillAppear(animated)
         self.navigationController?.setNavigationBarHidden(true, animated: animated)
     }
-
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        self.navigationController?.setNavigationBarHidden(false, animated: animated)
-    }
     
     func setupUI() {
         applyWorkButton.setTitle("APPLY_WORK".localized, for: .normal)
         applyWorkButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_17)
         applyWorkButton.layer.cornerRadius = applyWorkButton.frame.height / 2
         
-        companyNameLabel.text = jobDetails.agency?.agency_name ?? ""
+        
+        var description = ""
+        description.append(jobDetails.agency?.agency_name ?? "")
+        description.append(" need ")
+        description.append("\(jobDetails.number_of_employees ?? 0) ")
+        description.append(jobDetails.skill_category ?? "")
+        description.append(" skill workers ")
+        companyNameLabel.text = description
+        
         companyNameLabel.font = UIFont().Bold(for: FontSize.size_22)
         locationLabel.text = jobDetails.location ?? ""
         locationLabel.font = UIFont().regular(for: FontSize.size_15)
@@ -108,7 +113,7 @@ class JobListingDetailsViewController: UIViewController {
         jobStatusLabel.text = "JOB_STATUS".localized
         jobStatusLabel.font = UIFont().Bold(for: FontSize.size_16)
         jobStatusTypeLabel.font = UIFont().regular(for: FontSize.size_16)
-//        jobStatusTypeLabel.text = jobDetails. ?? ""
+        jobStatusTypeLabel.text = jobDetails.status
         
         noEmployessLabel.text = "NO_OF_EMPLOYESS".localized
         noEmployessLabel.font = UIFont().Bold(for: FontSize.size_16)
@@ -140,9 +145,16 @@ class JobListingDetailsViewController: UIViewController {
         jobDescripationValueLabel.font = UIFont().regular(for: FontSize.size_16)
         jobDescripationValueLabel.text = jobDetails.title ?? ""
         
-        if let image = jobDetails.agency?.logo {
+        
+        
+        if let image = jobDetails.image {
             let placeholder = UIImage(named: "ic_profile")
             self.companyLogoImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        } else {
+            if let image = jobDetails.agency?.logo {
+                let placeholder = UIImage(named: "ic_profile")
+                self.companyLogoImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+            }
         }
         
         if let rating = jobDetails.agency?.over_all_rating {
@@ -154,8 +166,34 @@ class JobListingDetailsViewController: UIViewController {
             fourStar.isHidden = true
             fiveStar.isHidden = true
         }
+        locationManagerHalper.delegate = self
+        locationManagerHalper.requestLocationPermission()
+        locationManagerHalper.startUpdatingLocation()
+        self.mapHoldView.isHidden = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            self.setupMap()
+            self.mapHoldView.isHidden = false
+            self.addPinToMap(latitude: Double(self.jobDetails.latitude ?? "") ?? 0.0, longitude: Double(self.jobDetails.longitude ?? "") ?? 0.0,title: self.jobDetails.agency?.agency_name ?? "")
+        }
         
-        setupMap()
+        if jobDetails.status == "Open" {
+            applyWorkButton.isHidden = false
+            messageButton.isHidden = false
+            if jobDetails.is_applied == 1 {
+                applyWorkButton.setTitle("UPDATE_BID_PRICE".localized, for: .normal)
+            } else {
+                applyWorkButton.setTitle("APPLY_WORK".localized, for: .normal)
+            }
+        } else if jobDetails.status == "Ongoing" {
+            applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
+            messageButton.isHidden = false
+        } else if jobDetails.status == "Upcoming" {
+            applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
+            messageButton.isHidden = false
+        } else if jobDetails.status == "Completed" {
+            applyWorkButton.setTitle("COMEN_RATE_NOW".localized, for: .normal)
+            messageButton.isHidden = true
+        }
     }
     
     func setRating(rating: String) {
@@ -200,20 +238,37 @@ class JobListingDetailsViewController: UIViewController {
     }
     
     //MARK: - Map Method
-    func setupMap(lat: String? = "10.517280", long: String? = "-61.412504"){
-        let camera = GMSCameraPosition.camera(withLatitude: Double(lat ?? "") ?? 0.0 , longitude: Double(long ?? "") ?? 0.0, zoom: 10.5)
-        mapHoldView.camera = camera
-        mapHoldView.delegate = self
-        mapHoldView.isMyLocationEnabled = true
-        do{
-            if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
-                mapHoldView.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
-            } else {
-                print("Unable to find style.json")
+    func setupMap(){
+        if let location = locationManagerHalper.currentLocation {
+            let camera = GMSCameraPosition.camera(withLatitude:location.coordinate.latitude , longitude: location.coordinate.longitude, zoom: 10.5)
+            mapHoldView.camera = camera
+            mapHoldView.delegate = self
+            mapHoldView.isMyLocationEnabled = false
+            do{
+                if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
+                    mapHoldView.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
+                } else {
+                    print("Unable to find style.json")
+                }
+            } catch {
+                print("not working")
             }
-        } catch {
-            print("not working")
         }
+    }
+    
+    func addPinToMap(latitude:Double, longitude:Double, title:String) {
+        // Create a marker
+        let marker = GMSMarker()
+        marker.position = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+        marker.title = title
+        marker.icon = UIImage(named: "ic_map_blue_pin")
+        marker.map = mapHoldView
+    }
+    
+    // GMSMapViewDelegate - Custom Info Window
+    func mapView(_ mapView: GMSMapView, markerInfoWindow marker: GMSMarker) -> UIView? {
+        // You can return a custom UIView here or return nil for the default info window
+        return nil // Default info window will be used
     }
     
     func showInputAlert(on viewController: UIViewController) {
@@ -257,15 +312,27 @@ class JobListingDetailsViewController: UIViewController {
         jobViewModule.applyJob(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "" )
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.applyWorkButton.setTitle("UPDATE_BID_PRICE".localized, for: .normal)
+                    self.messageButton.isHidden = false
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
     }
     
+    @IBAction func messageButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     @IBAction func applyWorkButtonAction(_ sender: Any) {
-        showInputAlert(on: self)
+        if jobDetails.status == "Open" {
+            showInputAlert(on: self)
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -287,5 +354,11 @@ extension JobListingDetailsViewController : GMSMapViewDelegate {
     
     func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
         return true
+    }
+}
+
+extension JobListingDetailsViewController: LocationManagerDelegate {
+    func locationUpdated(_ location: CLLocation) {
+        
     }
 }

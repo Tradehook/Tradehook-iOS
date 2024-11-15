@@ -237,11 +237,11 @@ class RegisterViewController: UIViewController {
             self.passwordErrorLabel.text = ""
         }
         
-        if passwordNumTF.text?.validatePassword() == false {
-            passwordErrorLabel.text = "COMEN_PASSWORD_VALIDATION".localized
-        } else {
-            self.passwordErrorLabel.text = ""
-        }
+//        if passwordNumTF.text?.validatePassword() == false {
+//            passwordErrorLabel.text = "COMEN_PASSWORD_VALIDATION".localized
+//        } else {
+//            self.passwordErrorLabel.text = ""
+//        }
         
         if passwordErrorLabel.text?.isEmpty == false ||
         abnErrorLabel.text?.isEmpty == false ||

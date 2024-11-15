@@ -12,6 +12,7 @@ import AVFoundation
 
 class AddPostViewController: UIViewController {
     
+    @IBOutlet weak var addPostButton: UIButton!
     @IBOutlet weak var tagAgencyErrorLabel: UILabel!
     @IBOutlet weak var skillErrorLabel: UILabel!
     @IBOutlet weak var locationErrorLabel: UILabel!
@@ -59,6 +60,7 @@ class AddPostViewController: UIViewController {
     var selectedUser = [UsersListInfo]()
     var isEditPost = false
     var mediaType = MediaPickerHelper()
+    var isEditScreenToMove = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -71,9 +73,13 @@ class AddPostViewController: UIViewController {
     func setupUI () {
         addPhotoHoldView.layer.cornerRadius = 30
         
-        saveButton.setTitle("COMEN_ADD_POST".localized, for: .normal)
+        saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
         saveButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
         saveButton.layer.cornerRadius = saveButton.frame.size.height / 2
+        
+        addPostButton.setTitle("COMEN_ADD_POST".localized, for: .normal)
+        addPostButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_18)
+        addPostButton.layer.cornerRadius = addPostButton.frame.size.height / 2
         
         postTitleLabel.text = "POST_TITLE".localized
         postTitleTF.placeholder = "POST_TITLE_PLACEHOLDER".localized
@@ -181,7 +187,8 @@ class AddPostViewController: UIViewController {
         userPickedMedia.removeAll()
         self.tagUserDisplayCollectionView.reloadData()
         self.postMediaCollectionView.reloadData()
-        saveButton.setTitle("COMEN_ADD_POST".localized, for: .normal)
+        saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
+        addPostButton.setTitle("COMEN_ADD_POST".localized, for: .normal)
         self.deleteButton.isHidden = true
         self.skillId = 0
     }
@@ -189,8 +196,14 @@ class AddPostViewController: UIViewController {
     func setupEditPostDetails(homeFeed:HomeFeedDetailsModel) {
         if let postId = homeFeed.post?.id {
             self.saveButton.setTitle("COMEN_EDIT".localized, for: .normal)
+            self.addPostButton.setTitle("COMEN_EDIT".localized, for: .normal)
             getPostDetails(postId: postId)
         }
+    }
+    
+    func editScreenToMove(){
+        isEditScreenToMove = true
+        backButton.isHidden = false
     }
     
     // Fatch Setting API
@@ -235,7 +248,9 @@ class AddPostViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 self.freshPostDetailsSetup()
-                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized )
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized) {
+                    moveToHome?()
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -297,6 +312,7 @@ class AddPostViewController: UIViewController {
         self.skillTF.text = homeFeed.skill_id?.name
         self.skillId = homeFeed.skill_id?.id ?? 0
         self.isEditPost = true
+        self.isEditScreenToMove = false
         self.postMediaCollectionView.reloadData()
         self.pageController.currentPage = 0              // Start at the first page
         self.pageController.hidesForSinglePage = true
@@ -320,34 +336,46 @@ class AddPostViewController: UIViewController {
     }
     
     func presentTwoStepActionSheet(from viewController: UIViewController) {
-        // First Action Sheet
-        let firstActionSheet = UIAlertController(title: "", message: "Please select attchment type", preferredStyle: .actionSheet)
-        firstActionSheet.addAction(UIAlertAction(title: "Take Photo", style: .default) { _ in
-            // Second Action Sheet for Option One
-            self.mediaType.presentCamera(on: self)
-        })
-        firstActionSheet.addAction(
-            UIAlertAction(title: "Photo Library", style: .default) { _ in
-                if #available(iOS 14.0, *) {
-                    var configuration = PHPickerConfiguration()
-                    configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
-                    configuration.filter = .any(of: [.images, .videos]) // Allow both photos and videos
-                    
-                    let picker = PHPickerViewController(configuration: configuration)
-                    picker.delegate = self
-                    self.present(picker, animated: true, completion: nil)
-                } else {
-                    //            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
-                }
-                
-            })
-        firstActionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        let alertController = UIAlertController(title: nil, message: "Please select attchment type", preferredStyle: .actionSheet)
         
-        viewController.present(firstActionSheet, animated: true, completion: nil)
+        let cancelAction = UIAlertAction(title: "COMAN_CANCEL".localized, style: .cancel, handler: { (alert: UIAlertAction!) -> Void in
+            // cancelAction
+        })
+        
+        let photoAction = UIAlertAction(title: "Take Photo", style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            self.mediaType.viewController = viewController
+            self.mediaType.openCamera()
+        })
+        
+        let photoLibraryAction = UIAlertAction(title: "Photo Library", style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            if #available(iOS 14.0, *) {
+                var configuration = PHPickerConfiguration()
+                configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
+                configuration.filter = .any(of: [.images, .videos]) // Allow both photos and videos
+                
+                let picker = PHPickerViewController(configuration: configuration)
+                picker.delegate = self
+                self.present(picker, animated: true, completion: nil)
+            } else {
+                //            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
+            }
+        })
+        
+        alertController.addAction(cancelAction)
+        alertController.addAction(photoAction)
+        alertController.addAction(photoLibraryAction)
+        if let popoverController = alertController.popoverPresentationController {
+            popoverController.sourceView = addPhotoButton
+        }
+        self.present(alertController, animated: true, completion: nil)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
-        moveToHome?()
+        if isEditScreenToMove == false {
+            moveToHome?()
+        } else {
+            moveToProfile?()
+        }
     }
     
     @IBAction func tagUserButtonAction(_ sender: Any) {

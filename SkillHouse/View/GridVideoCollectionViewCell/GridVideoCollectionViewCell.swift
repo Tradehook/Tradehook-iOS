@@ -45,6 +45,7 @@ class GridVideoCollectionViewCell: UICollectionViewCell {
                 self.videoView.layer.addSublayer(playerLayer)
                 self.player.volume = 1.0
                 self.player.pause()
+                self.playButton.isSelected = false
             }
         }
     }

@@ -55,7 +55,7 @@
 "ALREADY_SIGN_IN_MES"                                 = "Already have an Account ? Sign In";
 "COMEN_SIGN_IN"                                       = "Sign In";
 "COMEN_SIGN_IN_FIRST_TEXT"                            = "Already have an Account ?";
-"COMEN_ADD_POST"                                          = "Add Post";
+"COMEN_ADD_POST"                                      = "Add Post";
 "COMEN_SAVE"                                          = "Save";
 "COMEN_EDIT"                                          = "Edit Post";
 "COMEN_SKILL"                                         = "Skill";
@@ -67,7 +67,7 @@
 "COMEN_EDIT_PROFILE"                                  = "Edit Picture";
 "COMEN_SUCCESS"                                       = "Success";
 "COMEN_POST_ADDED_SUCCESS"                            = "Post Added Successfully";
-"COMEN_POST_UPDATE_SUCCESS"                            = "Post Update Successfully";
+"COMEN_POST_UPDATE_SUCCESS"                           = "Post Update Successfully";
 
 // Error Message
 "COMEN_ALERT"                                         = "Alert";
@@ -90,9 +90,19 @@
 "COMEN_CURRENT_PASSWORD_ADDRESS_EMPTY"                = "Please enter current password";
 "COMEN_NEW_PASSWORD_VALIDATION"                       = "Please enter valid new password";
 "COMEN_NEW_PASSWORD_ADDRESS_EMPTY"                    = "Please enter new password";
-"COMEN_CONFIRM_PASSWORD_VALIDATION"                   = "Please enter valid confirm password";
+"COMEN_VALIDATION_FOR_PASSWORD"                       = "Must have at least 8 characters that contain 1 special character, 1 number, 1 lowercase character, and 1 uppercase character";
 "COMEN_CONFIRM_PASSWORD_ADDRESS_EMPTY"                = "Please enter confirm password";
 "COMEN_CONFIRM_PASSWORD_OR_NEWPASSWORD_ADDRESS_EMPTY" = "New password and Confirm password do not match.";
+"COMEN_PHOTOS_ERROR_MESSAGE"                          = "Photos not available.";
+"COMEN_VIDEOS_ERROR_MESSAGE"                          = "Videos not available.";
+"COMEN_POSTS_ERROR_MESSAGE"                           = "Posts not available.";
+"COMEN_ONGOING_ERROR_MESSAGE"                         = "Ongoing Job not available.";
+"COMEN_UPCOMING_ERROR_MESSAGE"                        = "Upcoming Job not available.";
+"COMEN_NEW_ERROR_MESSAGE"                             = "New Job not available.";
+"COMEN_COMPLATED_ERROR_MESSAGE"                       = "Completed Job not available.";
+"COMEN_WITHDROW"                                      = "Withdrow";
+"COMEN_RATE_NOW"                                      = "Rate now";
+"COMEN_HOMEFEED_EMPTY_MESSAGE"                        = "Data not found";
 
 // Home Section
 "SETTINGS"                                            = "Settings";
@@ -109,7 +119,7 @@
 "CALL_US_ON"                                          = "Call us on";
 "MOBILE_NO"                                           = "789 756 9546";
 "E_MAIL_SUPPORT"                                      = "E-Mail Support";
-"SUPPORT_EMAIL"                                       = "support@skillhouse.com";
+"SUPPORT_EMAIL"                                       = "support@tradehook.com.au";
 "HOME"                                                = "Home";
 "MESSAGE"                                             = "Message";
 "WORK"                                                = "Work";
@@ -121,7 +131,7 @@
 "NEW"                                                 = "New";
 "COMPLATED"                                           = "Completed";
 "ENDROSE_POST"                                        = "Endrose Post";
-"SEARCH_PLACEHOLDER"                                  = "Search message, people...";
+"SEARCH_PLACEHOLDER"                                  = "Search job";
 
 // Profile Section
 "PHOTO"                                               = "Photos";
@@ -138,6 +148,7 @@
 "END_DATE"                                            = "End Date";
 "NO_EMPLOYESS"                                        = "No Employees";
 "APPLY_WORK"                                          = "Apply Work";
+"UPDATE_BID_PRICE"                                    = "Update Bid Price";
 "NO_OF_EMPLOYESS"                                     = "No. of Employees";
 "PAYMENT"                                             = "Payment";
 "JOB_STATUS"                                          = "Job Status";

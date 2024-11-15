@@ -21,6 +21,10 @@ class JobListingViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
         setupUI()
     }
     
@@ -65,12 +69,13 @@ class JobListingViewController: UIViewController {
     // Home Feed Get API
     func getJobListing(search:String,skillId:[Int?]){
         var param = [String:Any]()
+        let skillIds = skillId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
         if let location = locationManagerHalper.currentLocation {
             showLoder()
             if search.isEmpty {
-                param =  ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillId] as [String : Any]
+                param =  ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillIds] as [String : Any]
             } else {
-                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search,"skill_id":skillId] as [String : Any]
+                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search,"skill_id":skillIds] as [String : Any]
             }
             homeModule.jobListing(params: param) { data, status, mes in
                 hideLoader()

@@ -135,10 +135,10 @@ enum OTPVerifyFlow {
 }
 
 enum workType : String{
-    case ongoing = "ongoing"
-    case upcomimg = "upcomimg"
-    case new = "new"
-    case completed = "completed"
+    case ongoing = "Ongoing"
+    case upcomimg = "Upcoming"
+    case new = "Open"
+    case completed = "Completed"
 }
 
 

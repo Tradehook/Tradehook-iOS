@@ -10,6 +10,7 @@ import CoreLocation
 
 class HomeViewController: UIViewController {
 
+    @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var reportHoldView: UIView!
     @IBOutlet weak var reportView: ReportView!
     @IBOutlet weak var postTableView: UITableView!
@@ -51,7 +52,10 @@ class HomeViewController: UIViewController {
         locationManagerHalper.requestLocationPermission()
         locationManagerHalper.startUpdatingLocation()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+        self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             self.getHomeFeed()
         }
     }
@@ -95,7 +99,14 @@ class HomeViewController: UIViewController {
                 self.refreshControl.endRefreshing()
                 hideLoader()
                 if data?.status ?? false {
-                    self.postTableView.reloadData()
+                    if let _ = self.homeModule.homeFeedDetails.data {
+                        self.postTableView.reloadData()
+                        self.errorLabel.isHidden = true
+                        self.postTableView.isHidden = false
+                    } else {
+                        self.errorLabel.isHidden = false
+                        self.postTableView.isHidden = true
+                    }
                 }else {
                     self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
                 }
@@ -112,6 +123,7 @@ class HomeViewController: UIViewController {
         postViewModule.deletePost(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
+                self.homeModule.homeFeedClearData()
                 self.getHomeFeed()
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )

@@ -97,6 +97,7 @@ class TabbarViewController: UIViewController {
         fatchSetting()
         setupEditPostDetials()
         setupAddPost()
+        setupProfileMove()
         tokenExperied()
         homeTabSelection()
     }
@@ -126,6 +127,25 @@ class TabbarViewController: UIViewController {
             }
             self.hideContainer(hideView: self.addPostContainersView)
             self.addPostVC?.freshPostDetailsSetup()
+            self.addPostVC?.editScreenToMove()
+        }
+    }
+    
+    func setupProfileMove() {
+        moveToProfile = {
+            self.profileIcon.image = UIImage(named: "ic_selected_profile")
+            self.homeIcon.image = UIImage(named: "ic_unselected_home")
+            self.workIcon.image = UIImage(named: "ic_unselected_work")
+            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+            UIView.animate(withDuration: 1.0) {
+                self.homeHoldView.backgroundColor = .clear
+                self.profileHoldVIew.backgroundColor = .clear
+                self.messageHoldView.backgroundColor = .clear
+                self.workHoldView.backgroundColor = .clear
+            }
+            self.setupTabbarView(tabView: self.profileHoldVIew)
+            self.hideContainer(hideView: self.profileContainerView)
+            self.isAddPostSelected = false
         }
     }
     
@@ -152,6 +172,8 @@ class TabbarViewController: UIViewController {
             self.homeIcon.image = UIImage(named: "ic_home_selected")
             self.hideContainer(hideView: self.homeContainerView)
             self.isAddPostSelected = false
+            self.homeVC?.homeModule.homeFeedClearData()
+            self.homeVC?.getHomeFeed()
         }
     }
     

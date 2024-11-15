@@ -816,6 +816,7 @@
                                                                                         </constraints>
                                                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                                         <state key="normal" image="ic_eye"/>
+                                                                                        <state key="selected" image="ic_eye_hide"/>
                                                                                         <connections>
                                                                                             <action selector="passwordHideUnhideButtonAction:" destination="qJI-vT-auw" eventType="touchUpInside" id="XCc-6O-AKk"/>
                                                                                         </connections>
@@ -1917,7 +1918,7 @@
                                                                                         <rect key="frame" x="25" y="0.0" width="303" height="40"/>
                                                                                         <color key="textColor" name="AppGray"/>
                                                                                         <fontDescription key="fontDescription" name="ProximaNova-Semibold" family="Proxima Nova" pointSize="16"/>
-                                                                                        <textInputTraits key="textInputTraits" keyboardType="emailAddress"/>
+                                                                                        <textInputTraits key="textInputTraits" keyboardType="phonePad"/>
                                                                                     </textField>
                                                                                 </subviews>
                                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -2321,8 +2322,8 @@
         <image name="ic_profile" width="65" height="65"/>
         <image name="ic_selected_file" width="22" height="22"/>
         <image name="ic_splash_bg" width="428" height="926"/>
-        <image name="ic_splash_logo" width="307" height="110"/>
-        <image name="ic_white_logo" width="512" height="182"/>
+        <image name="ic_splash_logo" width="2213" height="714"/>
+        <image name="ic_white_logo" width="2213" height="714"/>
         <namedColor name="AppBlue">
             <color red="0.0" green="0.28999999165534973" blue="0.67799997329711914" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

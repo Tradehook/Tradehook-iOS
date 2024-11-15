@@ -9,6 +9,7 @@ import UIKit
 
 class ProfileViewController: UIViewController {
 
+    @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var addPostButton: UIButton!
     @IBOutlet weak var badgeLabel: UILabel!
     @IBOutlet weak var skillLabel: UILabel!
@@ -49,7 +50,11 @@ class ProfileViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-//        setupUI()
+        getUserPosts()
+        getUserMediaList(type: 2) // Image
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.getUserMediaList(type: 1) // Video
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -106,17 +111,14 @@ class ProfileViewController: UIViewController {
             self.skillTypeLabel.font = UIFont().Bold(for: FontSize.size_16)
             self.postNumberLabel.font = UIFont().Bold(for: FontSize.size_16)
             self.connectNumberLabel.font = UIFont().Bold(for: FontSize.size_16)
+            self.errorLabel.font = UIFont().regular(for: FontSize.size_18)
+//            COMEN_PHOTOS_ERROR_MESSAGE
+//            COMEN_VIDEOS_ERROR_MESSAGE
+            
             
             self.photoLabel.font = UIFont().Bold(for: FontSize.size_13)
             self.videoLabel.font = UIFont().Bold(for: FontSize.size_13)
             self.postSectionLabel.font = UIFont().Bold(for: FontSize.size_13)
-        }
-        
-        
-        getUserPosts()
-        getUserMediaList(type: 2) // Image
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            self.getUserMediaList(type: 1) // Video
         }
         getUserDetails()
         
@@ -283,7 +285,17 @@ class ProfileViewController: UIViewController {
             self.refreshControl.endRefreshing()
             hideLoader()
             if data?.status ?? false {
-                self.postTableView.reloadData()
+                if let _ = self.postViewModule.postDetails.data {
+                    self.postTableView.reloadData()
+                    if self.selectedType == 3 {
+                        self.errorLabel.isHidden = true
+                        self.postTableView.isHidden = false
+                    }
+                } else {
+                    self.postTableView.isHidden = true
+                    self.errorLabel.isHidden = false
+                    self.errorLabel.text = "COMEN_POSTS_ERROR_MESSAGE".localized
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -303,16 +315,27 @@ class ProfileViewController: UIViewController {
             hideLoader()
             self.gridMediaControl.endRefreshing()
             if data?.status ?? false {
-                if self.selectedType == 0 {
-                    if self.postViewModule.userImagesList.count != 0 {
+                if self.selectedType == 1 {
+                    if self.postViewModule.userImagesList.count != 0  {
                         self.gridCollectionView.reloadData()
+                        self.errorLabel.isHidden = true
+                        self.gridCollectionView.isHidden = false
+                    } else {
+                        self.gridCollectionView.isHidden = true
+                        self.errorLabel.isHidden = false
+                        self.errorLabel.text = "COMEN_VIDEOS_ERROR_MESSAGE".localized
                     }
-                } else if self.selectedType == 1 {
-                    if self.postViewModule.userVideoList.count != 0 {
+                } else if self.selectedType == 2 {
+                    if self.postViewModule.userVideoList.count != 0  {
                         self.gridCollectionView.reloadData()
+                        self.errorLabel.isHidden = true
+                        self.gridCollectionView.isHidden = false
+                    } else {
+                        self.gridCollectionView.isHidden = true
+                        self.errorLabel.isHidden = false
+                        self.errorLabel.text = "COMEN_PHOTOS_ERROR_MESSAGE".localized
                     }
                 }
-                
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -326,8 +349,10 @@ class ProfileViewController: UIViewController {
         postViewModule.deletePost(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                if let postDetails = self.postViewModule.postDetails.data {
-                    self.postTableView.reloadData()
+                if let _ = self.postViewModule.postDetails.data {
+                    self.postViewModule.clearPostData()
+                    self.getUserPosts()
+                    self.getUserDetails()
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -418,6 +443,14 @@ class ProfileViewController: UIViewController {
         self.postTableView.isHidden = false
         self.gridCollectionView.isHidden = true
         setupTopTabbarUI(tabView: self.postHoldView,tabLabel: postSectionLabel)
+        if let _ = self.postViewModule.postDetails.data {
+            self.errorLabel.isHidden = true
+            self.postTableView.isHidden = false
+        } else {
+            self.postTableView.isHidden = true
+            self.errorLabel.isHidden = false
+            self.errorLabel.text = "COMEN_POSTS_ERROR_MESSAGE".localized
+        }
     }
     
     @IBAction func videoButtonAction(_ sender: Any) {
@@ -427,7 +460,15 @@ class ProfileViewController: UIViewController {
         self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.videoHoldView,tabLabel: videoLabel)
         type = 2
-        self.gridCollectionView.reloadData()
+        if self.postViewModule.userVideoList.count != 0 {
+            self.errorLabel.isHidden = true
+            self.postTableView.isHidden = false
+            self.gridCollectionView.reloadData()
+        } else {
+            self.postTableView.isHidden = true
+            self.errorLabel.isHidden = false
+            self.errorLabel.text = "COMEN_VIDEOS_ERROR_MESSAGE".localized
+        }
     }
     
     @IBAction func photoButtonAction(_ sender: Any) {
@@ -437,7 +478,15 @@ class ProfileViewController: UIViewController {
         self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.photoHoldView,tabLabel: photoLabel)
         type = 1
-        self.gridCollectionView.reloadData()
+        if self.postViewModule.userImagesList.count != 0 {
+            self.errorLabel.isHidden = true
+            self.postTableView.isHidden = false
+            self.gridCollectionView.reloadData()
+        } else {
+            self.postTableView.isHidden = true
+            self.errorLabel.isHidden = false
+            self.errorLabel.text = "COMEN_PHOTOS_ERROR_MESSAGE".localized
+        }
     }
 }
 
@@ -564,18 +613,29 @@ extension ProfileViewController:PostDetailsDelegate {
         })
         
         let reportAction = UIAlertAction(title:  "COMAN_REPORT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
-            // unFollowAction
+//            if let homeFeed = self.postViewModule.postDetails.data?[indexPath.row] {
+//                if let postId = homeFeed.id{
+//                    DispatchQueue.main.async {
+//                        self.reportView.postId = postId
+//                        self.reportHoldView.isHidden = false
+//                    }
+//                }
+//            }
         })
         
         let editPostAction = UIAlertAction(title:  "COMAN_EDIT_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
-            // editPostAction
+            if let homeFeed = self.postViewModule.postDetails.data?[indexPath.row] {
+                var homeFeedDetailsModel = HomeFeedDetailsModel()
+                homeFeedDetailsModel.post = homeFeed
+                moveToEditPost(homeFeedDetailsModel)
+            }
         })
         
         let deletePost = UIAlertAction(title:  "COMAN_DELETE_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
             // deletePost
             if let homeFeed = self.postViewModule.postDetails.data?[indexPath.row] {
                 if let postId = homeFeed.id{
-//                    self.deletePost(postId: postId)
+                    self.deletePost(postId: postId)
                 }
             }
         })

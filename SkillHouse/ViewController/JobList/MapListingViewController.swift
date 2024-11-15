@@ -27,6 +27,10 @@ class MapListingViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
         setupUI()
     }
     
@@ -43,34 +47,53 @@ class MapListingViewController: UIViewController {
         self.jobListCollectionView.dataSource = self
         self.jobListCollectionView.register(cellId: .JobListCollectionViewCell)
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
-        setupMap()
+        
         let skillIds = self.skils.map { $0.id }
         searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
         
         locationManagerHalper.delegate = self
         locationManagerHalper.requestLocationPermission()
         locationManagerHalper.startUpdatingLocation()
-        
+        self.mapView.isHidden = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
+            self.mapView.isHidden = false
+            self.setupMap()
         }
     }
     
     //MARK: - Map Method
-    func setupMap(lat: String? = "10.517280", long: String? = "-61.412504"){
-        let camera = GMSCameraPosition.camera(withLatitude: Double(lat ?? "") ?? 0.0 , longitude: Double(long ?? "") ?? 0.0, zoom: 10.5)
-        mapView.camera = camera
-        mapView.delegate = self
-        mapView.isMyLocationEnabled = true
-        do{
-            if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
-                mapView.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
-            } else {
-                print("Unable to find style.json")
+    func setupMap(){
+        if let location = locationManagerHalper.currentLocation {
+            let camera = GMSCameraPosition.camera(withLatitude:location.coordinate.latitude , longitude: location.coordinate.longitude, zoom: 10.5)
+            mapView.camera = camera
+            mapView.delegate = self
+            mapView.isMyLocationEnabled = false
+            do{
+                if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
+                    mapView.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
+                } else {
+                    print("Unable to find style.json")
+                }
+            } catch {
+                print("not working")
             }
-        } catch {
-            print("not working")
         }
+    }
+    
+    func addPinToMap(latitude:Double, longitude:Double, title:String) {
+        // Create a marker
+        let marker = GMSMarker()
+        marker.position = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+        marker.title = title
+        marker.icon = UIImage(named: "ic_map_blue_pin")
+        marker.map = mapView
+    }
+    
+    // GMSMapViewDelegate - Custom Info Window
+    func mapView(_ mapView: GMSMapView, markerInfoWindow marker: GMSMarker) -> UIView? {
+        // You can return a custom UIView here or return nil for the default info window
+        return nil // Default info window will be used
     }
     
     @objc func textFieldDidChange(textField: UITextField){
@@ -89,11 +112,12 @@ class MapListingViewController: UIViewController {
     func getJobListing(search:String,skillId:[Int?]){
         if let location = locationManagerHalper.currentLocation {
             showLoder()
+            let skillIds = skillId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
             var param = [String:Any]()
             if search.isEmpty {
-                param =  ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillId] as [String : Any]
+                param =  ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillIds] as [String : Any]
             } else {
-                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search,"skill_id":skillId] as [String : Any]
+                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search,"skill_id":skillIds] as [String : Any]
             }
             
             homeModule.jobListing(params: param) { data, status, mes in
@@ -128,8 +152,10 @@ extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDa
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeue(cellId: .JobListCollectionViewCell, indexPath: indexPath) as! JobListCollectionViewCell
-        cell.configure(with: homeModule.jobListDetails[indexPath.row])
-        
+        DispatchQueue.main.async {
+            cell.configure(with: self.homeModule.jobListDetails[indexPath.row])
+        }
+        addPinToMap(latitude: Double(homeModule.jobListDetails[indexPath.row].latitude ?? "") ?? 0.0, longitude: Double(homeModule.jobListDetails[indexPath.row].longitude ?? "") ?? 0.0, title: homeModule.jobListDetails[indexPath.row].agency?.agency_name ?? "")
         if !homeModule.thisAPILastPage {
             if (indexPath.row + 1) == homeModule.jobListDetails.count {
                 homeModule.pageId += 1

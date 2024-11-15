@@ -28,39 +28,39 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yQ0-8r-mMi">
-                        <rect key="frame" x="0.0" y="0.0" width="346" height="102"/>
+                        <rect key="frame" x="0.0" y="0.0" width="346" height="107"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="qxX-pX-1ki">
-                                <rect key="frame" x="16" y="21" width="60" height="60"/>
+                                <rect key="frame" x="16" y="23.666666666666671" width="60" height="60"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="60" id="0So-rC-RCr"/>
                                     <constraint firstAttribute="width" constant="60" id="Euf-vp-k1N"/>
                                 </constraints>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ironworks need 10 carpenter  skill workers... " textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xb4-rz-Fja">
-                                <rect key="frame" x="92" y="21" width="194" height="39"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ironworks need 10" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xb4-rz-Fja">
+                                <rect key="frame" x="92" y="39" width="194" height="19.666666666666671"/>
                                 <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="16"/>
                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gt5-ae-7Ng">
-                                <rect key="frame" x="92" y="61" width="194" height="20"/>
+                                <rect key="frame" x="92" y="63.666666666666657" width="215" height="20"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="5W1-dq-arq">
-                                        <rect key="frame" x="0.0" y="0.0" width="194" height="20"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="215" height="20"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0Sd-2v-vLv">
-                                                <rect key="frame" x="0.0" y="0.0" width="97" height="20"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="107.66666666666667" height="20"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_location_pin_blue" translatesAutoresizingMaskIntoConstraints="NO" id="om9-c4-b7D">
-                                                        <rect key="frame" x="0.0" y="4" width="12" height="12"/>
+                                                        <rect key="frame" x="0.0" y="4.0000000000000071" width="12" height="12"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="12" id="dQL-Qv-Ajv"/>
                                                             <constraint firstAttribute="height" constant="12" id="jAm-tO-myR"/>
                                                         </constraints>
                                                     </imageView>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Melbourne" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8iB-Xq-8wv">
-                                                        <rect key="frame" x="20" y="2" width="69" height="16"/>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Melbournecxcd" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8iB-Xq-8wv">
+                                                        <rect key="frame" x="18" y="2.0000000000000071" width="81.666666666666671" height="16"/>
                                                         <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="13"/>
                                                         <color key="textColor" name="GrayText"/>
                                                         <nil key="highlightedColor"/>
@@ -72,21 +72,21 @@
                                                     <constraint firstItem="8iB-Xq-8wv" firstAttribute="centerY" secondItem="om9-c4-b7D" secondAttribute="centerY" id="FTf-TU-nbC"/>
                                                     <constraint firstAttribute="trailing" secondItem="8iB-Xq-8wv" secondAttribute="trailing" constant="8" id="QhT-ay-lBA"/>
                                                     <constraint firstItem="om9-c4-b7D" firstAttribute="leading" secondItem="0Sd-2v-vLv" secondAttribute="leading" id="lsJ-t0-tpa"/>
-                                                    <constraint firstItem="8iB-Xq-8wv" firstAttribute="leading" secondItem="om9-c4-b7D" secondAttribute="trailing" constant="8" id="xhN-9Z-OdH"/>
+                                                    <constraint firstItem="8iB-Xq-8wv" firstAttribute="leading" secondItem="om9-c4-b7D" secondAttribute="trailing" constant="6" id="xhN-9Z-OdH"/>
                                                 </constraints>
                                             </view>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pgY-3O-8M8">
-                                                <rect key="frame" x="97" y="0.0" width="97" height="20"/>
+                                                <rect key="frame" x="107.66666666666666" y="0.0" width="107.33333333333334" height="20"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_work_type" translatesAutoresizingMaskIntoConstraints="NO" id="8Wx-yU-7Gk">
-                                                        <rect key="frame" x="0.0" y="4" width="12" height="12"/>
+                                                        <rect key="frame" x="0.0" y="4.0000000000000071" width="12" height="12"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="12" id="5BN-j1-FiA"/>
                                                             <constraint firstAttribute="height" constant="12" id="tRt-yA-XAb"/>
                                                         </constraints>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Wall Painter" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ko9-2l-Bit">
-                                                        <rect key="frame" x="20" y="2" width="69" height="16"/>
+                                                        <rect key="frame" x="18" y="2.0000000000000071" width="81.333333333333329" height="16"/>
                                                         <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="13"/>
                                                         <color key="textColor" name="GrayText"/>
                                                         <nil key="highlightedColor"/>
@@ -98,7 +98,7 @@
                                                     <constraint firstItem="ko9-2l-Bit" firstAttribute="centerY" secondItem="8Wx-yU-7Gk" secondAttribute="centerY" id="WT6-86-JXI"/>
                                                     <constraint firstItem="8Wx-yU-7Gk" firstAttribute="centerY" secondItem="pgY-3O-8M8" secondAttribute="centerY" id="cAu-Qu-P34"/>
                                                     <constraint firstAttribute="trailing" secondItem="ko9-2l-Bit" secondAttribute="trailing" constant="8" id="d6m-0G-5dR"/>
-                                                    <constraint firstItem="ko9-2l-Bit" firstAttribute="leading" secondItem="8Wx-yU-7Gk" secondAttribute="trailing" constant="8" id="tar-rt-Zkr"/>
+                                                    <constraint firstItem="ko9-2l-Bit" firstAttribute="leading" secondItem="8Wx-yU-7Gk" secondAttribute="trailing" constant="6" id="tar-rt-Zkr"/>
                                                 </constraints>
                                             </view>
                                         </subviews>
@@ -114,7 +114,7 @@
                                 </constraints>
                             </view>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_blue_back" translatesAutoresizingMaskIntoConstraints="NO" id="CQY-gI-eUy">
-                                <rect key="frame" x="312" y="45" width="12" height="12"/>
+                                <rect key="frame" x="312" y="47.666666666666664" width="12" height="12"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="CQY-gI-eUy" secondAttribute="height" multiplier="1:1" id="1yi-im-hQU"/>
                                     <constraint firstAttribute="height" constant="12" id="Rcb-Vr-7RK"/>
@@ -127,12 +127,12 @@
                             <constraint firstItem="gt5-ae-7Ng" firstAttribute="bottom" secondItem="qxX-pX-1ki" secondAttribute="bottom" id="4Mj-xJ-QtK"/>
                             <constraint firstItem="xb4-rz-Fja" firstAttribute="leading" secondItem="qxX-pX-1ki" secondAttribute="trailing" constant="16" id="ExS-3Q-WZS"/>
                             <constraint firstItem="qxX-pX-1ki" firstAttribute="centerY" secondItem="yQ0-8r-mMi" secondAttribute="centerY" id="GQV-o6-qBM"/>
+                            <constraint firstItem="CQY-gI-eUy" firstAttribute="leading" secondItem="gt5-ae-7Ng" secondAttribute="trailing" constant="5" id="H9e-P4-kJ0"/>
                             <constraint firstItem="gt5-ae-7Ng" firstAttribute="leading" secondItem="xb4-rz-Fja" secondAttribute="leading" id="HoO-yD-uaA"/>
-                            <constraint firstItem="gt5-ae-7Ng" firstAttribute="trailing" secondItem="xb4-rz-Fja" secondAttribute="trailing" id="Q7N-va-CDJ"/>
-                            <constraint firstItem="xb4-rz-Fja" firstAttribute="top" secondItem="qxX-pX-1ki" secondAttribute="top" id="QI3-aJ-Xky"/>
                             <constraint firstAttribute="trailing" secondItem="xb4-rz-Fja" secondAttribute="trailing" constant="60" id="R1a-Hr-i5L"/>
                             <constraint firstItem="CQY-gI-eUy" firstAttribute="centerY" secondItem="yQ0-8r-mMi" secondAttribute="centerY" id="lfT-iA-gzo"/>
                             <constraint firstAttribute="trailing" secondItem="CQY-gI-eUy" secondAttribute="trailing" constant="22" id="p60-0D-r1h"/>
+                            <constraint firstItem="gt5-ae-7Ng" firstAttribute="top" secondItem="xb4-rz-Fja" secondAttribute="bottom" constant="5" id="tWc-Ea-eAQ"/>
                         </constraints>
                     </view>
                 </subviews>
@@ -140,7 +140,7 @@
                 <constraints>
                     <constraint firstAttribute="trailing" secondItem="yQ0-8r-mMi" secondAttribute="trailing" id="5pV-2t-hcZ"/>
                     <constraint firstItem="yQ0-8r-mMi" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="Hqz-Zr-rSS"/>
-                    <constraint firstAttribute="bottom" secondItem="yQ0-8r-mMi" secondAttribute="bottom" constant="20" id="J92-1B-9ch"/>
+                    <constraint firstAttribute="bottom" secondItem="yQ0-8r-mMi" secondAttribute="bottom" constant="15" id="J92-1B-9ch"/>
                     <constraint firstItem="yQ0-8r-mMi" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="mVd-Zc-ReO"/>
                 </constraints>
             </tableViewCellContentView>

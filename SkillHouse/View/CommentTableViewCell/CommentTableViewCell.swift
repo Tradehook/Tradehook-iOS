@@ -71,13 +71,13 @@ class CommentTableViewCell: UITableViewCell {
             likeUnlikeButton.isSelected = false
             likeImages.image = UIImage(named: "ic_unlike")
             if let likeCount = commentInfo.like_count {
-                likeCounteLabel.text = "\(likeCount - 1)"
+                likeCounteLabel.text = "\(likeCount)"
             }
         } else {
             likeUnlikeButton.isSelected = true
             likeImages.image = UIImage(named: "ic_like")
             if let likeCount = commentInfo.like_count {
-                likeCounteLabel.text = "\(likeCount + 1)"
+                likeCounteLabel.text = "\(likeCount)"
             }
         }
         self.delegate?.postLikeTapped(indexPath: indexPath)

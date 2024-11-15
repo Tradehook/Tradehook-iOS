@@ -166,11 +166,11 @@ class PasswordUpdateViewController: UIViewController {
                 self.currentPasswordErrorLabel.text = ""
             }
             
-            if currentPasswordTF.text?.validatePassword() == false {
-                self.currentPasswordErrorLabel.text = "COMEN_CURRENT_PASSWORD_VALIDATION".localized
-            } else {
-                self.currentPasswordErrorLabel.text = ""
-            }
+//            if currentPasswordTF.text?.validatePassword() == false {
+//                self.currentPasswordErrorLabel.text = "COMEN_VALIDATION_FOR_PASSWORD".localized
+//            } else {
+//                self.currentPasswordErrorLabel.text = ""
+//            }
         }
         
         if newPasswordTF.text?.isEmpty == true {
@@ -179,11 +179,11 @@ class PasswordUpdateViewController: UIViewController {
             self.newPasswordErrorLabel.text = ""
         }
         
-        if newPasswordTF.text?.validatePassword() == false {
-            self.newPasswordErrorLabel.text = "COMEN_NEW_PASSWORD_VALIDATION".localized
-        } else {
-            self.newPasswordErrorLabel.text = ""
-        }
+//        if newPasswordTF.text?.validatePassword() == false {
+//            self.newPasswordErrorLabel.text = "COMEN_VALIDATION_FOR_PASSWORD".localized
+//        } else {
+//            self.newPasswordErrorLabel.text = ""
+//        }
         
         if confirmTF.text?.isEmpty == true {
             self.confirmPasswordErrorLabel.text = "COMEN_NEW_PASSWORD_VALIDATION".localized
@@ -191,11 +191,11 @@ class PasswordUpdateViewController: UIViewController {
             self.confirmPasswordErrorLabel.text = ""
         }
         
-        if confirmTF.text?.validatePassword() == false {
-            self.confirmPasswordErrorLabel.text = "COMEN_CONFIRM_PASSWORD_VALIDATION".localized
-        } else {
-            self.confirmPasswordErrorLabel.text = ""
-        }
+//        if confirmTF.text?.validatePassword() == false {
+//            self.confirmPasswordErrorLabel.text = "COMEN_VALIDATION_FOR_PASSWORD".localized
+//        } else {
+//            self.confirmPasswordErrorLabel.text = ""
+//        }
         
         if newPasswordTF.text != confirmTF.text {
             self.confirmPasswordErrorLabel.text = "COMEN_CONFIRM_PASSWORD_VALIDATION".localized

@@ -105,10 +105,10 @@ class PostViewModule{
             case .success(let response) :
                 if type == 1 { // Images
                     if let images = response.data {
-                        self.imageLastPage = response.data?.count != self.imagePageId ? true : false
+                        self.imageLastPage = response.data?.count != self.imagePageLimit ? true : false
                         if self.imagePageId == 1 {
-                            self.userImagesList = images
                             self.userImagesList.removeAll()
+                            self.userImagesList = images
                             self.userImagesList = response.data ?? [UserMediaInfo]()
                         } else {
                             if let result = response.data {
@@ -118,10 +118,10 @@ class PostViewModule{
                     }
                 } else { // Video
                     if let video = response.data {
-                        self.videoLastPage = response.data?.count != self.videoPageId ? true : false
+                        self.videoLastPage = response.data?.count != self.videoPageLimit ? true : false
                         if self.videoPageId == 1 {
-                            self.userVideoList = video
                             self.userVideoList.removeAll()
+                            self.userVideoList = video
                             self.userVideoList = response.data ?? [UserMediaInfo]()
                         } else {
                             if let result = response.data {
