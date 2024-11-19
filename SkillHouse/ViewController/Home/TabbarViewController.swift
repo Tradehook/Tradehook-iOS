@@ -172,10 +172,15 @@ class TabbarViewController: UIViewController {
             self.homeIcon.image = UIImage(named: "ic_home_selected")
             self.hideContainer(hideView: self.homeContainerView)
             self.isAddPostSelected = false
+            if self.homeVC?.postTableView.numberOfSections ?? 0 > 0 && self.homeVC?.postTableView.numberOfRows(inSection: 0) ?? 0 > 0 {
+                let topIndexPath = IndexPath(row: 0, section: 0)
+                self.homeVC?.postTableView.scrollToRow(at: topIndexPath, at: .top, animated: true)
+            }
             self.homeVC?.homeModule.homeFeedClearData()
             self.homeVC?.getHomeFeed()
         }
     }
+    
     
     // Fatch Setting API
     func fatchSetting(){

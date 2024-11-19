@@ -156,7 +156,11 @@ class HomeViewController: UIViewController {
             if data?.status ?? false {
                 if let likeDetails = data?.data {
                     if let index = self.homeModule.homeFeedDetails.data?.firstIndex(where: { $0.post?.id == postId }) {
-                        self.homeModule.homeFeedDetails.data?[index].post?.user_like?.type = likeDetails.type
+                        var userLikeDetails = UserLikeDetails()
+                        userLikeDetails.type = likeDetails.type
+                        userLikeDetails.user_id = likeDetails.user_id
+                        userLikeDetails.id = likeDetails.id
+                        self.homeModule.homeFeedDetails.data?[index].post?.user_like = userLikeDetails
 //                        self.postTableView.reloadData()
                     }
                 }
@@ -173,7 +177,11 @@ class HomeViewController: UIViewController {
             if data?.status ?? false {
                 if let likeDetails = data?.data {
                     if let index = self.homeModule.homeFeedDetails.data?.firstIndex(where: { $0.job?.id == jobId }) {
-                        self.homeModule.homeFeedDetails.data?[index].job?.user_likes?.type = likeDetails.type
+                        var userLikeDetails = UserLikeDetails()
+                        userLikeDetails.type = likeDetails.type
+                        userLikeDetails.user_id = likeDetails.user_id
+                        userLikeDetails.id = likeDetails.id
+                        self.homeModule.homeFeedDetails.data?[index].job?.user_likes = userLikeDetails
 //                        self.postTableView.reloadData()
                     }
                 }

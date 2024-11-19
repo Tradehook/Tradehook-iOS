@@ -119,6 +119,12 @@
                                                         <color key="pageIndicatorTintColor" name="GrayText"/>
                                                         <color key="currentPageIndicatorTintColor" name="DarkBlue"/>
                                                     </pageControl>
+                                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xk9-Xt-8QR">
+                                                        <rect key="frame" x="176" y="150" width="0.0" height="0.0"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
                                                 </subviews>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
@@ -126,9 +132,11 @@
                                                     <constraint firstAttribute="height" constant="300" id="MPw-gC-Arb"/>
                                                     <constraint firstItem="Kkk-gx-GIi" firstAttribute="centerX" secondItem="DZE-qK-w4h" secondAttribute="centerX" id="hrU-YS-ozt"/>
                                                     <constraint firstAttribute="bottom" secondItem="x4D-TJ-5kC" secondAttribute="bottom" id="mxa-4i-lIA"/>
+                                                    <constraint firstItem="xk9-Xt-8QR" firstAttribute="centerY" secondItem="DZE-qK-w4h" secondAttribute="centerY" id="pi3-ZO-dUD"/>
                                                     <constraint firstAttribute="trailing" secondItem="x4D-TJ-5kC" secondAttribute="trailing" id="qLy-xw-eYP"/>
                                                     <constraint firstAttribute="bottom" secondItem="Kkk-gx-GIi" secondAttribute="bottom" constant="10" id="qqk-yE-WpW"/>
                                                     <constraint firstItem="x4D-TJ-5kC" firstAttribute="top" secondItem="DZE-qK-w4h" secondAttribute="top" id="r3T-5b-Jfh"/>
+                                                    <constraint firstItem="xk9-Xt-8QR" firstAttribute="centerX" secondItem="DZE-qK-w4h" secondAttribute="centerX" id="tq2-Lj-pOl"/>
                                                 </constraints>
                                             </view>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MuQ-c6-hGn">
@@ -420,6 +428,7 @@
                 <outlet property="companyDetailHoldView" destination="zjF-1y-xss" id="fsG-9x-9Oq"/>
                 <outlet property="companyDetailLabel" destination="UCx-v4-K8M" id="MQc-Xn-tZo"/>
                 <outlet property="companyProfileImageView" destination="47s-i0-DxR" id="wSy-Wq-5nx"/>
+                <outlet property="errorLabel" destination="xk9-Xt-8QR" id="Ysd-c4-UcC"/>
                 <outlet property="holdView" destination="SYM-Vm-mxI" id="HmM-5A-u0E"/>
                 <outlet property="jobLikeButton" destination="HfR-KO-9wE" id="Vx2-ha-e6K"/>
                 <outlet property="jobLocationLabel" destination="g0J-lb-eqJ" id="du7-cl-ENs"/>

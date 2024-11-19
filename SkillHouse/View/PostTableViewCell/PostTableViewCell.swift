@@ -21,6 +21,7 @@ protocol PostDetailsDelegate: AnyObject {
 
 class PostTableViewCell: UITableViewCell {
     
+    @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var userProfileTapped: UIButton!
     @IBOutlet weak var moreButton: UIButton!
     @IBOutlet weak var pageController: UIPageControl!
@@ -63,6 +64,9 @@ class PostTableViewCell: UITableViewCell {
         userProfileImageView.layer.cornerRadius = userProfileImageView.frame.height / 2
         companyProfileImageView.layer.cornerRadius = companyProfileImageView.frame.height / 2
         
+        self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.errorLabel.text = "COMEN_PHOTO_VIDEO_EMPTY_MESSAGE".localized
+            
         self.postPhotoGridCollectionView.delegate = self
         self.postPhotoGridCollectionView.dataSource = self
         self.postPhotoGridCollectionView.register(cellId: .postMediaPlayerCollectionView)
@@ -107,6 +111,11 @@ class PostTableViewCell: UITableViewCell {
                 likeButton.isSelected = false
             }
             self.postPhotoGridCollectionView.reloadData()
+            if homeFeedDetails.post?.galleries?.count ?? 0 > 0 {
+                errorLabel.isHidden = true
+            } else {
+                errorLabel.isHidden = false
+            }
         } else {
 //            Steel Bilders required 10 painters experience range from 2-4 years
             self.companyDetailHoldView.isHidden = false
@@ -165,6 +174,11 @@ class PostTableViewCell: UITableViewCell {
             // Unlike
             likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
             likeButton.isSelected = false
+        }
+        if homeFeedDetails.galleries?.count ?? 0 > 0 {
+            errorLabel.isHidden = true
+        } else {
+            errorLabel.isHidden = false
         }
         self.postPhotoGridCollectionView.reloadData()
     }

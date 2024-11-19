@@ -147,9 +147,9 @@ class JobListingDetailsViewController: UIViewController {
         
         
         
-        if let image = jobDetails.image {
+        if jobDetails.image?.isEmpty == false {
             let placeholder = UIImage(named: "ic_profile")
-            self.companyLogoImage.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+            self.companyLogoImage.sd_setImage(with: URL(string: jobDetails.image ?? ""), placeholderImage: placeholder, options: [], completed: nil)
         } else {
             if let image = jobDetails.agency?.logo {
                 let placeholder = UIImage(named: "ic_profile")
@@ -176,9 +176,15 @@ class JobListingDetailsViewController: UIViewController {
             self.addPinToMap(latitude: Double(self.jobDetails.latitude ?? "") ?? 0.0, longitude: Double(self.jobDetails.longitude ?? "") ?? 0.0,title: self.jobDetails.agency?.agency_name ?? "")
         }
         
+        if jobDetails.skill_category == UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name {
+            applyWorkButton.isHidden = false
+        } else {
+            applyWorkButton.isHidden = true
+            messageButton.isHidden = true
+        }
+        
         if jobDetails.status == "Open" {
             if jobDetails.is_applied == 1 {
-                applyWorkButton.isHidden = false
                 messageButton.isHidden = false
                 applyWorkButton.setTitle("UPDATE_BID_PRICE".localized, for: .normal)
             } else {

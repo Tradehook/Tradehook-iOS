@@ -152,7 +152,7 @@ class AddPostViewController: UIViewController {
         
         postDescriptionTF.delegate = self
         postDescriptionTF.text = "POST_DESCRTIPTION_PLACEHOLDER".localized
-        postDescriptionTF.font = UIFont().Bold(for: FontSize.size_16)
+        postDescriptionTF.font = UIFont().regular(for: FontSize.size_16)
         postDescriptionTF.textColor = UIColor.grayText.withAlphaComponent(0.7)
         
         self.postTitleErrorLabel.font = UIFont().regular(for: FontSize.size_12)

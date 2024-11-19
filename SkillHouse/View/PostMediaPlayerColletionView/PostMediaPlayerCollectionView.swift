@@ -11,6 +11,7 @@ import AVFoundation
 
 class PostMediaPlayerCollectionView: UICollectionViewCell {
 
+    @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var playButton: UIButton!
     @IBOutlet weak var videoPlayerView: UIView!
     @IBOutlet weak var postImagesHoldView: UIView!
@@ -21,6 +22,9 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.errorLabel.text = "COMEN_PHOTO_VIDEO_EMPTY_MESSAGE".localized
+        self.errorLabel.isHidden = true
     }
 
     func setupUI(postMedias:[UserMediaInfo] = [UserMediaInfo]() ,indexPath:IndexPath,isPickMedia: Bool = false,pickedMedia: UserPickedMedia = UserPickedMedia()) {

@@ -100,7 +100,7 @@
                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
                     <constraint firstAttribute="trailing" secondItem="wgd-4f-d5B" secondAttribute="trailing" id="57A-ao-L2j"/>
-                    <constraint firstAttribute="bottom" secondItem="wgd-4f-d5B" secondAttribute="bottom" constant="13" id="Omg-HO-ytl"/>
+                    <constraint firstAttribute="bottom" secondItem="wgd-4f-d5B" secondAttribute="bottom" constant="15" id="Omg-HO-ytl"/>
                     <constraint firstItem="wgd-4f-d5B" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="Sfn-fr-a3W"/>
                     <constraint firstItem="wgd-4f-d5B" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="u1K-Kl-jKN"/>
                 </constraints>

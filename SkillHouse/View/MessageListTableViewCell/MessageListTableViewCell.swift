@@ -34,7 +34,16 @@ class MessageListTableViewCell: UITableViewCell {
         self.holdView.cornerRadius = 20
     }
     
-    func setupUI(indexPath: IndexPath) {
+    func setupUI(indexPath: IndexPath,isFriendList: Bool = false) {
+        if isFriendList {
+            messageTimeLabel.isHidden = true
+            messageNumberLabel.isHidden = true
+            messageNumberHoldView.isHidden = true
+        } else {
+            messageTimeLabel.isHidden = false
+            messageNumberLabel.isHidden = false
+            messageNumberHoldView.isHidden = false
+        }
         
     }
     

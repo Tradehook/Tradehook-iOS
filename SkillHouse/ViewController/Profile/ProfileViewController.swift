@@ -285,7 +285,7 @@ class ProfileViewController: UIViewController {
             self.refreshControl.endRefreshing()
             hideLoader()
             if data?.status ?? false {
-                if let _ = self.postViewModule.postDetails.data {
+                if self.postViewModule.postDetails.data?.count != 0 {
                     self.postTableView.reloadData()
                     if self.selectedType == 3 {
                         self.errorLabel.isHidden = true
@@ -443,7 +443,7 @@ class ProfileViewController: UIViewController {
         self.postTableView.isHidden = false
         self.gridCollectionView.isHidden = true
         setupTopTabbarUI(tabView: self.postHoldView,tabLabel: postSectionLabel)
-        if let _ = self.postViewModule.postDetails.data {
+        if self.postViewModule.postDetails.data?.count != 0 {
             self.errorLabel.isHidden = true
             self.postTableView.isHidden = false
         } else {

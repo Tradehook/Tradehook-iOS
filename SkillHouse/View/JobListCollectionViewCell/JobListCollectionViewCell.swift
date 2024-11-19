@@ -37,7 +37,14 @@ class JobListCollectionViewCell: UICollectionViewCell {
     }
     
     func configure(with job: JobListDetails) {
-        descriptionLabel.text = job.title ?? ""
+        var description = ""
+        description.append(job.agency?.agency_name ?? "")
+        description.append(" need ")
+        description.append("\(job.number_of_employees ?? 0) ")
+        description.append(job.skill_category ?? "")
+        description.append(" skill workers ")
+        descriptionLabel.text = description
+        
         locationLabel.text = job.location ?? ""
         
         let skillLabelAttributedString = NSMutableAttributedString()

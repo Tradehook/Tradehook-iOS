@@ -10,6 +10,7 @@ import CoreLocation
 
 class JobListingViewController: UIViewController {
     
+    @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var searchHoldView: UIView!
     @IBOutlet weak var searchTF: UITextField!
     @IBOutlet weak var jobListTableView: UITableView!
@@ -52,6 +53,9 @@ class JobListingViewController: UIViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
         }
+        
+        self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
     }
     
     @objc func textFieldDidChange(textField: UITextField){
@@ -80,7 +84,15 @@ class JobListingViewController: UIViewController {
             homeModule.jobListing(params: param) { data, status, mes in
                 hideLoader()
                 if data?.status ?? false {
-                    self.jobListTableView.reloadData()
+                    if self.homeModule.jobListDetails.count != 0 {
+                        self.errorLabel.isHidden = true
+                        self.jobListTableView.isHidden = false
+                        self.jobListTableView.reloadData()
+                    } else {
+                        self.errorLabel.isHidden = false
+                        self.jobListTableView.isHidden = true
+                        self.jobListTableView.reloadData()
+                    }
                 }else {
                     self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
                 }

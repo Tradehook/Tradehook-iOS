@@ -56,8 +56,9 @@ var userLoginModule = LoginViewModule() // Filter Option Globle setup perpose
 // To Ago Post time 
 func timeAgoSince(dateString: String) -> String {
     // Define the input date format (ISO8601 with fractional seconds)
-    let dateFormatter = ISO8601DateFormatter()
-    dateFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    let dateFormatter = DateFormatter()
+    dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ"
+    dateFormatter.timeZone = .current
 
     // Convert the input date string to a Date object
     guard let date = dateFormatter.date(from: dateString) else {

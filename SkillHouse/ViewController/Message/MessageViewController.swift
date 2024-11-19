@@ -55,9 +55,23 @@ class MessageViewController: UIViewController {
             self.present(vc, animated: false, completion: nil)
         }
     }
-
+    
+    @IBAction func friendRequestMoveButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ConnectionListManageViewController) as? ConnectionListManageViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     @IBAction func messageButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .NotificationViewController) as? NotificationViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    @IBAction func addConnection(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .AddConnectionViewController) as? AddConnectionDetailsViewController else {
             return
         }
         self.navigationController?.pushViewController(vc, animated: true)

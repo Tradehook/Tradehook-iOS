@@ -103,6 +103,7 @@
 "COMEN_WITHDROW"                                      = "Withdrow";
 "COMEN_RATE_NOW"                                      = "Rate now";
 "COMEN_HOMEFEED_EMPTY_MESSAGE"                        = "Data not found";
+"COMEN_PHOTO_VIDEO_EMPTY_MESSAGE"                        = "Photo And Video not available.";
 
 // Home Section
 "SETTINGS"                                            = "Settings";
@@ -132,6 +133,7 @@
 "COMPLATED"                                           = "Completed";
 "ENDROSE_POST"                                        = "Endrose Post";
 "SEARCH_PLACEHOLDER"                                  = "Search job";
+"SEARCH_CONNECTION_PLACEHOLDER"                                  = "Search Connection";
 
 // Profile Section
 "PHOTO"                                               = "Photos";
@@ -170,7 +172,7 @@
 "LOCATION_PLACEHOLDER"                                = "Enter Location";
 "SKILL_PLACEHOLDER"                                   = "Enter Your Skill";
 "TAG_ENDORESMENT"                                     = "Tag Agency/Connection for Endorsement";
-"TAG_ENDORESMENT_PLACEHOLDER"                         = "  Select Tag Agency";
+"TAG_ENDORESMENT_PLACEHOLDER"                         = "Select Tag Agency";
 "APPLY_JOB_BID_AMONUNT"                               = "Enter bid amount";
 "ENTER_AMOUNT"                                        = "Enter Amount";
 "PLEASE_APPLY_JOB_BID_AMONUNT"                        = "Please enter bid amount";
