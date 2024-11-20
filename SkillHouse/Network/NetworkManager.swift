@@ -268,9 +268,16 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Trader Search List
+    func traderSearchList(params: [String:Any],completion:@escaping(Result<UsersListModel,Error>)->Void) {
+        provider.request(.traderSearch(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "traderSearchList", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Get Connection List
-    func getConnectionList(completion:@escaping(Result<SuccessModel,Error>)->Void) {
-        provider.request(.getConnectionList) { (result) in
+    func getConnectionList(params: [String:Any],completion:@escaping(Result<UsersListModel,Error>)->Void) {
+        provider.request(.getConnectionList(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "getConnectionList", valueToDecode: completion)
         }
     }
@@ -293,6 +300,13 @@ class NetworkManager: NSObject {
     func addConnection(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
         provider.request(.addConnection(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "addConnection", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - WithDrow Job
+    func withdrowJobs(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.withdrawJobs(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "withdrawJobs", valueToDecode: completion)
         }
     }
     

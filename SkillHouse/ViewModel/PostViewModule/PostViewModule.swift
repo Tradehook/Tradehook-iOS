@@ -297,4 +297,16 @@ class PostViewModule{
             }
         }
     }
+    
+    //MARK: - WithDrow Jobs
+    func withdrowJobs(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.withdrowJobs(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
 }

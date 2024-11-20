@@ -9,6 +9,7 @@ import UIKit
 
 class ConnectionListManageViewController: UIViewController {
 
+    @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var holdView: UIView!
     @IBOutlet weak var friendListButton: UIButton!
     @IBOutlet weak var friendRequestListButton: UIButton!
@@ -16,6 +17,7 @@ class ConnectionListManageViewController: UIViewController {
     
     var isFriendListSelecved: Bool = true
     var connectionViewModule = ConnectionViewModule()
+    let refreshControl = UIRefreshControl()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -45,16 +47,80 @@ class ConnectionListManageViewController: UIViewController {
         
         holdView.layer.cornerRadius = 30
         holdView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
+        getConnectionList(statusValue: 1)
+        
+        self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
+        setupRefreshControl()
     }
     
-    // remove Connection
-    func removeConnection(connection_id:Int){
+    func setupRefreshControl() {
+        refreshControl.addTarget(self, action: #selector(refreshData(_:)), for: .valueChanged)
+        connectionListManageTableView.refreshControl = refreshControl
+    }
+    
+    @objc private func refreshData(_ sender: Any) {
+        if isFriendListSelecved {
+            connectionViewModule.friendListClearData()
+            getConnectionList(statusValue: 1)
+        } else {
+            connectionViewModule.friendRequestListClearData()
+            getConnectionList(statusValue: 2)
+        }
+    }
+    
+    // Get Connection List
+    func getConnectionList(statusValue:Int){
+//        1 == Accepted
+//        0 == Pending
         showLoder()
-        var params: [String: Any] = ["id":connection_id]
+        let params : [String: Any] = ["status":statusValue]
+        connectionViewModule.getConnectionModule(params: params,status: statusValue) { data, status, mes in
+            hideLoader()
+            self.refreshControl.endRefreshing()
+            if data?.status ?? false {
+                if statusValue == 1 {
+                    if self.connectionViewModule.friendListDetails.data?.isEmpty == false {
+                        self.connectionListManageTableView.reloadData()
+                        self.errorLabel.isHidden = true
+                        self.connectionListManageTableView.isHidden = false
+                    } else {
+                        self.errorLabel.isHidden = false
+                        self.connectionListManageTableView.isHidden = true
+                    }
+                } else {
+                    if self.connectionViewModule.friendRequestListDetails.data?.isEmpty == false {
+                        self.connectionListManageTableView.reloadData()
+                        self.errorLabel.isHidden = true
+                        self.connectionListManageTableView.isHidden = false
+                    } else {
+                        self.errorLabel.isHidden = false
+                        self.connectionListManageTableView.isHidden = true
+                    }
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    
+    // remove Connection
+    func removeConnection(connection_id:Int,index:Int){
+        showLoder()
+        let params: [String: Any] = ["id":connection_id]
         connectionViewModule.removeConnection(params: params) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.connectionViewModule.friendListDetails.data?.remove(at: index)
+                    self.connectionListManageTableView.reloadData()
+                    
+                    if self.connectionViewModule.friendListDetails.data?.isEmpty == true {
+                        self.errorLabel.isHidden = false
+                        self.connectionListManageTableView.isHidden = true
+                    }
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -62,13 +128,21 @@ class ConnectionListManageViewController: UIViewController {
     }
     
     // Accept/Reject connection
-    func acceptRejectConnection(connection_id:Int,status:Int){
+    func acceptRejectConnection(connection_id:Int,status:Int,index:Int){
         showLoder()
-        var params: [String: Any] = ["id":connection_id,"status":status]
+        let params: [String: Any] = ["id":connection_id,"status":status]
         connectionViewModule.connectionAcceptOrRejected(params: params) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.connectionViewModule.friendRequestListDetails.data?.remove(at: index)
+                    self.connectionListManageTableView.reloadData()
+                    
+                    if self.connectionViewModule.friendRequestListDetails.data?.isEmpty == true {
+                        self.errorLabel.isHidden = false
+                        self.connectionListManageTableView.isHidden = true
+                    }
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -90,7 +164,15 @@ class ConnectionListManageViewController: UIViewController {
         self.friendRequestListButton.layer.backgroundColor = UIColor.darkBlue.cgColor
         self.friendRequestListButton.setTitleColor(.white, for: .normal)
         
-        self.connectionListManageTableView.reloadData()
+        if self.connectionViewModule.friendListDetails.data?.isEmpty == false {
+            self.connectionListManageTableView.reloadData()
+            self.errorLabel.isHidden = true
+            self.connectionListManageTableView.isHidden = false
+        } else {
+            self.errorLabel.isHidden = false
+            self.connectionListManageTableView.isHidden = true
+            getConnectionList(statusValue: 1)
+        }
     }
     
     @IBAction func friendRequestButtonAction(_ sender: Any) {
@@ -100,8 +182,16 @@ class ConnectionListManageViewController: UIViewController {
         
         self.friendListButton.layer.backgroundColor = UIColor.darkBlue.cgColor
         self.friendListButton.setTitleColor(.white, for: .normal)
-        
-        self.connectionListManageTableView.reloadData()
+
+        if self.connectionViewModule.friendRequestListDetails.data?.isEmpty == false {
+            self.connectionListManageTableView.reloadData()
+            self.errorLabel.isHidden = true
+            self.connectionListManageTableView.isHidden = false
+        } else {
+            self.errorLabel.isHidden = false
+            self.connectionListManageTableView.isHidden = true
+            getConnectionList(statusValue: 2)
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -113,37 +203,58 @@ class ConnectionListManageViewController: UIViewController {
 extension ConnectionListManageViewController : UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         if isFriendListSelecved {
-            return 10
+            return self.connectionViewModule.friendListDetails.data?.count ?? 0
         } else {
-            return 10
+            return self.connectionViewModule.friendRequestListDetails.data?.count ?? 0
         }
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if isFriendListSelecved {
             let cell = connectionListManageTableView.dequeue(cellId: .messageListTableViewCell, indexPath: indexPath) as! MessageListTableViewCell
-            cell.setupUI(indexPath: indexPath,isFriendList: true)
+            if let userDetails = connectionViewModule.friendListDetails.data?[indexPath.row] {
+                cell.setupUI(indexPath: indexPath,isFriendList: true, users: userDetails)
+                cell.delegate = self
+            }
             return cell
         } else {
             let cell = connectionListManageTableView.dequeue(cellId: .friendRequestTableViewCell, indexPath: indexPath) as! FriendRequestTableViewCell
-            cell.setupUI(indexPath: indexPath)
+            if let userDetails = connectionViewModule.friendRequestListDetails.data?[indexPath.row] {
+                cell.inviteButton.tag = indexPath.row
+                cell.setupUI(users: userDetails)
+            }
             cell.delegate = self
             return cell
         }
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 106
+        if isFriendListSelecved {
+            return 106
+        } else {
+            return 125
+        }
     }
 }
 
 extension ConnectionListManageViewController : FriendRequestTableViewCellEventDelegate {
     func didTapAcceptButton(connectionId: Int) {
-        self.acceptRejectConnection(connection_id: connectionId, status: 1)
+        if let userDetails = connectionViewModule.friendRequestListDetails.data?[connectionId] {
+            self.acceptRejectConnection(connection_id: userDetails.id ?? 0, status: 1, index: connectionId)
+        }
     }
     
     func didTapClose(connectionId: Int) {
-        self.acceptRejectConnection(connection_id: connectionId, status: 2)
+        if let userDetails = connectionViewModule.friendRequestListDetails.data?[connectionId] {
+            self.acceptRejectConnection(connection_id: userDetails.id ?? 0, status: 2, index: connectionId)
+        }
     }
+}
 
+extension ConnectionListManageViewController: MessageListTableViewCellDelegate{
+    func removeButtonTapped(index: Int) {
+        if let userDetails = connectionViewModule.friendListDetails.data?[index] {
+            removeConnection(connection_id: userDetails.id ?? 0, index: index)
+        }
+    }
 }

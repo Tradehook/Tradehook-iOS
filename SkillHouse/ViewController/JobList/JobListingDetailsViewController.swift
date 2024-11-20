@@ -60,6 +60,7 @@ class JobListingDetailsViewController: UIViewController {
     
     var jobDetails = JobListDetails()
     var jobViewModule = JobViewModule()
+    var jobViewInfo = PostViewModule()
     var isFlowMaping = false
     var locationManagerHalper = LocationManager()
     
@@ -329,6 +330,23 @@ class JobListingDetailsViewController: UIViewController {
         }
     }
     
+    // WithDrow Job API
+    func withdrowJobs(resone:String){
+        showLoder()
+        let param = ["job_id":"\(jobDetails.id ?? 0)","bid_amount":resone] as [String : Any]
+        jobViewInfo.withdrowJobs(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.messageButton.isHidden = true
+                    self.applyWorkButton.isHidden = true
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     @IBAction func messageButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageViewController else {
             return
@@ -339,6 +357,10 @@ class JobListingDetailsViewController: UIViewController {
     @IBAction func applyWorkButtonAction(_ sender: Any) {
         if jobDetails.status == "Open" {
             showInputAlert(on: self)
+        } else if jobDetails.status == "Ongoing" ||  jobDetails.status == "Upcoming" {
+            withdrowJobs(resone: "")
+        } else {
+           // complated
         }
     }
     

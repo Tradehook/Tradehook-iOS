@@ -9,12 +9,14 @@ import UIKit
 
 class AddConnectionDetailsViewController: UIViewController {
 
+    @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var searchHoldView: UIView!
     @IBOutlet weak var topHoldView: UIView!
     @IBOutlet weak var searchTF: UITextField!
     @IBOutlet weak var connectionTableView: UITableView!
     
     var connectionViewModule = ConnectionViewModule()
+    var WorkItem : DispatchWorkItem?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -37,16 +39,40 @@ class AddConnectionDetailsViewController: UIViewController {
             string: "SEARCH_CONNECTION_PLACEHOLDER".localized,
             attributes: [NSAttributedString.Key.foregroundColor: UIColor.appWhite ]
         )
-        getConnectionList()
+        
+        traderSearchConnectionList(search: searchTF.text ?? "")
+        searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
+        
+        self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
     }
     
-    // Get Connection List
-    func getConnectionList(){
+    @objc func textFieldDidChange(textField: UITextField){
+        WorkItem?.cancel()
+        let NowWorkItem = DispatchWorkItem{
+            self.connectionViewModule.clearData()
+            self.connectionTableView.reloadData()
+            self.traderSearchConnectionList(search: self.searchTF.text ?? "")
+        }
+        WorkItem = NowWorkItem
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: NowWorkItem)
+    }
+    
+    // trader Search ConnectionList
+    func traderSearchConnectionList(search:String){
         showLoder()
-        connectionViewModule.getConnectionModule() { data, status, mes in
+        let param = ["term":search,"page":self.connectionViewModule.pageId,"page_size":self.connectionViewModule.pageLimit] as [String : Any]
+        connectionViewModule.traderSearchList(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
+                if self.connectionViewModule.allUserDetails.data?.isEmpty == false {
+                    self.connectionTableView.reloadData()
+                    self.errorLabel.isHidden = true
+                    self.connectionTableView.isHidden = false
+                } else {
+                    self.errorLabel.isHidden = false
+                    self.connectionTableView.isHidden = true
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -54,13 +80,16 @@ class AddConnectionDetailsViewController: UIViewController {
     }
     
     // Get Connection List
-    func inViteConnection(connection_id:Int){
+    func inViteConnection(connection_id:Int,index:Int){
         showLoder()
-        var params: [String: Any] = ["connection_id":connection_id]
+        let params: [String: Any] = ["connection_id":connection_id]
         connectionViewModule.addConnection(params: params) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.connectionViewModule.allUserDetails.data?.remove(at: index)
+                    self.connectionTableView.reloadData()
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -90,13 +119,23 @@ class AddConnectionDetailsViewController: UIViewController {
 extension AddConnectionDetailsViewController : UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return connectionViewModule.allUserDetails.data?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = connectionTableView.dequeue(cellId: .addConnectionTableViewCell, indexPath: indexPath) as! AddConnectionTableViewCell
-        cell.setupUI(indexPath: indexPath)
+        if let userDetails = connectionViewModule.allUserDetails.data?[indexPath.row] {
+            cell.setupUI(users: userDetails)
+            cell.inviteButton.tag = indexPath.row
+        }
         cell.delegate = self
+        
+        if !connectionViewModule.thisAPILastPage {
+            if (indexPath.row + 1) == connectionViewModule.allUserDetails.data?.count {
+                connectionViewModule.pageId += 1
+                traderSearchConnectionList(search: self.searchTF.text ?? "")
+            }
+        }
         return cell
     }
     
@@ -107,6 +146,8 @@ extension AddConnectionDetailsViewController : UITableViewDelegate, UITableViewD
 
 extension AddConnectionDetailsViewController: AddConnectionTableViewCellDelegate {
     func didTapInviteButton(inviteConnectionId: Int) {
-        inViteConnection(connection_id: inviteConnectionId)
+        if let userDetails = connectionViewModule.allUserDetails.data?[inviteConnectionId] {
+            inViteConnection(connection_id: userDetails.id ?? 0, index: inviteConnectionId)
+        }
     }
 }

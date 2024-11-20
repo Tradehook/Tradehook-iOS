@@ -42,12 +42,17 @@ class AddConnectionTableViewCell: UITableViewCell {
     }
     
     
-    func setupUI(indexPath: IndexPath) {
-        
+    func setupUI(users:UsersListInfo) {
+        self.userNameLabel.text = (users.first_name ?? "") + " " + (users.last_name ?? "")
+        self.userSkillNameLabel.text = users.skill_id?.name ?? ""
+        if let image = users.profile_picture {
+            let placeholder = UIImage(named: "ic_profile")
+            self.profileImages.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        }
     }
     
     
-    @IBAction func inviteButtonAction(_ sender: Any) {
-        self.delegate?.didTapInviteButton(inviteConnectionId: 0)
+    @IBAction func inviteButtonAction(_ sender: UIButton) {
+        self.delegate?.didTapInviteButton(inviteConnectionId: sender.tag)
     }
 }

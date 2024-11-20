@@ -61,8 +61,10 @@ enum API {
     case postLikeUnlike(params : [String : Any])
     case jobLikeUnlike(params : [String : Any])
     case getPostDetails(postId: Int)
+    case withdrawJobs(params: [String : Any])
     
-    case getConnectionList
+    case getConnectionList(params : [String : Any])
+    case traderSearch(params : [String : Any])
     case connectionAcceptOrReject(params : [String : Any])
     case removeConnection(params : [String : Any])
     case addConnection(params : [String : Any])
@@ -78,7 +80,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .register,.login,.fatchSetting:
             return ["Content-Type":"application/json"]
@@ -160,9 +162,14 @@ extension API : TargetType {
             return "job/like-dislike"
         case .getPostDetails(let postId):
             return "post/view/\(postId)"
+        case .withdrawJobs:
+            return "job/withdraw"
+            
             
         case .getConnectionList:
             return "connection/listing"
+        case .traderSearch:
+            return "search/traders"
         case .connectionAcceptOrReject:
             return "connection/action"
         case .removeConnection:
@@ -176,9 +183,9 @@ extension API : TargetType {
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch:
             return .get
         }
     }
@@ -318,9 +325,13 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .getPostDetails:
             return .requestPlain
+        case .withdrawJobs(let param):
+            return .requestData(param.toJsonData())
             
-        case .getConnectionList:
-            return .requestPlain
+        case .getConnectionList(let param):
+            return .requestParameters(parameters: param, encoding: URLEncoding.default)
+        case .traderSearch(let param):
+            return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .connectionAcceptOrReject(let param):
             return .requestData(param.toJsonData())
         case .removeConnection(let param):

@@ -7,8 +7,13 @@
 
 import UIKit
 
+protocol MessageListTableViewCellDelegate: AnyObject {
+    func removeButtonTapped(index: Int)
+}
+
 class MessageListTableViewCell: UITableViewCell {
 
+    @IBOutlet weak var removeButton: UIButton!
     @IBOutlet weak var messageNumberLabel: UILabel!
     @IBOutlet weak var messageTimeLabel: UILabel!
     @IBOutlet weak var userMessageLabel: UILabel!
@@ -16,6 +21,8 @@ class MessageListTableViewCell: UITableViewCell {
     @IBOutlet weak var profileImageView: UIImageView!
     @IBOutlet weak var messageNumberHoldView: UIView!
     @IBOutlet weak var holdView: UIView!
+    
+    var delegate: MessageListTableViewCellDelegate?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -30,21 +37,37 @@ class MessageListTableViewCell: UITableViewCell {
     
     func setupUI() {
         self.messageNumberHoldView.layer.cornerRadius = messageNumberHoldView.frame.size.height / 2
+        self.profileImageView.layer.cornerRadius = profileImageView.frame.size.height / 2
         self.contentView.cornerRadius = 20
         self.holdView.cornerRadius = 20
+        
+        self.removeButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
+        self.removeButton.layer.cornerRadius = self.removeButton.frame.size.height / 2
     }
     
-    func setupUI(indexPath: IndexPath,isFriendList: Bool = false) {
+    func setupUI(indexPath: IndexPath,isFriendList: Bool = false,users:UsersListInfo = UsersListInfo()) {
         if isFriendList {
             messageTimeLabel.isHidden = true
             messageNumberLabel.isHidden = true
             messageNumberHoldView.isHidden = true
+            removeButton.isHidden = false
+            self.userNameLabel.text = (users.first_name ?? "") + " " + (users.last_name ?? "")
+            self.userMessageLabel.text = users.skill_id?.name ?? ""
+            if let image = users.profile_picture {
+                let placeholder = UIImage(named: "ic_profile")
+                self.profileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+            }
         } else {
             messageTimeLabel.isHidden = false
             messageNumberLabel.isHidden = false
             messageNumberHoldView.isHidden = false
+            removeButton.isHidden = true
         }
         
+    }
+    
+    @IBAction func removeButtonAction(_ sender: UIButton) {
+        self.delegate?.removeButtonTapped(index: sender.tag)
     }
     
 }

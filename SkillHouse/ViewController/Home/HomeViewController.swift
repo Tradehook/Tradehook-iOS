@@ -17,6 +17,7 @@ class HomeViewController: UIViewController {
     
     var homeModule = JobViewModule()
     var postViewModule = PostViewModule()
+    var connectionViewModule = ConnectionViewModule()
     let refreshControl = UIRefreshControl()
     var locationManagerHalper = LocationManager()
     
@@ -125,6 +126,24 @@ class HomeViewController: UIViewController {
             if data?.status ?? false {
                 self.homeModule.homeFeedClearData()
                 self.getHomeFeed()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    
+    // remove Connection
+    func removeConnection(connection_id:Int){
+        showLoder()
+        let params: [String: Any] = ["id":connection_id]
+        connectionViewModule.removeConnection(params: params) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_ALERT".localized, message: data?.message ?? "") {
+                    self.homeModule.homeFeedClearData()
+                    self.getHomeFeed()
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -318,6 +337,11 @@ extension HomeViewController:PostDetailsDelegate {
         
         let unFollowAction = UIAlertAction(title: "COMAN_UNFOLLOW".localized, style: .default, handler: { (alert: UIAlertAction!) -> Void in
             // unFollowAction
+            if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+                if let userId = homeFeed.post?.author?.id{
+                    self.removeConnection(connection_id: userId)
+                }
+            }
         })
         
         let reportAction = UIAlertAction(title:  "COMAN_REPORT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in

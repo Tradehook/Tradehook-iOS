@@ -133,8 +133,9 @@
 "COMPLATED"                                           = "Completed";
 "ENDROSE_POST"                                        = "Endrose Post";
 "SEARCH_PLACEHOLDER"                                  = "Search job";
-"SEARCH_CONNECTION_PLACEHOLDER"                                  = "Search Connection";
-
+"SEARCH_CONNECTION_PLACEHOLDER"                       = "Search Connection";
+"ADD_CONNECTION_MESSAGE"                              = "Hey add me to your friend list !";
+  
 // Profile Section
 "PHOTO"                                               = "Photos";
 "VIDEOS"                                              = "Videos";

@@ -22,21 +22,21 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="13R-s5-Ia7">
                         <rect key="frame" x="0.0" y="0.0" width="392" height="92"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="piT-8N-eJj">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="piT-8N-eJj">
                                 <rect key="frame" x="20" y="16" width="60" height="60"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="piT-8N-eJj" secondAttribute="height" multiplier="1:1" id="VbJ-1P-SAR"/>
                                     <constraint firstAttribute="height" constant="60" id="xIK-ov-Bl5"/>
                                 </constraints>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HU5-gq-lao">
-                                <rect key="frame" x="100" y="26.666666666666671" width="42" height="21"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HU5-gq-lao">
+                                <rect key="frame" x="94" y="27" width="156" height="20.333333333333329"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Efy-pH-cK6">
-                                <rect key="frame" x="100" y="51.666666666666664" width="42" height="20.999999999999993"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Efy-pH-cK6">
+                                <rect key="frame" x="94" y="51.333333333333336" width="156" height="20.333333333333336"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -73,15 +73,17 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="piT-8N-eJj" firstAttribute="centerY" secondItem="13R-s5-Ia7" secondAttribute="centerY" id="9dQ-BQ-BdJ"/>
+                            <constraint firstItem="W2P-gA-OyR" firstAttribute="leading" secondItem="HU5-gq-lao" secondAttribute="trailing" constant="10" id="Ane-nY-EOn"/>
                             <constraint firstItem="HU5-gq-lao" firstAttribute="centerY" secondItem="piT-8N-eJj" secondAttribute="centerY" constant="-9" id="As4-qD-G8N"/>
                             <constraint firstItem="W2P-gA-OyR" firstAttribute="centerY" secondItem="13R-s5-Ia7" secondAttribute="centerY" id="ELZ-qG-jjU"/>
                             <constraint firstItem="dzv-H7-V5q" firstAttribute="leading" secondItem="W2P-gA-OyR" secondAttribute="trailing" constant="12" id="GJJ-no-dX6"/>
                             <constraint firstAttribute="trailing" secondItem="dzv-H7-V5q" secondAttribute="trailing" constant="20" id="Lun-DP-T57"/>
                             <constraint firstItem="dzv-H7-V5q" firstAttribute="centerY" secondItem="13R-s5-Ia7" secondAttribute="centerY" id="UhU-JQ-TZv"/>
+                            <constraint firstItem="W2P-gA-OyR" firstAttribute="leading" secondItem="Efy-pH-cK6" secondAttribute="trailing" constant="10" id="VPk-fJ-cKz"/>
                             <constraint firstItem="piT-8N-eJj" firstAttribute="leading" secondItem="13R-s5-Ia7" secondAttribute="leading" constant="20" id="Wdz-lK-9cw"/>
                             <constraint firstItem="Efy-pH-cK6" firstAttribute="leading" secondItem="HU5-gq-lao" secondAttribute="leading" id="YHm-o4-pEH"/>
                             <constraint firstItem="Efy-pH-cK6" firstAttribute="top" secondItem="HU5-gq-lao" secondAttribute="bottom" constant="4" id="iEL-hr-a00"/>
-                            <constraint firstItem="HU5-gq-lao" firstAttribute="leading" secondItem="piT-8N-eJj" secondAttribute="trailing" constant="20" id="ozF-UX-YjC"/>
+                            <constraint firstItem="HU5-gq-lao" firstAttribute="leading" secondItem="piT-8N-eJj" secondAttribute="trailing" constant="14" id="ozF-UX-YjC"/>
                         </constraints>
                     </view>
                 </subviews>

@@ -43,16 +43,21 @@ class FriendRequestTableViewCell: UITableViewCell {
     }
     
     
-    func setupUI(indexPath: IndexPath) {
-        
+    func setupUI(users:UsersListInfo) {
+        self.userNameLabel.text = (users.first_name ?? "") + " " + (users.last_name ?? "")
+        self.userSkillNameLabel.text = "ADD_CONNECTION_MESSAGE".localized
+        if let image = users.profile_picture {
+            let placeholder = UIImage(named: "ic_profile")
+            self.profileImages.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        }
     }
     
     
-    @IBAction func inviteButtonAction(_ sender: Any) {
-        delegate?.didTapAcceptButton(connectionId: 0)
+    @IBAction func inviteButtonAction(_ sender: UIButton) {
+        delegate?.didTapAcceptButton(connectionId: sender.tag)
     }
     
-    @IBAction func closeButtonAction(_ sender: Any) {
-        delegate?.didTapClose(connectionId: 0)
+    @IBAction func closeButtonAction(_ sender: UIButton) {
+        delegate?.didTapClose(connectionId: sender.tag)
     }
 }
