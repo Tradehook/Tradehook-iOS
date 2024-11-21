@@ -28,11 +28,11 @@ class PostViewModule{
     var thisAPILastPage:Bool = false
     
     var imagePageId = 1
-    var imagePageLimit = 10
+    var imagePageLimit = 2
     var imageLastPage:Bool = false
     
     var videoPageId = 1
-    var videoPageLimit = 10
+    var videoPageLimit = 2
     var videoLastPage:Bool = false
     
     var notifyPageId = 1
@@ -301,6 +301,18 @@ class PostViewModule{
     //MARK: - WithDrow Jobs
     func withdrowJobs(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
         NetworkManager.share.withdrowJobs(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - complated Job Rateus
+    func complatedJobRateus(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.complatedJobRateus(params: params){ (response) in
             switch response {
             case .success(let response):
                 completion(response ,"","")

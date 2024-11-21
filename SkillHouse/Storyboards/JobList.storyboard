@@ -690,14 +690,60 @@
                                     <constraint firstItem="r0d-ux-67K" firstAttribute="leading" secondItem="UId-SC-dt8" secondAttribute="leading" id="yjt-Bh-kSk"/>
                                 </constraints>
                             </view>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="z1L-e1-wml">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kH0-89-Imv" customClass="WithdrowView" customModule="SkillHouse" customModuleProvider="target">
+                                        <rect key="frame" x="16" y="276" width="361" height="300"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="300" id="saW-Iz-5Zw"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.29612585619999998" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="kH0-89-Imv" secondAttribute="trailing" constant="16" id="0gz-hU-vv1"/>
+                                    <constraint firstItem="kH0-89-Imv" firstAttribute="leading" secondItem="z1L-e1-wml" secondAttribute="leading" constant="16" id="1DJ-UR-lmU"/>
+                                    <constraint firstItem="kH0-89-Imv" firstAttribute="centerY" secondItem="z1L-e1-wml" secondAttribute="centerY" id="ILf-IR-hFu"/>
+                                    <constraint firstItem="kH0-89-Imv" firstAttribute="centerX" secondItem="z1L-e1-wml" secondAttribute="centerX" id="kWv-SQ-ldv"/>
+                                </constraints>
+                            </view>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2Gv-Ko-2i5">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bGe-Ol-qNW" customClass="RateView" customModule="SkillHouse" customModuleProvider="target">
+                                        <rect key="frame" x="16" y="241" width="361" height="370"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="370" id="9O7-ef-rZT"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.29612585619999998" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="bGe-Ol-qNW" secondAttribute="trailing" constant="16" id="9Xq-1F-N8Q"/>
+                                    <constraint firstItem="bGe-Ol-qNW" firstAttribute="centerX" secondItem="2Gv-Ko-2i5" secondAttribute="centerX" id="a7s-o6-aqT"/>
+                                    <constraint firstItem="bGe-Ol-qNW" firstAttribute="centerY" secondItem="2Gv-Ko-2i5" secondAttribute="centerY" id="pYy-zz-Xbi"/>
+                                    <constraint firstItem="bGe-Ol-qNW" firstAttribute="leading" secondItem="2Gv-Ko-2i5" secondAttribute="leading" constant="16" id="tUR-UL-lsR"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="JiP-1d-FNJ"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="z1L-e1-wml" firstAttribute="bottom" secondItem="yeu-Ot-IMc" secondAttribute="bottom" id="3FY-dy-i0k"/>
+                            <constraint firstItem="JiP-1d-FNJ" firstAttribute="trailing" secondItem="2Gv-Ko-2i5" secondAttribute="trailing" id="URQ-fi-nzO"/>
+                            <constraint firstAttribute="top" secondItem="2Gv-Ko-2i5" secondAttribute="top" id="WA2-1b-vde"/>
+                            <constraint firstItem="JiP-1d-FNJ" firstAttribute="leading" secondItem="z1L-e1-wml" secondAttribute="leading" id="XY9-BG-2Bw"/>
                             <constraint firstItem="JiP-1d-FNJ" firstAttribute="trailing" secondItem="UId-SC-dt8" secondAttribute="trailing" id="ZsZ-el-I4M"/>
                             <constraint firstAttribute="bottom" secondItem="UId-SC-dt8" secondAttribute="bottom" id="hDz-Iu-jkK"/>
                             <constraint firstItem="UId-SC-dt8" firstAttribute="top" secondItem="yeu-Ot-IMc" secondAttribute="top" id="iWU-yq-vHF"/>
+                            <constraint firstItem="2Gv-Ko-2i5" firstAttribute="leading" secondItem="JiP-1d-FNJ" secondAttribute="leading" id="ozR-9C-K82"/>
+                            <constraint firstAttribute="top" secondItem="z1L-e1-wml" secondAttribute="top" id="qrf-Na-bhT"/>
+                            <constraint firstItem="z1L-e1-wml" firstAttribute="trailing" secondItem="JiP-1d-FNJ" secondAttribute="trailing" id="wD0-0F-4UE"/>
                             <constraint firstItem="UId-SC-dt8" firstAttribute="leading" secondItem="JiP-1d-FNJ" secondAttribute="leading" id="xi1-4E-14g"/>
+                            <constraint firstItem="2Gv-Ko-2i5" firstAttribute="bottom" secondItem="yeu-Ot-IMc" secondAttribute="bottom" id="ybk-NK-WGF"/>
                         </constraints>
                     </view>
                     <connections>
@@ -728,6 +774,8 @@
                         <outlet property="paymentHoldView" destination="dAi-hJ-Iax" id="GVz-e2-dKl"/>
                         <outlet property="paymentLabel" destination="sYW-96-hfg" id="0Bk-IO-hFp"/>
                         <outlet property="paymentValueLabel" destination="DXk-rU-9mf" id="Jvs-GM-ewG"/>
+                        <outlet property="rateusHoldView" destination="bGe-Ol-qNW" id="nsZ-jt-T2O"/>
+                        <outlet property="rateusView" destination="2Gv-Ko-2i5" id="MUn-Ud-4J0"/>
                         <outlet property="skillHoldView" destination="Fj7-dA-MbB" id="YoL-9g-uMj"/>
                         <outlet property="skillLabel" destination="eza-1T-FIj" id="L6V-de-ytd"/>
                         <outlet property="skillTypeLabel" destination="31N-Wp-ToI" id="eHP-Cy-mWR"/>
@@ -736,6 +784,8 @@
                         <outlet property="startDateLabel" destination="D1G-oK-Urp" id="tpW-Bx-pZe"/>
                         <outlet property="threeStar" destination="Zy7-PZ-cLn" id="0gk-Kb-08U"/>
                         <outlet property="twoStar" destination="e2f-df-FJ6" id="mhf-UQ-Sbp"/>
+                        <outlet property="withdrowJobHoldView" destination="kH0-89-Imv" id="Do2-eE-SiG"/>
+                        <outlet property="withdrowJobView" destination="z1L-e1-wml" id="UsA-ez-1Tm"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="AVt-vu-zGp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

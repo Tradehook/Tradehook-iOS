@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		C01152252CB3EF0600BB42BE /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = C01152242CB3EF0600BB42BE /* GoogleMaps */; };
 		C0450B2F2CABF06E00F35153 /* SVProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = C0450B2E2CABF06E00F35153 /* SVProgressHUD */; };
+		C047EA312CEF34850089B577 /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = C047EA302CEF34850089B577 /* GooglePlaces */; };
+		C047EA332CEF34850089B577 /* GooglePlacesSwift in Frameworks */ = {isa = PBXBuildFile; productRef = C047EA322CEF34850089B577 /* GooglePlacesSwift */; };
 		C0788CC42C9D666700744297 /* CombineMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC32C9D666700744297 /* CombineMoya */; };
 		C0788CC62C9D666700744297 /* Moya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC52C9D666700744297 /* Moya */; };
 		C0788CC82C9D666700744297 /* ReactiveMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC72C9D666700744297 /* ReactiveMoya */; };
@@ -88,6 +90,8 @@
 				C0788CCA2C9D666700744297 /* RxMoya in Frameworks */,
 				C0788CC82C9D666700744297 /* ReactiveMoya in Frameworks */,
 				C084A5BC2CA684D7006A37C9 /* IQKeyboardManagerSwift in Frameworks */,
+				C047EA312CEF34850089B577 /* GooglePlaces in Frameworks */,
+				C047EA332CEF34850089B577 /* GooglePlacesSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -159,6 +163,8 @@
 				C0D5DA572CAD21C3009A2371 /* SDWebImage */,
 				C0EC5D2F2CAD5CDA0027ED4D /* iOSDropDown */,
 				C01152242CB3EF0600BB42BE /* GoogleMaps */,
+				C047EA302CEF34850089B577 /* GooglePlaces */,
+				C047EA322CEF34850089B577 /* GooglePlacesSwift */,
 			);
 			productName = SkillHouse;
 			productReference = C00EF7FB2C9D27A600EB04A8 /* SkillHouse.app */;
@@ -250,6 +256,7 @@
 				C0D5DA562CAD21C3009A2371 /* XCRemoteSwiftPackageReference "SDWebImage" */,
 				C0EC5D2E2CAD5CDA0027ED4D /* XCRemoteSwiftPackageReference "iOSDropDown" */,
 				C01152232CB3EF0600BB42BE /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
+				C047EA2F2CEF34850089B577 /* XCRemoteSwiftPackageReference "ios-places-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C00EF7FC2C9D27A600EB04A8 /* Products */;
@@ -354,7 +361,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 7JUYJKB25Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkillHouse/Info.plist;
@@ -391,7 +398,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 7JUYJKB25Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkillHouse/Info.plist;
@@ -671,6 +678,14 @@
 				minimumVersion = 2.3.1;
 			};
 		};
+		C047EA2F2CEF34850089B577 /* XCRemoteSwiftPackageReference "ios-places-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-places-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.2.0;
+			};
+		};
 		C0788CC22C9D666700744297 /* XCRemoteSwiftPackageReference "Moya" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Moya/Moya.git";
@@ -723,6 +738,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C0450B2D2CABF06E00F35153 /* XCRemoteSwiftPackageReference "SVProgressHUD" */;
 			productName = SVProgressHUD;
+		};
+		C047EA302CEF34850089B577 /* GooglePlaces */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C047EA2F2CEF34850089B577 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
+			productName = GooglePlaces;
+		};
+		C047EA322CEF34850089B577 /* GooglePlacesSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C047EA2F2CEF34850089B577 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
+			productName = GooglePlacesSwift;
 		};
 		C0788CC32C9D666700744297 /* CombineMoya */ = {
 			isa = XCSwiftPackageProductDependency;

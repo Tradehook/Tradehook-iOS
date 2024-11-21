@@ -50,7 +50,7 @@ class ConnectionListManageViewController: UIViewController {
         getConnectionList(statusValue: 1)
         
         self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
-        self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
+        self.errorLabel.text = "COMEN_FRIENDLIST_EMPTY_MESSAGE".localized
         setupRefreshControl()
     }
     
@@ -86,6 +86,7 @@ class ConnectionListManageViewController: UIViewController {
                         self.connectionListManageTableView.isHidden = false
                     } else {
                         self.errorLabel.isHidden = false
+                        self.errorLabel.text = "COMEN_FRIENDLIST_EMPTY_MESSAGE".localized
                         self.connectionListManageTableView.isHidden = true
                     }
                 } else {
@@ -95,6 +96,7 @@ class ConnectionListManageViewController: UIViewController {
                         self.connectionListManageTableView.isHidden = false
                     } else {
                         self.errorLabel.isHidden = false
+                        self.errorLabel.text = "COMEN_FRIENDREQUEST_EMPTY_MESSAGE".localized
                         self.connectionListManageTableView.isHidden = true
                     }
                 }
@@ -118,6 +120,7 @@ class ConnectionListManageViewController: UIViewController {
                     
                     if self.connectionViewModule.friendListDetails.data?.isEmpty == true {
                         self.errorLabel.isHidden = false
+                        self.errorLabel.text = "COMEN_FRIENDLIST_EMPTY_MESSAGE".localized
                         self.connectionListManageTableView.isHidden = true
                     }
                 }
@@ -140,6 +143,7 @@ class ConnectionListManageViewController: UIViewController {
                     
                     if self.connectionViewModule.friendRequestListDetails.data?.isEmpty == true {
                         self.errorLabel.isHidden = false
+                        self.errorLabel.text = "COMEN_FRIENDREQUEST_EMPTY_MESSAGE".localized
                         self.connectionListManageTableView.isHidden = true
                     }
                 }
@@ -170,6 +174,7 @@ class ConnectionListManageViewController: UIViewController {
             self.connectionListManageTableView.isHidden = false
         } else {
             self.errorLabel.isHidden = false
+            self.errorLabel.text = "COMEN_FRIENDLIST_EMPTY_MESSAGE".localized
             self.connectionListManageTableView.isHidden = true
             getConnectionList(statusValue: 1)
         }
@@ -189,6 +194,7 @@ class ConnectionListManageViewController: UIViewController {
             self.connectionListManageTableView.isHidden = false
         } else {
             self.errorLabel.isHidden = false
+            self.errorLabel.text = "COMEN_FRIENDREQUEST_EMPTY_MESSAGE".localized
             self.connectionListManageTableView.isHidden = true
             getConnectionList(statusValue: 2)
         }
@@ -233,6 +239,31 @@ extension ConnectionListManageViewController : UITableViewDelegate , UITableView
             return 106
         } else {
             return 125
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        // Move Edit Profile Screen
+        if isFriendListSelecved {
+            if let friendList = connectionViewModule.friendListDetails.data?[indexPath.row] {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                    return
+                }
+                vc.userProfileVisit = true
+                vc.userId = friendList.id
+                self.navigationController?.pushViewController(vc, animated: true)
+                
+            }
+        } else {
+            if let friendList = connectionViewModule.friendRequestListDetails.data?[indexPath.row] {
+                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                    return
+                }
+                vc.userProfileVisit = true
+                vc.userId = friendList.id
+                self.navigationController?.pushViewController(vc, animated: true)
+                
+            }
         }
     }
 }

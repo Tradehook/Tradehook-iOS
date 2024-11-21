@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Proxima Nova Bold.otf">
+            <string>ProximaNova-Bold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="WithdrowView" customModule="SkillHouse" customModuleProvider="target">
+            <connections>
+                <outlet property="contentView" destination="iN0-l3-epB" id="ghi-Ji-6NL"/>
+                <outlet property="descriptionLabel" destination="pO9-ll-GRK" id="kPm-Oj-pHx"/>
+                <outlet property="reportLabel" destination="xEs-v6-xMC" id="bvY-9j-m2g"/>
+                <outlet property="reportTextView" destination="IYv-X7-g5C" id="vc1-JA-IoU"/>
+                <outlet property="submitButton" destination="la3-Tn-bGJ" id="BjV-k6-eD0"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="411" height="416"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3jC-3d-OhB">
+                    <rect key="frame" x="0.0" y="0.0" width="411" height="416"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xEs-v6-xMC">
+                            <rect key="frame" x="24" y="24" width="42" height="21"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" name="DarkGray"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dFM-an-AyT">
+                            <rect key="frame" x="373" y="22" width="20" height="25"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="20" id="Zuu-Ib-P9k"/>
+                                <constraint firstAttribute="height" constant="25" id="uB8-3t-eQk"/>
+                            </constraints>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal" image="ic_black_close"/>
+                            <connections>
+                                <action selector="closeButtonAction:" destination="-1" eventType="touchUpInside" id="ju4-X9-BP6"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pO9-ll-GRK">
+                            <rect key="frame" x="24" y="55" width="42" height="21"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" name="DarkGray"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="IYv-X7-g5C">
+                            <rect key="frame" x="20" y="83" width="371" height="249"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <color key="textColor" name="DarkGray"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                        </textView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="la3-Tn-bGJ">
+                            <rect key="frame" x="18" y="352" width="375" height="42"/>
+                            <color key="backgroundColor" name="AppBlue"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="42" id="7h5-8h-Vn3"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="18"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal">
+                                <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </state>
+                            <connections>
+                                <action selector="submitButtonAction:" destination="-1" eventType="touchUpInside" id="XgQ-Dd-nce"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="xEs-v6-xMC" firstAttribute="top" secondItem="3jC-3d-OhB" secondAttribute="top" constant="24" id="1CZ-uN-5jA"/>
+                        <constraint firstAttribute="trailing" secondItem="la3-Tn-bGJ" secondAttribute="trailing" constant="18" id="82M-Na-jH4"/>
+                        <constraint firstItem="dFM-an-AyT" firstAttribute="centerY" secondItem="xEs-v6-xMC" secondAttribute="centerY" id="Vbq-nQ-1Zq"/>
+                        <constraint firstItem="pO9-ll-GRK" firstAttribute="leading" secondItem="3jC-3d-OhB" secondAttribute="leading" constant="24" id="VlW-Lu-wUV"/>
+                        <constraint firstItem="pO9-ll-GRK" firstAttribute="top" secondItem="xEs-v6-xMC" secondAttribute="bottom" constant="10" id="Vu0-e7-kzc"/>
+                        <constraint firstAttribute="bottom" secondItem="la3-Tn-bGJ" secondAttribute="bottom" constant="22" id="cra-me-w8v"/>
+                        <constraint firstAttribute="trailing" secondItem="dFM-an-AyT" secondAttribute="trailing" constant="18" id="fQQ-Of-yRb"/>
+                        <constraint firstItem="xEs-v6-xMC" firstAttribute="leading" secondItem="3jC-3d-OhB" secondAttribute="leading" constant="24" id="faR-Kw-Qif"/>
+                        <constraint firstItem="la3-Tn-bGJ" firstAttribute="leading" secondItem="3jC-3d-OhB" secondAttribute="leading" constant="18" id="kSU-FV-qar"/>
+                        <constraint firstItem="IYv-X7-g5C" firstAttribute="leading" secondItem="3jC-3d-OhB" secondAttribute="leading" constant="20" id="pmw-a0-9PL"/>
+                        <constraint firstItem="la3-Tn-bGJ" firstAttribute="top" secondItem="IYv-X7-g5C" secondAttribute="bottom" constant="20" id="su6-VH-6nn"/>
+                        <constraint firstItem="IYv-X7-g5C" firstAttribute="top" secondItem="pO9-ll-GRK" secondAttribute="bottom" constant="7" id="t3S-ie-eIS"/>
+                        <constraint firstAttribute="trailing" secondItem="IYv-X7-g5C" secondAttribute="trailing" constant="20" id="zcQ-uB-lTB"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="3jC-3d-OhB" firstAttribute="bottom" secondItem="iN0-l3-epB" secondAttribute="bottom" id="3dp-Yo-OgP"/>
+                <constraint firstItem="3jC-3d-OhB" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="Aln-Vu-ySy"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="3jC-3d-OhB" secondAttribute="trailing" id="XAu-0D-hWn"/>
+                <constraint firstItem="3jC-3d-OhB" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="iIA-En-Wiz"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="75.572519083969468" y="-185.91549295774649"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="ic_black_close" width="16" height="14"/>
+        <namedColor name="AppBlue">
+            <color red="0.0" green="0.28999999165534973" blue="0.67799997329711914" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="DarkGray">
+            <color red="0.125" green="0.1289999932050705" blue="0.14100000262260437" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

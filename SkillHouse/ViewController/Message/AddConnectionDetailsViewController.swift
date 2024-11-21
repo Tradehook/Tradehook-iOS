@@ -142,6 +142,18 @@ extension AddConnectionDetailsViewController : UITableViewDelegate, UITableViewD
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 106
     }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if let friendList = connectionViewModule.allUserDetails.data?[indexPath.row] {
+            guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+                return
+            }
+            vc.userProfileVisit = true
+            vc.userId = friendList.id
+            self.navigationController?.pushViewController(vc, animated: true)
+            
+        }
+    }
 }
 
 extension AddConnectionDetailsViewController: AddConnectionTableViewCellDelegate {

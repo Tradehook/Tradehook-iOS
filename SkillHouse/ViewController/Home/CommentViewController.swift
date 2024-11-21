@@ -91,7 +91,7 @@ class CommentViewController: UIViewController {
 //            hideLoader()
             if data?.status ?? false {
                 if let likeDetails = data?.data {
-                    if let index = self.postViewModule.allCommentDetails.data?.firstIndex(where: { $0.id == likeDetails.comment_id }) {
+                    if let _ = self.postViewModule.allCommentDetails.data?.firstIndex(where: { $0.id == likeDetails.comment_id }) {
 //                        if likeDetails.type  == 1 {
 //                            self.postViewModule.allCommentDetails.data?[index].user_like?.type = 1
 //                            if let likeCount = self.postViewModule.allCommentDetails.data?[index].like_count {

@@ -13,7 +13,10 @@ import CoreLocation
 class JobListingDetailsViewController: UIViewController {
 
     @IBOutlet weak var applyWorkButton: UIButton!
-    
+    @IBOutlet weak var rateusHoldView: RateView!
+    @IBOutlet weak var rateusView: UIView!
+    @IBOutlet weak var withdrowJobHoldView: WithdrowView!
+    @IBOutlet weak var withdrowJobView: UIView!
     @IBOutlet weak var messageButton: UIButton!
     @IBOutlet weak var companyLogoImage: UIImageView!
     @IBOutlet weak var locationLabel: UILabel!
@@ -202,6 +205,24 @@ class JobListingDetailsViewController: UIViewController {
             applyWorkButton.setTitle("COMEN_RATE_NOW".localized, for: .normal)
             messageButton.isHidden = true
         }
+        
+        self.withdrowJobHoldView.layer.cornerRadius = 10
+        withdrowJobHoldView.dismiss =  {
+            self.withdrowJobHoldView.isHidden = true
+        }
+        
+        withdrowJobHoldView.submitTapped =  { withdrowComment , postId in
+            self.withdrowJobs(resone: withdrowComment)
+        }
+        
+        self.rateusHoldView.layer.cornerRadius = 10
+        rateusHoldView.dismiss =  {
+            self.rateusHoldView.isHidden = true
+        }
+        
+        rateusHoldView.submitTapped =  { rateusComment , rateing in
+            self.rateUsJob(resone: rateusComment, rateing: rateing)
+        }
     }
     
     func setRating(rating: String) {
@@ -333,8 +354,25 @@ class JobListingDetailsViewController: UIViewController {
     // WithDrow Job API
     func withdrowJobs(resone:String){
         showLoder()
-        let param = ["job_id":"\(jobDetails.id ?? 0)","bid_amount":resone] as [String : Any]
+        let param = ["job_id":"\(jobDetails.id ?? 0)","reason":resone] as [String : Any]
         jobViewInfo.withdrowJobs(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.messageButton.isHidden = true
+                    self.applyWorkButton.isHidden = true
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Rate Us Job API
+    func rateUsJob(resone:String,rateing:Double){
+        showLoder()
+        let param = ["job_id":"\(jobDetails.id ?? 0)","over_all_rating":rateing,"comment":resone] as [String : Any]
+        jobViewInfo.complatedJobRateus(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
@@ -358,9 +396,9 @@ class JobListingDetailsViewController: UIViewController {
         if jobDetails.status == "Open" {
             showInputAlert(on: self)
         } else if jobDetails.status == "Ongoing" ||  jobDetails.status == "Upcoming" {
-            withdrowJobs(resone: "")
-        } else {
-           // complated
+            withdrowJobView.isHidden = false
+        } else if jobDetails.status == "Completed" {
+            rateusView.isHidden = false
         }
     }
     

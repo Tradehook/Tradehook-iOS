@@ -310,6 +310,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Complated Job Rateus 
+    func complatedJobRateus(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.complatedJobRateus(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "complatedJobRateus", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {
         switch result {

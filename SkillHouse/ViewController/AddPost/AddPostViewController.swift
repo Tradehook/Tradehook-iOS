@@ -9,6 +9,8 @@ import UIKit
 import iOSDropDown
 import PhotosUI
 import AVFoundation
+import GooglePlaces
+
 
 class AddPostViewController: UIViewController {
     
@@ -160,6 +162,12 @@ class AddPostViewController: UIViewController {
         self.locationErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.skillErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.tagAgencyErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        
+//        @objc func openSearch() {
+//            let autocompleteController = GMSAutocompleteViewController()
+//            autocompleteController.delegate = self
+//            present(autocompleteController, animated: true, completion: nil)
+//        }
     }
     
     func freshPostDetailsSetup() {
@@ -379,13 +387,17 @@ class AddPostViewController: UIViewController {
     }
     
     @IBAction func tagUserButtonAction(_ sender: Any) {
-        self.tagAgencyErrorLabel.text = ""
-        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
-            return
-        }
-        vc.delegate = self
-        vc.selectedUser = self.selectedUser
-        self.navigationController?.pushViewController(vc, animated: true)
+//        self.tagAgencyErrorLabel.text = ""
+//        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
+//            return
+//        }
+//        vc.delegate = self
+//        vc.selectedUser = self.selectedUser
+//        self.navigationController?.pushViewController(vc, animated: true)
+        
+        let autocompleteController = GMSAutocompleteViewController()
+        autocompleteController.delegate = self
+        present(autocompleteController, animated: true, completion: nil)
     }
     
     @IBAction func deleteButtonAction(_ sender: Any) {
@@ -601,7 +613,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
     func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
         // Dismiss the picker when done
         picker.dismiss(animated: true, completion: nil)
-        
+        showLoder()
         // Process the selected items
         for result in results {
             // If the selected item is an image or video
@@ -617,6 +629,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                             media.type = 1
                             self.userPickedMedia.append(media)
                             DispatchQueue.main.async {
+                                hideLoader()
                                 self.postMediaCollectionView.reloadData()
                                 self.pageController.numberOfPages = self.userPickedMedia.count
                                 self.deleteButton.isHidden = false
@@ -629,6 +642,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                             media.pickedImage = true
                             self.postViewModule.postDetail.data?.galleries?.append(media)
                             DispatchQueue.main.async {
+                                hideLoader()
                                 self.postMediaCollectionView.reloadData()
                                 self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
                                 self.deleteButton.isHidden = false
@@ -656,6 +670,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                                         media.type = 2
                                         self.userPickedMedia.append(media)
                                         DispatchQueue.main.async {
+                                            hideLoader()
                                             self.postMediaCollectionView.reloadData()
                                             self.pageController.numberOfPages = self.userPickedMedia.count
                                             self.deleteButton.isHidden = false
@@ -667,19 +682,23 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                                         media.pickedImage = true
                                         self.postViewModule.postDetail.data?.galleries?.append(media)
                                         DispatchQueue.main.async {
+                                            hideLoader()
                                             self.postMediaCollectionView.reloadData()
                                             self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
                                             self.deleteButton.isHidden = false
                                         }
                                     }
                                 } else if let error = error {
+                                    hideLoader()
                                     print("Error converting video: \(error.localizedDescription)")
                                 }
                             } catch {
+                                hideLoader()
                                 print("Error loading video data: \(error.localizedDescription)")
                             }
                         }
                     } catch {
+                        hideLoader()
                         print("Error loading image from URL: \(error)")
                     }
                 }
@@ -693,6 +712,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
         // Check if the file size is greater than 10 MB (10 * 1024 * 1024 bytes)
         if fileSize > 10 * 1024 * 1024 {
             DispatchQueue.main.async {
+                hideLoader()
                 self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 10 MB. Please select a smaller file.")
             }
             completion(false, nil) // Call completion with failure
@@ -704,12 +724,14 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
 
         // Check if the asset is playable
         if !asset.isPlayable {
+            hideLoader()
             print("The asset is not playable, check the file format")
             completion(false, nil)
             return
         }
 
         guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetLowQuality) else {
+            hideLoader()
             print("Could not create AVAssetExportSession")
             completion(false, nil)
             return
@@ -724,6 +746,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
             do {
                 try FileManager.default.removeItem(at: outputURL)
             } catch {
+                hideLoader()
                 print("Error removing existing file: \(error.localizedDescription)")
             }
         }
@@ -853,5 +876,23 @@ extension AddPostViewController : UITextFieldDelegate {
         } else if locationTF == textField{
             locationErrorLabel.text = ""
         }
+    }
+}
+
+extension AddPostViewController: GMSAutocompleteViewControllerDelegate {
+    func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
+        dismiss(animated: true, completion: nil)
+        print("Place name: \(place.name ?? "")")
+        print("Place address: \(place.formattedAddress ?? "")")
+        print("Place location: \(place.coordinate.latitude), \(place.coordinate.longitude)")
+    }
+    
+    func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: any Error) {
+        dismiss(animated: true, completion: nil)
+        print("Error: ", error.localizedDescription)
+    }
+    
+    func wasCancelled(_ viewController: GMSAutocompleteViewController) {
+        dismiss(animated: true, completion: nil)
     }
 }

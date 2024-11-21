@@ -238,25 +238,25 @@ class ProfileViewController: UIViewController {
     
     func setRating(rating: String) {
         let ratingValue = Double(rating) ?? 0
-        if ratingValue == 5.0 {
+        if ratingValue == 5.0 || ratingValue == 4.5{
             oneStar.isHidden = false
             twoStar.isHidden = false
             threeStar.isHidden = false
             fourStar.isHidden = false
             fiveStar.isHidden = false
-        } else if ratingValue == 4.0 {
+        } else if ratingValue == 4.0 || ratingValue == 3.5{
             oneStar.isHidden = false
             twoStar.isHidden = false
             threeStar.isHidden = false
             fourStar.isHidden = false
             fiveStar.isHidden = true
-        } else if ratingValue == 3.0 {
+        } else if ratingValue == 3.0 || ratingValue == 2.5{
             oneStar.isHidden = false
             twoStar.isHidden = false
             threeStar.isHidden = false
             fourStar.isHidden = true
             fiveStar.isHidden = true
-        } else if ratingValue == 2.0 {
+        } else if ratingValue == 2.0 || ratingValue == 1.5{
             oneStar.isHidden = false
             twoStar.isHidden = false
             threeStar.isHidden = true
@@ -307,9 +307,11 @@ class ProfileViewController: UIViewController {
         showLoder()
         var param = [:] as [String : Any]
         if type == 1 {
-            param = ["type":type,"page":self.postViewModule.imagePageId,"page_size":postViewModule.imagePageLimit] as [String : Any]
+            param = ["type":type] as [String : Any]
+//            param = ["type":type,"page":self.postViewModule.imagePageId,"page_size":postViewModule.imagePageLimit] as [String : Any]
         } else {
-            param = ["type":type,"page":self.postViewModule.videoPageId,"page_size":postViewModule.videoPageLimit] as [String : Any]
+            param = ["type":type] as [String : Any]
+//            param = ["type":type,"page":self.postViewModule.videoPageId,"page_size":postViewModule.videoPageLimit] as [String : Any]
         }
         postViewModule.getUserMediaListing(params: param, type: type) { data, status, mes in
             hideLoader()
@@ -462,10 +464,10 @@ class ProfileViewController: UIViewController {
         type = 2
         if self.postViewModule.userVideoList.count != 0 {
             self.errorLabel.isHidden = true
-            self.postTableView.isHidden = false
+            self.gridCollectionView.isHidden = false
             self.gridCollectionView.reloadData()
         } else {
-            self.postTableView.isHidden = true
+            self.gridCollectionView.isHidden = true
             self.errorLabel.isHidden = false
             self.errorLabel.text = "COMEN_VIDEOS_ERROR_MESSAGE".localized
         }
@@ -480,10 +482,10 @@ class ProfileViewController: UIViewController {
         type = 1
         if self.postViewModule.userImagesList.count != 0 {
             self.errorLabel.isHidden = true
-            self.postTableView.isHidden = false
+            self.gridCollectionView.isHidden = false
             self.gridCollectionView.reloadData()
         } else {
-            self.postTableView.isHidden = true
+            self.gridCollectionView.isHidden = true
             self.errorLabel.isHidden = false
             self.errorLabel.text = "COMEN_PHOTOS_ERROR_MESSAGE".localized
         }
