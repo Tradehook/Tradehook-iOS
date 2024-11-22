@@ -106,6 +106,7 @@
 "COMEN_FRIENDLIST_EMPTY_MESSAGE"                      = "No friend found.";
 "COMEN_FRIENDREQUEST_EMPTY_MESSAGE"                   = "No freind request found.";
 "COMEN_PHOTO_VIDEO_EMPTY_MESSAGE"                     = "Photo And Video not available.";
+"COMEN_PHOTO_VIDEO_ERROR_MESSAGE"                     = "One Video/Image upload is mandatory";
 
 // Home Section
 "SETTINGS"                                            = "Settings";

@@ -14,6 +14,7 @@ import GooglePlaces
 
 class AddPostViewController: UIViewController {
     
+    @IBOutlet weak var imageOrvideoErrorLabel: UILabel!
     @IBOutlet weak var addPostButton: UIButton!
     @IBOutlet weak var tagAgencyErrorLabel: UILabel!
     @IBOutlet weak var skillErrorLabel: UILabel!
@@ -162,6 +163,7 @@ class AddPostViewController: UIViewController {
         self.locationErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.skillErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.tagAgencyErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.imageOrvideoErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         
 //        @objc func openSearch() {
 //            let autocompleteController = GMSAutocompleteViewController()
@@ -195,6 +197,7 @@ class AddPostViewController: UIViewController {
         userPickedMedia.removeAll()
         self.tagUserDisplayCollectionView.reloadData()
         self.postMediaCollectionView.reloadData()
+        self.imageOrvideoErrorLabel.text = ""
         saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
         addPostButton.setTitle("COMEN_ADD_POST".localized, for: .normal)
         self.deleteButton.isHidden = true
@@ -291,6 +294,7 @@ class AddPostViewController: UIViewController {
             if data?.status ?? false {
                 self.postViewModule.postDetail.data?.galleries?.remove(at: self.pageController.currentPage)
                 self.postMediaCollectionView.reloadData()
+                self.imageOrvideoErrorLabel.text = ""
                 self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -322,6 +326,7 @@ class AddPostViewController: UIViewController {
         self.isEditPost = true
         self.isEditScreenToMove = false
         self.postMediaCollectionView.reloadData()
+        self.imageOrvideoErrorLabel.text = ""
         self.pageController.currentPage = 0              // Start at the first page
         self.pageController.hidesForSinglePage = true
         self.pageController.numberOfPages = homeFeed.galleries?.count ?? 0
@@ -401,6 +406,7 @@ class AddPostViewController: UIViewController {
             if userPickedMedia.isEmpty == false {
                 userPickedMedia.remove(at: self.pageController.currentPage)
                 postMediaCollectionView.reloadData()
+                self.imageOrvideoErrorLabel.text = ""
                 self.pageController.numberOfPages = userPickedMedia.count
                 if userPickedMedia.isEmpty == true {
                     deleteButton.isHidden = true
@@ -409,6 +415,7 @@ class AddPostViewController: UIViewController {
                 }
             } else {
                 postMediaCollectionView.reloadData()
+                self.imageOrvideoErrorLabel.text = ""
                 self.pageController.numberOfPages = userPickedMedia.count
             }
         } else {
@@ -416,6 +423,7 @@ class AddPostViewController: UIViewController {
                 if postViewModule.postDetail.data?.galleries?[pageController.currentPage].pickedImage == true {
                     self.postViewModule.postDetail.data?.galleries?.remove(at: self.pageController.currentPage)
                     self.postMediaCollectionView.reloadData()
+                    self.imageOrvideoErrorLabel.text = ""
                     self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
                 } else {
                     if let id = postViewModule.postDetail.data?.galleries?[pageController.currentPage].id {
@@ -461,10 +469,6 @@ class AddPostViewController: UIViewController {
             tagAgencyErrorLabel.text = ""
         }
         
-        if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || skillErrorLabel.text?.isEmpty == false || tagAgencyErrorLabel.text?.isEmpty == false {
-            return
-        }
-        
         if isEditPost == false {
             for userMedia in userPickedMedia {
                 if userMedia.type == 1 {
@@ -504,6 +508,18 @@ class AddPostViewController: UIViewController {
                 }
             }
         }
+        
+        if self.imagesData.isEmpty && self.videoData.isEmpty {
+            self.imageOrvideoErrorLabel.text = "COMEN_PHOTO_VIDEO_ERROR_MESSAGE".localized
+        } else {
+            self.imageOrvideoErrorLabel.text = ""
+        }
+        
+        if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || skillErrorLabel.text?.isEmpty == false || tagAgencyErrorLabel.text?.isEmpty == false || imageOrvideoErrorLabel.text?.isEmpty == false {
+            return
+        }
+        
+        
         
         let tagUserId = selectedUser.map { $0.id }
         let tagsUserString = tagUserId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
@@ -627,6 +643,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                             DispatchQueue.main.async {
                                 hideLoader()
                                 self.postMediaCollectionView.reloadData()
+                                self.imageOrvideoErrorLabel.text = ""
                                 self.pageController.numberOfPages = self.userPickedMedia.count
                                 self.deleteButton.isHidden = false
                             }
@@ -640,6 +657,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                             DispatchQueue.main.async {
                                 hideLoader()
                                 self.postMediaCollectionView.reloadData()
+                                self.imageOrvideoErrorLabel.text = ""
                                 self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
                                 self.deleteButton.isHidden = false
                             }
@@ -668,6 +686,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                                         DispatchQueue.main.async {
                                             hideLoader()
                                             self.postMediaCollectionView.reloadData()
+                                            self.imageOrvideoErrorLabel.text = ""
                                             self.pageController.numberOfPages = self.userPickedMedia.count
                                             self.deleteButton.isHidden = false
                                         }
@@ -680,6 +699,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                                         DispatchQueue.main.async {
                                             hideLoader()
                                             self.postMediaCollectionView.reloadData()
+                                            self.imageOrvideoErrorLabel.text = ""
                                             self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
                                             self.deleteButton.isHidden = false
                                         }
@@ -801,6 +821,7 @@ extension AddPostViewController: MediaPickerDelegate {
                 self.userPickedMedia.append(media)
                 DispatchQueue.main.async {
                     self.postMediaCollectionView.reloadData()
+                    self.imageOrvideoErrorLabel.text = ""
                     self.pageController.numberOfPages = self.userPickedMedia.count
                     self.deleteButton.isHidden = false
                 }
@@ -812,6 +833,7 @@ extension AddPostViewController: MediaPickerDelegate {
                 self.postViewModule.postDetail.data?.galleries?.append(media)
                 DispatchQueue.main.async {
                     self.postMediaCollectionView.reloadData()
+                    self.imageOrvideoErrorLabel.text = ""
                     self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
                     self.deleteButton.isHidden = false
                 }
@@ -884,6 +906,7 @@ extension AddPostViewController : UITextFieldDelegate {
 extension AddPostViewController: GMSAutocompleteViewControllerDelegate {
     func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
         dismiss(animated: true, completion: nil)
+        locationErrorLabel.text = ""
         locationTF.text = place.formattedAddress ?? ""
     }
     

@@ -12,11 +12,14 @@ import CoreLocation
 
 class JobListingDetailsViewController: UIViewController {
 
+    @IBOutlet weak var reportButton: UIButton!
     @IBOutlet weak var applyWorkButton: UIButton!
     @IBOutlet weak var rateusHoldView: RateView!
     @IBOutlet weak var rateusView: UIView!
     @IBOutlet weak var withdrowJobHoldView: WithdrowView!
     @IBOutlet weak var withdrowJobView: UIView!
+    @IBOutlet weak var reportHoldView: UIView!
+    @IBOutlet weak var reportView: ReportView!
     @IBOutlet weak var messageButton: UIButton!
     @IBOutlet weak var companyLogoImage: UIImageView!
     @IBOutlet weak var locationLabel: UILabel!
@@ -188,6 +191,7 @@ class JobListingDetailsViewController: UIViewController {
         }
         
         if jobDetails.status == "Open" {
+            reportButton.isHidden = true
             if jobDetails.is_applied == 1 {
                 messageButton.isHidden = false
                 applyWorkButton.setTitle("UPDATE_BID_PRICE".localized, for: .normal)
@@ -198,12 +202,15 @@ class JobListingDetailsViewController: UIViewController {
         } else if jobDetails.status == "Ongoing" {
             applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
             messageButton.isHidden = false
+            reportButton.isHidden = false
         } else if jobDetails.status == "Upcoming" {
             applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
             messageButton.isHidden = false
+            reportButton.isHidden = true
         } else if jobDetails.status == "Completed" {
             applyWorkButton.setTitle("COMEN_RATE_NOW".localized, for: .normal)
             messageButton.isHidden = true
+            reportButton.isHidden = false
         }
         
         self.withdrowJobHoldView.layer.cornerRadius = 10
@@ -222,6 +229,15 @@ class JobListingDetailsViewController: UIViewController {
         
         rateusHoldView.submitTapped =  { rateusComment , rateing in
             self.rateUsJob(resone: rateusComment, rateing: rateing)
+        }
+        
+        self.reportView.layer.cornerRadius = 10
+        reportView.dismiss =  {
+            self.reportHoldView.isHidden = true
+        }
+        
+        reportView.submitTapped =  { reportComment , postId in
+            self.jobReport(reportComment: reportComment)
         }
     }
     
@@ -351,6 +367,24 @@ class JobListingDetailsViewController: UIViewController {
         }
     }
     
+    // job Report
+    func jobReport(reportComment:String){
+        showLoder()
+        let param = ["model_id":jobDetails.id ?? 0,"type":2,"comment":reportComment] as [String : Any]
+        jobViewInfo.userPostReport(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.reportHoldView.isHidden = true
+                self.reportView.reportTextView.text = ""
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "" )
+            }else {
+                self.reportHoldView.isHidden = true
+                self.reportView.reportTextView.text = ""
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     // WithDrow Job API
     func withdrowJobs(resone:String){
         showLoder()
@@ -400,6 +434,10 @@ class JobListingDetailsViewController: UIViewController {
         } else if jobDetails.status == "Completed" {
             rateusView.isHidden = false
         }
+    }
+    
+    @IBAction func reportButtonAction(_ sender: Any) {
+        self.reportHoldView.isHidden = false
     }
     
     @IBAction func backButtonAction(_ sender: Any) {

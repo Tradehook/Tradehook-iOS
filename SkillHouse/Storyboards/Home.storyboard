@@ -3014,7 +3014,7 @@
                                         <rect key="frame" x="0.0" y="0.0" width="440" height="861"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sll-xB-G55">
-                                                <rect key="frame" x="0.0" y="0.0" width="440" height="1023"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="440" height="1033"/>
                                                 <subviews>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eOn-hv-Bhb">
                                                         <rect key="frame" x="20" y="35" width="400" height="356"/>
@@ -3074,8 +3074,14 @@
                                                             <constraint firstItem="XYb-r1-4Xj" firstAttribute="leading" secondItem="LdJ-fs-lEE" secondAttribute="trailing" constant="10" id="xH6-6p-7FR"/>
                                                         </constraints>
                                                     </view>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mgR-0Y-fG6">
+                                                        <rect key="frame" x="20" y="406" width="0.0" height="0.0"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <color key="textColor" systemColor="systemRedColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="v0V-oB-ndi">
-                                                        <rect key="frame" x="20" y="411" width="400" height="71"/>
+                                                        <rect key="frame" x="20" y="421" width="400" height="71"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nhS-NX-g8p">
                                                                 <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
@@ -3125,7 +3131,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7ds-sf-bjd">
-                                                        <rect key="frame" x="20" y="497" width="400" height="151"/>
+                                                        <rect key="frame" x="20" y="507" width="400" height="151"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lN3-YM-y01">
                                                                 <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
@@ -3176,7 +3182,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OJi-EF-gEd">
-                                                        <rect key="frame" x="20" y="663" width="400" height="71"/>
+                                                        <rect key="frame" x="20" y="673" width="400" height="71"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tf2-Oj-lP2">
                                                                 <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
@@ -3226,7 +3232,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fKC-zt-96N">
-                                                        <rect key="frame" x="20" y="749" width="400" height="71"/>
+                                                        <rect key="frame" x="20" y="759" width="400" height="71"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8nc-Ii-ewe">
                                                                 <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
@@ -3276,7 +3282,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rux-Ru-Hnh">
-                                                        <rect key="frame" x="20" y="835" width="400" height="74.333333333333371"/>
+                                                        <rect key="frame" x="20" y="845" width="400" height="74.333333333333371"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wdw-9C-KLO">
                                                                 <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
@@ -3331,7 +3337,7 @@
                                                         </constraints>
                                                     </view>
                                                     <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VD0-qc-39j">
-                                                        <rect key="frame" x="20" y="924.33333333333337" width="400" height="20"/>
+                                                        <rect key="frame" x="20" y="934.33333333333337" width="400" height="20"/>
                                                         <subviews>
                                                             <collectionView hidden="YES" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="X4y-gA-fBY">
                                                                 <rect key="frame" x="10" y="10" width="380" height="0.0"/>
@@ -3366,7 +3372,7 @@
                                                         </constraints>
                                                     </view>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UI7-HW-K3H">
-                                                        <rect key="frame" x="20" y="955" width="400" height="48"/>
+                                                        <rect key="frame" x="20" y="965" width="400" height="48"/>
                                                         <color key="backgroundColor" name="AppBlue"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="48" id="BgE-Yg-yMf"/>
@@ -3383,7 +3389,6 @@
                                                     <constraint firstItem="fKC-zt-96N" firstAttribute="top" secondItem="OJi-EF-gEd" secondAttribute="bottom" constant="15" id="3pX-Mg-tWT"/>
                                                     <constraint firstItem="OJi-EF-gEd" firstAttribute="trailing" secondItem="7ds-sf-bjd" secondAttribute="trailing" id="4Vl-yR-e8X"/>
                                                     <constraint firstItem="VD0-qc-39j" firstAttribute="leading" secondItem="Rux-Ru-Hnh" secondAttribute="leading" id="8aI-Ml-mlp"/>
-                                                    <constraint firstItem="v0V-oB-ndi" firstAttribute="top" secondItem="eOn-hv-Bhb" secondAttribute="bottom" constant="20" id="8pF-aw-ni8"/>
                                                     <constraint firstItem="fKC-zt-96N" firstAttribute="leading" secondItem="OJi-EF-gEd" secondAttribute="leading" id="9He-ws-495"/>
                                                     <constraint firstItem="v0V-oB-ndi" firstAttribute="trailing" secondItem="eOn-hv-Bhb" secondAttribute="trailing" id="AgQ-hn-DTo"/>
                                                     <constraint firstItem="UI7-HW-K3H" firstAttribute="leading" secondItem="VD0-qc-39j" secondAttribute="leading" id="Ask-zB-AVR"/>
@@ -3393,9 +3398,11 @@
                                                     <constraint firstAttribute="bottom" secondItem="UI7-HW-K3H" secondAttribute="bottom" constant="20" id="Ibi-V2-Ak2"/>
                                                     <constraint firstItem="7ds-sf-bjd" firstAttribute="top" secondItem="v0V-oB-ndi" secondAttribute="bottom" constant="15" id="JO1-8S-w0e"/>
                                                     <constraint firstItem="OJi-EF-gEd" firstAttribute="top" secondItem="7ds-sf-bjd" secondAttribute="bottom" constant="15" id="OGW-wh-R7J"/>
+                                                    <constraint firstItem="mgR-0Y-fG6" firstAttribute="top" secondItem="WrG-e0-6NV" secondAttribute="bottom" constant="15" id="PhC-L4-dS7"/>
                                                     <constraint firstItem="Rux-Ru-Hnh" firstAttribute="leading" secondItem="fKC-zt-96N" secondAttribute="leading" id="TrT-kp-6MN"/>
                                                     <constraint firstItem="v0V-oB-ndi" firstAttribute="leading" secondItem="eOn-hv-Bhb" secondAttribute="leading" id="Xud-88-LuD"/>
                                                     <constraint firstItem="eOn-hv-Bhb" firstAttribute="leading" secondItem="sll-xB-G55" secondAttribute="leading" constant="20" id="dVd-eR-pfU"/>
+                                                    <constraint firstItem="mgR-0Y-fG6" firstAttribute="leading" secondItem="WrG-e0-6NV" secondAttribute="leading" id="exY-Gg-aeA"/>
                                                     <constraint firstItem="Rux-Ru-Hnh" firstAttribute="trailing" secondItem="fKC-zt-96N" secondAttribute="trailing" id="fbR-8h-Tok"/>
                                                     <constraint firstItem="VD0-qc-39j" firstAttribute="top" secondItem="Rux-Ru-Hnh" secondAttribute="bottom" constant="15" id="lnG-4k-y4g"/>
                                                     <constraint firstAttribute="trailing" secondItem="eOn-hv-Bhb" secondAttribute="trailing" constant="20" id="sew-cn-s9O"/>
@@ -3404,6 +3411,7 @@
                                                     <constraint firstItem="eOn-hv-Bhb" firstAttribute="top" secondItem="sll-xB-G55" secondAttribute="top" constant="35" id="uLA-WY-iaU"/>
                                                     <constraint firstItem="Rux-Ru-Hnh" firstAttribute="top" secondItem="fKC-zt-96N" secondAttribute="bottom" constant="15" id="wGD-0N-KBZ"/>
                                                     <constraint firstItem="VD0-qc-39j" firstAttribute="trailing" secondItem="Rux-Ru-Hnh" secondAttribute="trailing" id="wzh-G0-omC"/>
+                                                    <constraint firstItem="v0V-oB-ndi" firstAttribute="top" secondItem="mgR-0Y-fG6" secondAttribute="bottom" constant="15" id="xoz-vg-euQ"/>
                                                     <constraint firstItem="fKC-zt-96N" firstAttribute="trailing" secondItem="OJi-EF-gEd" secondAttribute="trailing" id="yz4-1j-sY3"/>
                                                 </constraints>
                                             </view>
@@ -3474,6 +3482,7 @@
                         <outlet property="backButton" destination="37a-D5-bT0" id="Haz-j4-mdl"/>
                         <outlet property="collectionViewHeightConst" destination="auc-NS-fmu" id="aqP-rm-bh8"/>
                         <outlet property="deleteButton" destination="LdJ-fs-lEE" id="3gI-Fz-Mmr"/>
+                        <outlet property="imageOrvideoErrorLabel" destination="mgR-0Y-fG6" id="MI2-fF-ajE"/>
                         <outlet property="locationErrorLabel" destination="ZPa-eD-GlY" id="Cew-Vd-ADK"/>
                         <outlet property="locationHoldView" destination="wvz-RS-4S1" id="ABS-lH-1uL"/>
                         <outlet property="locationLabel" destination="tf2-Oj-lP2" id="dxc-s3-RRA"/>

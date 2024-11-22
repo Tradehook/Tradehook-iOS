@@ -219,13 +219,27 @@
                                                     <action selector="messageButtonAction:" destination="ye4-0u-Qg0" eventType="touchUpInside" id="1yR-Az-9Yt"/>
                                                 </connections>
                                             </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="E1V-g2-vCq">
+                                                <rect key="frame" x="285" y="55" width="40" height="40"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="40" id="fGO-Cd-7fV"/>
+                                                    <constraint firstAttribute="height" constant="40" id="lAE-bn-duc"/>
+                                                </constraints>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" image="ic_blue_chat_icon"/>
+                                                <connections>
+                                                    <action selector="reportButtonAction:" destination="ye4-0u-Qg0" eventType="touchUpInside" id="HIs-Xd-O8T"/>
+                                                </connections>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" name="clear"/>
                                         <constraints>
                                             <constraint firstItem="wJc-fn-Y8V" firstAttribute="centerY" secondItem="xoK-fI-RHP" secondAttribute="centerY" id="7KD-7c-Khq"/>
+                                            <constraint firstItem="E1V-g2-vCq" firstAttribute="centerY" secondItem="wJc-fn-Y8V" secondAttribute="centerY" id="7uq-jl-Ykh"/>
                                             <constraint firstAttribute="height" constant="95" id="AVu-TM-c2W"/>
                                             <constraint firstItem="xoK-fI-RHP" firstAttribute="leading" secondItem="wsI-tE-nlf" secondAttribute="leading" constant="23" id="HIC-q1-fp9"/>
                                             <constraint firstAttribute="bottom" secondItem="xoK-fI-RHP" secondAttribute="bottom" id="M64-iI-bwh"/>
+                                            <constraint firstItem="wJc-fn-Y8V" firstAttribute="leading" secondItem="E1V-g2-vCq" secondAttribute="trailing" constant="5" id="lab-sw-BVT"/>
                                             <constraint firstAttribute="trailing" secondItem="wJc-fn-Y8V" secondAttribute="trailing" constant="23" id="w7s-sw-I8Y"/>
                                         </constraints>
                                     </view>
@@ -709,6 +723,25 @@
                                     <constraint firstItem="kH0-89-Imv" firstAttribute="centerX" secondItem="z1L-e1-wml" secondAttribute="centerX" id="kWv-SQ-ldv"/>
                                 </constraints>
                             </view>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Eo0-cf-AfB">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JMq-I4-fNf" customClass="ReportView" customModule="SkillHouse" customModuleProvider="target">
+                                        <rect key="frame" x="16" y="276" width="361" height="300"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="300" id="b7t-Vb-n9Z"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.29612585619999998" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="JMq-I4-fNf" secondAttribute="trailing" constant="16" id="9sP-wM-PyU"/>
+                                    <constraint firstItem="JMq-I4-fNf" firstAttribute="leading" secondItem="Eo0-cf-AfB" secondAttribute="leading" constant="16" id="A9T-rC-bJ0"/>
+                                    <constraint firstItem="JMq-I4-fNf" firstAttribute="centerX" secondItem="Eo0-cf-AfB" secondAttribute="centerX" id="fdK-Ud-7hm"/>
+                                    <constraint firstItem="JMq-I4-fNf" firstAttribute="centerY" secondItem="Eo0-cf-AfB" secondAttribute="centerY" id="gNJ-3f-a2B"/>
+                                </constraints>
+                            </view>
                             <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2Gv-Ko-2i5">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                 <subviews>
@@ -733,10 +766,14 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="z1L-e1-wml" firstAttribute="bottom" secondItem="yeu-Ot-IMc" secondAttribute="bottom" id="3FY-dy-i0k"/>
+                            <constraint firstItem="Eo0-cf-AfB" firstAttribute="top" secondItem="z1L-e1-wml" secondAttribute="top" id="ISL-0O-D9m"/>
                             <constraint firstItem="JiP-1d-FNJ" firstAttribute="trailing" secondItem="2Gv-Ko-2i5" secondAttribute="trailing" id="URQ-fi-nzO"/>
                             <constraint firstAttribute="top" secondItem="2Gv-Ko-2i5" secondAttribute="top" id="WA2-1b-vde"/>
+                            <constraint firstItem="Eo0-cf-AfB" firstAttribute="leading" secondItem="z1L-e1-wml" secondAttribute="leading" id="XBG-jH-ROw"/>
                             <constraint firstItem="JiP-1d-FNJ" firstAttribute="leading" secondItem="z1L-e1-wml" secondAttribute="leading" id="XY9-BG-2Bw"/>
+                            <constraint firstItem="Eo0-cf-AfB" firstAttribute="trailing" secondItem="z1L-e1-wml" secondAttribute="trailing" id="XfX-gK-pmU"/>
                             <constraint firstItem="JiP-1d-FNJ" firstAttribute="trailing" secondItem="UId-SC-dt8" secondAttribute="trailing" id="ZsZ-el-I4M"/>
+                            <constraint firstItem="Eo0-cf-AfB" firstAttribute="bottom" secondItem="z1L-e1-wml" secondAttribute="bottom" id="ci9-V1-f8I"/>
                             <constraint firstAttribute="bottom" secondItem="UId-SC-dt8" secondAttribute="bottom" id="hDz-Iu-jkK"/>
                             <constraint firstItem="UId-SC-dt8" firstAttribute="top" secondItem="yeu-Ot-IMc" secondAttribute="top" id="iWU-yq-vHF"/>
                             <constraint firstItem="2Gv-Ko-2i5" firstAttribute="leading" secondItem="JiP-1d-FNJ" secondAttribute="leading" id="ozR-9C-K82"/>
@@ -776,6 +813,9 @@
                         <outlet property="paymentValueLabel" destination="DXk-rU-9mf" id="Jvs-GM-ewG"/>
                         <outlet property="rateusHoldView" destination="bGe-Ol-qNW" id="nsZ-jt-T2O"/>
                         <outlet property="rateusView" destination="2Gv-Ko-2i5" id="MUn-Ud-4J0"/>
+                        <outlet property="reportButton" destination="E1V-g2-vCq" id="tWa-Ni-gXe"/>
+                        <outlet property="reportHoldView" destination="Eo0-cf-AfB" id="WzD-O8-rMW"/>
+                        <outlet property="reportView" destination="JMq-I4-fNf" id="bAY-6z-7eE"/>
                         <outlet property="skillHoldView" destination="Fj7-dA-MbB" id="YoL-9g-uMj"/>
                         <outlet property="skillLabel" destination="eza-1T-FIj" id="L6V-de-ytd"/>
                         <outlet property="skillTypeLabel" destination="31N-Wp-ToI" id="eHP-Cy-mWR"/>
