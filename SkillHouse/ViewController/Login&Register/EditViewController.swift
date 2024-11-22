@@ -8,6 +8,8 @@
 import UIKit
 import SDWebImage
 import iOSDropDown
+import GooglePlaces
+import PhoneNumberKit
 
 class EditViewController: UIViewController {
     
@@ -100,6 +102,7 @@ class EditViewController: UIViewController {
         self.phoneNoTF.delegate = self
         self.abnNoTF.placeholder = "COMAN_ENTER_ABN".localized
         self.abnNoTF.delegate = self
+        self.addressTF.delegate = self
         
         self.editProfileLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.skillTF.font = UIFont().Bold(for: FontSize.size_16)
@@ -484,6 +487,11 @@ extension EditViewController : UITextFieldDelegate {
         if experienceTF == textField || skillTF == textField{
             // Return false to prevent the text field from becoming the first responder
             return false
+        } else if addressTF == textField {
+            let autocompleteController = GMSAutocompleteViewController()
+            autocompleteController.delegate = self
+            present(autocompleteController, animated: true, completion: nil)
+            return false
         } else {
             return true
         }
@@ -505,5 +513,21 @@ extension EditViewController : UITextFieldDelegate {
         } else if skillTF == textField {
             skillErrorLabel.text = ""
         }
+    }
+}
+
+extension EditViewController: GMSAutocompleteViewControllerDelegate {
+    func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
+        dismiss(animated: true, completion: nil)
+        addressTF.text = place.formattedAddress ?? ""
+    }
+    
+    func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: any Error) {
+        dismiss(animated: true, completion: nil)
+        print("Error: ", error.localizedDescription)
+    }
+    
+    func wasCancelled(_ viewController: GMSAutocompleteViewController) {
+        dismiss(animated: true, completion: nil)
     }
 }

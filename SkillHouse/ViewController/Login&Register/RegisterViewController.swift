@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import GooglePlaces
 
 class RegisterViewController: UIViewController {
     
@@ -272,6 +273,17 @@ class RegisterViewController: UIViewController {
 }
 
 extension RegisterViewController : UITextFieldDelegate {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        if addressTF == textField {
+            let autocompleteController = GMSAutocompleteViewController()
+            autocompleteController.delegate = self
+            present(autocompleteController, animated: true, completion: nil)
+            return false
+        } else {
+            return true
+        }
+    }
+    
     func textFieldDidBeginEditing(_ textField: UITextField) {
         if firstNameTF == textField {
             self.firstNameErrorLabel.text = ""
@@ -288,5 +300,22 @@ extension RegisterViewController : UITextFieldDelegate {
         } else if passwordNumTF == textField {
             passwordErrorLabel.text = ""
         }
+    }
+}
+
+
+extension RegisterViewController: GMSAutocompleteViewControllerDelegate {
+    func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
+        dismiss(animated: true, completion: nil)
+        addressTF.text = place.formattedAddress ?? ""
+    }
+    
+    func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: any Error) {
+        dismiss(animated: true, completion: nil)
+        print("Error: ", error.localizedDescription)
+    }
+    
+    func wasCancelled(_ viewController: GMSAutocompleteViewController) {
+        dismiss(animated: true, completion: nil)
     }
 }

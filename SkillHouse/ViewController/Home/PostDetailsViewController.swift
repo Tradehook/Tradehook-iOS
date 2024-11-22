@@ -13,6 +13,7 @@ protocol PostDetailsViewControllerDeleaget:AnyObject {
 
 class PostDetailsViewController: UIViewController {
 
+    @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var profileView: UIButton!
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postMediaCollectionView: UICollectionView!
@@ -74,6 +75,20 @@ class PostDetailsViewController: UIViewController {
         pageController.currentPage = 0              // Start at the first page
         pageController.hidesForSinglePage = true
         pageController.numberOfPages = homeFeedDetails.post?.galleries?.count ?? 0
+        
+        self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.errorLabel.text = "COMEN_PHOTO_VIDEO_EMPTY_MESSAGE".localized
+        
+        self.postMediaCollectionView.layer.borderColor = UIColor.borderColor?.cgColor
+        self.postMediaCollectionView.layer.borderWidth = 1
+        
+        if homeFeedDetails.post?.galleries?.count != 0 {
+            self.errorLabel.isHidden = true
+//            self.postMediaCollectionView.isHidden = false
+        } else {
+            self.errorLabel.isHidden = false
+//            self.postMediaCollectionView.isHidden = true
+        }
     }
     
     // Like Unlike Post API

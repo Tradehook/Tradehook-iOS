@@ -387,17 +387,13 @@ class AddPostViewController: UIViewController {
     }
     
     @IBAction func tagUserButtonAction(_ sender: Any) {
-//        self.tagAgencyErrorLabel.text = ""
-//        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
-//            return
-//        }
-//        vc.delegate = self
-//        vc.selectedUser = self.selectedUser
-//        self.navigationController?.pushViewController(vc, animated: true)
-        
-        let autocompleteController = GMSAutocompleteViewController()
-        autocompleteController.delegate = self
-        present(autocompleteController, animated: true, completion: nil)
+        self.tagAgencyErrorLabel.text = ""
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
+            return
+        }
+        vc.delegate = self
+        vc.selectedUser = self.selectedUser
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func deleteButtonAction(_ sender: Any) {
@@ -859,9 +855,15 @@ extension AddPostViewController : UITextViewDelegate {
 }
 
 extension AddPostViewController : UITextFieldDelegate {
+    
     func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
         if skillTF == textField{
             // Return false to prevent the text field from becoming the first responder
+            return false
+        } else if locationTF == textField {
+            let autocompleteController = GMSAutocompleteViewController()
+            autocompleteController.delegate = self
+            present(autocompleteController, animated: true, completion: nil)
             return false
         } else {
             return true
@@ -882,9 +884,7 @@ extension AddPostViewController : UITextFieldDelegate {
 extension AddPostViewController: GMSAutocompleteViewControllerDelegate {
     func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
         dismiss(animated: true, completion: nil)
-        print("Place name: \(place.name ?? "")")
-        print("Place address: \(place.formattedAddress ?? "")")
-        print("Place location: \(place.coordinate.latitude), \(place.coordinate.longitude)")
+        locationTF.text = place.formattedAddress ?? ""
     }
     
     func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: any Error) {

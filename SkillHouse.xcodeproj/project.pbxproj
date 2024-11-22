@@ -17,6 +17,7 @@
 		C0788CCA2C9D666700744297 /* RxMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC92C9D666700744297 /* RxMoya */; };
 		C0788D9A2C9D6A6300744297 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = C0788D992C9D6A6300744297 /* Alamofire */; };
 		C084A5BC2CA684D7006A37C9 /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = C084A5BB2CA684D7006A37C9 /* IQKeyboardManagerSwift */; };
+		C0AFAF642CF0528E0020E23F /* PhoneNumberKit in Frameworks */ = {isa = PBXBuildFile; productRef = C0AFAF632CF0528E0020E23F /* PhoneNumberKit */; };
 		C0D5DA582CAD21C3009A2371 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = C0D5DA572CAD21C3009A2371 /* SDWebImage */; };
 		C0EC5D302CAD5CDA0027ED4D /* iOSDropDown in Frameworks */ = {isa = PBXBuildFile; productRef = C0EC5D2F2CAD5CDA0027ED4D /* iOSDropDown */; };
 /* End PBXBuildFile section */
@@ -89,6 +90,7 @@
 				C0450B2F2CABF06E00F35153 /* SVProgressHUD in Frameworks */,
 				C0788CCA2C9D666700744297 /* RxMoya in Frameworks */,
 				C0788CC82C9D666700744297 /* ReactiveMoya in Frameworks */,
+				C0AFAF642CF0528E0020E23F /* PhoneNumberKit in Frameworks */,
 				C084A5BC2CA684D7006A37C9 /* IQKeyboardManagerSwift in Frameworks */,
 				C047EA312CEF34850089B577 /* GooglePlaces in Frameworks */,
 				C047EA332CEF34850089B577 /* GooglePlacesSwift in Frameworks */,
@@ -165,6 +167,7 @@
 				C01152242CB3EF0600BB42BE /* GoogleMaps */,
 				C047EA302CEF34850089B577 /* GooglePlaces */,
 				C047EA322CEF34850089B577 /* GooglePlacesSwift */,
+				C0AFAF632CF0528E0020E23F /* PhoneNumberKit */,
 			);
 			productName = SkillHouse;
 			productReference = C00EF7FB2C9D27A600EB04A8 /* SkillHouse.app */;
@@ -257,6 +260,7 @@
 				C0EC5D2E2CAD5CDA0027ED4D /* XCRemoteSwiftPackageReference "iOSDropDown" */,
 				C01152232CB3EF0600BB42BE /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
 				C047EA2F2CEF34850089B577 /* XCRemoteSwiftPackageReference "ios-places-sdk" */,
+				C0AFAF622CF0528E0020E23F /* XCRemoteSwiftPackageReference "PhoneNumberKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C00EF7FC2C9D27A600EB04A8 /* Products */;
@@ -361,7 +365,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 7JUYJKB25Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkillHouse/Info.plist;
@@ -398,7 +402,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 7JUYJKB25Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkillHouse/Info.plist;
@@ -710,6 +714,14 @@
 				minimumVersion = 7.1.1;
 			};
 		};
+		C0AFAF622CF0528E0020E23F /* XCRemoteSwiftPackageReference "PhoneNumberKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/marmelroy/PhoneNumberKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.0;
+			};
+		};
 		C0D5DA562CAD21C3009A2371 /* XCRemoteSwiftPackageReference "SDWebImage" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SDWebImage/SDWebImage.git";
@@ -778,6 +790,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C084A5BA2CA684D7006A37C9 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */;
 			productName = IQKeyboardManagerSwift;
+		};
+		C0AFAF632CF0528E0020E23F /* PhoneNumberKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0AFAF622CF0528E0020E23F /* XCRemoteSwiftPackageReference "PhoneNumberKit" */;
+			productName = PhoneNumberKit;
 		};
 		C0D5DA572CAD21C3009A2371 /* SDWebImage */ = {
 			isa = XCSwiftPackageProductDependency;
