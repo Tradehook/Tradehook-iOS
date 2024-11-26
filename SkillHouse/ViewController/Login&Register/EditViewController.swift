@@ -257,6 +257,7 @@ class EditViewController: UIViewController {
                     loginModel.data?.skill_id = data?.data?.skill_id
                     loginModel.data?.badge_id = data?.data?.badge_id
                     loginModel.data?.abn_acn = data?.data?.abn_acn
+                    loginModel.data?.status = data?.data?.status
                     UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
                     self.popViewController()
                 } else {
@@ -266,6 +267,8 @@ class EditViewController: UIViewController {
                     loginModel.data?.skill_id = data?.data?.skill_id
                     loginModel.data?.badge_id = data?.data?.badge_id
                     loginModel.data?.abn_acn = data?.data?.abn_acn
+                    loginModel.data?.profile_picture = data?.data?.profile_picture
+                    loginModel.data?.status = data?.data?.status
                     UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
                     guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
                         return
@@ -389,11 +392,11 @@ class EditViewController: UIViewController {
             self.phoneNoErrorLabel.text = ""
         }
         
-        if phoneNoTF.text?.isValidPhone() == false {
-            self.phoneNoErrorLabel.text = "COMEN_PHONE_NO_VALIDATION".localized
-        } else {
-            self.phoneNoErrorLabel.text = ""
-        }
+//        if phoneNoTF.text?.isValidPhone() == false {
+//            self.phoneNoErrorLabel.text = "COMEN_PHONE_NO_VALIDATION".localized
+//        } else {
+//            self.phoneNoErrorLabel.text = ""
+//        }
         
         if skillId == 0 {
             self.skillErrorLabel.text = "COMEN_PHONE_SKILL_VALIDATION".localized
@@ -451,7 +454,7 @@ class EditViewController: UIViewController {
             return
         }
         
-        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: phoneNoTF.text ?? "", abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "")
+        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "")
     }
 }
 

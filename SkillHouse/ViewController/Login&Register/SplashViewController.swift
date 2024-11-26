@@ -31,11 +31,12 @@ class SplashViewController: UIViewController {
 //        self.getStartHoldView.layer.cornerRadius = getStartHoldView.frame.size.height / 2
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-            if let userDetails = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
+            if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.email?.isEmpty == false {
                 // User Profile Create
-                if userDetails.data?.status == 1 {
+                var userDetails = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)
+                if userDetails?.data?.status == 1 {
                     // User Profile Create and Verify & Done
-                    if let skillInfo = userDetails.data?.skill_id {
+                    if let skillInfo = userDetails?.data?.skill_id {
                         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
                             return
                         }

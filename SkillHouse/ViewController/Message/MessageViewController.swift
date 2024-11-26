@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SocketIO
 
 class MessageViewController: UIViewController {
 
@@ -18,6 +19,11 @@ class MessageViewController: UIViewController {
         super.viewDidLoad()
 
         setupUI()
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        SocketManagerService.shared.disconnect()
     }
     
     func setupUI () {
@@ -36,6 +42,19 @@ class MessageViewController: UIViewController {
             string: "SEARCH_PLACEHOLDER".localized,
             attributes: [NSAttributedString.Key.foregroundColor: UIColor.appWhite ]
         )
+        
+//        // Connect to the socket
+//        SocketManagerService.shared.connect()
+//        
+//        // Listen for an event
+//        SocketManagerService.shared.on(event: "message") { data, ack in
+//            if let message = data.first as? String {
+//                print("Received message: \(message)")
+//            }
+//        }
+//        
+//        // Send a message to the server
+//        SocketManagerService.shared.emit(event: "message", data: ["text": "Hello, server!"])
     }
     
     func mapFilterSetup (isMap: Bool) {

@@ -325,7 +325,7 @@ class ProfileViewController: UIViewController {
                     } else {
                         self.gridCollectionView.isHidden = true
                         self.errorLabel.isHidden = false
-                        self.errorLabel.text = "COMEN_VIDEOS_ERROR_MESSAGE".localized
+                        self.errorLabel.text = "COMEN_PHOTOS_ERROR_MESSAGE".localized
                     }
                 } else if self.selectedType == 2 {
                     if self.postViewModule.userVideoList.count != 0  {
@@ -335,7 +335,7 @@ class ProfileViewController: UIViewController {
                     } else {
                         self.gridCollectionView.isHidden = true
                         self.errorLabel.isHidden = false
-                        self.errorLabel.text = "COMEN_PHOTOS_ERROR_MESSAGE".localized
+                        self.errorLabel.text = "COMEN_VIDEOS_ERROR_MESSAGE".localized
                     }
                 }
             }else {

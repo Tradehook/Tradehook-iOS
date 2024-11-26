@@ -11,6 +11,7 @@
 		C0450B2F2CABF06E00F35153 /* SVProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = C0450B2E2CABF06E00F35153 /* SVProgressHUD */; };
 		C047EA312CEF34850089B577 /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = C047EA302CEF34850089B577 /* GooglePlaces */; };
 		C047EA332CEF34850089B577 /* GooglePlacesSwift in Frameworks */ = {isa = PBXBuildFile; productRef = C047EA322CEF34850089B577 /* GooglePlacesSwift */; };
+		C05CCDD42CF5851600AA70A8 /* SocketIO in Frameworks */ = {isa = PBXBuildFile; productRef = C05CCDD32CF5851600AA70A8 /* SocketIO */; };
 		C0788CC42C9D666700744297 /* CombineMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC32C9D666700744297 /* CombineMoya */; };
 		C0788CC62C9D666700744297 /* Moya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC52C9D666700744297 /* Moya */; };
 		C0788CC82C9D666700744297 /* ReactiveMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC72C9D666700744297 /* ReactiveMoya */; };
@@ -90,6 +91,7 @@
 				C0450B2F2CABF06E00F35153 /* SVProgressHUD in Frameworks */,
 				C0788CCA2C9D666700744297 /* RxMoya in Frameworks */,
 				C0788CC82C9D666700744297 /* ReactiveMoya in Frameworks */,
+				C05CCDD42CF5851600AA70A8 /* SocketIO in Frameworks */,
 				C0AFAF642CF0528E0020E23F /* PhoneNumberKit in Frameworks */,
 				C084A5BC2CA684D7006A37C9 /* IQKeyboardManagerSwift in Frameworks */,
 				C047EA312CEF34850089B577 /* GooglePlaces in Frameworks */,
@@ -168,6 +170,7 @@
 				C047EA302CEF34850089B577 /* GooglePlaces */,
 				C047EA322CEF34850089B577 /* GooglePlacesSwift */,
 				C0AFAF632CF0528E0020E23F /* PhoneNumberKit */,
+				C05CCDD32CF5851600AA70A8 /* SocketIO */,
 			);
 			productName = SkillHouse;
 			productReference = C00EF7FB2C9D27A600EB04A8 /* SkillHouse.app */;
@@ -261,6 +264,7 @@
 				C01152232CB3EF0600BB42BE /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
 				C047EA2F2CEF34850089B577 /* XCRemoteSwiftPackageReference "ios-places-sdk" */,
 				C0AFAF622CF0528E0020E23F /* XCRemoteSwiftPackageReference "PhoneNumberKit" */,
+				C05CCDD22CF5851600AA70A8 /* XCRemoteSwiftPackageReference "socket" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C00EF7FC2C9D27A600EB04A8 /* Products */;
@@ -690,6 +694,14 @@
 				minimumVersion = 9.2.0;
 			};
 		};
+		C05CCDD22CF5851600AA70A8 /* XCRemoteSwiftPackageReference "socket" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/socketio/socket.io-client-swift";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
 		C0788CC22C9D666700744297 /* XCRemoteSwiftPackageReference "Moya" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Moya/Moya.git";
@@ -760,6 +772,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C047EA2F2CEF34850089B577 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
 			productName = GooglePlacesSwift;
+		};
+		C05CCDD32CF5851600AA70A8 /* SocketIO */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C05CCDD22CF5851600AA70A8 /* XCRemoteSwiftPackageReference "socket" */;
+			productName = SocketIO;
 		};
 		C0788CC32C9D666700744297 /* CombineMoya */ = {
 			isa = XCSwiftPackageProductDependency;
