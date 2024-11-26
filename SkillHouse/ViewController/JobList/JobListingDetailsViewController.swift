@@ -213,24 +213,29 @@ class JobListingDetailsViewController: UIViewController {
             reportButton.isHidden = false
         }
         
+        // Withdrow Setup
         self.withdrowJobHoldView.layer.cornerRadius = 10
         withdrowJobHoldView.dismiss =  {
-            self.withdrowJobHoldView.isHidden = true
+            self.withdrowJobView.isHidden = true
         }
         
         withdrowJobHoldView.submitTapped =  { withdrowComment , postId in
             self.withdrowJobs(resone: withdrowComment)
         }
         
+        
+        // Rate Us Setup
         self.rateusHoldView.layer.cornerRadius = 10
         rateusHoldView.dismiss =  {
-            self.rateusHoldView.isHidden = true
+            self.rateusView.isHidden = true
         }
         
         rateusHoldView.submitTapped =  { rateusComment , rateing in
             self.rateUsJob(resone: rateusComment, rateing: rateing)
         }
         
+        
+        // Report View Setup
         self.reportView.layer.cornerRadius = 10
         reportView.dismiss =  {
             self.reportHoldView.isHidden = true

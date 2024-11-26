@@ -19,6 +19,7 @@
             <connections>
                 <outlet property="contentView" destination="iN0-l3-epB" id="wO4-0J-4D8"/>
                 <outlet property="descriptionLabel" destination="RrX-xV-cnM" id="YbL-HO-Hp7"/>
+                <outlet property="fiveStar" destination="FtY-8I-rQT" id="Pn4-lg-nr6"/>
                 <outlet property="fourStar" destination="8eq-Ap-VYe" id="fIq-fv-aAa"/>
                 <outlet property="oneStar" destination="HM6-8w-e8F" id="iDY-y3-Mt6"/>
                 <outlet property="reportLabel" destination="WlQ-Ht-9q5" id="Jbk-lF-1D9"/>
