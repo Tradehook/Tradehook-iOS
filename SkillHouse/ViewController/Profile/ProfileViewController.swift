@@ -201,9 +201,9 @@ class ProfileViewController: UIViewController {
     
     // Get User API
     func getUserDetails(){
-        showLoder()
+//        showLoder()
         userViewModule.getUserProfile { data, status, mes in
-            hideLoader()
+//            hideLoader()
             if data?.status ?? false {
                 if let userDetails = data?.data {
                     self.profileNameLabel.text = (userDetails.first_name ?? "") + " " + (userDetails.last_name ?? "")
@@ -711,6 +711,10 @@ extension ProfileViewController:PostDetailsViewControllerDeleaget {
 }
 
 extension ProfileViewController: MediaPickerDelegate {
+    func selectedVideo(_ video: URL, fileName: String) {
+        
+    }
+    
     func selectedImages(_ images: UIImage, fileName: String) {
         if let imageData = images.jpegData(compressionQuality: 0.5) {
             userProfilePhotoUpload(imageData: imageData)

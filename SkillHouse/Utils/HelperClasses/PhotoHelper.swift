@@ -13,6 +13,7 @@ import PhotosUI
 
 protocol MediaPickerDelegate: AnyObject {
     func selectedImages(_ images: UIImage,fileName: String)
+    func selectedVideo(_ video: URL,fileName: String)
     func selectedFile(_ file: URL)
 }
 
@@ -84,6 +85,7 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
         if UIImagePickerController.isSourceTypeAvailable(.camera) {
             let imagePicker = UIImagePickerController()
             imagePicker.sourceType = .camera
+            imagePicker.mediaTypes = [kUTTypeImage as String, kUTTypeMovie as String]
             imagePicker.delegate = self
             self.viewController?.present(imagePicker, animated: true, completion: nil)
         } else {
@@ -122,11 +124,21 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
     
     // MARK: - UIImagePickerControllerDelegate
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-        if let image = info[.originalImage] as? UIImage {
-            let imageURL = info[.imageURL] as? URL
-            // Handle selected image
-            print("Selected Image: \(image)")
-            delegate?.selectedImages(image, fileName: imageURL?.lastPathComponent ?? "")
+        if let mediaType = info[.mediaType] as? String {
+            if mediaType == kUTTypeImage as String {
+                // Photo captured
+                if let image = info[.originalImage] as? UIImage {
+                    let imageURL = info[.imageURL] as? URL
+                    // Handle selected image
+                    print("Selected Image: \(image)")
+                    delegate?.selectedImages(image, fileName: imageURL?.lastPathComponent ?? "")
+                }
+            } else if mediaType == kUTTypeMovie as String {
+                // Video captured
+                if let videoURL = info[.mediaURL] as? URL {
+                    delegate?.selectedVideo(videoURL, fileName: videoURL.lastPathComponent)
+                }
+            }
         }
         picker.dismiss(animated: true, completion: nil)
     }

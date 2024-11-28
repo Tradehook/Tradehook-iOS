@@ -68,6 +68,8 @@
 "COMEN_SUCCESS"                                       = "Success";
 "COMEN_POST_ADDED_SUCCESS"                            = "Post Added Successfully";
 "COMEN_POST_UPDATE_SUCCESS"                           = "Post Update Successfully";
+"COMAN_ERROR"                                         = "Alert";
+"COMAN_ADD_MORE"                                      = "Add more";
 
 // Error Message
 "COMEN_ALERT"                                         = "Alert";

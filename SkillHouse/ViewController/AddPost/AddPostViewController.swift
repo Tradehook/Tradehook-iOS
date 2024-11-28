@@ -14,6 +14,8 @@ import GooglePlaces
 
 class AddPostViewController: UIViewController {
     
+    @IBOutlet weak var tagCollectionTopConst: NSLayoutConstraint!
+    @IBOutlet weak var tagUserHoldViewHeightConst: NSLayoutConstraint!
     @IBOutlet weak var imageOrvideoErrorLabel: UILabel!
     @IBOutlet weak var addPostButton: UIButton!
     @IBOutlet weak var tagAgencyErrorLabel: UILabel!
@@ -190,6 +192,8 @@ class AddPostViewController: UIViewController {
         self.collectionViewHeightConst.constant = 0
         self.tagCollectionHoldView.isHidden = true
         self.tagUserDisplayCollectionView.isHidden = true
+        self.tagUserHoldViewHeightConst.constant = 44
+        self.tagAgencyHoldView.isHidden = false
         self.isEditPost = false
         pageController.currentPage = 0              // Start at the first page
         pageController.hidesForSinglePage = true
@@ -334,13 +338,18 @@ class AddPostViewController: UIViewController {
         if let userList = homeFeed.users {
             self.selectedUser = userList
             self.tagUserDisplayCollectionView.reloadData()
-            self.collectionViewHeightConst.constant = 200
+            self.collectionViewHeightConst.constant = 100
             self.tagUserDisplayCollectionView.isHidden = false
             self.tagCollectionHoldView.isHidden = false
+            tagUserHoldViewHeightConst.constant = 0
+            tagCollectionTopConst.constant = 0
+            tagAgencyHoldView.isHidden = true
         } else {
             self.collectionViewHeightConst.constant = 0
             self.tagUserDisplayCollectionView.isHidden = true
             self.tagCollectionHoldView.isHidden = true
+            tagUserHoldViewHeightConst.constant = 44
+            tagAgencyHoldView.isHidden = false
         }
         
         if let galleries = homeFeed.galleries {
@@ -397,6 +406,9 @@ class AddPostViewController: UIViewController {
             return
         }
         vc.delegate = self
+        if self.selectedUser.isEmpty == false {
+            self.selectedUser.removeLast()
+        }
         vc.selectedUser = self.selectedUser
         self.navigationController?.pushViewController(vc, animated: true)
     }
@@ -509,10 +521,12 @@ class AddPostViewController: UIViewController {
             }
         }
         
-        if self.imagesData.isEmpty && self.videoData.isEmpty {
-            self.imageOrvideoErrorLabel.text = "COMEN_PHOTO_VIDEO_ERROR_MESSAGE".localized
-        } else {
-            self.imageOrvideoErrorLabel.text = ""
+        if isEditPost == false {
+            if self.imagesData.isEmpty && self.videoData.isEmpty {
+                self.imageOrvideoErrorLabel.text = "COMEN_PHOTO_VIDEO_ERROR_MESSAGE".localized
+            } else {
+                self.imageOrvideoErrorLabel.text = ""
+            }
         }
         
         if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || skillErrorLabel.text?.isEmpty == false || tagAgencyErrorLabel.text?.isEmpty == false || imageOrvideoErrorLabel.text?.isEmpty == false {
@@ -534,15 +548,23 @@ class AddPostViewController: UIViewController {
 extension AddPostViewController: TagUserViewControllerDelegate {
     func didSelectUser(_ user: [UsersListInfo]) {
         if !user.isEmpty {
+            var dummyUser = UsersListInfo()
+            dummyUser.first_name = "COMAN_ADD_MORE".localized
             selectedUser = user
+            selectedUser.append(dummyUser)
             tagUserDisplayCollectionView.reloadData()
-            collectionViewHeightConst.constant = 200
+            self.collectionViewHeightConst.constant = 100
             tagUserDisplayCollectionView.isHidden = false
             tagCollectionHoldView.isHidden = false
+            tagUserHoldViewHeightConst.constant = 0
+            tagCollectionTopConst.constant = 0
+            tagAgencyHoldView.isHidden = true
         } else {
             collectionViewHeightConst.constant = 0
             tagUserDisplayCollectionView.isHidden = true
             tagCollectionHoldView.isHidden = true
+            tagUserHoldViewHeightConst.constant = 44
+            tagAgencyHoldView.isHidden = false
         }
     }
 }
@@ -576,8 +598,14 @@ extension AddPostViewController: UICollectionViewDelegate,UICollectionViewDataSo
             }
         } else {
             let cell = collectionView.dequeue(cellId: .SkillCategoryCollectionView, indexPath: indexPath) as! SkillCategoryCollectionView
-            cell.categoryLabel.text = selectedUser[indexPath.item].first_name
-            cell.checkmarkImageView.image = UIImage(named: "ic_round_selected")
+            
+            if indexPath.item == selectedUser.count - 1 {
+                cell.categoryLabel.text = "COMAN_ADD_MORE".localized
+                cell.checkmarkImageView.image = UIImage(named: "ic_user_tag_added")
+            } else {
+                cell.categoryLabel.text = selectedUser[indexPath.item].first_name
+                cell.checkmarkImageView.image = UIImage(named: "ic_remove_tag")
+            }
             return cell
         }
     }
@@ -590,6 +618,36 @@ extension AddPostViewController: UICollectionViewDelegate,UICollectionViewDataSo
             let name = selectedUser[indexPath.item].first_name
             let width = (name?.size(withAttributes: [NSAttributedString.Key.font : UIFont().regular(for: FontSize.size_16)]).width ?? 0) + 60 // Add padding to the cell
             return CGSize(width: width, height: 40)
+        }
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        if tagUserDisplayCollectionView == collectionView {
+            if indexPath.row == selectedUser.count - 1 {
+                self.tagAgencyErrorLabel.text = ""
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TagUserViewController) as? TagUserViewController else {
+                    return
+                }
+                vc.delegate = self
+                if self.selectedUser.isEmpty == false {
+                    self.selectedUser.removeLast()
+                }
+                vc.selectedUser = self.selectedUser
+                self.navigationController?.pushViewController(vc, animated: true)
+            } else {
+                if selectedUser.isEmpty == false {
+                    selectedUser.remove(at: indexPath.row)
+                    self.tagUserDisplayCollectionView.reloadData()
+                    if selectedUser.count == 1 {
+                        selectedUser.removeAll()
+                        collectionViewHeightConst.constant = 0
+                        tagUserDisplayCollectionView.isHidden = true
+                        tagCollectionHoldView.isHidden = true
+                        tagUserHoldViewHeightConst.constant = 44
+                        tagAgencyHoldView.isHidden = false
+                    }
+                }
+            }
         }
     }
     
@@ -809,6 +867,58 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
 }
 
 extension AddPostViewController: MediaPickerDelegate {
+    func selectedVideo(_ video: URL, fileName: String) {
+        if video != nil {
+            print("Picked video URL: \(video)")
+            do {
+                // Load the image from the URL
+                print("Picked video URL: \(video)")
+                let outputMp4URL = self.getDocumentsDirectory().appendingPathComponent("output.mp4")
+                self.convertMovToMp4(inputURL: video, outputURL: outputMp4URL) { success, error in
+                    do {
+                        if success {
+                            if self.isEditPost == false { // Add Post
+                                var media = UserPickedMedia()
+                                media.media = outputMp4URL
+                                media.type = 2
+                                self.userPickedMedia.append(media)
+                                DispatchQueue.main.async {
+                                    hideLoader()
+                                    self.postMediaCollectionView.reloadData()
+                                    self.imageOrvideoErrorLabel.text = ""
+                                    self.pageController.numberOfPages = self.userPickedMedia.count
+                                    self.deleteButton.isHidden = false
+                                }
+                            } else {
+                                var media = UserMediaInfo()
+                                media.media = outputMp4URL
+                                media.type = 2
+                                media.pickedImage = true
+                                self.postViewModule.postDetail.data?.galleries?.append(media)
+                                DispatchQueue.main.async {
+                                    hideLoader()
+                                    self.postMediaCollectionView.reloadData()
+                                    self.imageOrvideoErrorLabel.text = ""
+                                    self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
+                                    self.deleteButton.isHidden = false
+                                }
+                            }
+                        } else if let error = error {
+                            hideLoader()
+                            print("Error converting video: \(error.localizedDescription)")
+                        }
+                    } catch {
+                        hideLoader()
+                        print("Error loading video data: \(error.localizedDescription)")
+                    }
+                }
+            } catch {
+                hideLoader()
+                print("Error loading image from URL: \(error)")
+            }
+        }
+    }
+    
     
     func selectedImages(_ images: UIImage, fileName: String) {
         if let imageData = images.jpegData(compressionQuality: 0.5) {

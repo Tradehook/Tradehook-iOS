@@ -459,6 +459,10 @@ class EditViewController: UIViewController {
 }
 
 extension EditViewController: MediaPickerDelegate {
+    func selectedVideo(_ video: URL, fileName: String) {
+        
+    }
+    
     func selectedImages(_ images: UIImage, fileName: String) {
         if let imageData = images.jpegData(compressionQuality: 0.5) {
             if isProfileUpdate {
