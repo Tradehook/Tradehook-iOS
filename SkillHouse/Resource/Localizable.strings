@@ -64,6 +64,7 @@
 "COMEN_EXPERINCE_ENTER_RANGE"                         = "Select experince range";
 "COMEN_ABN_ACN_DETAILS"                               = "ABN Details";
 "COMEN_TRADE_LICENSE"                                 = "Trade License";
+"COMEN_TRADE_EXPERIENCE_CERTIFICATE"                  = "Experience Certificate";
 "COMEN_EDIT_PROFILE"                                  = "Edit Picture";
 "COMEN_SUCCESS"                                       = "Success";
 "COMEN_POST_ADDED_SUCCESS"                            = "Post Added Successfully";
@@ -83,6 +84,7 @@
 "COMEN_PHONE_NO_VALIDATION"                           = "Please enter valid phone number";
 "COMEN_PHONE_EXPERIENCE_VALIDATION"                   = "Please select your experience range";
 "COMEN_TREADE_LICENSE"                                = "Please select your trade license";
+"COMEN_EXPERIENCE_CERTIFICATE"                        = "Please select your experience certificate";
 "COMEN_PHONE_SKILL_VALIDATION"                        = "Please select your skill";
 "COMEN_ADDRESS_EPMTY"                                 = "Please enter address";
 "COMEN_ABN_NO_EPMTY"                                  = "Please enter ABN No.";

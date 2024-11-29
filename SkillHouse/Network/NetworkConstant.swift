@@ -26,7 +26,7 @@ enum API {
     case login(params : [String : Any])
     case logout
     case register(params : [String : Any])
-    case userProfileEdit(params : [String : Any],imageData : Data,isEditProfile :Bool)
+    case userProfileEdit(params : [String : Any],imageData : Data,isEditProfile :Bool,experienceCertificate:Data)
     case forgetPasswordOTPRequest(params : [String : Any])
     case otpVerify(params : [String : Any])
     case emailOTPVerify(params : [String : Any])
@@ -201,12 +201,14 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .register(let param):
             return .requestData(param.toJsonData())
-        case .userProfileEdit(let param,let imagesData,let isEditProfile):
+        case .userProfileEdit(let param,let imagesData,let isEditProfile,let experienceCertificate):
             if isEditProfile {
                 return .requestData(param.toJsonData())
             } else {
-                let multipartData = MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg")
-                return .uploadCompositeMultipart([multipartData], urlParameters: param)
+                var multiData: [Moya.MultipartFormData] = []
+                multiData.append( MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg"))
+                multiData.append(MultipartFormData(provider: .data(experienceCertificate), name: "experience_certificate", fileName: "experience_certificate.jpg", mimeType: "experience_certificate/jpeg"))
+                return .uploadCompositeMultipart(multiData, urlParameters: param)
             }
         case .forgetPasswordOTPRequest(let param):
             return .requestData(param.toJsonData())

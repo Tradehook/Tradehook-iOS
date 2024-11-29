@@ -44,6 +44,13 @@ class EditViewController: UIViewController {
     @IBOutlet weak var firstNameLabel: UILabel!
     @IBOutlet weak var profileImage: UIImageView!
     
+    @IBOutlet weak var experienceCertificateFileHoldView: UIView!
+    @IBOutlet weak var experienceCertificateSelectedHeightConts: NSLayoutConstraint!
+    @IBOutlet weak var experienceCertificateSelectedFileErrorLabel: UILabel!
+    @IBOutlet weak var experienceCertificateSelectedFileLabel: UILabel!
+    @IBOutlet weak var experienceCertificateLabel: UILabel!
+    @IBOutlet weak var experienceCertificateHoldView: UIView!
+    
     @IBOutlet weak var abnDetailHoldView: UIView!
     @IBOutlet weak var seletedFileLabel: UILabel!
     @IBOutlet weak var addressTF: UITextField!
@@ -65,8 +72,10 @@ class EditViewController: UIViewController {
     var skillId = 0
     var experienceId = 0
     var tradeLicense = Data()
+    var experienceCertificate = Data()
     var isProfileUpdate = false
     var isEditProfile = false
+    var isTradeLicense = false
     var userProfileVisit = false
     var userId: Int?
     
@@ -90,6 +99,7 @@ class EditViewController: UIViewController {
         self.experinceRangeLabel.text = "COMEN_EXPERINCE_RANGE".localized
         self.abnNoLabel.text = "COMEN_ABN_ACN_DETAILS".localized
         self.tradeLicenseLabel.text = "COMEN_TRADE_LICENSE".localized
+        self.experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
         self.editProfileLabel.text = "COMEN_EDIT_PROFILE".localized
         
         self.firstNameTF.placeholder = "COMAN_ENTER_FIRST_NAME".localized
@@ -108,6 +118,8 @@ class EditViewController: UIViewController {
         self.skillTF.font = UIFont().Bold(for: FontSize.size_16)
         self.experienceTF.font = UIFont().Bold(for: FontSize.size_16)
         self.seletedFileLabel.font = UIFont().Bold(for: FontSize.size_16)
+        self.experienceCertificateSelectedFileLabel.font = UIFont().Bold(for: FontSize.size_16)
+        self.experienceCertificateLabel.font = UIFont().regular(for: FontSize.size_16)
         
         self.saveButton.layer.cornerRadius = self.saveButton.frame.height / 2
         self.saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
@@ -121,6 +133,7 @@ class EditViewController: UIViewController {
         experienceHoldView.layer.cornerRadius = experienceHoldView.frame.height / 2
         abnNoHoldView.layer.cornerRadius = abnNoHoldView.frame.height / 2
         tradeLicenseHoldView.layer.cornerRadius = 20
+        experienceCertificateFileHoldView.layer.cornerRadius = 20
         
         firstNameHoldView.layer.borderWidth = 1
         lastNameHoldView.layer.borderWidth = 1
@@ -130,6 +143,7 @@ class EditViewController: UIViewController {
         experienceHoldView.layer.borderWidth = 1
         abnNoHoldView.layer.borderWidth = 1
         tradeLicenseHoldView.layer.borderWidth = 1
+        experienceCertificateFileHoldView.layer.borderWidth = 1
         
         firstNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         lastNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -139,6 +153,7 @@ class EditViewController: UIViewController {
         experienceHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         abnNoHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         tradeLicenseHoldView.layer.borderColor = UIColor.borderColor?.cgColor
+        experienceCertificateFileHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         
         self.backButton.isHidden = true
         
@@ -165,8 +180,13 @@ class EditViewController: UIViewController {
                     experienceTF.text =  userData.data?.badge_id?.name ?? ""
                     
                     self.abnDetailHoldView.isHidden = true
+                    
                     self.trandImagesHoldView.isHidden = true
                     self.trandImagesHoldHeightConst.constant = 0
+                    
+                    self.experienceCertificateHoldView.isHidden = true
+                    self.experienceCertificateSelectedHeightConts.constant = 0
+                    
                     self.emailView.isUserInteractionEnabled = false
                     self.backButton.isHidden = false
                 }
@@ -180,6 +200,7 @@ class EditViewController: UIViewController {
         self.firstNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.lastNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.selectedFileErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.experienceErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.abnErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.experienceErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.skillErrorLabel.font = UIFont().regular(for: FontSize.size_12)
@@ -213,6 +234,9 @@ class EditViewController: UIViewController {
                     self.trandImagesHoldView.isHidden = true
                     self.trandImagesHoldHeightConst.constant = 0
                     
+                    self.experienceCertificateSelectedHeightConts.constant = 0
+                    self.experienceCertificateHoldView.isHidden = true
+                    
                     self.emailView.isUserInteractionEnabled = false
                     self.firstNameTF.isUserInteractionEnabled = false
                     self.lastNameTF.isUserInteractionEnabled = false
@@ -238,11 +262,11 @@ class EditViewController: UIViewController {
 
     
     // User Profile Edit API Calling
-    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String){
+    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,experienceCertificate:Data){
         showLoder()
         let param : [String : Any] = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address]
         print(param)
-        userLoginModule.userProfileEdit(params: param,imageData: trader_licence, isEditProfile: isEditProfile) { data, status, mes in
+        userLoginModule.userProfileEdit(params: param,imageData: trader_licence, isEditProfile: isEditProfile, experienceCertificate: experienceCertificate) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 if self.isEditProfile {
@@ -264,6 +288,7 @@ class EditViewController: UIViewController {
                     var loginModel = LoginModel()
                     loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
                     loginModel.data?.trader_licence = data?.data?.trader_licence
+                    loginModel.data?.experience_certificate = data?.data?.experience_certificate
                     loginModel.data?.skill_id = data?.data?.skill_id
                     loginModel.data?.badge_id = data?.data?.badge_id
                     loginModel.data?.abn_acn = data?.data?.abn_acn
@@ -358,12 +383,20 @@ class EditViewController: UIViewController {
         }
     }
     
+    @IBAction func experienceCertificateSelectedFileButton(_ sender: Any) {
+        isProfileUpdate = false
+        isTradeLicense = false
+        experienceCertificateSelectedFileErrorLabel.text = ""
+        MediaPickerHelper.shared.presentMediaOptions(on: self)
+    }
+    
     @IBAction func backButtonAction(_ sender: Any) {
         self.popViewController()
     }
     
     @IBAction func tradeLicenseButtonAction(_ sender: Any) {
         isProfileUpdate = false
+        isTradeLicense = true
         selectedFileErrorLabel.text = ""
         MediaPickerHelper.shared.presentMediaOptions(on: self)
     }
@@ -434,6 +467,12 @@ class EditViewController: UIViewController {
             } else {
                 self.selectedFileErrorLabel.text = ""
             }
+            
+            if experienceCertificate.isEmpty {
+                self.experienceCertificateSelectedFileErrorLabel.text = "COMEN_EXPERIENCE_CERTIFICATE".localized
+            } else {
+                self.experienceCertificateSelectedFileErrorLabel.text = ""
+            }
         }
         
         if addressTF.text?.isEmpty == true {
@@ -444,6 +483,7 @@ class EditViewController: UIViewController {
         
         if  addressErrorLabel.text?.isEmpty == false ||
             selectedFileErrorLabel.text?.isEmpty == false ||
+            experienceCertificateSelectedFileErrorLabel.text?.isEmpty == false ||
             abnErrorLabel.text?.isEmpty == false ||
             emailErrorLabel.text?.isEmpty == false ||
             experienceErrorLabel.text?.isEmpty == false ||
@@ -454,7 +494,7 @@ class EditViewController: UIViewController {
             return
         }
         
-        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "")
+        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", experienceCertificate: experienceCertificate)
     }
 }
 
@@ -468,11 +508,20 @@ extension EditViewController: MediaPickerDelegate {
             if isProfileUpdate {
                 userProfilePhotoUpload(imageData: imageData)
             } else {
-                tradeLicense = imageData
-                if fileName.isEmpty == true {
-                    self.seletedFileLabel.text = "captured_photo_\(UUID().uuidString).jpg"
+                if isTradeLicense {
+                    tradeLicense = imageData
+                    if fileName.isEmpty == true {
+                        self.seletedFileLabel.text = "captured_photo_\(UUID().uuidString).jpg"
+                    } else {
+                        self.seletedFileLabel.text = fileName
+                    }
                 } else {
-                    self.seletedFileLabel.text = fileName
+                    experienceCertificate = imageData
+                    if fileName.isEmpty == true {
+                        self.experienceCertificateSelectedFileLabel.text = "captured_photo_\(UUID().uuidString).jpg"
+                    } else {
+                        self.experienceCertificateSelectedFileLabel.text = fileName
+                    }
                 }
             }
         }
@@ -481,8 +530,13 @@ extension EditViewController: MediaPickerDelegate {
     func selectedFile(_ file: URL) {
         do {
             let data = try Data(contentsOf: file)
-            tradeLicense = data
-            self.seletedFileLabel.text = file.lastPathComponent
+            if isTradeLicense {
+                tradeLicense = data
+                self.seletedFileLabel.text = file.lastPathComponent
+            } else {
+                experienceCertificate = data
+                self.experienceCertificateSelectedFileLabel.text = file.lastPathComponent
+            }
         } catch {
             print("Error loading data: \(error)")
         }

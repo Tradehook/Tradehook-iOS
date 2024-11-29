@@ -24,6 +24,7 @@ struct UserDetails: Codable {
     var skill_id: FatchSettingSubInfo?
     var badge_id: FatchSettingSubInfo?
     var trader_licence: String?
+    var experience_certificate: String?
     var profile_picture: String?
     var status: Int?
     var token: String?

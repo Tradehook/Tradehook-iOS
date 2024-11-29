@@ -732,7 +732,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                     do {
                         // Load the image from the URL
                         print("Picked video URL: \(url)")
-                        let outputMp4URL = self.getDocumentsDirectory().appendingPathComponent("output.mp4")
+                        let outputMp4URL = self.getDocumentsDirectory().appendingPathComponent("\(UUID().uuidString) output.mp4")
                         self.convertMovToMp4(inputURL: url, outputURL: outputMp4URL) { success, error in
                             do {
                                 if success {
@@ -740,6 +740,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                                         var media = UserPickedMedia()
                                         media.media = outputMp4URL
                                         media.type = 2
+                                        print("Rutvik URL: \(outputMp4URL)")
                                         self.userPickedMedia.append(media)
                                         DispatchQueue.main.async {
                                             hideLoader()
@@ -753,6 +754,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
                                         media.media = outputMp4URL
                                         media.type = 2
                                         media.pickedImage = true
+                                        print("Rutvik URL: \(outputMp4URL)")
                                         self.postViewModule.postDetail.data?.galleries?.append(media)
                                         DispatchQueue.main.async {
                                             hideLoader()
@@ -873,7 +875,7 @@ extension AddPostViewController: MediaPickerDelegate {
             do {
                 // Load the image from the URL
                 print("Picked video URL: \(video)")
-                let outputMp4URL = self.getDocumentsDirectory().appendingPathComponent("output.mp4")
+                let outputMp4URL = self.getDocumentsDirectory().appendingPathComponent("\(UUID().uuidString) output.mp4")
                 self.convertMovToMp4(inputURL: video, outputURL: outputMp4URL) { success, error in
                     do {
                         if success {

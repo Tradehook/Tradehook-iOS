@@ -28,6 +28,7 @@ struct UserModelInfo: Codable {
     var connect_count: Int?
     var over_all_rating: String?
     var trader_licence: String?
+    var experience_certificate: String?
     var token: String?
     var status: Int?
     var notification_status: Int?
