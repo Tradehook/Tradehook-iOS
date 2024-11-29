@@ -336,7 +336,11 @@ class AddPostViewController: UIViewController {
         self.pageController.numberOfPages = homeFeed.galleries?.count ?? 0
         self.backButton.isHidden = false
         if let userList = homeFeed.users {
-            self.selectedUser = userList
+            var dummyUser = UsersListInfo()
+            dummyUser.first_name = "COMAN_ADD_MORE".localized
+            selectedUser = userList
+            selectedUser.append(dummyUser)
+            tagUserDisplayCollectionView.reloadData()
             self.tagUserDisplayCollectionView.reloadData()
             self.collectionViewHeightConst.constant = 100
             self.tagUserDisplayCollectionView.isHidden = false
@@ -478,8 +482,12 @@ class AddPostViewController: UIViewController {
                     self.imageOrvideoErrorLabel.text = ""
                     self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
                 } else {
-                    if let id = postViewModule.postDetail.data?.galleries?[pageController.currentPage].id {
-                        removeMediaInPost(mediaId: id,postId: postViewModule.postDetail.data?.id ?? 0)
+                    if postViewModule.postDetail.data?.galleries?.count == 1 {
+                        showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHOTO_VIDEO_ERROR_MESSAGE".localized)
+                    } else {
+                        if let id = postViewModule.postDetail.data?.galleries?[pageController.currentPage].id {
+                            removeMediaInPost(mediaId: id,postId: postViewModule.postDetail.data?.id ?? 0)
+                        }
                     }
                 }
             }
