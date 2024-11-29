@@ -111,6 +111,7 @@
 "COMEN_FRIENDREQUEST_EMPTY_MESSAGE"                   = "No freind request found.";
 "COMEN_PHOTO_VIDEO_EMPTY_MESSAGE"                     = "Photo And Video not available.";
 "COMEN_PHOTO_VIDEO_ERROR_MESSAGE"                     = "One Video/Image upload is mandatory";
+"COMEN_ADD_VIDEO_VALIDATION"                          = "You can only upload one video at a time.";
 
 // Home Section
 "SETTINGS"                                            = "Settings";

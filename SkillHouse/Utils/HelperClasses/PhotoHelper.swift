@@ -85,6 +85,18 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
         if UIImagePickerController.isSourceTypeAvailable(.camera) {
             let imagePicker = UIImagePickerController()
             imagePicker.sourceType = .camera
+//            imagePicker.mediaTypes = [kUTTypeImage as String, kUTTypeMovie as String]
+            imagePicker.delegate = self
+            self.viewController?.present(imagePicker, animated: true, completion: nil)
+        } else {
+            print("Camera not available")
+        }
+    }
+    
+    func openCameraWithVideos() {
+        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+            let imagePicker = UIImagePickerController()
+            imagePicker.sourceType = .camera
             imagePicker.mediaTypes = [kUTTypeImage as String, kUTTypeMovie as String]
             imagePicker.delegate = self
             self.viewController?.present(imagePicker, animated: true, completion: nil)

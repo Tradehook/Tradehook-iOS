@@ -352,28 +352,49 @@ class AddPostViewController: UIViewController {
             tagAgencyHoldView.isHidden = false
         }
         
-        if let galleries = homeFeed.galleries {
+        if let _ = homeFeed.galleries {
             self.deleteButton.isHidden = false
         }
     }
     
     func presentTwoStepActionSheet(from viewController: UIViewController) {
         let alertController = UIAlertController(title: nil, message: "Please select attchment type", preferredStyle: .actionSheet)
-        
+        var isVideoAttachementRequired: Bool = true
+        if self.isEditPost == false {
+            let videos = self.userPickedMedia.map({ $0.type != 1 })
+            if videos.isEmpty == false {
+                isVideoAttachementRequired = false
+            } else {
+                isVideoAttachementRequired = true
+            }
+        } else {
+            if let galleries = self.postViewModule.postDetail.data?.galleries {
+                let videos = galleries.map({ $0.type != 1 })
+                if videos.isEmpty == false {
+                    isVideoAttachementRequired = false
+                } else {
+                    isVideoAttachementRequired = true
+                }
+            }
+        }
         let cancelAction = UIAlertAction(title: "COMAN_CANCEL".localized, style: .cancel, handler: { (alert: UIAlertAction!) -> Void in
             // cancelAction
         })
         
         let photoAction = UIAlertAction(title: "Take Photo", style: .default, handler: { (alert: UIAlertAction!) -> Void in
             self.mediaType.viewController = viewController
-            self.mediaType.openCamera()
+            if isVideoAttachementRequired == true {
+                self.mediaType.openCameraWithVideos()
+            } else {
+                self.mediaType.openCamera()
+            }
         })
         
-        let photoLibraryAction = UIAlertAction(title: "Photo Library", style: .default, handler: { (alert: UIAlertAction!) -> Void in
+        let photoLibraryAction = UIAlertAction(title: "Choose Photos", style: .default, handler: { (alert: UIAlertAction!) -> Void in
             if #available(iOS 14.0, *) {
                 var configuration = PHPickerConfiguration()
                 configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
-                configuration.filter = .any(of: [.images, .videos]) // Allow both photos and videos
+                configuration.filter = .any(of: [.images]) // Allow both photos and videos
                 
                 let picker = PHPickerViewController(configuration: configuration)
                 picker.delegate = self
@@ -383,9 +404,28 @@ class AddPostViewController: UIViewController {
             }
         })
         
+        let videoLibraryAction = UIAlertAction(title: "Choose Video", style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            if #available(iOS 14.0, *) {
+                if isVideoAttachementRequired == true {
+                    var configuration = PHPickerConfiguration()
+                    configuration.selectionLimit = 1 // 0 means no limit on selection (infinite)
+                    configuration.filter = .any(of: [.videos]) // Allow both photos and videos
+                    
+                    let picker = PHPickerViewController(configuration: configuration)
+                    picker.delegate = self
+                    self.present(picker, animated: true, completion: nil)
+                } else {
+                    self.showAlert(title: "COMEN_ALERT".localized, message: "COMEN_ADD_VIDEO_VALIDATION".localized)
+                }
+            } else {
+                //            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
+            }
+        })
+        
         alertController.addAction(cancelAction)
         alertController.addAction(photoAction)
         alertController.addAction(photoLibraryAction)
+        alertController.addAction(videoLibraryAction)
         if let popoverController = alertController.popoverPresentationController {
             popoverController.sourceView = addPhotoButton
         }
