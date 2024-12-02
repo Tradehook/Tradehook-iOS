@@ -226,7 +226,7 @@
                                                     <constraint firstAttribute="height" constant="40" id="lAE-bn-duc"/>
                                                 </constraints>
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                                <state key="normal" image="ic_blue_chat_icon"/>
+                                                <state key="normal" image="ic_report_icon"/>
                                                 <connections>
                                                     <action selector="reportButtonAction:" destination="ye4-0u-Qg0" eventType="touchUpInside" id="HIs-Xd-O8T"/>
                                                 </connections>
@@ -981,7 +981,7 @@
                             </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="02c-3D-qmr"/>
-                        <color key="backgroundColor" name="clear"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.5" colorSpace="custom" customColorSpace="calibratedWhite"/>
                         <constraints>
                             <constraint firstItem="ZZ2-8d-boz" firstAttribute="leading" secondItem="02c-3D-qmr" secondAttribute="leading" id="I4Z-1J-Mbz"/>
                             <constraint firstAttribute="bottom" secondItem="ZZ2-8d-boz" secondAttribute="bottom" id="Z2B-h3-mTg"/>
@@ -1024,6 +1024,7 @@
         <image name="ic_company_logo" width="75" height="75"/>
         <image name="ic_filter" width="40" height="40"/>
         <image name="ic_location_pin_blue" width="11" height="14"/>
+        <image name="ic_report_icon" width="34" height="34"/>
         <image name="ic_star" width="15" height="15"/>
         <namedColor name="AppBlue">
             <color red="0.0" green="0.28999999165534973" blue="0.67799997329711914" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

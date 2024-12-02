@@ -79,7 +79,7 @@ class JobListingViewController: UIViewController {
             if search.isEmpty {
                 param =  ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillIds] as [String : Any]
             } else {
-                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"search":search,"skill_id":skillIds] as [String : Any]
+                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"address":search,"skill_id":skillIds] as [String : Any]
             }
             homeModule.jobListing(params: param) { data, status, mes in
                 hideLoader()

@@ -26,7 +26,7 @@ func isInternetAvailable() -> Bool {
 
 // SideMenu Icon & Name Array
 var sideMenuName = ["SETTINGS".localized,"CONTACT_US".localized,"NOTIFICATION".localized,"ABOUT_US".localized,"HELP_FEEDBACK".localized,"TERMS_CONDITIONS".localized]
-var sideMenuIcon = ["ic_setting","ic_contect_us","ic_blue_chat_icon","ic_about_us","ic_help","ic_terms"]
+var sideMenuIcon = ["ic_setting","ic_contect_us","ic_sidemenu_notification","ic_about_us","ic_help","ic_terms"]
 
 func showLoder(isUserInteractionEnabled:Bool = true) {
     if isUserInteractionEnabled == false{
@@ -100,3 +100,9 @@ struct UserPickedMedia  {
     var media: URL?
     var photo: UIImage?
 }
+
+var PUSHER_APP_ID = 841228
+var PUSHER_APP_KEY = "fpsl7e2vmgrowrqj2ygi"
+var PUSHER_APP_SECRET = "mwwbzlssxrjkoqcmwsio"
+var PUSHER_HOST = "tradehook.com.au"
+var CLUSTER_ID = "ap2"

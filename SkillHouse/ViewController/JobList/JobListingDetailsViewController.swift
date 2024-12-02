@@ -130,7 +130,7 @@ class JobListingDetailsViewController: UIViewController {
         paymentLabel.text = "PAYMENT".localized
         paymentLabel.font = UIFont().Bold(for: FontSize.size_16)
         paymentValueLabel.font = UIFont().regular(for: FontSize.size_16)
-        paymentValueLabel.text = (jobDetails.minimum_price ?? "") + " - " + (jobDetails.maximum_price ?? "")
+        paymentValueLabel.text = "$" + (jobDetails.minimum_price ?? "") + " - " + "$" + (jobDetails.maximum_price ?? "")
         
         startDateLabel.text = "START_DATE".localized
         startDateLabel.font = UIFont().Bold(for: FontSize.size_16)

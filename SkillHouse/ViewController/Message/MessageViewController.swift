@@ -23,7 +23,7 @@ class MessageViewController: UIViewController {
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        SocketManagerService.shared.disconnect()
+//        SocketManagerService.shared.disconnect()
     }
     
     func setupUI () {
@@ -55,6 +55,9 @@ class MessageViewController: UIViewController {
 //        
 //        // Send a message to the server
 //        SocketManagerService.shared.emit(event: "message", data: ["text": "Hello, server!"])
+        
+        PusherManagerService.shared.connect()
+        PusherManagerService.shared.delegate = self
     }
     
     func mapFilterSetup (isMap: Bool) {
@@ -134,4 +137,42 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
         }
         self.navigationController?.pushViewController(vc, animated: true)
     }
+}
+
+extension MessageViewController : PusherManagerServiceDelgate {
+    func pusherManagerDidConnect(_ manager: PusherManagerService) {
+        
+        let pusherDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.152")
+        
+        
+        PusherManagerService.shared.bind(to: pusherDetails?.name ?? "", eventName: "subscription_succeeded") { data in
+            if let eventData = data as? [String: Any] {
+                print("Received event data pusher:subscription_succeeded: \(eventData)")
+            }
+        }
+        
+        PusherManagerService.shared.bind(to: pusherDetails?.name ?? "", eventName: "subscription_error") { data in
+            if let eventData = data as? [String: Any] {
+                print("Received event data pusher:subscription_error: \(eventData)")
+            }
+        }
+        print(pusherDetails?.subscribed ?? "")
+        // Trigger a client event
+        let messageData: [String: Any] = [
+            "sender": "John",
+            "message": "Hello, this is a client-triggered event!"
+        ]
+        
+        PusherManagerService.shared.triggerClientEvent(
+            on: pusherDetails?.name ?? "",
+            eventName: "client-new-message",
+            data: messageData
+        )
+    }
+    
+    func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
+        
+    }
+    
+    
 }
