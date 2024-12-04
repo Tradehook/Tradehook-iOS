@@ -56,8 +56,8 @@ protocol PusherManagerServiceDelgate: AnyObject {
 class PusherManagerService: PusherDelegate {
     static let shared = PusherManagerService() // Singleton instance
 
-    private var pusher: Pusher
-    private var subscribedChannels: [String: PusherChannel] = [:]
+    var pusher: Pusher
+    var subscribedChannels: [String: PusherChannel] = [:]
     var isConnected: Bool = false // Tracks connection status
     var delegate: PusherManagerServiceDelgate?
 
@@ -153,5 +153,13 @@ class PusherManagerService: PusherDelegate {
         
         channel.trigger(eventName: eventName, data: data)
         print("Client event \(eventName) triggered on \(channelName)")
+    }
+    
+    func isChannelSubscribed(channelName: String) -> Bool {
+        // Check if the channel exists in the subscribed channels list
+        if let _ = pusher.connection.channels.find(name: channelName) {
+            return true
+        }
+        return false
     }
 }

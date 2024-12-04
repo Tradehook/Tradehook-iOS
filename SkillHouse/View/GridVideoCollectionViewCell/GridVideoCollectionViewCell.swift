@@ -36,6 +36,13 @@ class GridVideoCollectionViewCell: UICollectionViewCell {
                 } catch {
                     print("Failed to set audio session category: \(error.localizedDescription)")
                 }
+                // Observe when the video ends
+                NotificationCenter.default.addObserver(
+                    self,
+                    selector: #selector(self.playerDidFinishPlaying),
+                    name: .AVPlayerItemDidPlayToEndTime,
+                    object: self.player.currentItem
+                )
                 
                 self.player = AVPlayer(url: url) // your video url
                 let playerLayer = AVPlayerLayer(player: self.player)
@@ -48,6 +55,13 @@ class GridVideoCollectionViewCell: UICollectionViewCell {
                 self.playButton.isSelected = false
             }
         }
+    }
+    
+    @objc func playerDidFinishPlaying(notification: Notification) {
+        // Reset the video to the start and play View
+        self.player.seek(to: .zero)
+        self.player.pause()
+        playButton.isSelected = false
     }
     
     @IBAction func playButtonAction(_ sender: UIButton) {

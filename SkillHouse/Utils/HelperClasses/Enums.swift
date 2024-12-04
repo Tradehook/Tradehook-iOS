@@ -113,8 +113,9 @@ enum TableViewCellIdentifiers: String {
     case messageListTableViewCell                        = "MessageListTableViewCell"
     case commentTableViewCell                            = "CommentTableViewCell"
     case userTagTableViewCell                            = "UserTagTableViewCell"
-    case addConnectionTableViewCell                            = "AddConnectionTableViewCell"
-    case friendRequestTableViewCell                            = "FriendRequestTableViewCell"
+    case addConnectionTableViewCell                      = "AddConnectionTableViewCell"
+    case friendRequestTableViewCell                      = "FriendRequestTableViewCell"
+    case chatTableViewCell                      = "ChatTableViewCell"
 }
 
 /// UserDefault keys (Bool, String, etc...)

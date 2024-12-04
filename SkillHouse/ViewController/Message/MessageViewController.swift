@@ -144,18 +144,9 @@ extension MessageViewController : PusherManagerServiceDelgate {
         
         let pusherDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.152")
         
-        
-        PusherManagerService.shared.bind(to: pusherDetails?.name ?? "", eventName: "subscription_succeeded") { data in
-            if let eventData = data as? [String: Any] {
-                print("Received event data pusher:subscription_succeeded: \(eventData)")
-            }
-        }
-        
-        PusherManagerService.shared.bind(to: pusherDetails?.name ?? "", eventName: "subscription_error") { data in
-            if let eventData = data as? [String: Any] {
-                print("Received event data pusher:subscription_error: \(eventData)")
-            }
-        }
+        print("47x58x76s8",PusherManagerService.shared.isChannelSubscribed(channelName: "private-chatify.152"))
+        print("47x58x76s8",PusherManagerService.shared.pusher.connection.socketId ?? "")
+    
         print(pusherDetails?.subscribed ?? "")
         // Trigger a client event
         let messageData: [String: Any] = [
@@ -173,6 +164,4 @@ extension MessageViewController : PusherManagerServiceDelgate {
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
         
     }
-    
-    
 }

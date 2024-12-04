@@ -145,7 +145,7 @@ class JobListingDetailsViewController: UIViewController {
         addressLabel.text = "COMAN_ADDRESS".localized
         addressLabel.font = UIFont().Bold(for: FontSize.size_16)
         addressValueLabel.font = UIFont().regular(for: FontSize.size_16)
-        addressValueLabel.text = jobDetails.agency?.address ?? ""
+        addressValueLabel.text = jobDetails.location ?? ""
         
         jobDescriptionLabel.text = "JOB_DESCRIPTION".localized
         jobDescriptionLabel.font = UIFont().Bold(for: FontSize.size_16)
