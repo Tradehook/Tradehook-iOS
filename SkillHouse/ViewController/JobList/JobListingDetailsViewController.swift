@@ -200,7 +200,11 @@ class JobListingDetailsViewController: UIViewController {
                 messageButton.isHidden = true
             }
         } else if jobDetails.status == "Ongoing" {
-            applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
+            if isCurrentDateTimeGreaterThan4PM(receivedDateString: jobDetails.end_date ?? "") {
+                applyWorkButton.setTitle("COMEN_MARK_COMPLETED".localized, for: .normal)
+            } else {
+                applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
+            }
             messageButton.isHidden = false
             reportButton.isHidden = false
         } else if jobDetails.status == "Upcoming" {
@@ -285,6 +289,41 @@ class JobListingDetailsViewController: UIViewController {
             fourStar.isHidden = true
             fiveStar.isHidden = true
         }
+    }
+    
+    func isCurrentDateTimeGreaterThan4PM(receivedDateString: String) -> Bool {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        dateFormatter.timeZone = TimeZone.current // Use the current time zone
+        
+        // Parse the received date string
+        guard let receivedDate = dateFormatter.date(from: receivedDateString) else {
+            print("Invalid date format")
+            return false
+        }
+        
+        // Create a Calendar instance
+        var calendar = Calendar.current
+        calendar.timeZone = TimeZone.current // Use the current time zone
+        
+        // Extract the year, month, and day from the received date
+        let components = calendar.dateComponents([.year, .month, .day], from: receivedDate)
+        
+        // Create a new Date object for 4 PM on the same day
+        var fourPMComponents = components
+        fourPMComponents.hour = 16 // 4 PM
+        fourPMComponents.minute = 0
+        fourPMComponents.second = 0
+        guard let fourPMDate = calendar.date(from: fourPMComponents) else {
+            print("Failed to create 4 PM date")
+            return false
+        }
+        
+        // Get the current date and time
+        let currentDate = Date()
+        
+        // Compare current date with 4 PM date
+        return currentDate >= fourPMDate
     }
     
     //MARK: - Map Method
@@ -424,6 +463,27 @@ class JobListingDetailsViewController: UIViewController {
         }
     }
     
+    // Mark Complated Job API
+    func markComplatedJob(){
+        showLoder()
+        jobViewInfo.markComplatedJob(jobId: jobDetails.id ?? 0) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    if self.isFlowMaping {
+                        print("Don't go back")
+                        self.dismissView()
+                    } else {
+                        print("back Done")
+                        self.popViewController()
+                    }
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     @IBAction func messageButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageViewController else {
             return
@@ -434,7 +494,13 @@ class JobListingDetailsViewController: UIViewController {
     @IBAction func applyWorkButtonAction(_ sender: Any) {
         if jobDetails.status == "Open" {
             showInputAlert(on: self)
-        } else if jobDetails.status == "Ongoing" ||  jobDetails.status == "Upcoming" {
+        } else if jobDetails.status == "Ongoing" {
+            if isCurrentDateTimeGreaterThan4PM(receivedDateString: jobDetails.end_date ?? "") {
+                markComplatedJob()
+            } else {
+                withdrowJobView.isHidden = false
+            }
+        } else if jobDetails.status == "Upcoming"{
             withdrowJobView.isHidden = false
         } else if jobDetails.status == "Completed" {
             rateusView.isHidden = false

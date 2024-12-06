@@ -215,8 +215,7 @@
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                 <state key="normal" image="ic_blue_chat_icon"/>
                                                 <connections>
-                                                    <action selector="backButtonAction:" destination="ye4-0u-Qg0" eventType="touchUpInside" id="7Fq-KN-3u6"/>
-                                                    <action selector="messageButtonAction:" destination="ye4-0u-Qg0" eventType="touchUpInside" id="1yR-Az-9Yt"/>
+                                                    <action selector="messageButtonAction:" destination="ye4-0u-Qg0" eventType="touchUpInside" id="3nF-ve-Y0S"/>
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="E1V-g2-vCq">
@@ -704,8 +703,8 @@
                                     <constraint firstItem="r0d-ux-67K" firstAttribute="leading" secondItem="UId-SC-dt8" secondAttribute="leading" id="yjt-Bh-kSk"/>
                                 </constraints>
                             </view>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="z1L-e1-wml">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            <view hidden="YES" contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="z1L-e1-wml">
+                                <rect key="frame" x="46" y="219" width="347" height="633"/>
                                 <subviews>
                                     <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kH0-89-Imv" customClass="WithdrowView" customModule="SkillHouse" customModuleProvider="target">
                                         <rect key="frame" x="16" y="276" width="361" height="300"/>
@@ -723,8 +722,8 @@
                                     <constraint firstItem="kH0-89-Imv" firstAttribute="centerX" secondItem="z1L-e1-wml" secondAttribute="centerX" id="kWv-SQ-ldv"/>
                                 </constraints>
                             </view>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Eo0-cf-AfB">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            <view hidden="YES" contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Eo0-cf-AfB">
+                                <rect key="frame" x="35" y="165" width="358" height="687"/>
                                 <subviews>
                                     <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JMq-I4-fNf" customClass="ReportView" customModule="SkillHouse" customModuleProvider="target">
                                         <rect key="frame" x="16" y="276" width="361" height="300"/>
@@ -742,8 +741,8 @@
                                     <constraint firstItem="JMq-I4-fNf" firstAttribute="centerY" secondItem="Eo0-cf-AfB" secondAttribute="centerY" id="gNJ-3f-a2B"/>
                                 </constraints>
                             </view>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2Gv-Ko-2i5">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            <view hidden="YES" contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2Gv-Ko-2i5">
+                                <rect key="frame" x="35" y="184" width="358" height="668"/>
                                 <subviews>
                                     <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bGe-Ol-qNW" customClass="RateView" customModule="SkillHouse" customModuleProvider="target">
                                         <rect key="frame" x="16" y="241" width="361" height="370"/>

@@ -30,22 +30,22 @@
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HU5-gq-lao">
-                                <rect key="frame" x="94" y="27" width="156" height="20.333333333333329"/>
+                                <rect key="frame" x="94" y="27" width="166" height="20.333333333333329"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Efy-pH-cK6">
-                                <rect key="frame" x="94" y="51.333333333333336" width="156" height="20.333333333333336"/>
+                                <rect key="frame" x="94" y="51.333333333333336" width="166" height="20.333333333333336"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="W2P-gA-OyR">
-                                <rect key="frame" x="260" y="35" width="75" height="22"/>
+                                <rect key="frame" x="270" y="33.666666666666664" width="75" height="25"/>
                                 <color key="backgroundColor" name="AppBlue"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="22" id="sLm-h8-lB5"/>
+                                    <constraint firstAttribute="height" constant="25" id="sLm-h8-lB5"/>
                                     <constraint firstAttribute="width" constant="75" id="teR-9i-H7U"/>
                                 </constraints>
                                 <inset key="titleEdgeInsets" minX="10" minY="0.0" maxX="10" maxY="0.0"/>
@@ -58,7 +58,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dzv-H7-V5q">
-                                <rect key="frame" x="347" y="33.666666666666664" width="25" height="25"/>
+                                <rect key="frame" x="357" y="33.666666666666664" width="25" height="25"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="25" id="cOY-J3-wok"/>
                                     <constraint firstAttribute="width" constant="25" id="icw-gh-Maa"/>
@@ -77,7 +77,7 @@
                             <constraint firstItem="HU5-gq-lao" firstAttribute="centerY" secondItem="piT-8N-eJj" secondAttribute="centerY" constant="-9" id="As4-qD-G8N"/>
                             <constraint firstItem="W2P-gA-OyR" firstAttribute="centerY" secondItem="13R-s5-Ia7" secondAttribute="centerY" id="ELZ-qG-jjU"/>
                             <constraint firstItem="dzv-H7-V5q" firstAttribute="leading" secondItem="W2P-gA-OyR" secondAttribute="trailing" constant="12" id="GJJ-no-dX6"/>
-                            <constraint firstAttribute="trailing" secondItem="dzv-H7-V5q" secondAttribute="trailing" constant="20" id="Lun-DP-T57"/>
+                            <constraint firstAttribute="trailing" secondItem="dzv-H7-V5q" secondAttribute="trailing" constant="10" id="Lun-DP-T57"/>
                             <constraint firstItem="dzv-H7-V5q" firstAttribute="centerY" secondItem="13R-s5-Ia7" secondAttribute="centerY" id="UhU-JQ-TZv"/>
                             <constraint firstItem="W2P-gA-OyR" firstAttribute="leading" secondItem="Efy-pH-cK6" secondAttribute="trailing" constant="10" id="VPk-fJ-cKz"/>
                             <constraint firstItem="piT-8N-eJj" firstAttribute="leading" secondItem="13R-s5-Ia7" secondAttribute="leading" constant="20" id="Wdz-lK-9cw"/>

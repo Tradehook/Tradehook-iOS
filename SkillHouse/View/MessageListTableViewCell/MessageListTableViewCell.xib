@@ -79,16 +79,28 @@
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h4n-0R-VsA">
-                                <rect key="frame" x="270" y="35" width="75" height="21"/>
+                                <rect key="frame" x="275" y="33" width="75" height="25"/>
                                 <color key="backgroundColor" name="AppBlue"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="21" id="p2j-Gy-hbR"/>
+                                    <constraint firstAttribute="height" constant="25" id="p2j-Gy-hbR"/>
                                     <constraint firstAttribute="width" constant="75" id="r1L-ae-nEy"/>
                                 </constraints>
                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                 <state key="normal" title="unfriend"/>
                                 <connections>
                                     <action selector="removeButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="shb-OD-G2u"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OJQ-mZ-AhG">
+                                <rect key="frame" x="245" y="33" width="25" height="25"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="25" id="FGU-CV-XAp"/>
+                                    <constraint firstAttribute="width" secondItem="OJQ-mZ-AhG" secondAttribute="height" multiplier="1:1" id="KND-cq-ctx"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="ic_blue_chat_icon"/>
+                                <connections>
+                                    <action selector="chatMessageButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="y6d-bU-ElI"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -102,12 +114,14 @@
                             <constraint firstItem="rWA-f7-hNi" firstAttribute="trailing" secondItem="nyZ-hj-8QG" secondAttribute="trailing" id="II7-Na-yRa"/>
                             <constraint firstItem="bWV-uG-HCk" firstAttribute="centerY" secondItem="nyZ-hj-8QG" secondAttribute="centerY" id="ILs-IH-VAR"/>
                             <constraint firstItem="rWA-f7-hNi" firstAttribute="top" secondItem="nyZ-hj-8QG" secondAttribute="bottom" constant="2" id="KIT-Ic-NTr"/>
-                            <constraint firstAttribute="trailing" secondItem="h4n-0R-VsA" secondAttribute="trailing" constant="15" id="W53-EN-7TG"/>
+                            <constraint firstItem="h4n-0R-VsA" firstAttribute="leading" secondItem="OJQ-mZ-AhG" secondAttribute="trailing" constant="5" id="Voc-Rh-8AK"/>
+                            <constraint firstAttribute="trailing" secondItem="h4n-0R-VsA" secondAttribute="trailing" constant="10" id="W53-EN-7TG"/>
                             <constraint firstItem="qwr-4w-yFJ" firstAttribute="top" secondItem="bWV-uG-HCk" secondAttribute="bottom" constant="6" id="YJR-q5-7iz"/>
                             <constraint firstItem="nyZ-hj-8QG" firstAttribute="leading" secondItem="Rft-Ge-8dT" secondAttribute="trailing" constant="8" symbolic="YES" id="ZmO-WA-wjN"/>
                             <constraint firstItem="h4n-0R-VsA" firstAttribute="centerY" secondItem="wgd-4f-d5B" secondAttribute="centerY" id="cWT-K2-qe3"/>
                             <constraint firstItem="Rft-Ge-8dT" firstAttribute="centerY" secondItem="wgd-4f-d5B" secondAttribute="centerY" id="fEh-oB-eSt"/>
                             <constraint firstItem="rWA-f7-hNi" firstAttribute="leading" secondItem="nyZ-hj-8QG" secondAttribute="leading" id="iYI-Xg-UVu"/>
+                            <constraint firstItem="OJQ-mZ-AhG" firstAttribute="centerY" secondItem="h4n-0R-VsA" secondAttribute="centerY" id="ifM-DM-Ndb"/>
                             <constraint firstItem="Rft-Ge-8dT" firstAttribute="leading" secondItem="wgd-4f-d5B" secondAttribute="leading" constant="16" id="vww-40-4Tv"/>
                         </constraints>
                     </view>
@@ -123,6 +137,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
+                <outlet property="chatMessageButton" destination="OJQ-mZ-AhG" id="Lmh-4c-b1C"/>
                 <outlet property="holdView" destination="wgd-4f-d5B" id="gLA-wr-afc"/>
                 <outlet property="messageNumberHoldView" destination="qwr-4w-yFJ" id="NBD-zc-OVi"/>
                 <outlet property="messageNumberLabel" destination="rH1-NL-dgy" id="JRZ-Rl-JzS"/>
@@ -136,6 +151,7 @@
         </tableViewCell>
     </objects>
     <resources>
+        <image name="ic_blue_chat_icon" width="33" height="33"/>
         <image name="ic_profile" width="65" height="65"/>
         <namedColor name="AppBlue">
             <color red="0.0" green="0.28999999165534973" blue="0.67799997329711914" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

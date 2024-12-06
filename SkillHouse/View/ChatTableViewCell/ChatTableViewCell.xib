@@ -104,7 +104,7 @@
                                                 </constraints>
                                             </stackView>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="5 mins" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BQu-Lx-aON">
-                                                <rect key="frame" x="325.66666666666669" y="-10" width="41.333333333333314" height="20.333333333333329"/>
+                                                <rect key="frame" x="325.66666666666669" y="-10" width="41.333333333333314" height="20.333333333333332"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="41.333333333333314" id="NsL-da-oaa"/>
                                                 </constraints>
@@ -215,7 +215,7 @@
                                                 </constraints>
                                             </imageView>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="5 Min" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AhH-0O-gPU">
-                                                <rect key="frame" x="0.0" y="-10" width="42.333333333333336" height="20.333333333333343"/>
+                                                <rect key="frame" x="0.0" y="-10" width="42.333333333333336" height="20.333333333333332"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>

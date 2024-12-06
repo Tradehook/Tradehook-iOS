@@ -283,6 +283,13 @@ extension ConnectionListManageViewController : FriendRequestTableViewCellEventDe
 }
 
 extension ConnectionListManageViewController: MessageListTableViewCellDelegate{
+    func chatButtonTapped(index: Int) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     func removeButtonTapped(index: Int) {
         if let userDetails = connectionViewModule.friendListDetails.data?[index] {
             removeConnection(connection_id: userDetails.id ?? 0, index: index)

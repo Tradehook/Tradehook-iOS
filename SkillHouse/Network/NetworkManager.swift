@@ -317,6 +317,43 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Mark Complated Job Rateus
+    func markComplatedJob(jobId: Int,completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.markComplatedJob(jobId: jobId)) { (result) in
+            self.handleDecode(result: result, aliasName: "markComplatedJob", valueToDecode: completion)
+        }
+    }
+    
+    // Chat Module
+    
+    //MARK: - Auth End Point
+    func authEndpoint(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.authEndpoint(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "authEndpoint", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Send Message
+    func sendMessage(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.sendMessage(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "sendMessage", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Fetch Messages
+    func fetchMessages(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.fetchMessages(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "fetchMessages", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Make Seen
+    func makeSeen(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.makeSeen(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "makeSeen", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {
         switch result {

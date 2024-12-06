@@ -105,6 +105,7 @@
 "COMEN_NEW_ERROR_MESSAGE"                             = "New Job not available.";
 "COMEN_COMPLATED_ERROR_MESSAGE"                       = "Completed Job not available.";
 "COMEN_WITHDROW"                                      = "Withdrow";
+"COMEN_MARK_COMPLETED"                                = "Mark as Completed";
 "COMEN_RATE_NOW"                                      = "Rate now";
 "COMEN_HOMEFEED_EMPTY_MESSAGE"                        = "Data not found";
 "COMEN_FRIENDLIST_EMPTY_MESSAGE"                      = "No friend found.";

@@ -9,7 +9,7 @@ import UIKit
 struct APIUrl {
     
     static var baseUrl: String {
-        return serverDomian + "/api/v1/"
+        return serverDomian
     }
     
     /// Trade hook Server Domain
@@ -64,12 +64,19 @@ enum API {
     case getPostDetails(postId: Int)
     case withdrawJobs(params: [String : Any])
     case complatedJobRateus(params: [String : Any])
+    case markComplatedJob(jobId: Int)
     
     case getConnectionList(params : [String : Any])
     case traderSearch(params : [String : Any])
     case connectionAcceptOrReject(params : [String : Any])
     case removeConnection(params : [String : Any])
     case addConnection(params : [String : Any])
+    
+    // Chat Details
+    case authEndpoint(params : [String : Any])
+    case sendMessage(params : [String : Any])
+    case fetchMessages(params : [String : Any])
+    case makeSeen(params : [String : Any])
 }
 
 //MARK: - TargetType
@@ -82,7 +89,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .register,.login,.fatchSetting:
             return ["Content-Type":"application/json"]
@@ -94,102 +101,113 @@ extension API : TargetType {
         switch self {
             //MARK: - Login
         case .login:
-            return "user/login"
+            return "/api/v1/user/login"
         case .logout:
-            return "user/logout"
+            return "/api/v1/user/logout"
         case .register:
-            return "user/register"
+            return "/api/v1/user/register"
         case .userProfileEdit:
-            return "profile/update"
+            return "/api/v1/profile/update"
         case .userProfileImageUpload:
-            return "user/profile-image"
+            return "/api/v1/user/profile-image"
         case .forgetPasswordOTPRequest:
-            return "user/request/forgot-otp"
+            return "/api/v1/user/request/forgot-otp"
         case .forgetpassword:
-            return "user/set-new-password"
+            return "/api/v1/user/set-new-password"
         case .updatePassword:
-            return "password/update"
+            return "/api/v1/password/update"
         case .otpVerify:
-            return "user/verify/forgot-otp"
+            return "/api/v1/user/verify/forgot-otp"
         case .emailOTPVerify:
-            return "email/otp-verify"
+            return "/api/v1/email/otp-verify"
         case .getUsersList:
-            return "user/search"
+            return "/api/v1/user/search"
             
         case .fatchSetting:
-            return "settings"
+            return "/api/v1/settings"
         case .getUserProfile:
-            return "user/profile"
+            return "/api/v1/user/profile"
         case .getNotificaionList:
-            return "notification/listing"
+            return "/api/v1/notification/listing"
         case .removeNotificaion(let reference_id):
-            return "notification/delete/\(reference_id)"
+            return "/api/v1/notification/delete/\(reference_id)"
             
         case .jobListing:
-            return "trader/jobs"
+            return "/api/v1/trader/jobs"
         case .homeFeed:
-            return "home/feeds"
+            return "/api/v1/home/feeds"
         case .applyJob:
-            return "job/apply"
+            return "/api/v1/job/apply"
             
         case .addPostComment:
-            return "post/comment/add"
+            return "/api/v1/post/comment/add"
         case .commentLikeDislike:
-            return "comment/like-dislike"
+            return "/api/v1/comment/like-dislike"
         case .getPostCommentList(let postId):
-            return "post/comments/\(postId)"
+            return "/api/v1/post/comments/\(postId)"
         case .userReport:
-            return "user/report"
+            return "/api/v1/user/report"
         case .userAccountDeActivate:
-            return "account/deactivate"
+            return "/api/v1/account/deactivate"
         case .userNotificationPreferences:
-            return "notification/setting"
+            return "/api/v1/notification/setting"
             
         case .getPostListing:
-            return "post/listing"
+            return "/api/v1/post/listing"
         case .getUserMediaListing:
-            return "post/get-media"
+            return "/api/v1/post/get-media"
             
         case .addNewPost:
-            return "post/add"
+            return "/api/v1/post/add"
         case .updateNewPost(_,_,_,let postId):
-            return "post/update/\(postId)"
+            return "/api/v1/post/update/\(postId)"
         case .removePostMedia:
-            return "post/media/delete"
+            return "/api/v1/post/media/delete"
         case .deletePost:
-            return "post/delete"
+            return "/api/v1/post/delete"
         case .postLikeUnlike:
-            return "post/like-dislike"
+            return "/api/v1/post/like-dislike"
         case .jobLikeUnlike:
-            return "job/like-dislike"
+            return "/api/v1/job/like-dislike"
         case .getPostDetails(let postId):
-            return "post/view/\(postId)"
+            return "/api/v1/post/view/\(postId)"
         case .withdrawJobs:
-            return "job/withdraw"
+            return "/api/v1/job/withdraw"
         case .complatedJobRateus:
-            return "job/review"
+            return "/api/v1/job/review"
+        case .markComplatedJob(let jobId):
+            return "/api/v1/job/completed/\(jobId)"
             
             
         case .getConnectionList:
-            return "connection/listing"
+            return "/api/v1/connection/listing"
         case .traderSearch:
-            return "search/traders"
+            return "/api/v1/search/traders"
         case .connectionAcceptOrReject:
-            return "connection/action"
+            return "/api/v1/connection/action"
         case .removeConnection:
-            return "connection/remove"
+            return "/api/v1/connection/remove"
         case .addConnection:
-            return "connection/add"
+            return "/api/v1/connection/add"
             
+            // Chat Details
+        case .authEndpoint:
+            return "/messages/api/chat/auth"
+        case .sendMessage:
+            return "/messages/api/sendMessage"
+        case .fetchMessages:
+            return "/messages/api/fetchMessages"
+        case .makeSeen:
+            return "/messages/api/makeSeen"
         }
     }
     
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob:
             return .get
         }
     }
@@ -335,6 +353,8 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .complatedJobRateus(let param):
             return .requestData(param.toJsonData())
+        case .markComplatedJob(let param):
+            return .requestPlain
             
         case .getConnectionList(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
@@ -347,6 +367,15 @@ extension API : TargetType {
         case .addConnection(let param):
             return .requestData(param.toJsonData())
             
+            // Chat APIs
+        case .authEndpoint(let param):
+            return .requestParameters(parameters: param, encoding: JSONEncoding.default)
+        case .sendMessage(let param):
+            return .requestData(param.toJsonData())
+        case .fetchMessages(let param):
+            return .requestParameters(parameters: param, encoding: JSONEncoding.default)
+        case .makeSeen(let param):
+            return .requestParameters(parameters: param, encoding: JSONEncoding.default)
         }
     }
 }

@@ -64,6 +64,7 @@ class PusherManagerService: PusherDelegate {
     private init() {
         // Replace "YOUR_APP_KEY" and "YOUR_CLUSTER" with your Pusher app details
         let options = PusherClientOptions(
+            authMethod: .endpoint(authEndpoint: "https://tradehook.com.au/messages/api/chat/auth"),
             host: .host("tradehook.com.au"),
             useTLS: true
         )
@@ -99,7 +100,7 @@ class PusherManagerService: PusherDelegate {
     }
 
     func failedToSubscribeToChannel(name: String, response: URLResponse?, data: String?, error: NSError?) {
-        print("Failed to subscribe to channel \(name): \(error?.localizedDescription ?? "Unknown error")")
+        print("Failed to subscribe to channel \(name): \(error?.localizedDescription.localized ?? "Unknown error")")
     }
 
     func debugLog(message: String) {

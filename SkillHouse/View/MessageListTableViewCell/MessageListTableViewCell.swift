@@ -9,10 +9,12 @@ import UIKit
 
 protocol MessageListTableViewCellDelegate: AnyObject {
     func removeButtonTapped(index: Int)
+    func chatButtonTapped(index: Int)
 }
 
 class MessageListTableViewCell: UITableViewCell {
 
+    @IBOutlet weak var chatMessageButton: UIButton!
     @IBOutlet weak var removeButton: UIButton!
     @IBOutlet weak var messageNumberLabel: UILabel!
     @IBOutlet weak var messageTimeLabel: UILabel!
@@ -51,6 +53,7 @@ class MessageListTableViewCell: UITableViewCell {
             messageNumberLabel.isHidden = true
             messageNumberHoldView.isHidden = true
             removeButton.isHidden = false
+            chatMessageButton.isHidden = false
             self.userNameLabel.text = (users.first_name ?? "") + " " + (users.last_name ?? "")
             self.userMessageLabel.text = users.skill_id?.name ?? ""
             if let image = users.profile_picture {
@@ -62,8 +65,13 @@ class MessageListTableViewCell: UITableViewCell {
             messageNumberLabel.isHidden = false
             messageNumberHoldView.isHidden = false
             removeButton.isHidden = true
+            chatMessageButton.isHidden = true
         }
         
+    }
+    
+    @IBAction func chatMessageButtonAction(_ sender: UIButton) {
+        self.delegate?.chatButtonTapped(index: sender.tag)
     }
     
     @IBAction func removeButtonAction(_ sender: UIButton) {

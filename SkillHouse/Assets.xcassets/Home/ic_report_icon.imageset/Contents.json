@@ -1,6 +1,9 @@
 {
   "images" : [
-
+    {
+      "filename" : "ic_report_icon.pdf",
+      "idiom" : "universal"
+    }
   ],
   "info" : {
     "author" : "xcode",

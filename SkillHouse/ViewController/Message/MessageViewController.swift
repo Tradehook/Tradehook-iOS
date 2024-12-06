@@ -56,8 +56,6 @@ class MessageViewController: UIViewController {
 //        // Send a message to the server
 //        SocketManagerService.shared.emit(event: "message", data: ["text": "Hello, server!"])
         
-        PusherManagerService.shared.connect()
-        PusherManagerService.shared.delegate = self
     }
     
     func mapFilterSetup (isMap: Bool) {
@@ -139,29 +137,4 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
     }
 }
 
-extension MessageViewController : PusherManagerServiceDelgate {
-    func pusherManagerDidConnect(_ manager: PusherManagerService) {
-        
-        let pusherDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.152")
-        
-        print("47x58x76s8",PusherManagerService.shared.isChannelSubscribed(channelName: "private-chatify.152"))
-        print("47x58x76s8",PusherManagerService.shared.pusher.connection.socketId ?? "")
-    
-        print(pusherDetails?.subscribed ?? "")
-        // Trigger a client event
-        let messageData: [String: Any] = [
-            "sender": "John",
-            "message": "Hello, this is a client-triggered event!"
-        ]
-        
-        PusherManagerService.shared.triggerClientEvent(
-            on: pusherDetails?.name ?? "",
-            eventName: "client-new-message",
-            data: messageData
-        )
-    }
-    
-    func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
-        
-    }
-}
+

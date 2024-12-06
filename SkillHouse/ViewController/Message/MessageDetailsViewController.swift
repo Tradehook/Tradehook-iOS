@@ -21,6 +21,8 @@ class MessageDetailsViewController: UIViewController {
     @IBOutlet weak var onlineStatusLabel: UILabel!
     @IBOutlet weak var userNameLabel: UILabel!
     
+    var chatViewModule = ChatViewModule()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -50,6 +52,53 @@ class MessageDetailsViewController: UIViewController {
         self.chatTableView.rowHeight = UITableView.automaticDimension
         self.chatTableView.estimatedRowHeight = 100
         
+        PusherManagerService.shared.connect()
+        PusherManagerService.shared.delegate = self
+        
+        fetchMessages(id: 1)
+        
+    }
+    
+    // Auth End Point
+    func authEndPoint(socket_id:String,channel_name:String){
+        showLoder()
+        let params: [String: Any] = ["socket_id":socket_id,"channel_name":channel_name]
+        chatViewModule.authEndpoint(params: params) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Fetch Messages Point
+    func fetchMessages(id:Int){
+        showLoder()
+        let params: [String: Any] = ["id":id]
+        chatViewModule.fetchMessages(params: params) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // send Messages Point
+    func sendMessage(file:Data,id:Int,type: String,message: String,temporaryMsgId: String){
+        showLoder()
+        let params: [String: Any] = ["file":file,"id":id,"type":type,"message":message,"temporaryMsgId":temporaryMsgId]
+        chatViewModule.sendMessage(params: params) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
     }
 
     @IBAction func attachButtonAction(_ sender: Any) {
@@ -61,7 +110,7 @@ class MessageDetailsViewController: UIViewController {
     }
     
     @IBAction func sendButtonAction(_ sender: Any) {
-        
+        sendMessage(file: Data(), id: 1, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -82,5 +131,30 @@ extension MessageDetailsViewController : UITableViewDelegate , UITableViewDataSo
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return UITableView.automaticDimension
+    }
+}
+
+extension MessageDetailsViewController : PusherManagerServiceDelgate {
+    func pusherManagerDidConnect(_ manager: PusherManagerService) {
+        
+        let pusherDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.152")
+//        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.152")
+    
+        print(pusherDetails?.subscribed ?? "")
+//        // Trigger a client event
+//        let messageData: [String: Any] = [
+//            "sender": "John",
+//            "message": "Hello, this is a client-triggered event!"
+//        ]
+//        
+//        PusherManagerService.shared.triggerClientEvent(
+//            on: pusherDetails?.name ?? "",
+//            eventName: "client-new-message",
+//            data: messageData
+//        )
+    }
+    
+    func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
+        
     }
 }
