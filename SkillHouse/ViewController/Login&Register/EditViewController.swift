@@ -181,11 +181,27 @@ class EditViewController: UIViewController {
                     
                     self.abnDetailHoldView.isHidden = true
                     
-                    self.trandImagesHoldView.isHidden = true
-                    self.trandImagesHoldHeightConst.constant = 0
+                    if userData.data?.trader_licence?.isEmpty == false {
+                        seletedFileLabel.text = userData.data?.trader_licence
+                        tradeLicenseLabel.text = "COMEN_TRADE_LICENSE_UPDATE".localized
+                    } else {
+                        seletedFileLabel.text = "Select File"
+                        tradeLicenseLabel.text = "COMEN_TRADE_LICENSE".localized
+                    }
                     
-                    self.experienceCertificateHoldView.isHidden = true
-                    self.experienceCertificateSelectedHeightConts.constant = 0
+                    if userData.data?.experience_certificate?.isEmpty == false {
+                        experienceCertificateSelectedFileLabel.text = userData.data?.experience_certificate
+                        experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE".localized
+                    } else {
+                        experienceCertificateSelectedFileLabel.text = "Select File"
+                        experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                    }
+                    
+//                    self.trandImagesHoldView.isHidden = true
+//                    self.trandImagesHoldHeightConst.constant = 0
+                    
+//                    self.experienceCertificateHoldView.isHidden = true
+//                    self.experienceCertificateSelectedHeightConts.constant = 0
                     
                     self.emailView.isUserInteractionEnabled = false
                     self.backButton.isHidden = false
@@ -262,7 +278,7 @@ class EditViewController: UIViewController {
 
     
     // User Profile Edit API Calling
-    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,experienceCertificate:Data){
+    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,experienceCertificate:Data,isEditProfile:Bool = false){
         showLoder()
         let param : [String : Any] = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address]
         print(param)
@@ -273,6 +289,8 @@ class EditViewController: UIViewController {
                     var loginModel = LoginModel()
                     loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
                     loginModel.data?.first_name = data?.data?.first_name
+                    loginModel.data?.first_name = data?.data?.first_name
+                    loginModel.data?.id = data?.data?.id
                     loginModel.data?.last_name = data?.data?.last_name
                     loginModel.data?.profile_picture = data?.data?.profile_picture
                     loginModel.data?.email = data?.data?.email
@@ -282,6 +300,8 @@ class EditViewController: UIViewController {
                     loginModel.data?.badge_id = data?.data?.badge_id
                     loginModel.data?.abn_acn = data?.data?.abn_acn
                     loginModel.data?.status = data?.data?.status
+                    loginModel.data?.trader_licence = data?.data?.trader_licence
+                    loginModel.data?.experience_certificate = data?.data?.experience_certificate
                     UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
                     self.popViewController()
                 } else {
@@ -290,6 +310,7 @@ class EditViewController: UIViewController {
                     loginModel.data?.trader_licence = data?.data?.trader_licence
                     loginModel.data?.experience_certificate = data?.data?.experience_certificate
                     loginModel.data?.skill_id = data?.data?.skill_id
+                    loginModel.data?.id = data?.data?.id
                     loginModel.data?.badge_id = data?.data?.badge_id
                     loginModel.data?.abn_acn = data?.data?.abn_acn
                     loginModel.data?.profile_picture = data?.data?.profile_picture
@@ -462,17 +483,17 @@ class EditViewController: UIViewController {
                 self.abnErrorLabel.text = ""
             }
             
-            if tradeLicense.isEmpty {
-                self.selectedFileErrorLabel.text = "COMEN_TREADE_LICENSE".localized
-            } else {
-                self.selectedFileErrorLabel.text = ""
-            }
-            
-            if experienceCertificate.isEmpty {
-                self.experienceCertificateSelectedFileErrorLabel.text = "COMEN_EXPERIENCE_CERTIFICATE".localized
-            } else {
-                self.experienceCertificateSelectedFileErrorLabel.text = ""
-            }
+//            if tradeLicense.isEmpty {
+//                self.selectedFileErrorLabel.text = "COMEN_TREADE_LICENSE".localized
+//            } else {
+//                self.selectedFileErrorLabel.text = ""
+//            }
+//            
+//            if experienceCertificate.isEmpty {
+//                self.experienceCertificateSelectedFileErrorLabel.text = "COMEN_EXPERIENCE_CERTIFICATE".localized
+//            } else {
+//                self.experienceCertificateSelectedFileErrorLabel.text = ""
+//            }
         }
         
         if addressTF.text?.isEmpty == true {
@@ -481,9 +502,20 @@ class EditViewController: UIViewController {
             self.addressErrorLabel.text = ""
         }
         
+//        if  addressErrorLabel.text?.isEmpty == false ||
+//            selectedFileErrorLabel.text?.isEmpty == false ||
+//            experienceCertificateSelectedFileErrorLabel.text?.isEmpty == false ||
+//            abnErrorLabel.text?.isEmpty == false ||
+//            emailErrorLabel.text?.isEmpty == false ||
+//            experienceErrorLabel.text?.isEmpty == false ||
+//            skillErrorLabel.text?.isEmpty == false ||
+//            phoneNoErrorLabel.text?.isEmpty == false ||
+//            lastNameErrorLabel.text?.isEmpty == false ||
+//            firstNameErrorLabel.text?.isEmpty == false  {
+//            return
+//        }
+        
         if  addressErrorLabel.text?.isEmpty == false ||
-            selectedFileErrorLabel.text?.isEmpty == false ||
-            experienceCertificateSelectedFileErrorLabel.text?.isEmpty == false ||
             abnErrorLabel.text?.isEmpty == false ||
             emailErrorLabel.text?.isEmpty == false ||
             experienceErrorLabel.text?.isEmpty == false ||
@@ -494,7 +526,7 @@ class EditViewController: UIViewController {
             return
         }
         
-        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", experienceCertificate: experienceCertificate)
+        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", experienceCertificate: experienceCertificate,isEditProfile: true)
     }
 }
 

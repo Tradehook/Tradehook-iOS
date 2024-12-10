@@ -55,7 +55,7 @@ class MessageDetailsViewController: UIViewController {
         PusherManagerService.shared.connect()
         PusherManagerService.shared.delegate = self
         
-        fetchMessages(id: 1)
+        fetchMessages(id: 151)
         
     }
     
@@ -65,6 +65,16 @@ class MessageDetailsViewController: UIViewController {
         let params: [String: Any] = ["socket_id":socket_id,"channel_name":channel_name]
         chatViewModule.authEndpoint(params: params) { data, status, mes in
             hideLoader()
+            let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.1") // Reciver
+            let pusherDetailss =  PusherManagerService.shared.subscribe(to: "chatify.66") // Sender
+            
+            pusherDetails?.bind(eventName: "pusher:subscribe") { data in
+                print("Subscription succeeded with data: \(data)")
+            }
+            
+            pusherDetailss?.bind(eventName: "pusher:subscribe") { data in
+                print("Subscription succeeded with data: \(data)")
+            }
             if data?.status ?? false {
                 
             }else {
@@ -79,6 +89,7 @@ class MessageDetailsViewController: UIViewController {
         let params: [String: Any] = ["id":id]
         chatViewModule.fetchMessages(params: params) { data, status, mes in
             hideLoader()
+            self.chatTableView.reloadData()
             if data?.status ?? false {
                 
             }else {
@@ -120,12 +131,14 @@ class MessageDetailsViewController: UIViewController {
 
 extension MessageDetailsViewController : UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 6
+        return chatViewModule.fatchMessageModel.messages?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = chatTableView.dequeue(cellId: .chatTableViewCell, indexPath: indexPath) as! ChatTableViewCell
-        cell.setupChatUI(indexPath: indexPath)
+        if let messageDetails = chatViewModule.fatchMessageModel.messages?[indexPath.row] {
+            cell.setupChatUI(indexPath: indexPath, fatchMessagesDetail: messageDetails)
+        }
         return cell
     }
     
@@ -137,10 +150,14 @@ extension MessageDetailsViewController : UITableViewDelegate , UITableViewDataSo
 extension MessageDetailsViewController : PusherManagerServiceDelgate {
     func pusherManagerDidConnect(_ manager: PusherManagerService) {
         
-        let pusherDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.152")
-//        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.152")
+        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "chatify.1")
+        
+        
+        
+        
+        
     
-        print(pusherDetails?.subscribed ?? "")
+//        print(pusherDetails?.subscribed ?? "")
 //        // Trigger a client event
 //        let messageData: [String: Any] = [
 //            "sender": "John",

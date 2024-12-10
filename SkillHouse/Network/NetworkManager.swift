@@ -341,7 +341,7 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Fetch Messages
-    func fetchMessages(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+    func fetchMessages(params: [String:Any],completion:@escaping(Result<FatchMessageModel,Error>)->Void) {
         provider.request(.fetchMessages(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "fetchMessages", valueToDecode: completion)
         }

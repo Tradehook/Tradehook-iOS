@@ -14,8 +14,8 @@ struct APIUrl {
     
     /// Trade hook Server Domain
     static var serverDomian: String {
-//        return "https://shrirammandirteerth.com"
-        return "https://tradehook.com.au"
+        return "https://shrirammandirteerth.com"
+//        return "https://tradehook.com.au"
     }
     
 }
@@ -220,13 +220,17 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .register(let param):
             return .requestData(param.toJsonData())
-        case .userProfileEdit(let param,let imagesData,let isEditProfile,let experienceCertificate):
-            if isEditProfile {
+        case .userProfileEdit(let param,let traderLicence,let isEditProfile,let experienceCertificate):
+            var multiData: [Moya.MultipartFormData] = []
+            if traderLicence.isEmpty == false {
+                multiData.append( MultipartFormData(provider: .data(traderLicence), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg"))
+            } else if experienceCertificate.isEmpty == false {
+                multiData.append(MultipartFormData(provider: .data(experienceCertificate), name: "experience_certificate", fileName: "experience_certificate.jpg", mimeType: "experience_certificate/jpeg"))
+            }
+            
+            if traderLicence.isEmpty == true && experienceCertificate.isEmpty == true {
                 return .requestData(param.toJsonData())
             } else {
-                var multiData: [Moya.MultipartFormData] = []
-                multiData.append( MultipartFormData(provider: .data(imagesData), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg"))
-                multiData.append(MultipartFormData(provider: .data(experienceCertificate), name: "experience_certificate", fileName: "experience_certificate.jpg", mimeType: "experience_certificate/jpeg"))
                 return .uploadCompositeMultipart(multiData, urlParameters: param)
             }
         case .forgetPasswordOTPRequest(let param):

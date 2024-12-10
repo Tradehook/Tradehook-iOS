@@ -16,6 +16,7 @@ struct UserModel : Codable {
 
 struct UserModelInfo: Codable {
     var first_name: String?
+    var id: Int?
     var last_name: String?
     var email: String?
     var mobile: String?

@@ -105,47 +105,55 @@ class ChatTableViewCell: UITableViewCell {
         
     }
     
-    func setupChatUI(indexPath:IndexPath) {
-        if indexPath.row % 2 == 0 {
+    func setupChatUI(indexPath:IndexPath,fatchMessagesDetail:FatchMessagesDetail) {
+        if fatchMessagesDetail.from_id != UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.id  {
             // Receiver UI
             self.senderHoldView.isHidden = true
             self.receiverHoldView.isHidden = false
-            if indexPath.row == 0 {
-                // Text
-                self.receiverTextMessageBackView.isHidden = false
-                self.receiverVideoHoldView.isHidden = true
-                self.receiverImageHoldView.isHidden = true
-            } else if indexPath.row == 2 {
-                // Video
-                self.receiverTextMessageBackView.isHidden = true
-                self.receiverVideoHoldView.isHidden = false
-                self.receiverImageHoldView.isHidden = true
-            } else {
-                // Image
-                self.receiverTextMessageBackView.isHidden = true
-                self.receiverVideoHoldView.isHidden = true
-                self.receiverImageHoldView.isHidden = false
-            }
+            self.receiverTextMessageLabel.text = fatchMessagesDetail.body
+            self.receiverTextMessageBackView.isHidden = false
+            self.receiverVideoHoldView.isHidden = true
+            self.receiverImageHoldView.isHidden = true
+//            if indexPath.row == 0 {
+//                // Text
+//                self.receiverTextMessageBackView.isHidden = false
+//                self.receiverVideoHoldView.isHidden = true
+//                self.receiverImageHoldView.isHidden = true
+//            } else if indexPath.row == 2 {
+//                // Video
+//                self.receiverTextMessageBackView.isHidden = true
+//                self.receiverVideoHoldView.isHidden = false
+//                self.receiverImageHoldView.isHidden = true
+//            } else {
+//                // Image
+//                self.receiverTextMessageBackView.isHidden = true
+//                self.receiverVideoHoldView.isHidden = true
+//                self.receiverImageHoldView.isHidden = false
+//            }
         } else {
             // Sender UI
             self.senderHoldView.isHidden = false
             self.receiverHoldView.isHidden = true
-            if indexPath.row == 1 {
-                // Text
-                self.senderTextMessageBackView.isHidden = false
-                self.senderVideoHoldView.isHidden = true
-                self.senderImageHoldView.isHidden = true
-            } else if indexPath.row == 3 {
-                // Video
-                self.senderTextMessageBackView.isHidden = true
-                self.senderVideoHoldView.isHidden = false
-                self.senderImageHoldView.isHidden = true
-            } else {
-                // Image
-                self.senderTextMessageBackView.isHidden = true
-                self.senderVideoHoldView.isHidden = true
-                self.senderImageHoldView.isHidden = false
-            }
+            self.senderTextMessageLabel.text = fatchMessagesDetail.body
+            self.senderTextMessageBackView.isHidden = false
+            self.senderVideoHoldView.isHidden = true
+            self.senderImageHoldView.isHidden = true
+//            if indexPath.row == 1 {
+//                // Text
+//                self.senderTextMessageBackView.isHidden = false
+//                self.senderVideoHoldView.isHidden = true
+//                self.senderImageHoldView.isHidden = true
+//            } else if indexPath.row == 3 {
+//                // Video
+//                self.senderTextMessageBackView.isHidden = true
+//                self.senderVideoHoldView.isHidden = false
+//                self.senderImageHoldView.isHidden = true
+//            } else {
+//                // Image
+//                self.senderTextMessageBackView.isHidden = true
+//                self.senderVideoHoldView.isHidden = true
+//                self.senderImageHoldView.isHidden = false
+//            }
         }
     }
 }
