@@ -327,15 +327,15 @@ class NetworkManager: NSObject {
     // Chat Module
     
     //MARK: - Auth End Point
-    func authEndpoint(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+    func authEndpoint(params: [String:Any],completion:@escaping(Result<AuthEndPointModel,Error>)->Void) {
         provider.request(.authEndpoint(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "authEndpoint", valueToDecode: completion)
         }
     }
     
     //MARK: - Send Message
-    func sendMessage(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
-        provider.request(.sendMessage(params: params)) { (result) in
+    func sendMessage(params: [String:Any],file:Data, isVideo: Bool,completion:@escaping(Result<SendMessageModel,Error>)->Void) {
+        provider.request(.sendMessage(params: params, file: file, isVideo: isVideo)) { (result) in
             self.handleDecode(result: result, aliasName: "sendMessage", valueToDecode: completion)
         }
     }
@@ -351,6 +351,20 @@ class NetworkManager: NSObject {
     func makeSeen(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
         provider.request(.makeSeen(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "makeSeen", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Delete Conversation
+    func deleteConversation(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.deleteConversation(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "deleteConversation", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Delete Conversation
+    func blockUser(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.blockUser(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "blockUser", valueToDecode: completion)
         }
     }
     

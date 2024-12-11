@@ -25,7 +25,7 @@ class ChatViewModule {
     
     
     //MARK: - Auth EndPoint Module
-    func authEndpoint(params: [String:Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+    func authEndpoint(params: [String:Any], completion: @escaping ( AuthEndPointModel? ,String? , String?) -> Void) {
         NetworkManager.share.authEndpoint(params: params) { (response) in
             switch response {
             case .success(let response) :
@@ -37,8 +37,8 @@ class ChatViewModule {
     }
     
     //MARK: - Send Message Module
-    func sendMessage(params: [String:Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
-        NetworkManager.share.sendMessage(params: params) { (response) in
+    func sendMessage(params: [String:Any],file:Data,isVideo: Bool, completion: @escaping ( SendMessageModel? ,String? , String?) -> Void) {
+        NetworkManager.share.sendMessage(params: params, file: file, isVideo: isVideo) { (response) in
             switch response {
             case .success(let response) :
                 completion(response ,"","")
@@ -53,6 +53,16 @@ class ChatViewModule {
         NetworkManager.share.fetchMessages(params: params) { (response) in
             switch response {
             case .success(let response) :
+                self.thisAPILastPage = response.data?.count != self.pageLimit ? true : false
+                if self.pageId == 1 {
+                    self.fatchMessageModel.data?.removeAll()
+                    self.fatchMessageModel = FatchMessageModel()
+                    self.fatchMessageModel.data = response.data
+                } else {
+                    if let result = response.data {
+                        self.fatchMessageModel.data?.append(contentsOf: result)
+                    }
+                }
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")
@@ -63,6 +73,30 @@ class ChatViewModule {
     //MARK: - Make Seen Module
     func makeSeen(params: [String:Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
         NetworkManager.share.makeSeen(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Delete Conversation Module
+    func deleteConversation(params: [String:Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.deleteConversation(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Block User Module
+    func blockUser(params: [String:Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.blockUser(params: params) { (response) in
             switch response {
             case .success(let response) :
                 completion(response ,"","")

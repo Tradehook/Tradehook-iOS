@@ -194,6 +194,8 @@
 "ADD_TAG"                                             = "Add Tag";
 "COMAN_UNFOLLOW"                                      = "Unfollow";
 "COMAN_REPORT"                                        = "Report";
+"COMAN_BLOCK"                                        = "Block";
+"COMAN_DELETE_CHAT"                                        = "Delete Conversation";
 "COMAN_WITHDROW"                                      = "Withdrow reason";
 "COMAN_RATE_US"                                       = "Rate Us";
 "COMAN_DESCRIPTION"                                   = "Description";

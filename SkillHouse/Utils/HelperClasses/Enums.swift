@@ -89,6 +89,7 @@ enum ViewControllerIdentifiers: String {
     case JobListingDetailsViewController              = "JobListingDetailsViewController"
     case FilterViewController                         = "FilterViewController"
     case JobListingViewController                     = "JobListingViewController"
+    case photoFullDisplayViewController                  = "PhotoFullDisplayViewController"
    
 }
 
@@ -115,7 +116,7 @@ enum TableViewCellIdentifiers: String {
     case userTagTableViewCell                            = "UserTagTableViewCell"
     case addConnectionTableViewCell                      = "AddConnectionTableViewCell"
     case friendRequestTableViewCell                      = "FriendRequestTableViewCell"
-    case chatTableViewCell                      = "ChatTableViewCell"
+    case chatTableViewCell                               = "ChatTableViewCell"
 }
 
 /// UserDefault keys (Bool, String, etc...)

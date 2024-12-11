@@ -14,8 +14,8 @@ struct APIUrl {
     
     /// Trade hook Server Domain
     static var serverDomian: String {
-        return "https://shrirammandirteerth.com"
-//        return "https://tradehook.com.au"
+//        return "https://shrirammandirteerth.com"
+        return "https://tradehook.com.au"
     }
     
 }
@@ -74,9 +74,11 @@ enum API {
     
     // Chat Details
     case authEndpoint(params : [String : Any])
-    case sendMessage(params : [String : Any])
+    case sendMessage(params : [String : Any],file:Data,isVideo:Bool)
     case fetchMessages(params : [String : Any])
+    case deleteConversation(params : [String : Any])
     case makeSeen(params : [String : Any])
+    case blockUser(params : [String : Any])
 }
 
 //MARK: - TargetType
@@ -89,7 +91,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .register,.login,.fatchSetting:
             return ["Content-Type":"application/json"]
@@ -199,13 +201,17 @@ extension API : TargetType {
             return "/messages/api/fetchMessages"
         case .makeSeen:
             return "/messages/api/makeSeen"
+        case .deleteConversation:
+            return "/messages/api/deleteConversation"
+        case .blockUser:
+            return "/messages/api/deleteConversation"
         }
     }
     
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser:
             return .post
         case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob:
             return .get
@@ -374,11 +380,25 @@ extension API : TargetType {
             // Chat APIs
         case .authEndpoint(let param):
             return .requestParameters(parameters: param, encoding: JSONEncoding.default)
-        case .sendMessage(let param):
-            return .requestData(param.toJsonData())
+        case .sendMessage(let param, let file,let isVideo):
+            var multiData: [Moya.MultipartFormData] = []
+            if file.isEmpty == false {
+                if isVideo == true {
+                    multiData.append(MultipartFormData(provider: .data(file), name: "file", fileName: "file\(UUID().uuidString).mp4", mimeType: "video/mp4"))
+                } else {
+                    multiData.append(MultipartFormData(provider: .data(file), name: "file", fileName: "file\(UUID().uuidString).jpg", mimeType: "file/jpeg"))
+                }
+                return .uploadCompositeMultipart(multiData, urlParameters: param)
+            } else {
+                return .requestData(param.toJsonData())
+            }
         case .fetchMessages(let param):
             return .requestParameters(parameters: param, encoding: JSONEncoding.default)
         case .makeSeen(let param):
+            return .requestParameters(parameters: param, encoding: JSONEncoding.default)
+        case .deleteConversation(let param):
+            return .requestParameters(parameters: param, encoding: JSONEncoding.default)
+        case .blockUser(let param):
             return .requestParameters(parameters: param, encoding: JSONEncoding.default)
         }
     }

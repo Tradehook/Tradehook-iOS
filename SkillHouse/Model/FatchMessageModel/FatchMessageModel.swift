@@ -7,13 +7,18 @@
 
 import Foundation
 
-//MARK: - Fatch Setting Model
+//MARK: - Fatch  Model
 struct FatchMessageModel : Codable {
     var status: Bool?
-    var total : Int?
-    var last_page : Int?
-    var last_message_id : String?
-    var messages : [FatchMessagesDetail]?
+    var message: String?
+    var data : [FatchMessagesDetail]?
+}
+
+//MARK: - Send Message Model
+struct SendMessageModel : Codable {
+    var status: Bool?
+    var message: String?
+    var data : FatchMessagesDetail?
 }
 
 struct FatchMessagesDetail: Codable {
@@ -22,8 +27,18 @@ struct FatchMessagesDetail: Codable {
     var to_id: Int?
     var body: String?
     var attachment: String?
-    var seen: Int?
+    var hasAttachment: Bool?
+    var isSeen: Bool?
     var updated_at: String?
     var created_at: String?
+    var isSender: Bool?
+    var timeAgo: String?
+    var from_user: UserInfoModel?
+    var to_user: UserInfoModel?
 }
 
+struct UserInfoModel: Codable {
+    var id: Int?
+    var name: String?
+    var profile_picture: String?
+}

@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import PhotosUI
 
 class MessageDetailsViewController: UIViewController {
 
@@ -13,6 +14,7 @@ class MessageDetailsViewController: UIViewController {
     
     @IBOutlet weak var attachButton: UIButton!
     @IBOutlet weak var sendButton: UIButton!
+    @IBOutlet weak var threeDotButton: UIButton!
     @IBOutlet weak var chatTF: UITextField!
     @IBOutlet weak var textFieldHoldView: UIView!
     @IBOutlet weak var chatTableView: UITableView!
@@ -20,12 +22,15 @@ class MessageDetailsViewController: UIViewController {
     @IBOutlet weak var onlineStatusImage: UIImageView!
     @IBOutlet weak var onlineStatusLabel: UILabel!
     @IBOutlet weak var userNameLabel: UILabel!
+    @IBOutlet weak var reportHoldView: UIView!
+    @IBOutlet weak var reportView: ReportView!
     
     var chatViewModule = ChatViewModule()
+    var postViewModule = PostViewModule()
+    var mediaType = MediaPickerHelper()
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
         setupUI()
     }
     
@@ -56,6 +61,16 @@ class MessageDetailsViewController: UIViewController {
         PusherManagerService.shared.delegate = self
         
         fetchMessages(id: 151)
+        MediaPickerHelper.shared.delegate = self
+        
+        self.reportView.layer.cornerRadius = 10
+        reportView.dismiss =  {
+            self.reportHoldView.isHidden = true
+        }
+        
+        reportView.submitTapped =  { reportComment , postId in
+            self.userPostReport(modelId: postId, reportComment: reportComment)
+        }
         
     }
     
@@ -65,18 +80,17 @@ class MessageDetailsViewController: UIViewController {
         let params: [String: Any] = ["socket_id":socket_id,"channel_name":channel_name]
         chatViewModule.authEndpoint(params: params) { data, status, mes in
             hideLoader()
-            let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.1") // Reciver
-            let pusherDetailss =  PusherManagerService.shared.subscribe(to: "chatify.66") // Sender
-            
-            pusherDetails?.bind(eventName: "pusher:subscribe") { data in
-                print("Subscription succeeded with data: \(data)")
-            }
-            
-            pusherDetailss?.bind(eventName: "pusher:subscribe") { data in
-                print("Subscription succeeded with data: \(data)")
-            }
-            if data?.status ?? false {
+            if let _ = data {
+                let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.1") // Reciver
+                let pusherDetailss =  PusherManagerService.shared.subscribe(to: "chatify.66") // Sender
                 
+                pusherDetails?.bind(eventName: "pusher:subscribe") { data in
+                    print("Subscription succeeded with data: \(data)")
+                }
+                
+                pusherDetailss?.bind(eventName: "pusher:subscribe") { data in
+                    print("Subscription succeeded with data: \(data)")
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -86,12 +100,16 @@ class MessageDetailsViewController: UIViewController {
     // Fetch Messages Point
     func fetchMessages(id:Int){
         showLoder()
-        let params: [String: Any] = ["id":id]
+        let params: [String: Any] = ["id":id,"page":self.chatViewModule.pageId,"page_size":self.chatViewModule.pageLimit]
         chatViewModule.fetchMessages(params: params) { data, status, mes in
             hideLoader()
-            self.chatTableView.reloadData()
             if data?.status ?? false {
-                
+                if self.chatViewModule.pageId == 1 {
+                    self.chatTableView.reloadData()
+                    self.scrollToBottom(animated: false)
+                } else {
+                    self.chatTableView.reloadData()
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -99,10 +117,62 @@ class MessageDetailsViewController: UIViewController {
     }
     
     // send Messages Point
-    func sendMessage(file:Data,id:Int,type: String,message: String,temporaryMsgId: String){
+    func sendMessage(file:Data,id:Int,type: String,message: String,temporaryMsgId: String,isVideo: Bool){
         showLoder()
-        let params: [String: Any] = ["file":file,"id":id,"type":type,"message":message,"temporaryMsgId":temporaryMsgId]
-        chatViewModule.sendMessage(params: params) { data, status, mes in
+        let params: [String: Any] = ["id":id,"type":type,"message":message,"temporaryMsgId":temporaryMsgId]
+        chatViewModule.sendMessage(params: params, file: file, isVideo: isVideo) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                if let messageDetails = data?.data {
+                    self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
+                    self.chatTableView.reloadData()
+                    self.scrollToBottom(animated: false)
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // delete Conversation API
+    func deleteConversation(user_id:Int){
+        showLoder()
+        let param = ["user_id":user_id] as [String : Any]
+        chatViewModule.deleteConversation(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.popViewController()
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // User Post Report
+    func userPostReport(modelId:Int,reportComment:String){
+        showLoder()
+        let param = ["model_id":modelId,"type":3,"comment":reportComment] as [String : Any]
+        postViewModule.userPostReport(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.reportHoldView.isHidden = true
+                self.reportView.reportTextView.text = ""
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "" )
+            }else {
+                self.reportHoldView.isHidden = true
+                self.reportView.reportTextView.text = ""
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Block User API
+    func blockUser(user_id:Int){
+        showLoder()
+        let param = ["user_id":user_id] as [String : Any]
+        chatViewModule.deleteConversation(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 
@@ -111,17 +181,65 @@ class MessageDetailsViewController: UIViewController {
             }
         }
     }
-
-    @IBAction func attachButtonAction(_ sender: Any) {
+    
+    func scrollToBottom(animated: Bool) {
+        let numberOfSections = chatTableView.numberOfSections
+        if numberOfSections > 0 {
+            let numberOfRows = chatTableView.numberOfRows(inSection: numberOfSections - 1)
+            if numberOfRows > 0 {
+                let indexPath = IndexPath(row: numberOfRows - 1, section: numberOfSections - 1)
+                chatTableView.scrollToRow(at: indexPath, at: .bottom, animated: animated)
+            }
+        }
+    }
+    
+    func moreOption() {
+        let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
         
+        let cancelAction = UIAlertAction(title: "COMAN_CANCEL".localized, style: .cancel, handler: { (alert: UIAlertAction!) -> Void in
+            // cancelAction
+            
+        })
+        
+        let reportAction = UIAlertAction(title:  "COMAN_REPORT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // Report Action
+            self.reportView.postId = 151
+            self.reportHoldView.isHidden = false
+        })
+        
+        let blockAction = UIAlertAction(title:  "COMAN_BLOCK".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // blockAction
+            self.blockUser(user_id: 151)
+        })
+        
+        let deleteChat = UIAlertAction(title:  "COMAN_DELETE_CHAT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            // deleteChat
+            self.deleteConversation(user_id: 151)
+        })
+        
+        alertController.addAction(cancelAction)
+        alertController.addAction(reportAction)
+        alertController.addAction(blockAction)
+        alertController.addAction(deleteChat)
+        
+        
+        if let popoverController = alertController.popoverPresentationController {
+            popoverController.sourceView = threeDotButton
+        }
+        
+        self.present(alertController, animated: true, completion: nil)
+    }
+    
+    @IBAction func attachButtonAction(_ sender: Any) {
+        MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
     }
     
     @IBAction func threeDotButtonAction(_ sender: Any) {
-        
+        moreOption()
     }
     
     @IBAction func sendButtonAction(_ sender: Any) {
-        sendMessage(file: Data(), id: 1, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString)
+        sendMessage(file: Data(), id: 151, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -131,13 +249,21 @@ class MessageDetailsViewController: UIViewController {
 
 extension MessageDetailsViewController : UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return chatViewModule.fatchMessageModel.messages?.count ?? 0
+        return chatViewModule.fatchMessageModel.data?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = chatTableView.dequeue(cellId: .chatTableViewCell, indexPath: indexPath) as! ChatTableViewCell
-        if let messageDetails = chatViewModule.fatchMessageModel.messages?[indexPath.row] {
+        if let messageDetails = chatViewModule.fatchMessageModel.data?[indexPath.row] {
             cell.setupChatUI(indexPath: indexPath, fatchMessagesDetail: messageDetails)
+            cell.delegate = self
+        }
+        
+        if !chatViewModule.thisAPILastPage {
+            if (indexPath.row + 1) == chatViewModule.fatchMessageModel.data?.count {
+                chatViewModule.pageId += 1
+                fetchMessages(id: 151)
+            }
         }
         return cell
     }
@@ -173,5 +299,156 @@ extension MessageDetailsViewController : PusherManagerServiceDelgate {
     
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
         
+    }
+}
+
+extension MessageDetailsViewController: MediaPickerDelegate {
+    func selectedVideo(_ video: URL, fileName: String) {
+        let outputMp4URL = self.getDocumentsDirectory().appendingPathComponent("\(UUID().uuidString) output.mp4")
+        self.convertMovToMp4(inputURL: video, outputURL: outputMp4URL) { success, error in
+            do {
+                if success {
+                    do {
+                        let data = try Data(contentsOf: outputMp4URL)
+                        self.sendMessage(file: data, id: 151, type: "user", message: self.chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: true)
+                    } catch {
+                        print("Error loading data: \(error)")
+                    }
+                }
+            }
+        }
+    }
+    
+    func selectedImages(_ images: UIImage, fileName: String) {
+        if let imageData = images.jpegData(compressionQuality: 0.5) {
+            sendMessage(file: imageData, id: 151, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
+        }
+    }
+    
+    func selectedFile(_ file: URL) {
+        
+    }
+    
+    func convertMovToMp4(inputURL: URL, outputURL: URL, completion: @escaping (Bool, Error?) -> Void) {
+        let fileSize = getFileSize(for: inputURL)
+        
+        // Check if the file size is greater than 10 MB (10 * 1024 * 1024 bytes)
+        if fileSize > 10 * 1024 * 1024 {
+            DispatchQueue.main.async {
+                hideLoader()
+                self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 10 MB. Please select a smaller file.")
+            }
+            completion(false, nil) // Call completion with failure
+            return
+        }
+        
+        
+        let asset = AVAsset(url: inputURL)
+
+        // Check if the asset is playable
+        if !asset.isPlayable {
+            hideLoader()
+            print("The asset is not playable, check the file format")
+            completion(false, nil)
+            return
+        }
+
+        guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetLowQuality) else {
+            hideLoader()
+            print("Could not create AVAssetExportSession")
+            completion(false, nil)
+            return
+        }
+
+        exportSession.outputURL = outputURL
+        exportSession.outputFileType = .mp4
+        exportSession.shouldOptimizeForNetworkUse = false // Optional, set to true if needed
+
+        // Remove existing file if necessary
+        if FileManager.default.fileExists(atPath: outputURL.path) {
+            do {
+                try FileManager.default.removeItem(at: outputURL)
+            } catch {
+                hideLoader()
+                print("Error removing existing file: \(error.localizedDescription)")
+            }
+        }
+
+        exportSession.exportAsynchronously {
+            switch exportSession.status {
+            case .completed:
+                print("Conversion successful!")
+                completion(true, nil)
+            case .failed:
+                if let error = exportSession.error {
+                    print("Conversion failed with error: \(error.localizedDescription)")
+                    completion(false, error)
+                }
+            case .cancelled:
+                print("Conversion cancelled")
+                completion(false, nil)
+            default:
+                break
+            }
+        }
+    }
+    
+    // Helper function to get the file size
+    func getFileSize(for url: URL) -> Int64 {
+        do {
+            let fileAttributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            if let fileSize = fileAttributes[FileAttributeKey.size] as? Int64 {
+                return fileSize
+            } else {
+                return 0
+            }
+        } catch {
+            print("Error retrieving file size: \(error.localizedDescription)")
+            return 0
+        }
+    }
+    
+    // Helper function to get the documents directory
+    func getDocumentsDirectory() -> URL {
+        let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
+        return paths[0]
+    }
+}
+
+extension MessageDetailsViewController: ChatTableViewCellDelegate {
+    func recevierImageButtonAction(imageURL: String) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+            return
+        }
+        vc.imageURL = imageURL
+        vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+        self.present(vc, animated: true, completion: nil)
+    }
+    
+    func recevierVideoPlayButtonAction(videoURL : String) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+            return
+        }
+        vc.videoURL = videoURL
+        vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+        self.present(vc, animated: true, completion: nil)
+    }
+    
+    func senderImageButtonAction(imageURL: String) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+            return
+        }
+        vc.imageURL = imageURL
+        vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+        self.present(vc, animated: true, completion: nil)
+    }
+    
+    func senderVideoPlayButtonAction(videoURL : String) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+            return
+        }
+        vc.videoURL = videoURL
+        vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+        self.present(vc, animated: true, completion: nil)
     }
 }
