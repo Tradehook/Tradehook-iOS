@@ -1,0 +1,74 @@
+//
+//  WebViewConrtoller.swift
+//  SkillHouse
+//
+//  Created by Jigar Sojitra on 12/12/24.
+//
+
+import UIKit
+import WebKit
+
+class WebViewConrtoller: UIViewController,WKNavigationDelegate {
+
+    @IBOutlet weak var webHoldView: UIView!
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var holdView: UIView!
+    
+    var sideMenuType : SideMenuWebViewOption = .terms
+    var webView: WKWebView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        setupUI()
+    }
+    
+    
+    func setupUI () {
+        holdView.layer.cornerRadius = 30
+        holdView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
+        titleLabel.font = UIFont().Bold(for: FontSize.size_16)
+        
+        if sideMenuType == .aboutus {
+            titleLabel.text = "ABOUT_US".localized
+        } else if sideMenuType == .help {
+            titleLabel.text = "HELP_FEEDBACK".localized
+        } else {
+            titleLabel.text = "TERMS_CONDITIONS".localized
+        }
+        
+        DispatchQueue.main.async {
+            self.webView = WKWebView(frame: self.webHoldView.bounds)
+            self.webView.navigationDelegate = self
+            self.webHoldView.addSubview(self.webView)
+            showLoder()
+            if let url = URL(string: "https://tradehook.com.au") {
+                self.webView.load(URLRequest(url: url))
+            }
+        }
+    }
+    
+    @IBAction func backButtonAction(_ sender: Any) {
+        for controller in self.navigationController!.viewControllers as Array {
+            if controller.isKind(of: TabbarViewController.self) {
+                self.navigationController!.popToViewController(controller, animated: true)
+                break
+            }
+        }
+    }
+    
+    // WKNavigationDelegate Methods
+       func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {           print("Started loading the page")
+       }
+
+       func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+           hideLoader()
+           print("Finished loading the page")
+       }
+
+       func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+           hideLoader()
+           print("Failed to load the page: \(error.localizedDescription)")
+       }
+    
+}

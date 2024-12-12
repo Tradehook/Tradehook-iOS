@@ -17,6 +17,8 @@ protocol PostDetailsDelegate: AnyObject {
     func jobLikeTapped(indexPath: IndexPath)
     func jobCometTapped(indexPath: IndexPath)
     func jobShareTapped(indexPath: IndexPath)
+    
+    func tappebleButton(indexPath: IndexPath)
 }
 
 class PostTableViewCell: UITableViewCell {
@@ -36,8 +38,6 @@ class PostTableViewCell: UITableViewCell {
     @IBOutlet weak var userProfileImageView: UIImageView!
     @IBOutlet weak var postTimeLabel: UILabel!
     @IBOutlet weak var userNameLabel: UILabel!
-    
-    
     @IBOutlet weak var jobLocationLabel: UILabel!
     @IBOutlet weak var jobLikeButton: UIButton!
     @IBOutlet weak var companyDetailHoldView: UIView!
@@ -183,6 +183,7 @@ class PostTableViewCell: UITableViewCell {
         self.postPhotoGridCollectionView.reloadData()
     }
     
+    
     @IBAction func userProfileButtonAction(_ sender: Any) {
         delegate?.userProfileTapped(indexPath: indexPath)
     }
@@ -243,6 +244,7 @@ extension PostTableViewCell: UICollectionViewDelegateFlowLayout,UICollectionView
         if let postMedia = homeFeedDetails.post?.galleries {
             cell.player.pause()
             cell.setupUI(postMedias: postMedia,indexPath: indexPath)
+            cell.delegate = self
         }
         return cell
     }
@@ -257,5 +259,11 @@ extension PostTableViewCell: UICollectionViewDelegateFlowLayout,UICollectionView
         
         // Update the page control
         pageController.currentPage = currentPage
+    }
+}
+
+extension PostTableViewCell: PostMediaPlayerCollectionViewDelegate {
+    func tappebleButton() {
+        delegate?.tappebleButton(indexPath: indexPath)
     }
 }

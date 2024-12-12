@@ -44,6 +44,7 @@ class EditViewController: UIViewController {
     @IBOutlet weak var firstNameLabel: UILabel!
     @IBOutlet weak var profileImage: UIImageView!
     
+    @IBOutlet weak var addressView: UIView!
     @IBOutlet weak var experienceCertificateFileHoldView: UIView!
     @IBOutlet weak var experienceCertificateSelectedHeightConts: NSLayoutConstraint!
     @IBOutlet weak var experienceCertificateSelectedFileErrorLabel: UILabel!
@@ -179,7 +180,7 @@ class EditViewController: UIViewController {
                     experienceId =  userData.data?.badge_id?.id ?? 0
                     experienceTF.text =  userData.data?.badge_id?.name ?? ""
                     
-                    self.abnDetailHoldView.isHidden = true
+//                    self.abnDetailHoldView.isHidden = true
                     
                     if userData.data?.trader_licence?.isEmpty == false {
                         seletedFileLabel.text = userData.data?.trader_licence
@@ -204,6 +205,8 @@ class EditViewController: UIViewController {
 //                    self.experienceCertificateSelectedHeightConts.constant = 0
                     
                     self.emailView.isUserInteractionEnabled = false
+                    self.addressView.isUserInteractionEnabled = false
+                    self.abnDetailHoldView.isUserInteractionEnabled = false
                     self.backButton.isHidden = false
                 }
                 
@@ -246,7 +249,8 @@ class EditViewController: UIViewController {
                     self.experienceId =  userDetails.badge_id?.id ?? 0
                     self.experienceTF.text =  userDetails.badge_id?.name ?? ""
                     
-                    self.abnDetailHoldView.isHidden = true
+//                    self.abnDetailHoldView.isHidden = true
+                    self.abnDetailHoldView.isUserInteractionEnabled = false
                     self.trandImagesHoldView.isHidden = true
                     self.trandImagesHoldHeightConst.constant = 0
                     
@@ -254,6 +258,7 @@ class EditViewController: UIViewController {
                     self.experienceCertificateHoldView.isHidden = true
                     
                     self.emailView.isUserInteractionEnabled = false
+                    self.addressView.isUserInteractionEnabled = false
                     self.firstNameTF.isUserInteractionEnabled = false
                     self.lastNameTF.isUserInteractionEnabled = false
                     self.addressTF.isUserInteractionEnabled = false
@@ -262,7 +267,7 @@ class EditViewController: UIViewController {
                     self.experienceHoldView.isUserInteractionEnabled = false
                     
                     self.backButton.isHidden = false
-                    self.saveButton.isHidden = true
+//                    self.saveButton.isHidden = true
                     self.editProfileLabel.isHidden = true
                     
                     if let image = userDetails.profile_picture {

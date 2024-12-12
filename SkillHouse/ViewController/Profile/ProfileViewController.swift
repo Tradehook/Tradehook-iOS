@@ -575,6 +575,17 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
 }
 
 extension ProfileViewController:PostDetailsDelegate {
+    func tappebleButton(indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
+            return
+        }
+        if let homeFeed = postViewModule.postDetails.data?[indexPath.row] {
+            vc.homeFeedDetails.post = homeFeed
+        }
+        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     func userProfileTapped(indexPath: IndexPath) {
         func userProfileTapped(indexPath: IndexPath) {
             if let homeFeed = postViewModule.postDetails.data?[indexPath.row] {

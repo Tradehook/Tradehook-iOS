@@ -14,6 +14,9 @@ class MessageViewController: UIViewController {
     @IBOutlet weak var searchTF: UITextField!
     @IBOutlet weak var holdView: UIView!
     @IBOutlet weak var searchBarHoldView: UIView!
+    @IBOutlet weak var emptyLabel: UILabel!
+    
+    var chatViewModule = ChatViewModule()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -35,28 +38,45 @@ class MessageViewController: UIViewController {
         messageListTableView.dataSource = self
         messageListTableView.register(cellId: .messageListTableViewCell)
         
+        self.emptyLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.emptyLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
+        
         messageListTableView.showsVerticalScrollIndicator = false
         messageListTableView.showsHorizontalScrollIndicator = false
         
         searchTF.attributedPlaceholder = NSAttributedString(
-            string: "SEARCH_PLACEHOLDER".localized,
+            string: "SEARCH_FOR_A_MESSAGE".localized,
             attributes: [NSAttributedString.Key.foregroundColor: UIColor.appWhite ]
         )
         
-//        // Connect to the socket
-//        SocketManagerService.shared.connect()
-//        
-//        // Listen for an event
-//        SocketManagerService.shared.on(event: "message") { data, ack in
-//            if let message = data.first as? String {
-//                print("Received message: \(message)")
-//            }
-//        }
-//        
-//        // Send a message to the server
-//        SocketManagerService.shared.emit(event: "message", data: ["text": "Hello, server!"])
-        
+//        chatWithFriendUserList()
     }
+    
+    // Fetch Messages Point
+    func chatWithFriendUserList(){
+        showLoder()
+        let params: [String: Any] = ["page":self.chatViewModule.chatWithFrdListpageId,"page_size":self.chatViewModule.chatWithFrdListpageLimit]
+        chatViewModule.chatWithFriendUserList(params: params) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                if self.chatViewModule.pageId == 1 {
+                    if self.chatViewModule.fatchMessageModel.data?.isEmpty == false {
+                        self.messageListTableView.reloadData()
+                        self.emptyLabel.isHidden = true
+                    } else {
+                        self.emptyLabel.isHidden = false
+                    }
+                } else {
+                    self.emptyLabel.isHidden = true
+                    self.messageListTableView.reloadData()
+                }
+            }else {
+                self.emptyLabel.isHidden = false
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     
     func mapFilterSetup (isMap: Bool) {
         if isMap {

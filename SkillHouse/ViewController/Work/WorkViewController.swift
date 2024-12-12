@@ -22,7 +22,7 @@ class WorkViewController: UIViewController {
     @IBOutlet weak var workListingTableView: UITableView!
     
     var homeModule = JobViewModule()
-    var worktype: workType = .ongoing
+    var worktype: workType = .new
     let refreshControl = UIRefreshControl()
     var locationManagerHalper = LocationManager()
     
@@ -47,7 +47,7 @@ class WorkViewController: UIViewController {
         self.newLabel.text = "NEW".localized
         self.complatedLabel.text = "COMPLATED".localized
         self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
-        self.errorLabel.text = "COMEN_ONGOING_ERROR_MESSAGE".localized
+        self.errorLabel.text = "COMEN_NEW_ERROR_MESSAGE".localized
         
         workListingTableView.showsVerticalScrollIndicator = false
         workListingTableView.showsHorizontalScrollIndicator = false
@@ -58,8 +58,10 @@ class WorkViewController: UIViewController {
         locationManagerHalper.startUpdatingLocation()
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            self.getJobListing(status: workType.ongoing.rawValue,pageId: self.homeModule.onGoingJobPageId)
+            self.getJobListing(status: workType.new.rawValue,pageId: self.homeModule.onGoingJobPageId)
         }
+        
+        setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
     }
     
     func setupRefreshControl() {

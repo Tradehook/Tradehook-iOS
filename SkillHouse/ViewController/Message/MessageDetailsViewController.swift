@@ -11,7 +11,7 @@ import PhotosUI
 class MessageDetailsViewController: UIViewController {
 
     @IBOutlet weak var topHoldView: UIView!
-    
+    @IBOutlet weak var emptyLabel: UILabel!
     @IBOutlet weak var attachButton: UIButton!
     @IBOutlet weak var sendButton: UIButton!
     @IBOutlet weak var threeDotButton: UIButton!
@@ -29,6 +29,8 @@ class MessageDetailsViewController: UIViewController {
     var postViewModule = PostViewModule()
     var mediaType = MediaPickerHelper()
     
+    var userDetail = UsersListInfo()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -36,8 +38,15 @@ class MessageDetailsViewController: UIViewController {
     
     func setupUI () {
         userProfileImage.layer.cornerRadius = userProfileImage.frame.height / 2
-        userNameLabel.text = "Ann Chovey"
+        userNameLabel.text = "\(userDetail.first_name ?? "")" + " " + "\(userDetail.last_name ?? "")"
+        
+        let placeholder = UIImage(named: "ic_profile")
+        self.userProfileImage.sd_setImage(with: URL(string: userDetail.profile_picture ?? ""), placeholderImage: placeholder, options: [], completed: nil)
+        
+        
         userNameLabel.font = UIFont().Bold(for: FontSize.size_16)
+        self.emptyLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.emptyLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
         onlineStatusLabel.font = UIFont().regular(for: FontSize.size_13)
         onlineStatusLabel.text = "Online"
         
@@ -60,7 +69,7 @@ class MessageDetailsViewController: UIViewController {
         PusherManagerService.shared.connect()
         PusherManagerService.shared.delegate = self
         
-        fetchMessages(id: 151)
+        fetchMessages(id: userDetail.id ?? 0)
         MediaPickerHelper.shared.delegate = self
         
         self.reportView.layer.cornerRadius = 10
@@ -81,8 +90,8 @@ class MessageDetailsViewController: UIViewController {
         chatViewModule.authEndpoint(params: params) { data, status, mes in
             hideLoader()
             if let _ = data {
-                let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.1") // Reciver
-                let pusherDetailss =  PusherManagerService.shared.subscribe(to: "chatify.66") // Sender
+                let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.\(self.userDetail.id ?? 0)") // Reciver
+                let pusherDetailss =  PusherManagerService.shared.subscribe(to: "chatify.\(self.userDetail.id ?? 0)") // Sender
                 
                 pusherDetails?.bind(eventName: "pusher:subscribe") { data in
                     print("Subscription succeeded with data: \(data)")
@@ -105,12 +114,19 @@ class MessageDetailsViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 if self.chatViewModule.pageId == 1 {
-                    self.chatTableView.reloadData()
-                    self.scrollToBottom(animated: false)
+                    if self.chatViewModule.fatchMessageModel.data?.isEmpty == false {
+                        self.chatTableView.reloadData()
+                        self.scrollToBottom(animated: false)
+                        self.emptyLabel.isHidden = true
+                    } else {
+                        self.emptyLabel.isHidden = false
+                    }
                 } else {
+                    self.emptyLabel.isHidden = true
                     self.chatTableView.reloadData()
                 }
             }else {
+                self.emptyLabel.isHidden = false
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
@@ -171,11 +187,13 @@ class MessageDetailsViewController: UIViewController {
     // Block User API
     func blockUser(user_id:Int){
         showLoder()
-        let param = ["user_id":user_id] as [String : Any]
-        chatViewModule.deleteConversation(params: param) { data, status, mes in
+        let params: [String: Any] = ["id":user_id,"status":3]
+        chatViewModule.blockUser(params: params) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.popViewController()
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -203,18 +221,18 @@ class MessageDetailsViewController: UIViewController {
         
         let reportAction = UIAlertAction(title:  "COMAN_REPORT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
             // Report Action
-            self.reportView.postId = 151
+            self.reportView.postId = self.userDetail.id ?? 0
             self.reportHoldView.isHidden = false
         })
         
         let blockAction = UIAlertAction(title:  "COMAN_BLOCK".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
             // blockAction
-            self.blockUser(user_id: 151)
+            self.blockUser(user_id: self.userDetail.id ?? 0)
         })
         
         let deleteChat = UIAlertAction(title:  "COMAN_DELETE_CHAT".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
             // deleteChat
-            self.deleteConversation(user_id: 151)
+            self.deleteConversation(user_id: self.userDetail.id ?? 0)
         })
         
         alertController.addAction(cancelAction)
@@ -239,7 +257,7 @@ class MessageDetailsViewController: UIViewController {
     }
     
     @IBAction func sendButtonAction(_ sender: Any) {
-        sendMessage(file: Data(), id: 151, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
+        sendMessage(file: Data(), id: userDetail.id ?? 0, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
@@ -262,7 +280,7 @@ extension MessageDetailsViewController : UITableViewDelegate , UITableViewDataSo
         if !chatViewModule.thisAPILastPage {
             if (indexPath.row + 1) == chatViewModule.fatchMessageModel.data?.count {
                 chatViewModule.pageId += 1
-                fetchMessages(id: 151)
+                fetchMessages(id: userDetail.id ?? 0)
             }
         }
         return cell
@@ -276,7 +294,7 @@ extension MessageDetailsViewController : UITableViewDelegate , UITableViewDataSo
 extension MessageDetailsViewController : PusherManagerServiceDelgate {
     func pusherManagerDidConnect(_ manager: PusherManagerService) {
         
-        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "chatify.1")
+        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "chatify.\(userDetail.id ?? 0)")
         
         
         
@@ -310,7 +328,7 @@ extension MessageDetailsViewController: MediaPickerDelegate {
                 if success {
                     do {
                         let data = try Data(contentsOf: outputMp4URL)
-                        self.sendMessage(file: data, id: 151, type: "user", message: self.chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: true)
+                        self.sendMessage(file: data, id: self.userDetail.id ?? 0, type: "user", message: self.chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: true)
                     } catch {
                         print("Error loading data: \(error)")
                     }
@@ -321,7 +339,7 @@ extension MessageDetailsViewController: MediaPickerDelegate {
     
     func selectedImages(_ images: UIImage, fileName: String) {
         if let imageData = images.jpegData(compressionQuality: 0.5) {
-            sendMessage(file: imageData, id: 151, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
+            sendMessage(file: imageData, id: userDetail.id ?? 0, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
         }
     }
     

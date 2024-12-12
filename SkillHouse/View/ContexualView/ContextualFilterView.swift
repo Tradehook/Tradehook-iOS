@@ -8,6 +8,10 @@
 
 import UIKit
 
+protocol ContextualFilterViewDelegate: AnyObject {
+    func tappedMap()
+}
+
 class ContextualFilterView: UIView {
     
     @IBOutlet weak var applyFilter: UIButton!
@@ -25,6 +29,7 @@ class ContextualFilterView: UIView {
     var filterTapped:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
     var skillId = 0
     var experienceId = 0
+    var delegate : ContextualFilterViewDelegate?
     
     convenience init(titleText: String,
                      subtitleText: String) {
@@ -91,6 +96,10 @@ class ContextualFilterView: UIView {
             self.mapViewCheckmarkButton.setImage(UIImage(named: "ic_uncheckmark"), for: .normal)
             self.listViewCheckmarkButton.setImage(UIImage(named: "ic_checkmark"), for: .normal)
         }
+    }
+    
+    @IBAction func mapButtonAction(_ sender: Any) {
+        delegate?.tappedMap()
     }
     
     @IBAction func dismissTapped(_ sender: UIButton) {

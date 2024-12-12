@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import GooglePlaces
 
 class FilterViewController: UIViewController {
 
@@ -20,11 +21,38 @@ class FilterViewController: UIViewController {
     func setupUI () {
         self.filterView.dismiss = dismissView
         self.filterView.filterTapped = moveToFilterApplied
+        self.filterView.delegate = self
     }
     
     func moveToFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
         dismissAllPresentedControllers {
             filterTypeHandlerAndPresent(isMap, skills)
         }
+    }
+}
+
+extension FilterViewController: ContextualFilterViewDelegate {
+    func tappedMap() {
+        let autocompleteController = GMSAutocompleteViewController()
+        autocompleteController.delegate = self
+        present(autocompleteController, animated: true, completion: nil)
+    }
+}
+
+extension FilterViewController: GMSAutocompleteViewControllerDelegate {
+    func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
+        let latitude = place.coordinate.latitude
+        let longitude = place.coordinate.longitude
+        dismiss(animated: true, completion: nil)
+    }
+    
+    func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: any Error) {
+        dismiss(animated: true, completion: nil)
+        print("Error: ", error.localizedDescription)
+    }
+    
+    func wasCancelled(_ viewController: GMSAutocompleteViewController) {
+        dismiss(animated: true, completion: nil)
+        
     }
 }

@@ -89,7 +89,8 @@ enum ViewControllerIdentifiers: String {
     case JobListingDetailsViewController              = "JobListingDetailsViewController"
     case FilterViewController                         = "FilterViewController"
     case JobListingViewController                     = "JobListingViewController"
-    case photoFullDisplayViewController                  = "PhotoFullDisplayViewController"
+    case photoFullDisplayViewController               = "PhotoFullDisplayViewController"
+    case webViewConrtoller                            = "WebViewConrtoller"
    
 }
 
@@ -156,3 +157,8 @@ extension NotificationCenter {
   }
 }
 
+enum SideMenuWebViewOption : String {
+    case aboutus
+    case help
+    case terms
+}

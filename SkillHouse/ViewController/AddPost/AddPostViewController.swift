@@ -257,8 +257,18 @@ class AddPostViewController: UIViewController {
     // Add New Post
     func addNewPost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:String,videoData:[Data]){
         showLoder()
-        let param = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":users] as [String : Any]
-        print(param)
+        var param = [String : Any]()
+        
+        if skill_id != 0 && users.isEmpty == false {
+            param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":users]
+        } else if skill_id == 0  && users.isEmpty == false{
+            param  = ["title":title,"content":content,"location":location,"status":status,"users":users]
+        } else if skill_id != 0  && users.isEmpty == true{
+            param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status]
+        } else {
+            param = ["title":title,"content":content,"location":location,"status":status]
+        }
+        
         postViewModule.addNewPost(params: param, imageData: imageData, videoData: videoData) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
@@ -275,7 +285,16 @@ class AddPostViewController: UIViewController {
     // Update Post
     func updatePost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:String,videoData:[Data],postId:Int){
         showLoder()
-        let param = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":users] as [String : Any]
+        var param = [String : Any]()
+        if skill_id != 0 && users.isEmpty == false {
+            param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":users]
+        } else if skill_id == 0  && users.isEmpty == false{
+            param  = ["title":title,"content":content,"location":location,"status":status,"users":users]
+        } else if skill_id != 0  && users.isEmpty == true{
+            param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status]
+        } else {
+            param = ["title":title,"content":content,"location":location,"status":status]
+        }
         postViewModule.updatePost(params: param, imageData: imageData, videoData: videoData, postId: postId) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
@@ -517,17 +536,17 @@ class AddPostViewController: UIViewController {
             locationErrorLabel.text = ""
         }
         
-        if skillId == 0 {
-            skillErrorLabel.text = "POST_SKILL_VALIDATION".localized
-        } else {
-            skillErrorLabel.text = ""
-        }
+//        if skillId == 0 {
+//            skillErrorLabel.text = "POST_SKILL_VALIDATION".localized
+//        } else {
+//            skillErrorLabel.text = ""
+//        }
         
-        if selectedUser.isEmpty {
-            tagAgencyErrorLabel.text = "POST_AGENCY_VALIDATION".localized
-        } else {
-            tagAgencyErrorLabel.text = ""
-        }
+//        if selectedUser.isEmpty {
+//            tagAgencyErrorLabel.text = "POST_AGENCY_VALIDATION".localized
+//        } else {
+//            tagAgencyErrorLabel.text = ""
+//        }
         
         if isEditPost == false {
             for userMedia in userPickedMedia {
@@ -577,14 +596,20 @@ class AddPostViewController: UIViewController {
             }
         }
         
-        if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || skillErrorLabel.text?.isEmpty == false || tagAgencyErrorLabel.text?.isEmpty == false || imageOrvideoErrorLabel.text?.isEmpty == false {
+//        if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || skillErrorLabel.text?.isEmpty == false || tagAgencyErrorLabel.text?.isEmpty == false || imageOrvideoErrorLabel.text?.isEmpty == false {
+//            return
+//        }
+        
+        if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || imageOrvideoErrorLabel.text?.isEmpty == false {
             return
         }
         
+        var tagsUserString = ""
+        if selectedUser.isEmpty == false {
+            let tagUserId = selectedUser.map { $0.id }
+            tagsUserString  = tagUserId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
+        }
         
-        
-        let tagUserId = selectedUser.map { $0.id }
-        let tagsUserString = tagUserId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
         if !isEditPost {
             addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData)
         } else {

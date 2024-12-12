@@ -2328,8 +2328,9 @@
                         <outlet property="abnNoTF" destination="Dl3-XK-HqU" id="EpK-nH-tak"/>
                         <outlet property="addreseLabel" destination="Mtt-f0-l33" id="Mp2-zW-xmP"/>
                         <outlet property="addressErrorLabel" destination="Yt3-3R-zAE" id="hpa-aB-YyX"/>
-                        <outlet property="addressHoldView" destination="vjM-Up-5WV" id="MW7-77-sBM"/>
+                        <outlet property="addressHoldView" destination="vjM-Up-5WV" id="pAu-aV-bOe"/>
                         <outlet property="addressTF" destination="Vh2-hW-WmU" id="pob-cV-Req"/>
+                        <outlet property="addressView" destination="cIH-uw-NVG" id="60Y-oh-Mo2"/>
                         <outlet property="backButton" destination="ovY-yc-H24" id="lAi-PJ-Mjk"/>
                         <outlet property="editProfileLabel" destination="0a1-la-zfM" id="D7P-BY-29h"/>
                         <outlet property="emailErrorLabel" destination="0tU-u1-1mb" id="ocY-MP-81u"/>
@@ -2424,7 +2425,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemRedColor">
-            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

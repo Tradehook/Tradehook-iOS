@@ -54,6 +54,8 @@ class MessageListTableViewCell: UITableViewCell {
             messageNumberHoldView.isHidden = true
             removeButton.isHidden = false
             chatMessageButton.isHidden = false
+            chatMessageButton.tag = indexPath.row
+            removeButton.tag = indexPath.row
             self.userNameLabel.text = (users.first_name ?? "") + " " + (users.last_name ?? "")
             self.userMessageLabel.text = users.skill_id?.name ?? ""
             if let image = users.profile_picture {

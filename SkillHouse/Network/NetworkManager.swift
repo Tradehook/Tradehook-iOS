@@ -363,8 +363,15 @@ class NetworkManager: NSObject {
     
     //MARK: - Delete Conversation
     func blockUser(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
-        provider.request(.blockUser(params: params)) { (result) in
+        provider.request(.connectionAcceptOrReject(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "blockUser", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Delete Conversation
+    func chatWithFriendUserList(params: [String:Any],completion:@escaping(Result<FatchMessageModel,Error>)->Void) {
+        provider.request(.chatWithFriendUserList(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "chatWithFriendUserList", valueToDecode: completion)
         }
     }
     

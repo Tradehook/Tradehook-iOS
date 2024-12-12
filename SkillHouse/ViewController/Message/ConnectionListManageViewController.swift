@@ -287,6 +287,7 @@ extension ConnectionListManageViewController: MessageListTableViewCellDelegate{
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
             return
         }
+        vc.userDetail = connectionViewModule.friendListDetails.data?[index] ?? UsersListInfo()
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

@@ -10,6 +10,8 @@ import CoreLocation
 
 class HomeViewController: UIViewController {
 
+    @IBOutlet weak var searchTF: UITextField!
+    @IBOutlet weak var searchHoldView: UIView!
     @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var reportHoldView: UIView!
     @IBOutlet weak var reportView: ReportView!
@@ -59,6 +61,15 @@ class HomeViewController: UIViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             self.getHomeFeed()
         }
+        
+        self.searchHoldView.layer.cornerRadius = self.searchHoldView.frame.height / 2
+        self.searchHoldView.layer.borderColor = UIColor.borderColor?.cgColor
+        self.searchHoldView.layer.borderWidth = 1
+        searchTF.attributedPlaceholder = NSAttributedString(
+            string: "SEARCH_CONNECTION_PLACEHOLDER".localized,
+            attributes: [NSAttributedString.Key.foregroundColor: UIColor.black ]
+        )
+        searchTF.delegate = self
     }
     
     func setupRefreshControl() {
@@ -288,6 +299,17 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
 }
 
 extension HomeViewController:PostDetailsDelegate {
+    func tappebleButton(indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
+            return
+        }
+        if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
+            vc.homeFeedDetails = homeFeed
+        }
+        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
     func userProfileTapped(indexPath: IndexPath) {
         if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
             if homeFeed.post?.is_owner == false {
@@ -442,5 +464,16 @@ extension HomeViewController:PostDetailsViewControllerDeleaget {
 extension HomeViewController: LocationManagerDelegate {
     func locationUpdated(_ location: CLLocation) {
         
+    }
+}
+
+extension HomeViewController: UITextFieldDelegate {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .AddConnectionViewController) as? AddConnectionDetailsViewController else {
+            return false
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
+        
+        return false
     }
 }

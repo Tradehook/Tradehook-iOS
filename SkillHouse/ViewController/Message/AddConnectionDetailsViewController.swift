@@ -23,7 +23,6 @@ class AddConnectionDetailsViewController: UIViewController {
         setupUI()
     }
     
-   
     func setupUI() {
         searchHoldView.layer.cornerRadius = self.searchHoldView.layer.frame.size.height / 2
         topHoldView.layer.cornerRadius = 30

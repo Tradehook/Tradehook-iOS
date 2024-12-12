@@ -17,10 +17,21 @@ class ChatViewModule {
     var thisAPILastPage:Bool = false
     var fatchMessageModel = FatchMessageModel()
     
+    var chatWithFrdListpageId = 1
+    var chatWithFrdListpageLimit = 10
+    var chatWithFrdListAPILastPage:Bool = false
+    var chatWithFrdList = FatchMessageModel()
+    
     func clearData() {
         self.pageId = 1
         thisAPILastPage = false
         fatchMessageModel = FatchMessageModel()
+    }
+    
+    func clearDatachatWithFrdList() {
+        self.chatWithFrdListpageId = 1
+        chatWithFrdListAPILastPage = false
+        chatWithFrdList = FatchMessageModel()
     }
     
     
@@ -99,6 +110,28 @@ class ChatViewModule {
         NetworkManager.share.blockUser(params: params) { (response) in
             switch response {
             case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Chat With Friend UserList
+    func chatWithFriendUserList(params: [String:Any], completion: @escaping ( FatchMessageModel? ,String? , String?) -> Void) {
+        NetworkManager.share.chatWithFriendUserList(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                self.chatWithFrdListAPILastPage = response.data?.count != self.chatWithFrdListpageLimit ? true : false
+                if self.chatWithFrdListpageId == 1 {
+                    self.chatWithFrdList.data?.removeAll()
+                    self.chatWithFrdList = FatchMessageModel()
+                    self.chatWithFrdList.data = response.data
+                } else {
+                    if let result = response.data {
+                        self.chatWithFrdList.data?.append(contentsOf: result)
+                    }
+                }
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

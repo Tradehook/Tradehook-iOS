@@ -103,11 +103,23 @@ extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
             }
             self.navigationController?.pushViewController(vc, animated: true)
         } else if indexPath.row == 3 {
-            openURL(url: "https://www.google.com/") // About us
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
+                return
+            }
+            vc.sideMenuType = .aboutus
+            self.navigationController?.pushViewController(vc, animated: true)
         } else if indexPath.row == 4 {
-            openURL(url: "https://www.google.com/") // Help
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
+                return
+            }
+            vc.sideMenuType = .help
+            self.navigationController?.pushViewController(vc, animated: true)
         } else if indexPath.row == 5 {
-            openURL(url: "https://www.google.com/") // T&C
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
+                return
+            }
+            vc.sideMenuType = .terms
+            self.navigationController?.pushViewController(vc, animated: true)
         }
     }
     

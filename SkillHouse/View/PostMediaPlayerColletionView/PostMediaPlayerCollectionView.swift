@@ -9,6 +9,10 @@ import UIKit
 import AVKit
 import AVFoundation
 
+protocol PostMediaPlayerCollectionViewDelegate: AnyObject {
+    func tappebleButton()
+}
+
 class PostMediaPlayerCollectionView: UICollectionViewCell {
 
     @IBOutlet weak var errorLabel: UILabel!
@@ -16,8 +20,10 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
     @IBOutlet weak var videoPlayerView: UIView!
     @IBOutlet weak var postImagesHoldView: UIView!
     @IBOutlet weak var postImageView: UIImageView!
+    @IBOutlet weak var tappebleButton: UIButton!
     
     var player = AVPlayer()
+    var delegate: PostMediaPlayerCollectionViewDelegate?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -152,6 +158,10 @@ class PostMediaPlayerCollectionView: UICollectionViewCell {
                 }
             }
         }
+    }
+    
+    @IBAction func tappebleButtonAction(_ sender: Any) {
+        delegate?.tappebleButton()
     }
     
     @objc func playerDidFinishPlaying(notification: Notification) {
