@@ -52,7 +52,12 @@ class PostDetailsViewController: UIViewController {
         
         self.postTItleLabel.text = homeFeedDetails.post?.title
         self.postDescripationTextView.text = homeFeedDetails.post?.content
-        self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
+        if homeFeedDetails.post?.skill_id?.name?.isEmpty == false {
+            self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
+            self.workTypeLabel.isHidden = false
+        } else {
+            self.workTypeLabel.isHidden = true
+        }
         self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
         self.postUserNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
         

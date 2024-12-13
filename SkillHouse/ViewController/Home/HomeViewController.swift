@@ -382,7 +382,7 @@ extension HomeViewController:PostDetailsDelegate {
         let editPostAction = UIAlertAction(title:  "COMAN_EDIT_POST".localized , style: .default, handler: { (alert: UIAlertAction!) -> Void in
             // editPostAction
             if let homeFeed = self.homeModule.homeFeedDetails.data?[indexPath.row] {
-                moveToEditPost(homeFeed)
+                moveToEditPost(homeFeed, false)
             }
         })
         

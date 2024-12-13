@@ -150,11 +150,12 @@ class TabbarViewController: UIViewController {
     }
     
     func setupEditPostDetials() {
-        moveToEditPost = {  homeFeedDetails in
+        moveToEditPost = {  homeFeedDetails, isProfileToEdit in
             self.profileIcon.image = UIImage(named: "ic_profile_unselected")
             self.homeIcon.image = UIImage(named: "ic_unselected_home")
             self.workIcon.image = UIImage(named: "ic_unselected_work")
             self.messageIcon.image = UIImage(named: "ic_message_unselected")
+            self.addPostVC?.isEditScreenToMove = isProfileToEdit
             UIView.animate(withDuration: 1.0) {
                 self.homeHoldView.backgroundColor = .clear
                 self.profileHoldVIew.backgroundColor = .clear

@@ -274,7 +274,11 @@ class AddPostViewController: UIViewController {
             if data?.status ?? false {
                 self.freshPostDetailsSetup()
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized) {
-                    moveToHome?()
+                    if self.isEditScreenToMove == false {
+                        moveToHome?()
+                    } else {
+                        moveToProfile?()
+                    }
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -301,7 +305,13 @@ class AddPostViewController: UIViewController {
                 if let homeFeed = data?.data {
                     self.setPostDetails(homeFeed: homeFeed)
                 }
-                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_UPDATE_SUCCESS".localized )
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_UPDATE_SUCCESS".localized ) {
+                    if self.isEditScreenToMove == false {
+                        moveToHome?()
+                    } else {
+                        moveToProfile?()
+                    }
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -347,7 +357,6 @@ class AddPostViewController: UIViewController {
         self.skillTF.text = homeFeed.skill_id?.name
         self.skillId = homeFeed.skill_id?.id ?? 0
         self.isEditPost = true
-        self.isEditScreenToMove = false
         self.postMediaCollectionView.reloadData()
         self.imageOrvideoErrorLabel.text = ""
         self.pageController.currentPage = 0              // Start at the first page

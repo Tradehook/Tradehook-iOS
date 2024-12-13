@@ -92,7 +92,12 @@ class PostTableViewCell: UITableViewCell {
             // Post
             pageController.numberOfPages = homeFeedDetails.post?.galleries?.count ?? 0
             self.postDescriptionLabel.text = homeFeedDetails.post?.content
-            self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
+            if homeFeedDetails.post?.skill_id?.name?.isEmpty == false {
+                self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
+                self.workTypeLabel.isHidden = false
+            } else {
+                self.workTypeLabel.isHidden = true
+            }
             self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
             self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
             

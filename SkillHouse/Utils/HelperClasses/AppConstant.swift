@@ -47,7 +47,7 @@ var moveToAddPost: (() -> Void)?
 var moveToProfile: (() -> Void)?
 var tokenExperiedCloser: (() -> Void)?
 var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
-var moveToEditPost:(HomeFeedDetailsModel)->Void = {_ in }
+var moveToEditPost:(HomeFeedDetailsModel,Bool)->Void = {_,_ in }
 var moveToHome: (() -> Void)?
 var isMapSelected = true
 var userLoginModule = LoginViewModule() // Filter Option Globle setup perpose

@@ -640,7 +640,7 @@ extension ProfileViewController:PostDetailsDelegate {
             if let homeFeed = self.postViewModule.postDetails.data?[indexPath.row] {
                 var homeFeedDetailsModel = HomeFeedDetailsModel()
                 homeFeedDetailsModel.post = homeFeed
-                moveToEditPost(homeFeedDetailsModel)
+                moveToEditPost(homeFeedDetailsModel, true)
             }
         })
         
