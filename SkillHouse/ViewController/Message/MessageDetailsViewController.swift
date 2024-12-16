@@ -80,7 +80,6 @@ class MessageDetailsViewController: UIViewController {
         reportView.submitTapped =  { reportComment , postId in
             self.userPostReport(modelId: postId, reportComment: reportComment)
         }
-        
     }
     
     // Auth End Point
@@ -113,17 +112,12 @@ class MessageDetailsViewController: UIViewController {
         chatViewModule.fetchMessages(params: params) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                if self.chatViewModule.pageId == 1 {
-                    if self.chatViewModule.fatchMessageModel.data?.isEmpty == false {
-                        self.chatTableView.reloadData()
-                        self.scrollToBottom(animated: false)
-                        self.emptyLabel.isHidden = true
-                    } else {
-                        self.emptyLabel.isHidden = false
-                    }
-                } else {
-                    self.emptyLabel.isHidden = true
+                if self.chatViewModule.fatchMessageModel.data?.isEmpty == false {
                     self.chatTableView.reloadData()
+                    self.scrollToBottom(animated: false)
+                    self.emptyLabel.isHidden = true
+                } else {
+                    self.emptyLabel.isHidden = false
                 }
             }else {
                 self.emptyLabel.isHidden = false
@@ -140,11 +134,13 @@ class MessageDetailsViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 if let messageDetails = data?.data {
+                    self.chatTF.text = ""
                     self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
                     self.chatTableView.reloadData()
                     self.scrollToBottom(animated: false)
                 }
             }else {
+                self.chatTF.text = ""
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
@@ -296,27 +292,23 @@ extension MessageDetailsViewController : PusherManagerServiceDelgate {
         
         authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "chatify.\(userDetail.id ?? 0)")
         
+//        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(userDetail.id ?? 0)")
         
+        let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.\(self.userDetail.id ?? 0)") // Public Channel
         
+//        let pusherPrivateDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.\(self.userDetail.id ?? 0)") // private Channel
         
+        pusherDetails?.bind(eventName: "pusher:subscribe") { data in
+            print("Subscription succeeded with data: \(data)")
+        }
         
-    
-//        print(pusherDetails?.subscribed ?? "")
-//        // Trigger a client event
-//        let messageData: [String: Any] = [
-//            "sender": "John",
-//            "message": "Hello, this is a client-triggered event!"
-//        ]
-//        
-//        PusherManagerService.shared.triggerClientEvent(
-//            on: pusherDetails?.name ?? "",
-//            eventName: "client-new-message",
-//            data: messageData
-//        )
+//        pusherPrivateDetails?.bind(eventName: "pusher:subscribe") { data in
+//            print("Subscription succeeded with data: \(data)")
+//        }
     }
     
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
-        
+        PusherManagerService.shared.connect()
     }
 }
 

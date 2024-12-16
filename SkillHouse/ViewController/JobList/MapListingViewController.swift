@@ -23,6 +23,7 @@ class MapListingViewController: UIViewController {
     var WorkItem : DispatchWorkItem?
     var skils = [FatchSettingSubInfo]()
     var locationManagerHalper = LocationManager()
+    var coordinates : Coordinates?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -56,28 +57,34 @@ class MapListingViewController: UIViewController {
         locationManagerHalper.startUpdatingLocation()
         self.mapView.isHidden = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
-            self.mapView.isHidden = false
-            self.setupMap()
+            if self.coordinates?.latitude != nil {
+                self.mapView.isHidden = false
+                self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+                self.setupMap(logitude: self.coordinates?.longitude ?? 0.0, latitude: self.coordinates?.latitude ?? 0.0)
+            } else {
+                if let location = self.locationManagerHalper.currentLocation {
+                    self.mapView.isHidden = false
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                    self.setupMap(logitude: location.coordinate.longitude, latitude: location.coordinate.latitude)
+                }
+            }
         }
     }
     
     //MARK: - Map Method
-    func setupMap(){
-        if let location = locationManagerHalper.currentLocation {
-            let camera = GMSCameraPosition.camera(withLatitude:location.coordinate.latitude , longitude: location.coordinate.longitude, zoom: 10.5)
-            mapView.camera = camera
-            mapView.delegate = self
-            mapView.isMyLocationEnabled = false
-            do{
-                if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
-                    mapView.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
-                } else {
-                    print("Unable to find style.json")
-                }
-            } catch {
-                print("not working")
+    func setupMap(logitude: Double,latitude: Double){
+        let camera = GMSCameraPosition.camera(withLatitude:latitude , longitude: logitude, zoom: 10.5)
+        mapView.camera = camera
+        mapView.delegate = self
+        mapView.isMyLocationEnabled = true
+        do{
+            if let styleURL = Bundle.main.url(forResource: "style", withExtension: "json") {
+                mapView.mapStyle = try GMSMapStyle(contentsOfFileURL: styleURL)
+            } else {
+                print("Unable to find style.json")
             }
+        } catch {
+            print("not working")
         }
     }
     
@@ -102,31 +109,35 @@ class MapListingViewController: UIViewController {
             self.homeModule.clearData()
             self.jobListCollectionView.reloadData()
             let skillIds = self.skils.map { $0.id }
-            self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
+            if self.coordinates?.latitude != nil {
+                self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+            } else {
+                if let location = self.locationManagerHalper.currentLocation {
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                }
+            }
         }
         WorkItem = NowWorkItem
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: NowWorkItem)
     }
     
     // Home Feed Get API
-    func getJobListing(search:String,skillId:[Int?]){
-        if let location = locationManagerHalper.currentLocation {
-            showLoder()
-            let skillIds = skillId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
-            var param = [String:Any]()
-            if search.isEmpty {
-                param =  ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillIds] as [String : Any]
-            } else {
-                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"address":search,"skill_id":skillIds] as [String : Any]
-            }
-            
-            homeModule.jobListing(params: param) { data, status, mes in
-                hideLoader()
-                if data?.status ?? false {
-                    self.jobListCollectionView.reloadData()
-                }else {
-                    self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
-                }
+    func getJobListing(search:String,skillId:[Int?],logitude: Double,latitude: Double){
+        showLoder()
+        let skillIds = skillId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
+        var param = [String:Any]()
+        if search.isEmpty {
+            param =  ["latitude":latitude,"logitude":logitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillIds] as [String : Any]
+        } else {
+            param = ["latitude":latitude,"logitude":logitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"address":search,"skill_id":skillIds] as [String : Any]
+        }
+        
+        homeModule.jobListing(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.jobListCollectionView.reloadData()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
     }
@@ -137,6 +148,9 @@ class MapListingViewController: UIViewController {
         }
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .coverVertical
+        if coordinates?.latitude != nil && coordinates?.longitude != nil {
+            vc.coordinates = coordinates ?? Coordinates()
+        }
         present(vc, animated: false, completion: nil)
     }
     
@@ -160,7 +174,13 @@ extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDa
             if (indexPath.row + 1) == homeModule.jobListDetails.count {
                 homeModule.pageId += 1
                 let skillIds = self.skils.map { $0.id }
-                getJobListing(search: searchTF.text ?? "", skillId: skillIds)
+                if self.coordinates?.latitude != nil {
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+                } else {
+                    if let location = self.locationManagerHalper.currentLocation {
+                        self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                    }
+                }
             }
         }
         return cell

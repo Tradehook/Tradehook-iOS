@@ -49,7 +49,9 @@ class MessageViewController: UIViewController {
             attributes: [NSAttributedString.Key.foregroundColor: UIColor.appWhite ]
         )
         
-//        chatWithFriendUserList()
+        DispatchQueue.main.async {
+            self.chatWithFriendUserList()
+        }
     }
     
     // Fetch Messages Point
@@ -60,7 +62,7 @@ class MessageViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 if self.chatViewModule.pageId == 1 {
-                    if self.chatViewModule.fatchMessageModel.data?.isEmpty == false {
+                    if self.chatViewModule.chatWithFrdList.data?.isEmpty == false {
                         self.messageListTableView.reloadData()
                         self.emptyLabel.isHidden = true
                     } else {
@@ -136,12 +138,14 @@ class MessageViewController: UIViewController {
 
 extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return chatViewModule.chatWithFrdList.data?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = messageListTableView.dequeue(cellId: .messageListTableViewCell, indexPath: indexPath) as! MessageListTableViewCell
-        cell.setupUI(indexPath: indexPath)
+        if let messageInfo = chatViewModule.chatWithFrdList.data?[indexPath.row] {
+            cell.setupUI(indexPath: indexPath,messageDetails: messageInfo)
+        }
         return cell
     }
     
@@ -152,6 +156,21 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
             return
+        }
+        
+        // not receiving data properly
+        if chatViewModule.chatWithFrdList.data?[indexPath.row].isSender == true {
+            var userInfo = UsersListInfo()
+            userInfo.first_name = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.name
+            userInfo.profile_picture = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.profile_picture
+            userInfo.id = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.id
+            vc.userDetail = userInfo
+        } else {
+            var userInfo = UsersListInfo()
+            userInfo.first_name = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.name
+            userInfo.profile_picture = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.profile_picture
+            userInfo.id = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.id
+            vc.userDetail = userInfo
         }
         self.navigationController?.pushViewController(vc, animated: true)
     }

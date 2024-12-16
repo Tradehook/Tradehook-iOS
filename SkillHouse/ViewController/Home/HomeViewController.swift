@@ -38,9 +38,14 @@ class HomeViewController: UIViewController {
         postTableView.showsVerticalScrollIndicator = false
         postTableView.showsHorizontalScrollIndicator = false
         
-        filterTypeHandlerAndPresent = { isMap, skils in
-            self.mapFilterSetup(isMap: isMap, skils: skils)
+        filterTypeHandlerAndPresent = { isMap, skils, coordinates in
+            if let coordinates = coordinates {
+                self.mapFilterSetup(isMap: isMap, skils: skils, coordinates: coordinates)
+            } else {
+                self.mapFilterSetup(isMap: isMap, skils: skils)
+            }
         }
+        
         self.reportView.layer.cornerRadius = 10
         reportView.dismiss =  {
             self.reportHoldView.isHidden = true
@@ -82,7 +87,7 @@ class HomeViewController: UIViewController {
         getHomeFeed()
     }
     
-    func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo]) {
+    func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo],coordinates: Coordinates = Coordinates()) {
         if isMap {
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
                 return
@@ -90,6 +95,7 @@ class HomeViewController: UIViewController {
             vc.modalPresentationStyle = .overFullScreen
             vc.modalTransitionStyle = .coverVertical
             vc.skils = skils
+            vc.coordinates = coordinates
             self.present(vc, animated: false, completion: nil)
         } else {
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingViewController) as? JobListingViewController else {
@@ -98,6 +104,7 @@ class HomeViewController: UIViewController {
             vc.modalPresentationStyle = .overFullScreen
             vc.modalTransitionStyle = .coverVertical
             vc.skils = skils
+            vc.coordinates = coordinates
             self.present(vc, animated: false, completion: nil)
         }
     }

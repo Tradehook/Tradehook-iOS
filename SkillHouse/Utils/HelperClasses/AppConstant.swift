@@ -9,6 +9,7 @@ import Foundation
 import UIKit
 import Alamofire
 import SVProgressHUD
+import CoreLocation
 
 var userSelectedLanguage   = Language.ENGLISH.rawValue
 var GoogleMapAuthKey = ""
@@ -46,7 +47,7 @@ var messageButtonTappedCloaser: (() -> Void)?
 var moveToAddPost: (() -> Void)?
 var moveToProfile: (() -> Void)?
 var tokenExperiedCloser: (() -> Void)?
-var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
+var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo],Coordinates?)->Void = {_,_,_ in }
 var moveToEditPost:(HomeFeedDetailsModel,Bool)->Void = {_,_ in }
 var moveToHome: (() -> Void)?
 var isMapSelected = true
@@ -106,3 +107,47 @@ var PUSHER_APP_KEY = "fpsl7e2vmgrowrqj2ygi"
 var PUSHER_APP_SECRET = "mwwbzlssxrjkoqcmwsio"
 var PUSHER_HOST = "tradehook.com.au"
 var CLUSTER_ID = "ap2"
+
+struct Coordinates : Codable {
+    var latitude: Double?
+    var longitude: Double?
+}
+
+
+func convertDateToRelativeFormat(dateString: String) -> String? {
+    // Input date formatter
+    let inputFormatter = DateFormatter()
+    inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ" // Match the input format
+    inputFormatter.timeZone = .current
+    
+    // Parse the input date string
+    guard let date = inputFormatter.date(from: dateString) else {
+        return nil
+    }
+    
+    // Calculate the time difference
+    let now = Date()
+    let calendar = Calendar.current
+    let components = calendar.dateComponents([.day, .hour, .minute], from: date, to: now)
+    
+    // Format the relative time
+    var relativeTime: String
+    if let days = components.day, days > 0 {
+        relativeTime = "\(days) Days ago"
+    } else if let hours = components.hour, hours > 0 {
+        relativeTime = "\(hours) Hours ago"
+    } else if let minutes = components.minute, minutes > 0 {
+        relativeTime = "\(minutes) Minutes ago"
+    } else {
+        relativeTime = "Just now"
+    }
+    
+    // Output date formatter for the time
+    let outputFormatter = DateFormatter()
+    outputFormatter.dateFormat = "hh:mm a" // Format for "04:20 PM"
+    outputFormatter.timeZone = TimeZone.current
+    
+    let timeString = outputFormatter.string(from: date)
+    
+    return "\(relativeTime) at \(timeString)"
+}

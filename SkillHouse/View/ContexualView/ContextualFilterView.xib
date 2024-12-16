@@ -185,8 +185,8 @@
                         <action selector="applyFilterButtonAction:" destination="-1" eventType="touchUpInside" id="nAi-6D-yPY"/>
                     </connections>
                 </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P8J-RR-5zG">
-                    <rect key="frame" x="432" y="61.5" width="35" height="35"/>
+                <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P8J-RR-5zG">
+                    <rect key="frame" x="442" y="61.5" width="35" height="35"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="35" id="0zr-EN-8AL"/>
                         <constraint firstAttribute="height" constant="35" id="bs1-LJ-ml3"/>
@@ -212,7 +212,7 @@
                 <constraint firstItem="4Sj-at-2Lo" firstAttribute="centerY" secondItem="N9Q-0C-A53" secondAttribute="centerY" id="HgB-Z1-0OE"/>
                 <constraint firstItem="qrO-Uw-TcP" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="16" id="Hxc-mV-Vf5"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="dGj-6e-XTK" secondAttribute="trailing" constant="16" id="MfH-zC-IZ8"/>
-                <constraint firstItem="4Sj-at-2Lo" firstAttribute="leading" secondItem="P8J-RR-5zG" secondAttribute="trailing" constant="20" id="QbC-zf-HfN"/>
+                <constraint firstItem="4Sj-at-2Lo" firstAttribute="leading" secondItem="P8J-RR-5zG" secondAttribute="trailing" constant="10" id="QbC-zf-HfN"/>
                 <constraint firstItem="Bu4-24-zwM" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="20" id="VnH-BI-lKr"/>
                 <constraint firstItem="YZR-sb-knQ" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="22" id="YTx-YT-A9Z"/>
                 <constraint firstItem="N9Q-0C-A53" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="16" id="Z5n-Vn-7XP"/>

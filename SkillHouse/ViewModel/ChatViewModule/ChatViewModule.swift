@@ -13,7 +13,7 @@ class ChatViewModule {
     static let shared = ChatViewModule()
     
     var pageId = 1
-    var pageLimit = 10
+    var pageLimit = 20
     var thisAPILastPage:Bool = false
     var fatchMessageModel = FatchMessageModel()
     
@@ -68,10 +68,10 @@ class ChatViewModule {
                 if self.pageId == 1 {
                     self.fatchMessageModel.data?.removeAll()
                     self.fatchMessageModel = FatchMessageModel()
-                    self.fatchMessageModel.data = response.data
+                    self.fatchMessageModel.data = response.data?.reversed()
                 } else {
                     if let result = response.data {
-                        self.fatchMessageModel.data?.append(contentsOf: result)
+                        self.fatchMessageModel.data?.insert(contentsOf: result.reversed(), at: 0)
                     }
                 }
                 completion(response ,"","")

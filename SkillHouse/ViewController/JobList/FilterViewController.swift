@@ -11,7 +11,7 @@ import GooglePlaces
 class FilterViewController: UIViewController {
 
     @IBOutlet weak var filterView: ContextualFilterView!
-    
+    var coordinates = Coordinates()
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -26,7 +26,7 @@ class FilterViewController: UIViewController {
     
     func moveToFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
         dismissAllPresentedControllers {
-            filterTypeHandlerAndPresent(isMap, skills)
+            filterTypeHandlerAndPresent(isMap, skills, self.coordinates)
         }
     }
 }
@@ -41,8 +41,8 @@ extension FilterViewController: ContextualFilterViewDelegate {
 
 extension FilterViewController: GMSAutocompleteViewControllerDelegate {
     func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
-        let latitude = place.coordinate.latitude
-        let longitude = place.coordinate.longitude
+        coordinates.latitude = place.coordinate.latitude
+        coordinates.longitude = place.coordinate.longitude
         dismiss(animated: true, completion: nil)
     }
     

@@ -47,8 +47,9 @@ class MessageListTableViewCell: UITableViewCell {
         self.removeButton.layer.cornerRadius = self.removeButton.frame.size.height / 2
     }
     
-    func setupUI(indexPath: IndexPath,isFriendList: Bool = false,users:UsersListInfo = UsersListInfo()) {
+    func setupUI(indexPath: IndexPath,isFriendList: Bool = false,users:UsersListInfo = UsersListInfo(),messageDetails: FatchMessagesDetail = FatchMessagesDetail()) {
         if isFriendList {
+            // Connection List Cell
             messageTimeLabel.isHidden = true
             messageNumberLabel.isHidden = true
             messageNumberHoldView.isHidden = true
@@ -63,8 +64,26 @@ class MessageListTableViewCell: UITableViewCell {
                 self.profileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
         } else {
+            // Message Cell
+            
+            if messageDetails.isSender == true {
+                self.userNameLabel.text = (messageDetails.to_user?.name ?? "")
+                if let image = messageDetails.to_user?.profile_picture {
+                    let placeholder = UIImage(named: "ic_profile")
+                    self.profileImageView.sd_setImage(with: URL(string: APIUrl.baseUrl + "/" + image), placeholderImage: placeholder, options: [], completed: nil)
+                }
+            } else {
+                self.userNameLabel.text = (messageDetails.from_user?.name ?? "")
+                if let image = messageDetails.from_user?.profile_picture {
+                    let placeholder = UIImage(named: "ic_profile")
+                    self.profileImageView.sd_setImage(with: URL(string: APIUrl.baseUrl + "/" +  image), placeholderImage: placeholder, options: [], completed: nil)
+                }
+            }
+            self.userMessageLabel.text = messageDetails.body ?? ""
             messageTimeLabel.isHidden = false
+            messageTimeLabel.text = convertDateToRelativeFormat(dateString: messageDetails.timeAgo ?? "")
             messageNumberLabel.isHidden = false
+            messageNumberLabel.text = "1" // Counter not getting
             messageNumberHoldView.isHidden = false
             removeButton.isHidden = true
             chatMessageButton.isHidden = true

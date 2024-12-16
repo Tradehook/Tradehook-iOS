@@ -19,6 +19,7 @@ class JobListingViewController: UIViewController {
     var WorkItem : DispatchWorkItem?
     var skils = [FatchSettingSubInfo]()
     var locationManagerHalper = LocationManager()
+    var coordinates : Coordinates?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -51,8 +52,15 @@ class JobListingViewController: UIViewController {
         locationManagerHalper.startUpdatingLocation()
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
+            if self.coordinates?.latitude != nil {
+                self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+            } else {
+                if let location = self.locationManagerHalper.currentLocation {
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                }
+            }
         }
+        
         
         self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
         self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
@@ -64,38 +72,42 @@ class JobListingViewController: UIViewController {
             self.homeModule.clearData()
             self.jobListTableView.reloadData()
             let skillIds = self.skils.map { $0.id }
-            self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
+            if self.coordinates?.latitude != nil {
+                self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+            } else {
+                if let location = self.locationManagerHalper.currentLocation {
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                }
+            }
         }
         WorkItem = NowWorkItem
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: NowWorkItem)
     }
     
     // Home Feed Get API
-    func getJobListing(search:String,skillId:[Int?]){
+    func getJobListing(search:String,skillId:[Int?],logitude: Double,latitude: Double){
         var param = [String:Any]()
         let skillIds = skillId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
-        if let location = locationManagerHalper.currentLocation {
-            showLoder()
-            if search.isEmpty {
-                param =  ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillIds] as [String : Any]
-            } else {
-                param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"address":search,"skill_id":skillIds] as [String : Any]
-            }
-            homeModule.jobListing(params: param) { data, status, mes in
-                hideLoader()
-                if data?.status ?? false {
-                    if self.homeModule.jobListDetails.count != 0 {
-                        self.errorLabel.isHidden = true
-                        self.jobListTableView.isHidden = false
-                        self.jobListTableView.reloadData()
-                    } else {
-                        self.errorLabel.isHidden = false
-                        self.jobListTableView.isHidden = true
-                        self.jobListTableView.reloadData()
-                    }
-                }else {
-                    self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+        showLoder()
+        if search.isEmpty {
+            param =  ["latitude":latitude,"logitude":logitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"skill_id":skillIds] as [String : Any]
+        } else {
+            param = ["latitude":latitude,"logitude":logitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"address":search,"skill_id":skillIds] as [String : Any]
+        }
+        homeModule.jobListing(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                if self.homeModule.jobListDetails.count != 0 {
+                    self.errorLabel.isHidden = true
+                    self.jobListTableView.isHidden = false
+                    self.jobListTableView.reloadData()
+                } else {
+                    self.errorLabel.isHidden = false
+                    self.jobListTableView.isHidden = true
+                    self.jobListTableView.reloadData()
                 }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
     }
@@ -106,6 +118,9 @@ class JobListingViewController: UIViewController {
         }
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .coverVertical
+        if coordinates?.latitude != nil && coordinates?.longitude != nil {
+            vc.coordinates = coordinates ?? Coordinates()
+        }
         present(vc, animated: false, completion: nil)
     }
     
@@ -127,7 +142,13 @@ extension JobListingViewController: UITableViewDelegate , UITableViewDataSource 
             if (indexPath.row + 1) == homeModule.jobListDetails.count {
                 homeModule.pageId += 1
                 let skillIds = self.skils.map { $0.id }
-                self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds)
+                if self.coordinates?.latitude != nil {
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+                } else {
+                    if let location = self.locationManagerHalper.currentLocation {
+                        self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                    }
+                }
             }
         }
         return cell
