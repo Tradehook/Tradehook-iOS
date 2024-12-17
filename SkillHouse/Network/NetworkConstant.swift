@@ -14,8 +14,8 @@ struct APIUrl {
     
     /// Trade hook Server Domain
     static var serverDomian: String {
-//        return "https://shrirammandirteerth.com"
-        return "https://tradehook.com.au"
+        return "https://shrirammandirteerth.com"
+//        return "https://tradehook.com.au"
     }
     
 }

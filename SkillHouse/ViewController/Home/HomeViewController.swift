@@ -72,7 +72,7 @@ class HomeViewController: UIViewController {
         self.searchHoldView.layer.borderWidth = 1
         searchTF.attributedPlaceholder = NSAttributedString(
             string: "SEARCH_CONNECTION_PLACEHOLDER".localized,
-            attributes: [NSAttributedString.Key.foregroundColor: UIColor.black ]
+            attributes: [NSAttributedString.Key.foregroundColor: UIColor.black]
         )
         searchTF.delegate = self
     }

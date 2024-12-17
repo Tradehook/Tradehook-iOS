@@ -55,8 +55,10 @@ class PostDetailsViewController: UIViewController {
         if homeFeedDetails.post?.skill_id?.name?.isEmpty == false {
             self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
             self.workTypeLabel.isHidden = false
+            self.workTypeHoldView.isHidden = false
         } else {
             self.workTypeLabel.isHidden = true
+            self.workTypeHoldView.isHidden = true
         }
         self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
         self.postUserNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")

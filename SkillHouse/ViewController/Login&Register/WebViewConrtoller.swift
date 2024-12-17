@@ -16,6 +16,7 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
     
     var sideMenuType : SideMenuWebViewOption = .terms
     var webView: WKWebView!
+    var urlString = "https://tradehook.com.au"
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -31,8 +32,10 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
         
         if sideMenuType == .aboutus {
             titleLabel.text = "ABOUT_US".localized
+            urlString = "https://tradehook.com.au/about"
         } else if sideMenuType == .help {
             titleLabel.text = "HELP_FEEDBACK".localized
+            urlString = "https://tradehook.com.au/contact"
         } else {
             titleLabel.text = "TERMS_CONDITIONS".localized
         }
@@ -42,7 +45,7 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
             self.webView.navigationDelegate = self
             self.webHoldView.addSubview(self.webView)
             showLoder()
-            if let url = URL(string: "https://tradehook.com.au") {
+            if let url = URL(string: self.urlString) {
                 self.webView.load(URLRequest(url: url))
             }
         }

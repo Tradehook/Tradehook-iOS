@@ -95,8 +95,10 @@ class PostTableViewCell: UITableViewCell {
             if homeFeedDetails.post?.skill_id?.name?.isEmpty == false {
                 self.workTypeLabel.text = homeFeedDetails.post?.skill_id?.name ?? ""
                 self.workTypeLabel.isHidden = false
+                self.postWorkTypeHoldView.isHidden = false
             } else {
                 self.workTypeLabel.isHidden = true
+                self.postWorkTypeHoldView.isHidden = true
             }
             self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
             self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
@@ -162,7 +164,14 @@ class PostTableViewCell: UITableViewCell {
         self.postHoldView.isHidden = false
         // Post
         self.postDescriptionLabel.text = homeFeedDetails.content
-        self.workTypeLabel.text = homeFeedDetails.skill_id?.name ?? ""
+        if homeFeedDetails.skill_id?.name?.isEmpty == false {
+            self.workTypeLabel.text = homeFeedDetails.skill_id?.name ?? ""
+            self.workTypeLabel.isHidden = false
+            self.postWorkTypeHoldView.isHidden = false
+        } else {
+            self.workTypeLabel.isHidden = true
+            self.postWorkTypeHoldView.isHidden = true
+        }
         self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.created_at ?? "")
         self.userNameLabel.text = (homeFeedDetails.author?.first_name ?? "") + " " + (homeFeedDetails.author?.last_name ?? "")
         

@@ -134,6 +134,7 @@ class MessageDetailsViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 if let messageDetails = data?.data {
+                    self.emptyLabel.isHidden = true
                     self.chatTF.text = ""
                     self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
                     self.chatTableView.reloadData()

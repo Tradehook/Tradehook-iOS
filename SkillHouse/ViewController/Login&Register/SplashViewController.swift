@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import CoreLocation
 
 class SplashViewController: UIViewController {
 
@@ -14,9 +15,15 @@ class SplashViewController: UIViewController {
     @IBOutlet weak var subTitleLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     
+    var locationManagerHalper = LocationManager()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        
+        locationManagerHalper.delegate = self
+        locationManagerHalper.requestLocationPermission()
+        locationManagerHalper.startUpdatingLocation()
     }
 
     func setupUI() {
@@ -66,3 +73,9 @@ class SplashViewController: UIViewController {
     }
 }
 
+
+extension SplashViewController: LocationManagerDelegate {
+    func locationUpdated(_ location: CLLocation) {
+        
+    }
+}

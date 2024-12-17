@@ -2494,46 +2494,17 @@
                                                             <constraint firstItem="sV2-Qu-mcu" firstAttribute="leading" secondItem="IbE-2O-7JU" secondAttribute="leading" id="ur9-cz-jme"/>
                                                         </constraints>
                                                     </view>
-                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="13w-7Z-vtW">
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GWx-Id-gpV">
                                                         <rect key="frame" x="104.66666666666669" y="0.0" width="94.333333333333314" height="38"/>
                                                         <subviews>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h9E-rC-180">
-                                                                <rect key="frame" x="9.9999999999999858" y="12.333333333333329" width="74.333333333333329" height="13.666666666666664"/>
-                                                                <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="11"/>
-                                                                <color key="textColor" name="AppWhite"/>
-                                                                <nil key="highlightedColor"/>
-                                                            </label>
-                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ohS-it-LLc">
-                                                                <rect key="frame" x="0.0" y="0.0" width="94.333333333333329" height="38"/>
-                                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                                                <connections>
-                                                                    <action selector="onGoingButtonAction:" destination="wsf-xm-KLb" eventType="touchUpInside" id="OO6-ih-vsP"/>
-                                                                </connections>
-                                                            </button>
-                                                        </subviews>
-                                                        <color key="backgroundColor" name="AppBlue"/>
-                                                        <constraints>
-                                                            <constraint firstItem="h9E-rC-180" firstAttribute="centerX" secondItem="13w-7Z-vtW" secondAttribute="centerX" id="7KI-CL-k7M"/>
-                                                            <constraint firstItem="ohS-it-LLc" firstAttribute="leading" secondItem="13w-7Z-vtW" secondAttribute="leading" id="980-Ou-skc"/>
-                                                            <constraint firstAttribute="trailing" secondItem="h9E-rC-180" secondAttribute="trailing" constant="10" id="OfU-fj-Vnm"/>
-                                                            <constraint firstItem="h9E-rC-180" firstAttribute="centerY" secondItem="13w-7Z-vtW" secondAttribute="centerY" id="WoD-VZ-lds"/>
-                                                            <constraint firstItem="h9E-rC-180" firstAttribute="leading" secondItem="13w-7Z-vtW" secondAttribute="leading" constant="10" id="b7L-bM-qVW"/>
-                                                            <constraint firstAttribute="trailing" secondItem="ohS-it-LLc" secondAttribute="trailing" id="egm-Ph-xgS"/>
-                                                            <constraint firstAttribute="bottom" secondItem="ohS-it-LLc" secondAttribute="bottom" id="hkE-d7-O7j"/>
-                                                            <constraint firstItem="ohS-it-LLc" firstAttribute="top" secondItem="13w-7Z-vtW" secondAttribute="top" id="rcH-zh-TQq"/>
-                                                        </constraints>
-                                                    </view>
-                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GWx-Id-gpV">
-                                                        <rect key="frame" x="208.99999999999997" y="0.0" width="94.666666666666657" height="38"/>
-                                                        <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4Ln-Oq-DDK">
-                                                                <rect key="frame" x="10" y="12.333333333333329" width="74.666666666666671" height="13.666666666666664"/>
+                                                                <rect key="frame" x="9.9999999999999858" y="12.333333333333329" width="74.333333333333329" height="13.666666666666664"/>
                                                                 <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="11"/>
                                                                 <nil key="textColor"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8lw-yl-4GM">
-                                                                <rect key="frame" x="0.0" y="0.0" width="94.666666666666671" height="38"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="94.333333333333329" height="38"/>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                 <connections>
                                                                     <action selector="upcomingButtonAction:" destination="wsf-xm-KLb" eventType="touchUpInside" id="soD-5K-9Y6"/>
@@ -2550,6 +2521,35 @@
                                                             <constraint firstItem="4Ln-Oq-DDK" firstAttribute="centerX" secondItem="GWx-Id-gpV" secondAttribute="centerX" id="mKq-6T-spG"/>
                                                             <constraint firstItem="8lw-yl-4GM" firstAttribute="top" secondItem="GWx-Id-gpV" secondAttribute="top" id="thc-xc-qAP"/>
                                                             <constraint firstAttribute="trailing" secondItem="4Ln-Oq-DDK" secondAttribute="trailing" constant="10" id="z0G-Kw-2EO"/>
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="13w-7Z-vtW">
+                                                        <rect key="frame" x="208.99999999999997" y="0.0" width="94.666666666666657" height="38"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h9E-rC-180">
+                                                                <rect key="frame" x="10" y="12.333333333333329" width="74.666666666666671" height="13.666666666666664"/>
+                                                                <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="11"/>
+                                                                <color key="textColor" name="AppWhite"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ohS-it-LLc">
+                                                                <rect key="frame" x="0.0" y="0.0" width="94.666666666666671" height="38"/>
+                                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                                <connections>
+                                                                    <action selector="onGoingButtonAction:" destination="wsf-xm-KLb" eventType="touchUpInside" id="OO6-ih-vsP"/>
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                        <color key="backgroundColor" name="AppBlue"/>
+                                                        <constraints>
+                                                            <constraint firstItem="h9E-rC-180" firstAttribute="centerX" secondItem="13w-7Z-vtW" secondAttribute="centerX" id="7KI-CL-k7M"/>
+                                                            <constraint firstItem="ohS-it-LLc" firstAttribute="leading" secondItem="13w-7Z-vtW" secondAttribute="leading" id="980-Ou-skc"/>
+                                                            <constraint firstAttribute="trailing" secondItem="h9E-rC-180" secondAttribute="trailing" constant="10" id="OfU-fj-Vnm"/>
+                                                            <constraint firstItem="h9E-rC-180" firstAttribute="centerY" secondItem="13w-7Z-vtW" secondAttribute="centerY" id="WoD-VZ-lds"/>
+                                                            <constraint firstItem="h9E-rC-180" firstAttribute="leading" secondItem="13w-7Z-vtW" secondAttribute="leading" constant="10" id="b7L-bM-qVW"/>
+                                                            <constraint firstAttribute="trailing" secondItem="ohS-it-LLc" secondAttribute="trailing" id="egm-Ph-xgS"/>
+                                                            <constraint firstAttribute="bottom" secondItem="ohS-it-LLc" secondAttribute="bottom" id="hkE-d7-O7j"/>
+                                                            <constraint firstItem="ohS-it-LLc" firstAttribute="top" secondItem="13w-7Z-vtW" secondAttribute="top" id="rcH-zh-TQq"/>
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lkl-Nh-xnr">
@@ -4262,7 +4262,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemRedColor">
-            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

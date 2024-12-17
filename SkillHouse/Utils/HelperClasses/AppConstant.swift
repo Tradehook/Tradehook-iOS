@@ -114,40 +114,75 @@ struct Coordinates : Codable {
 }
 
 
-func convertDateToRelativeFormat(dateString: String) -> String? {
-    // Input date formatter
-    let inputFormatter = DateFormatter()
-    inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ" // Match the input format
-    inputFormatter.timeZone = .current
-    
-    // Parse the input date string
-    guard let date = inputFormatter.date(from: dateString) else {
-        return nil
+//func convertDateToRelativeFormat(dateString: String) -> String? {
+//    // Input date formatter
+//    let inputFormatter = DateFormatter()
+//    inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ" // Match the input format
+//    inputFormatter.timeZone = .current
+//    
+//    // Parse the input date string
+//    guard let date = inputFormatter.date(from: dateString) else {
+//        return nil
+//    }
+//    
+//    // Calculate the time difference
+//    let now = Date()
+//    let calendar = Calendar.current
+//    let components = calendar.dateComponents([.day, .hour, .minute], from: date, to: now)
+//    
+//    // Format the relative time
+//    var relativeTime: String
+//    if let days = components.day, days > 0 {
+//        relativeTime = "\(days) Days ago"
+//    } else if let hours = components.hour, hours > 0 {
+//        relativeTime = "\(hours) Hours ago"
+//    } else if let minutes = components.minute, minutes > 0 {
+//        relativeTime = "\(minutes) Minutes ago"
+//    } else {
+//        relativeTime = "Just now"
+//    }
+//    
+//    // Output date formatter for the time
+//    let outputFormatter = DateFormatter()
+//    outputFormatter.dateFormat = "hh:mm a" // Format for "04:20 PM"
+//    outputFormatter.timeZone = TimeZone.current
+//    
+//    let timeString = outputFormatter.string(from: date)
+//    
+//    return "\(relativeTime) at \(timeString)"
+//}
+
+
+func convertDateToRelativeFormat(dateString: String) -> String {
+    let isoFormatter = ISO8601DateFormatter()
+    isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    isoFormatter.timeZone = TimeZone.current
+
+    // Parse the server date string
+    guard let messageDate = isoFormatter.date(from: dateString) else {
+        return ""
     }
-    
-    // Calculate the time difference
+
     let now = Date()
     let calendar = Calendar.current
-    let components = calendar.dateComponents([.day, .hour, .minute], from: date, to: now)
-    
-    // Format the relative time
-    var relativeTime: String
-    if let days = components.day, days > 0 {
-        relativeTime = "\(days) Days ago"
-    } else if let hours = components.hour, hours > 0 {
-        relativeTime = "\(hours) Hours ago"
-    } else if let minutes = components.minute, minutes > 0 {
-        relativeTime = "\(minutes) Minutes ago"
-    } else {
-        relativeTime = "Just now"
+    let dateFormatter = DateFormatter()
+    dateFormatter.locale = .current
+
+    // Calculate time difference in seconds
+    let timeDifference = Int(now.timeIntervalSince(messageDate))
+
+    // 1. Just now (< 60 seconds)
+    if timeDifference < 60 {
+        return "Just now"
     }
-    
-    // Output date formatter for the time
-    let outputFormatter = DateFormatter()
-    outputFormatter.dateFormat = "hh:mm a" // Format for "04:20 PM"
-    outputFormatter.timeZone = TimeZone.current
-    
-    let timeString = outputFormatter.string(from: date)
-    
-    return "\(relativeTime) at \(timeString)"
+
+    // 2. Today: Normal time format
+    if calendar.isDateInToday(messageDate) {
+        dateFormatter.dateFormat = "hh:mm a"
+        return dateFormatter.string(from: messageDate)
+    }
+
+    // 3. Older: Show day and time
+    dateFormatter.dateFormat = "dd MMM hh:mm a"
+    return dateFormatter.string(from: messageDate)
 }

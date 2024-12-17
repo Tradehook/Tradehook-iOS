@@ -61,7 +61,6 @@ class JobListingViewController: UIViewController {
             }
         }
         
-        
         self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
         self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
     }

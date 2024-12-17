@@ -17,6 +17,7 @@ class MessageViewController: UIViewController {
     @IBOutlet weak var emptyLabel: UILabel!
     
     var chatViewModule = ChatViewModule()
+    let refreshControl = UIRefreshControl()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -52,6 +53,17 @@ class MessageViewController: UIViewController {
         DispatchQueue.main.async {
             self.chatWithFriendUserList()
         }
+        setupRefreshControl()
+    }
+    
+    func setupRefreshControl() {
+        refreshControl.addTarget(self, action: #selector(refreshData(_:)), for: .valueChanged)
+        messageListTableView.refreshControl = refreshControl
+    }
+    
+    @objc private func refreshData(_ sender: Any) {
+        chatViewModule.clearDatachatWithFrdList()
+        chatWithFriendUserList()
     }
     
     // Fetch Messages Point
@@ -61,6 +73,7 @@ class MessageViewController: UIViewController {
         chatViewModule.chatWithFriendUserList(params: params) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
+                self.refreshControl.endRefreshing()
                 if self.chatViewModule.pageId == 1 {
                     if self.chatViewModule.chatWithFrdList.data?.isEmpty == false {
                         self.messageListTableView.reloadData()
@@ -162,13 +175,13 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
         if chatViewModule.chatWithFrdList.data?[indexPath.row].isSender == true {
             var userInfo = UsersListInfo()
             userInfo.first_name = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.name
-            userInfo.profile_picture = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.profile_picture
+            userInfo.profile_picture =  APIUrl.baseUrl + "/" + (chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.profile_picture ?? "")
             userInfo.id = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.id
             vc.userDetail = userInfo
         } else {
             var userInfo = UsersListInfo()
             userInfo.first_name = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.name
-            userInfo.profile_picture = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.profile_picture
+            userInfo.profile_picture =  APIUrl.baseUrl + "/" + (chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.profile_picture ?? "")
             userInfo.id = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.id
             vc.userDetail = userInfo
         }
