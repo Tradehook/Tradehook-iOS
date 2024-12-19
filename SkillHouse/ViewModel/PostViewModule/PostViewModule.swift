@@ -12,9 +12,12 @@ class PostViewModule{
     static let shared = PostViewModule()
     
     var postDetails = UserPostFeedModel()
+    var otherUserPostDetails = UserPostFeedModel()
     var notifyDetails = [NotificationInfo]()
     var userImagesList = [UserMediaInfo]()
+    var otherUserImagesList = [UserMediaInfo]()
     var userVideoList = [UserMediaInfo]()
+    var otherUserVideoList = [UserMediaInfo]()
     var postLikeDetails = PostLikesModel()
     var allCommentDetails = AllCommentModel()
     var postDetail = AddPostFeedModel()
@@ -28,12 +31,24 @@ class PostViewModule{
     var thisAPILastPage:Bool = false
     
     var imagePageId = 1
-    var imagePageLimit = 2
+    var imagePageLimit = 10
     var imageLastPage:Bool = false
     
     var videoPageId = 1
-    var videoPageLimit = 2
+    var videoPageLimit = 10
     var videoLastPage:Bool = false
+    
+    var otherUserPageId = 1
+    var otherUserPageLimit = 10
+    var otherUserThisAPILastPage:Bool = false
+    
+    var otherImagePageId = 1
+    var otherImagePageLimit = 10
+    var otherImageLastPage:Bool = false
+    
+    var otherVideoPageId = 1
+    var otherVideoPageLimit = 10
+    var otherVideoLastPage:Bool = false
     
     var notifyPageId = 1
     var notifyPageLimit = 10
@@ -43,6 +58,12 @@ class PostViewModule{
         pageId = 1
         thisAPILastPage = false
         postDetails = UserPostFeedModel()
+    }
+    
+    func clearOtherPostData() {
+        otherUserPageId = 1
+        otherUserThisAPILastPage = false
+        otherUserPostDetails = UserPostFeedModel()
     }
     
     func clearPhotoData() {
@@ -55,6 +76,18 @@ class PostViewModule{
         videoPageId = 1
         videoLastPage = false
         userVideoList.removeAll()
+    }
+    
+    func otherClearPhotoData() {
+        imagePageId = 1
+        imageLastPage = false
+        otherUserImagesList.removeAll()
+    }
+    
+    func otherClearVideoData() {
+        videoPageId = 1
+        videoLastPage = false
+        otherUserVideoList.removeAll()
     }
     
     func clearNotificaionDetails() {
@@ -76,6 +109,28 @@ class PostViewModule{
                 } else {
                     if let result = response.data {
                         self.postDetails.data?.append(contentsOf: result)
+                    }
+                }
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Get Other User Post List API
+    func getOtherUserPostList(params: [String: Any], completion: @escaping ( UserPostFeedModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getPostListing(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                self.otherUserThisAPILastPage = response.data?.count != self.otherUserPageLimit ? true : false
+                if self.otherUserPageId == 1 {
+                    self.otherUserPostDetails = response
+                    self.otherUserPostDetails.data?.removeAll()
+                    self.otherUserPostDetails.data = response.data ?? [HomeFeedPostDetails]()
+                } else {
+                    if let result = response.data {
+                        self.otherUserPostDetails.data?.append(contentsOf: result)
                     }
                 }
                 completion(response ,"","")
@@ -126,6 +181,45 @@ class PostViewModule{
                         } else {
                             if let result = response.data {
                                 self.userVideoList.append(contentsOf: result)
+                            }
+                        }
+                    }
+                }
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Get Other User All Video Photo List
+    func getOtherUserMediaListing(params: [String: Any],type:Int, completion: @escaping ( UserMediaDetailModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getOtherUserMediaListing(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                if type == 1 { // Images
+                    if let images = response.data {
+                        self.otherImageLastPage = response.data?.count != self.otherImagePageLimit ? true : false
+                        if self.otherImagePageId == 1 {
+                            self.otherUserImagesList.removeAll()
+                            self.otherUserImagesList = images
+                            self.otherUserImagesList = response.data ?? [UserMediaInfo]()
+                        } else {
+                            if let result = response.data {
+                                self.otherUserImagesList.append(contentsOf: result)
+                            }
+                        }
+                    }
+                } else { // Video
+                    if let video = response.data {
+                        self.otherVideoLastPage = response.data?.count != self.otherVideoPageLimit ? true : false
+                        if self.otherVideoPageId == 1 {
+                            self.otherUserVideoList.removeAll()
+                            self.otherUserVideoList = video
+                            self.otherUserVideoList = response.data ?? [UserMediaInfo]()
+                        } else {
+                            if let result = response.data {
+                                self.otherUserVideoList.append(contentsOf: result)
                             }
                         }
                     }

@@ -18,6 +18,7 @@ class MessageViewController: UIViewController {
     
     var chatViewModule = ChatViewModule()
     let refreshControl = UIRefreshControl()
+    var WorkItem : DispatchWorkItem?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -51,9 +52,21 @@ class MessageViewController: UIViewController {
         )
         
         DispatchQueue.main.async {
-            self.chatWithFriendUserList()
+            self.chatWithFriendUserList(search: self.searchTF.text ?? "")
         }
         setupRefreshControl()
+        searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
+    }
+    
+    @objc func textFieldDidChange(textField: UITextField){
+        WorkItem?.cancel()
+        let NowWorkItem = DispatchWorkItem{
+            self.chatViewModule.clearDatachatWithFrdList()
+            self.messageListTableView.reloadData()
+            self.chatWithFriendUserList(search: self.searchTF.text ?? "")
+        }
+        WorkItem = NowWorkItem
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: NowWorkItem)
     }
     
     func setupRefreshControl() {
@@ -63,13 +76,13 @@ class MessageViewController: UIViewController {
     
     @objc private func refreshData(_ sender: Any) {
         chatViewModule.clearDatachatWithFrdList()
-        chatWithFriendUserList()
+        chatWithFriendUserList(search: self.searchTF.text ?? "")
     }
     
     // Fetch Messages Point
-    func chatWithFriendUserList(){
+    func chatWithFriendUserList(search: String){
         showLoder()
-        let params: [String: Any] = ["page":self.chatViewModule.chatWithFrdListpageId,"page_size":self.chatViewModule.chatWithFrdListpageLimit]
+        let params: [String: Any] = ["page":self.chatViewModule.chatWithFrdListpageId,"page_size":self.chatViewModule.chatWithFrdListpageLimit,"term":search ]
         chatViewModule.chatWithFriendUserList(params: params) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
@@ -158,6 +171,13 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
         let cell = messageListTableView.dequeue(cellId: .messageListTableViewCell, indexPath: indexPath) as! MessageListTableViewCell
         if let messageInfo = chatViewModule.chatWithFrdList.data?[indexPath.row] {
             cell.setupUI(indexPath: indexPath,messageDetails: messageInfo)
+        }
+        
+        if !chatViewModule.chatWithFrdListAPILastPage {
+            if (indexPath.row + 1) == chatViewModule.chatWithFrdList.data?.count {
+                chatViewModule.chatWithFrdListpageId += 1
+                self.chatWithFriendUserList(search: self.searchTF.text ?? "")
+            }
         }
         return cell
     }

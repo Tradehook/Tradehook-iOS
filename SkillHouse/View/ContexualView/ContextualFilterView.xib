@@ -27,6 +27,7 @@
                 <outlet property="layoutLabel" destination="jB0-u2-FfR" id="LRf-IE-fwu"/>
                 <outlet property="listViewCheckmarkButton" destination="VWr-Df-UfS" id="3rM-jf-pdF"/>
                 <outlet property="listViewLabel" destination="ELN-6A-NZN" id="l7Y-GL-6nF"/>
+                <outlet property="mapAddressLabel" destination="emx-ZB-Wps" id="YJR-ep-Zjw"/>
                 <outlet property="mapViewCheckmarkButton" destination="gVK-rn-nwV" id="7KY-qK-6O5"/>
                 <outlet property="mapViewLabel" destination="dtj-jg-xT3" id="XZe-xQ-MYl"/>
                 <outlet property="skillCategoryLabel" destination="zrs-DE-sH1" id="t6S-1p-iS1"/>
@@ -185,8 +186,8 @@
                         <action selector="applyFilterButtonAction:" destination="-1" eventType="touchUpInside" id="nAi-6D-yPY"/>
                     </connections>
                 </button>
-                <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P8J-RR-5zG">
-                    <rect key="frame" x="442" y="61.5" width="35" height="35"/>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P8J-RR-5zG">
+                    <rect key="frame" x="438" y="61.5" width="35" height="35"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="35" id="0zr-EN-8AL"/>
                         <constraint firstAttribute="height" constant="35" id="bs1-LJ-ml3"/>
@@ -197,6 +198,12 @@
                         <action selector="mapButtonAction:" destination="-1" eventType="touchUpInside" id="Prb-nf-KxF"/>
                     </connections>
                 </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="emx-ZB-Wps">
+                    <rect key="frame" x="480" y="79" width="0.0" height="0.0"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
             </subviews>
             <viewLayoutGuide key="safeArea" id="JVJ-K1-RnX"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -211,18 +218,21 @@
                 <constraint firstItem="jB0-u2-FfR" firstAttribute="top" secondItem="N9Q-0C-A53" secondAttribute="bottom" constant="20" id="GFt-cD-XRf"/>
                 <constraint firstItem="4Sj-at-2Lo" firstAttribute="centerY" secondItem="N9Q-0C-A53" secondAttribute="centerY" id="HgB-Z1-0OE"/>
                 <constraint firstItem="qrO-Uw-TcP" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="16" id="Hxc-mV-Vf5"/>
+                <constraint firstItem="emx-ZB-Wps" firstAttribute="centerY" secondItem="P8J-RR-5zG" secondAttribute="centerY" id="IRG-oN-kxQ"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="dGj-6e-XTK" secondAttribute="trailing" constant="16" id="MfH-zC-IZ8"/>
-                <constraint firstItem="4Sj-at-2Lo" firstAttribute="leading" secondItem="P8J-RR-5zG" secondAttribute="trailing" constant="10" id="QbC-zf-HfN"/>
+                <constraint firstItem="P8J-RR-5zG" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="N9Q-0C-A53" secondAttribute="trailing" constant="20" id="VZ2-VT-9zG"/>
                 <constraint firstItem="Bu4-24-zwM" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="20" id="VnH-BI-lKr"/>
                 <constraint firstItem="YZR-sb-knQ" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="22" id="YTx-YT-A9Z"/>
                 <constraint firstItem="N9Q-0C-A53" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="16" id="Z5n-Vn-7XP"/>
                 <constraint firstItem="dGj-6e-XTK" firstAttribute="top" secondItem="qrO-Uw-TcP" secondAttribute="bottom" constant="20" id="am7-W4-nZj"/>
                 <constraint firstItem="YZR-sb-knQ" firstAttribute="top" secondItem="jB0-u2-FfR" secondAttribute="bottom" constant="10" id="cor-5C-agF"/>
+                <constraint firstItem="emx-ZB-Wps" firstAttribute="leading" secondItem="P8J-RR-5zG" secondAttribute="trailing" constant="7" id="dAj-aQ-JNQ"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="4Sj-at-2Lo" secondAttribute="trailing" constant="28" id="ePJ-06-1Pc"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="qrO-Uw-TcP" secondAttribute="trailing" constant="16" id="eic-Ei-AQ3"/>
                 <constraint firstItem="zrs-DE-sH1" firstAttribute="top" secondItem="Bu4-24-zwM" secondAttribute="bottom" constant="13" id="lyG-6R-APT"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="YZR-sb-knQ" secondAttribute="trailing" constant="22" id="pJp-FF-ueK"/>
                 <constraint firstItem="P8J-RR-5zG" firstAttribute="centerY" secondItem="4Sj-at-2Lo" secondAttribute="centerY" id="ucK-lJ-vsj"/>
+                <constraint firstItem="4Sj-at-2Lo" firstAttribute="leading" secondItem="emx-ZB-Wps" secondAttribute="trailing" constant="7" id="wIa-Km-yrN"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="Bu4-24-zwM" secondAttribute="trailing" constant="20" id="zYX-9e-TDg"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>

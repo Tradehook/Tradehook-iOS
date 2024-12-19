@@ -363,7 +363,7 @@ class AddPostViewController: UIViewController {
         self.pageController.hidesForSinglePage = true
         self.pageController.numberOfPages = homeFeed.galleries?.count ?? 0
         self.backButton.isHidden = false
-        if let userList = homeFeed.users {
+        if let userList = homeFeed.users, homeFeed.users?.isEmpty == false{
             var dummyUser = UsersListInfo()
             dummyUser.first_name = "COMAN_ADD_MORE".localized
             selectedUser = userList
@@ -392,21 +392,40 @@ class AddPostViewController: UIViewController {
     func presentTwoStepActionSheet(from viewController: UIViewController) {
         let alertController = UIAlertController(title: nil, message: "Please select attchment type", preferredStyle: .actionSheet)
         var isVideoAttachementRequired: Bool = true
+        
         if self.isEditPost == false {
-            let videos = self.userPickedMedia.map({ $0.type != 1 })
-            if videos.isEmpty == false {
-                isVideoAttachementRequired = false
-            } else {
-                isVideoAttachementRequired = true
+            var medias = [UserPickedMedia]()
+            for media in userPickedMedia {
+                if media.type == 2 {
+                    medias.append(media)
+                    if medias.isEmpty == false {
+                        isVideoAttachementRequired = false
+                    } else {
+                        isVideoAttachementRequired = true
+                    }
+                }
             }
+           
         } else {
             if let galleries = self.postViewModule.postDetail.data?.galleries {
-                let videos = galleries.map({ $0.type != 1 })
-                if videos.isEmpty == false {
-                    isVideoAttachementRequired = false
-                } else {
-                    isVideoAttachementRequired = true
+                var medias = [UserMediaInfo]()
+                for media in galleries {
+                    if media.type == 2 {
+                        medias.append(media)
+                        if medias.isEmpty == false {
+                            isVideoAttachementRequired = false
+                        } else {
+                            isVideoAttachementRequired = true
+                        }
+                    }
                 }
+                
+//                let videos = galleries.map({ $0.type == 2 })
+//                if videos.isEmpty == false {
+//                    isVideoAttachementRequired = false
+//                } else {
+//                    isVideoAttachementRequired = true
+//                }
             }
         }
         let cancelAction = UIAlertAction(title: "COMAN_CANCEL".localized, style: .cancel, handler: { (alert: UIAlertAction!) -> Void in

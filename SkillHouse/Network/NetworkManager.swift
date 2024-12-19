@@ -142,6 +142,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Job For Map Listing API
+    func jobListingForMap( params: [String:Any],completion:@escaping(Result<JobListModel,Error>)->Void) {
+        provider.request(.jobListingForMap(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "jobListing", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Apply Job API
     func applyJob( params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
         provider.request(.applyJob(params: params)) { (result) in
@@ -216,6 +223,13 @@ class NetworkManager: NSObject {
     func getUserMediaListing( params: [String:Any],completion:@escaping(Result<UserMediaDetailModel,Error>)->Void) {
         provider.request(.getUserMediaListing(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "getUserMediaListing", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Get Other User Video/Photo Lists
+    func getOtherUserMediaListing( params: [String:Any],completion:@escaping(Result<UserMediaDetailModel,Error>)->Void) {
+        provider.request(.getOtherUserMediaListing(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "getOtherUserMediaListing", valueToDecode: completion)
         }
     }
     

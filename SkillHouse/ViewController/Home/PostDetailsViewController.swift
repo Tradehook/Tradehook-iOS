@@ -124,11 +124,18 @@ class PostDetailsViewController: UIViewController {
     @IBAction func profileViewButtonAction(_ sender: Any) {
         if let homeFeed = homeFeedDetails.post {
             if homeFeed.is_owner == false {
-                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+//                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+//                    return
+//                }
+//                vc.userProfileVisit = true
+//                vc.userId = homeFeed.author?.id
+//                self.navigationController?.pushViewController(vc, animated: true)
+                
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
                     return
                 }
-                vc.userProfileVisit = true
-                vc.userId = homeFeed.author?.id
+//                vc.userProfileVisit = true
+                vc.userId = homeFeed.author?.id ?? 0
                 self.navigationController?.pushViewController(vc, animated: true)
             }
         }

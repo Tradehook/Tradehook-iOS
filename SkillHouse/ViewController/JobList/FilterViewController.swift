@@ -12,13 +12,17 @@ class FilterViewController: UIViewController {
 
     @IBOutlet weak var filterView: ContextualFilterView!
     var coordinates = Coordinates()
+    var locationAddress = ""
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        setupUI()
+        DispatchQueue.main.async {
+            self.setupUI()
+        }
     }
 
     func setupUI () {
+        self.filterView.mapAddressLabel.text = self.locationAddress
         self.filterView.dismiss = dismissView
         self.filterView.filterTapped = moveToFilterApplied
         self.filterView.delegate = self
@@ -26,7 +30,8 @@ class FilterViewController: UIViewController {
     
     func moveToFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
         dismissAllPresentedControllers {
-            filterTypeHandlerAndPresent(isMap, skills, self.coordinates)
+            self.filterView.mapAddressLabel.text = self.locationAddress
+            filterTypeHandlerAndPresent(isMap, skills, self.coordinates, self.locationAddress)
         }
     }
 }
@@ -43,6 +48,11 @@ extension FilterViewController: GMSAutocompleteViewControllerDelegate {
     func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
         coordinates.latitude = place.coordinate.latitude
         coordinates.longitude = place.coordinate.longitude
+        // Retrieve the formatted address
+        if let address = place.formattedAddress {
+            locationAddress = address
+            self.filterView.mapAddressLabel.text = self.locationAddress
+        }
         dismiss(animated: true, completion: nil)
     }
     

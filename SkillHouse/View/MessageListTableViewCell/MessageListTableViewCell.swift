@@ -79,7 +79,15 @@ class MessageListTableViewCell: UITableViewCell {
                     self.profileImageView.sd_setImage(with: URL(string: APIUrl.baseUrl + "/" +  image), placeholderImage: placeholder, options: [], completed: nil)
                 }
             }
-            self.userMessageLabel.text = messageDetails.body ?? ""
+            if messageDetails.hasAttachment == false {
+                self.userMessageLabel.text = messageDetails.body ?? ""
+            } else {
+                if isImage(from: messageDetails.attachment ?? "") {
+                    self.userMessageLabel.text = "Images"
+                } else {
+                    self.userMessageLabel.text = "Video"
+                }
+            }
             messageTimeLabel.isHidden = false
             messageTimeLabel.text = convertDateToRelativeFormat(dateString: messageDetails.timeAgo ?? "")
             messageNumberLabel.isHidden = false
@@ -89,6 +97,23 @@ class MessageListTableViewCell: UITableViewCell {
             chatMessageButton.isHidden = true
         }
         
+    }
+    
+    func isImage(from urlString: String) -> Bool {
+        let imageExtensions = ["jpg", "jpeg", "png", "gif", "bmp", "heic", "heif", "webp"]
+        let videoExtensions = ["mp4", "mov", "avi", "mkv", "wmv", "flv", "webm"]
+
+        guard let fileExtension = urlString.split(separator: ".").last?.lowercased() else {
+            return false
+        }
+
+        if imageExtensions.contains(fileExtension) {
+            return true
+        } else if videoExtensions.contains(fileExtension) {
+            return false
+        } else {
+            return false
+        }
     }
     
     @IBAction func chatMessageButtonAction(_ sender: UIButton) {

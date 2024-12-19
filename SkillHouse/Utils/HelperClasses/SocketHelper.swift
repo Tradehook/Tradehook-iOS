@@ -62,12 +62,14 @@ class PusherManagerService: PusherDelegate {
     var delegate: PusherManagerServiceDelgate?
 
     private init() {
-        // Replace "YOUR_APP_KEY" and "YOUR_CLUSTER" with your Pusher app details
+        // Replace "YOUR_APP_KEY" with your actual Pusher app key
         let options = PusherClientOptions(
-            authMethod: .endpoint(authEndpoint: "https://tradehook.com.au/messages/api/chat/auth"),
-            host: .host("tradehook.com.au"),
-            useTLS: true
+            authMethod: .endpoint(authEndpoint: "https://tradehook.com.au/messages/api/chat/auth"), // Auth endpoint
+            host: .host("tradehook.com.au"), // Your server's host
+            useTLS: true // Ensure secure connection
         )
+        
+        // Initialize Pusher with the provided options
         pusher = Pusher(key: PUSHER_APP_KEY, options: options)
         pusher.delegate = self // Set the delegate
     }
@@ -100,7 +102,14 @@ class PusherManagerService: PusherDelegate {
     }
 
     func failedToSubscribeToChannel(name: String, response: URLResponse?, data: String?, error: NSError?) {
-        print("Failed to subscribe to channel \(name): \(error?.localizedDescription.localized ?? "Unknown error")")
+        print("Failed to subscribe to channel \(name): \(error?.localizedDescription ?? "Unknown error")")
+        
+        if let response = response {
+            print("Response: \(response)")
+        }
+        if let data = data {
+            print("Data: \(data)")
+        }
     }
 
     func debugLog(message: String) {
@@ -108,16 +117,23 @@ class PusherManagerService: PusherDelegate {
     }
 
     // MARK: - Subscribe to a Channel
-    func subscribe(to channelName: String) -> PusherChannel? {
+    func subscribe(to channelName: String, auth: String) -> PusherChannel? {
+        // Check if already subscribed to this channel
         guard subscribedChannels[channelName] == nil else {
             print("Already subscribed to \(channelName)")
             return subscribedChannels[channelName]
         }
 
-        let channel = pusher.subscribe(channelName)
+        // Wrap the auth token into PusherAuth object
+        let pusherAuth = PusherAuth(auth: auth)
+        
+        // Log the auth token to verify it's being passed correctly
+        print("Subscribing to \(channelName) with auth: \(auth)")
+
+        // Subscribe to the channel with the custom auth
+        let channel = pusher.subscribe(channelName, auth: pusherAuth)
         subscribedChannels[channelName] = channel
 
-        print("Subscribed to \(channelName)")
         return channel
     }
 
@@ -145,7 +161,8 @@ class PusherManagerService: PusherDelegate {
 
         print("Bound to event \(eventName) on channel \(channelName)")
     }
-    
+
+    // MARK: - Trigger Client Event
     func triggerClientEvent(on channelName: String, eventName: String, data: [String: Any]) {
         guard let channel = subscribedChannels[channelName] else {
             print("Channel \(channelName) is not subscribed")
@@ -155,7 +172,8 @@ class PusherManagerService: PusherDelegate {
         channel.trigger(eventName: eventName, data: data)
         print("Client event \(eventName) triggered on \(channelName)")
     }
-    
+
+    // MARK: - Check if a Channel is Subscribed
     func isChannelSubscribed(channelName: String) -> Bool {
         // Check if the channel exists in the subscribed channels list
         if let _ = pusher.connection.channels.find(name: channelName) {

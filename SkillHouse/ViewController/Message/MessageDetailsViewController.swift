@@ -88,19 +88,20 @@ class MessageDetailsViewController: UIViewController {
         let params: [String: Any] = ["socket_id":socket_id,"channel_name":channel_name]
         chatViewModule.authEndpoint(params: params) { data, status, mes in
             hideLoader()
-            if let _ = data {
-                let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.\(self.userDetail.id ?? 0)") // Reciver
-                let pusherDetailss =  PusherManagerService.shared.subscribe(to: "chatify.\(self.userDetail.id ?? 0)") // Sender
+            // Check if the response contains valid data
+            if let data = data, let receiverId = data.channel_data?.user_id, let auth = data.auth {
+                // Now subscribe to the private channel
+                let receiverChannelName = "private-chatify.\(receiverId)"
                 
-                pusherDetails?.bind(eventName: "pusher:subscribe") { data in
-                    print("Subscription succeeded with data: \(data)")
+                // Subscribe to the private channel using PusherManagerService
+                if let receiverPusherChannel = PusherManagerService.shared.subscribe(to: receiverChannelName, auth: auth) {
+                    receiverPusherChannel.bind(eventName: "pusher:subscribe") { data in
+                        print("Subscription succeeded with data: \(data)")
+                    }
                 }
                 
-                pusherDetailss?.bind(eventName: "pusher:subscribe") { data in
-                    print("Subscription succeeded with data: \(data)")
-                }
-            }else {
-                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            } else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "")
             }
         }
     }
@@ -291,21 +292,21 @@ extension MessageDetailsViewController : UITableViewDelegate , UITableViewDataSo
 extension MessageDetailsViewController : PusherManagerServiceDelgate {
     func pusherManagerDidConnect(_ manager: PusherManagerService) {
         
-        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "chatify.\(userDetail.id ?? 0)")
+//        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "chatify.\(userDetail.id ?? 0)")
+       //        let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.\(self.userDetail.id ?? 0)") // Public Channel
+       //        pusherDetails?.bind(eventName: "pusher:subscribe") { data in
+       //            print("Subscription succeeded with data: \(data)")
+       //        }
+               
+               authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(userDetail.id ?? 0)")
         
-//        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(userDetail.id ?? 0)")
-        
-        let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.\(self.userDetail.id ?? 0)") // Public Channel
-        
-//        let pusherPrivateDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.\(self.userDetail.id ?? 0)") // private Channel
-        
-        pusherDetails?.bind(eventName: "pusher:subscribe") { data in
-            print("Subscription succeeded with data: \(data)")
-        }
-        
-//        pusherPrivateDetails?.bind(eventName: "pusher:subscribe") { data in
-//            print("Subscription succeeded with data: \(data)")
-//        }
+        let currentUserId = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.id ?? 0
+               authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(currentUserId)")
+               
+       //        let pusherPrivateDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.\(self.userDetail.id ?? 0)") // private Channel
+       //        pusherPrivateDetails?.bind(eventName: "pusher:subscribe") { data in
+       //            print("Subscription succeeded with data: \(data)")
+       //        }
     }
     
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {

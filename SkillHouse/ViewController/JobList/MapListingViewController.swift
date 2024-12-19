@@ -24,6 +24,7 @@ class MapListingViewController: UIViewController {
     var skils = [FatchSettingSubInfo]()
     var locationManagerHalper = LocationManager()
     var coordinates : Coordinates?
+    var locationAddress : String?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -61,6 +62,8 @@ class MapListingViewController: UIViewController {
                 self.mapView.isHidden = false
                 self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
                 self.setupMap(logitude: self.coordinates?.longitude ?? 0.0, latitude: self.coordinates?.latitude ?? 0.0)
+                self.addPinToMap(latitude: self.coordinates?.latitude ?? 0, longitude: self.coordinates?.longitude ?? 0, title: "")
+                
             } else {
                 if let location = self.locationManagerHalper.currentLocation {
                     self.mapView.isHidden = false
@@ -93,7 +96,11 @@ class MapListingViewController: UIViewController {
         let marker = GMSMarker()
         marker.position = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         marker.title = title
-        marker.icon = UIImage(named: "ic_map_blue_pin")
+        if title.isEmpty == true {
+            marker.icon = UIImage(named: "ic_searchLocationPin")
+        } else {
+            marker.icon = UIImage(named: "ic_map_blue_pin")
+        }
         marker.map = mapView
     }
     
@@ -132,7 +139,7 @@ class MapListingViewController: UIViewController {
             param = ["latitude":latitude,"logitude":logitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"address":search,"skill_id":skillIds] as [String : Any]
         }
         
-        homeModule.jobListing(params: param) { data, status, mes in
+        homeModule.jobListingForMap(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 self.jobListCollectionView.reloadData()
@@ -150,6 +157,7 @@ class MapListingViewController: UIViewController {
         vc.modalTransitionStyle = .coverVertical
         if coordinates?.latitude != nil && coordinates?.longitude != nil {
             vc.coordinates = coordinates ?? Coordinates()
+            vc.locationAddress = locationAddress ?? ""
         }
         present(vc, animated: false, completion: nil)
     }
@@ -218,3 +226,4 @@ extension MapListingViewController: LocationManagerDelegate {
         
     }
 }
+

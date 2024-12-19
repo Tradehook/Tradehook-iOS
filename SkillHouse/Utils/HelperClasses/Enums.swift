@@ -91,6 +91,7 @@ enum ViewControllerIdentifiers: String {
     case JobListingViewController                     = "JobListingViewController"
     case photoFullDisplayViewController               = "PhotoFullDisplayViewController"
     case webViewConrtoller                            = "WebViewConrtoller"
+    case otherUserProfileViewController               = "OtherUserProfileViewController"
    
 }
 

@@ -43,6 +43,7 @@ enum API {
     case removeNotificaion(reference_id : Int)
     
     case jobListing(params : [String : Any])
+    case jobListingForMap(params : [String : Any])
     case homeFeed(params : [String : Any])
     case applyJob(params : [String : Any])
     
@@ -55,6 +56,7 @@ enum API {
     
     case getPostListing(params : [String : Any])
     case getUserMediaListing(params : [String : Any])
+    case getOtherUserMediaListing(params : [String : Any])
     case addNewPost(params : [String : Any],imageData : [Data],videoData : [Data])
     case updateNewPost(params : [String : Any],imageData : [Data],videoData : [Data],postId: Int)
     case removePostMedia(params : [String : Any])
@@ -92,7 +94,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .chatWithFriendUserList:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
@@ -139,6 +141,8 @@ extension API : TargetType {
             
         case .jobListing:
             return "/api/v1/trader/jobs"
+        case .jobListingForMap:
+            return "/api/v1/job/listing"
         case .homeFeed:
             return "/api/v1/home/feeds"
         case .applyJob:
@@ -160,6 +164,8 @@ extension API : TargetType {
         case .getPostListing:
             return "/api/v1/post/listing"
         case .getUserMediaListing:
+            return "/api/v1/post/get-media"
+        case .getOtherUserMediaListing:
             return "/api/v1/post/get-media"
             
         case .addNewPost:
@@ -216,9 +222,9 @@ extension API : TargetType {
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList,.jobListingForMap:
             return .get
         }
     }
@@ -276,6 +282,8 @@ extension API : TargetType {
             
         case .jobListing(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
+        case .jobListingForMap(let param):
+            return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .homeFeed(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .applyJob(let param):
@@ -288,6 +296,8 @@ extension API : TargetType {
         case .getPostListing(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .getUserMediaListing(let param):
+            return .requestData(param.toJsonData())
+        case .getOtherUserMediaListing(let param):
             return .requestData(param.toJsonData())
             
         case .addPostComment(let param):

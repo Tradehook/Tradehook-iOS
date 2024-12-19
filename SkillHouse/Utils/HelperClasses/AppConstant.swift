@@ -47,7 +47,7 @@ var messageButtonTappedCloaser: (() -> Void)?
 var moveToAddPost: (() -> Void)?
 var moveToProfile: (() -> Void)?
 var tokenExperiedCloser: (() -> Void)?
-var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo],Coordinates?)->Void = {_,_,_ in }
+var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo],Coordinates?,String)->Void = {_,_,_,_ in }
 var moveToEditPost:(HomeFeedDetailsModel,Bool)->Void = {_,_ in }
 var moveToHome: (() -> Void)?
 var isMapSelected = true

@@ -126,7 +126,7 @@ class WorkViewController: UIViewController {
             showLoder()
             let param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":pageId,"page_size":self.homeModule.pageLimit,"status":status] as [String : Any]
             
-            homeModule.jobListing(params: param,statusType: worktype,isStatusFilter: true) { data, status, mes in
+            homeModule.jobListing(params: param,statusType: worktype) { data, status, mes in
                 hideLoader()
                 self.refreshControl.endRefreshing()
                 if data?.status ?? false {

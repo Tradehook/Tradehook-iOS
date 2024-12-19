@@ -14,6 +14,7 @@ protocol ContextualFilterViewDelegate: AnyObject {
 
 class ContextualFilterView: UIView {
     
+    @IBOutlet weak var mapAddressLabel: UILabel!
     @IBOutlet weak var applyFilter: UIButton!
     @IBOutlet weak var skillCategoryLabel: UILabel!
     @IBOutlet weak var listViewCheckmarkButton: UIButton!
@@ -70,6 +71,7 @@ class ContextualFilterView: UIView {
         
         self.applyFilter.setTitle("APPLY".localized, for: .normal)
         self.applyFilter.titleLabel?.font = UIFont().Bold(for: FontSize.size_17)
+        self.mapAddressLabel.font = UIFont().regular(for: FontSize.size_14)
         self.applyFilter.layer.cornerRadius = self.applyFilter.frame.height / 2
         
         self.filterLabel.font = UIFont().Bold(for: FontSize.size_20)
@@ -79,15 +81,18 @@ class ContextualFilterView: UIView {
         self.skillCategoryLabel.font = UIFont().regular(for: FontSize.size_16)
         
         // Create the collection view layout
-        let layout = UICollectionViewFlowLayout()
+        let layout = LeftAlignedFlowLayout()
         layout.minimumLineSpacing = 10
         layout.minimumInteritemSpacing = 10
+        layout.sectionInset = UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
+//        layout.estimatedItemSize = UICollectionViewFlowLayout.automaticSize
         
         // Initialize collection view
         filterCollectionView.collectionViewLayout = layout
         filterCollectionView.delegate = self
         filterCollectionView.dataSource = self
         filterCollectionView.register(cellId: .SkillCategoryCollectionView)
+        
         
         if isMapSelected {
             self.mapViewCheckmarkButton.setImage(UIImage(named: "ic_checkmark"), for: .normal)
@@ -139,9 +144,15 @@ extension ContextualFilterView: UICollectionViewDelegate,UICollectionViewDataSou
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         // Calculate dynamic size based on text content
-        let skill = userLoginModule.fetchSettingDetails.data?.skills?[indexPath.row].name ?? ""
-        let width = skill.size(withAttributes: [NSAttributedString.Key.font : UIFont().regular(for: FontSize.size_16)]).width + 60 // Add padding to the cell
-        return CGSize(width: width, height: 40)
+//        let skill = userLoginModule.fetchSettingDetails.data?.skills?[indexPath.row].name ?? ""
+//        let width = skill.size(withAttributes: [NSAttributedString.Key.font : UIFont().regular(for: FontSize.size_16)]).width + 60 // Add padding to the cell
+        
+        let label = UILabel()
+        label.text = userLoginModule.fetchSettingDetails.data?.skills?[indexPath.row].name ?? ""
+        label.font = UIFont().regular(for: FontSize.size_16)
+        label.sizeToFit()
+        
+        return CGSize(width: label.frame.width + 60, height: 40)
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
@@ -158,5 +169,26 @@ extension ContextualFilterView: UICollectionViewDelegate,UICollectionViewDataSou
     // Set the minimum line spacing (vertical) between rows
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         return 10 // Space between rows
+    }
+}
+
+class LeftAlignedFlowLayout: UICollectionViewFlowLayout {
+    override func layoutAttributesForElements(in rect: CGRect) -> [UICollectionViewLayoutAttributes]? {
+        guard let attributes = super.layoutAttributesForElements(in: rect) else { return nil }
+        
+        var leftMargin = sectionInset.left
+        var maxY: CGFloat = -1.0
+        
+        for layoutAttribute in attributes {
+            if layoutAttribute.representedElementCategory == .cell {
+                if layoutAttribute.frame.origin.y >= maxY {
+                    leftMargin = sectionInset.left
+                }
+                layoutAttribute.frame.origin.x = leftMargin
+                leftMargin += layoutAttribute.frame.width + minimumInteritemSpacing
+                maxY = max(layoutAttribute.frame.maxY, maxY)
+            }
+        }
+        return attributes
     }
 }

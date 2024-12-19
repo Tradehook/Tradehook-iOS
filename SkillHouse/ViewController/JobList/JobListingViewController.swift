@@ -20,6 +20,7 @@ class JobListingViewController: UIViewController {
     var skils = [FatchSettingSubInfo]()
     var locationManagerHalper = LocationManager()
     var coordinates : Coordinates?
+    var locationAddress : String?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -93,7 +94,7 @@ class JobListingViewController: UIViewController {
         } else {
             param = ["latitude":latitude,"logitude":logitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit,"address":search,"skill_id":skillIds] as [String : Any]
         }
-        homeModule.jobListing(params: param) { data, status, mes in
+        homeModule.jobListingForMap(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 if self.homeModule.jobListDetails.count != 0 {
@@ -119,6 +120,7 @@ class JobListingViewController: UIViewController {
         vc.modalTransitionStyle = .coverVertical
         if coordinates?.latitude != nil && coordinates?.longitude != nil {
             vc.coordinates = coordinates ?? Coordinates()
+            vc.locationAddress = locationAddress ?? ""
         }
         present(vc, animated: false, completion: nil)
     }

@@ -38,9 +38,9 @@ class HomeViewController: UIViewController {
         postTableView.showsVerticalScrollIndicator = false
         postTableView.showsHorizontalScrollIndicator = false
         
-        filterTypeHandlerAndPresent = { isMap, skils, coordinates in
+        filterTypeHandlerAndPresent = { isMap, skils, coordinates, address in
             if let coordinates = coordinates {
-                self.mapFilterSetup(isMap: isMap, skils: skils, coordinates: coordinates)
+                self.mapFilterSetup(isMap: isMap, skils: skils, coordinates: coordinates, address: address)
             } else {
                 self.mapFilterSetup(isMap: isMap, skils: skils)
             }
@@ -87,7 +87,7 @@ class HomeViewController: UIViewController {
         getHomeFeed()
     }
     
-    func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo],coordinates: Coordinates = Coordinates()) {
+    func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo],coordinates: Coordinates = Coordinates(),address: String = "") {
         if isMap {
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
                 return
@@ -96,6 +96,7 @@ class HomeViewController: UIViewController {
             vc.modalTransitionStyle = .coverVertical
             vc.skils = skils
             vc.coordinates = coordinates
+            vc.locationAddress = address
             self.present(vc, animated: false, completion: nil)
         } else {
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingViewController) as? JobListingViewController else {
@@ -105,6 +106,7 @@ class HomeViewController: UIViewController {
             vc.modalTransitionStyle = .coverVertical
             vc.skils = skils
             vc.coordinates = coordinates
+            vc.locationAddress = address
             self.present(vc, animated: false, completion: nil)
         }
     }
@@ -320,11 +322,18 @@ extension HomeViewController:PostDetailsDelegate {
     func userProfileTapped(indexPath: IndexPath) {
         if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
             if homeFeed.post?.is_owner == false {
-                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+//                guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+//                    return
+//                }
+//                vc.userProfileVisit = true
+//                vc.userId = homeFeed.post?.author?.id
+//                self.navigationController?.pushViewController(vc, animated: true)
+                
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
                     return
                 }
-                vc.userProfileVisit = true
-                vc.userId = homeFeed.post?.author?.id
+//                vc.userProfileVisit = true
+                vc.userId = homeFeed.post?.author?.id ?? 0
                 self.navigationController?.pushViewController(vc, animated: true)
             }
         }

@@ -13,8 +13,10 @@ import PhoneNumberKit
 
 class EditViewController: UIViewController {
     
-    @IBOutlet weak var saveButton: UIButton!
+    @IBOutlet weak var experinceCertificateCloseButton: UIButton!
+    @IBOutlet weak var tradeLicenseCloseButton: UIButton!
     
+    @IBOutlet weak var saveButton: UIButton!
     @IBOutlet weak var emailView: UIView!
     @IBOutlet weak var trandImagesHoldHeightConst: NSLayoutConstraint!
     @IBOutlet weak var trandImagesHoldView: UIView!
@@ -185,17 +187,21 @@ class EditViewController: UIViewController {
                     if userData.data?.trader_licence?.isEmpty == false {
                         seletedFileLabel.text = userData.data?.trader_licence
                         tradeLicenseLabel.text = "COMEN_TRADE_LICENSE_UPDATE".localized
+                        tradeLicenseCloseButton.isHidden = false
                     } else {
                         seletedFileLabel.text = "Select File"
                         tradeLicenseLabel.text = "COMEN_TRADE_LICENSE".localized
+                        tradeLicenseCloseButton.isHidden = true
                     }
                     
                     if userData.data?.experience_certificate?.isEmpty == false {
                         experienceCertificateSelectedFileLabel.text = userData.data?.experience_certificate
                         experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE".localized
+                        experinceCertificateCloseButton.isHidden = false
                     } else {
                         experienceCertificateSelectedFileLabel.text = "Select File"
                         experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                        experinceCertificateCloseButton.isHidden = true
                     }
                     
 //                    self.trandImagesHoldView.isHidden = true
@@ -418,6 +424,18 @@ class EditViewController: UIViewController {
     
     @IBAction func backButtonAction(_ sender: Any) {
         self.popViewController()
+    }
+    
+    @IBAction func experinceCertificateCloseButtonAction(_ sender: Any) {
+        self.experienceCertificateSelectedFileLabel.text = "Select File"
+        experienceCertificate = Data()
+        self.experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+    }
+    
+    @IBAction func tradeLicenseCloseButtonAction(_ sender: Any) {
+        self.seletedFileLabel.text = "Select File"
+        tradeLicense = Data()
+        self.tradeLicenseLabel.text = "COMEN_TRADE_LICENSE".localized
     }
     
     @IBAction func tradeLicenseButtonAction(_ sender: Any) {

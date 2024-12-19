@@ -144,11 +144,18 @@ extension AddConnectionDetailsViewController : UITableViewDelegate, UITableViewD
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let friendList = connectionViewModule.allUserDetails.data?[indexPath.row] {
-            guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+//            guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
+//                return
+//            }
+//            vc.userProfileVisit = true
+//            vc.userId = friendList.id
+//            self.navigationController?.pushViewController(vc, animated: true)
+            
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
                 return
             }
-            vc.userProfileVisit = true
-            vc.userId = friendList.id
+//                vc.userProfileVisit = true
+            vc.userId = friendList.id ?? 0
             self.navigationController?.pushViewController(vc, animated: true)
             
         }

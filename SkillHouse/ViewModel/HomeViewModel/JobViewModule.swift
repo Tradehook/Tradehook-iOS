@@ -76,65 +76,74 @@ class JobViewModule{
     }
     
     //MARK: - Job Listing API
-    func jobListing(params: [String: Any],statusType:workType = .completed,isStatusFilter:Bool = false, completion: @escaping ( JobListModel? ,String? , String?) -> Void) {
+    func jobListing(params: [String: Any],statusType:workType = .completed, completion: @escaping ( JobListModel? ,String? , String?) -> Void) {
         NetworkManager.share.jobListing(params: params) { (response) in
             switch response {
             case .success(let response) :
-                if isStatusFilter {
-                    // Work Flow
-                    if statusType == .ongoing {
-                        self.onGoingJobAPILastPage = response.data?.count != self.pageLimit ? true : false
-                        if self.onGoingJobPageId == 1 {
-                            self.onGoingJobListDetails.removeAll()
-                            self.onGoingJobListDetails = response.data ?? [JobListDetails]()
-                        } else {
-                            if let result = response.data {
-                                self.onGoingJobListDetails.append(contentsOf: result)
-                            }
-                        }
-                    } else if statusType == .upcomimg {
-                        self.upComingAPILastPage = response.data?.count != self.pageLimit ? true : false
-                        if self.upComingJobPageId == 1 {
-                            self.upComingJobListDetails.removeAll()
-                            self.upComingJobListDetails = response.data ?? [JobListDetails]()
-                        } else {
-                            if let result = response.data {
-                                self.upComingJobListDetails.append(contentsOf: result)
-                            }
-                        }
-                    } else if statusType == .new {
-                        self.newJobAPILastPage = response.data?.count != self.pageLimit ? true : false
-                        if self.newJobPageId == 1 {
-                            self.newJobListDetails.removeAll()
-                            self.newJobListDetails = response.data ?? [JobListDetails]()
-                        } else {
-                            if let result = response.data {
-                                self.newJobListDetails.append(contentsOf: result)
-                            }
-                        }
+                // Work Flow
+                if statusType == .ongoing {
+                    self.onGoingJobAPILastPage = response.data?.count != self.pageLimit ? true : false
+                    if self.onGoingJobPageId == 1 {
+                        self.onGoingJobListDetails.removeAll()
+                        self.onGoingJobListDetails = response.data ?? [JobListDetails]()
                     } else {
-                        self.complatedAPILastPage = response.data?.count != self.pageLimit ? true : false
-                        self.jobLists = response
-                        if self.complatedJobPageId == 1 {
-                            self.complatedJobListDetails.removeAll()
-                            self.complatedJobListDetails = response.data ?? [JobListDetails]()
-                        } else {
-                            if let result = response.data {
-                                self.complatedJobListDetails.append(contentsOf: result)
-                            }
+                        if let result = response.data {
+                            self.onGoingJobListDetails.append(contentsOf: result)
+                        }
+                    }
+                } else if statusType == .upcomimg {
+                    self.upComingAPILastPage = response.data?.count != self.pageLimit ? true : false
+                    if self.upComingJobPageId == 1 {
+                        self.upComingJobListDetails.removeAll()
+                        self.upComingJobListDetails = response.data ?? [JobListDetails]()
+                    } else {
+                        if let result = response.data {
+                            self.upComingJobListDetails.append(contentsOf: result)
+                        }
+                    }
+                } else if statusType == .new {
+                    self.newJobAPILastPage = response.data?.count != self.pageLimit ? true : false
+                    if self.newJobPageId == 1 {
+                        self.newJobListDetails.removeAll()
+                        self.newJobListDetails = response.data ?? [JobListDetails]()
+                    } else {
+                        if let result = response.data {
+                            self.newJobListDetails.append(contentsOf: result)
                         }
                     }
                 } else {
-                    // Normal Flow
-                    self.thisAPILastPage = response.data?.count != self.pageLimit ? true : false
+                    self.complatedAPILastPage = response.data?.count != self.pageLimit ? true : false
                     self.jobLists = response
-                    if self.pageId == 1 {
-                        self.jobListDetails.removeAll()
-                        self.jobListDetails = response.data ?? [JobListDetails]()
+                    if self.complatedJobPageId == 1 {
+                        self.complatedJobListDetails.removeAll()
+                        self.complatedJobListDetails = response.data ?? [JobListDetails]()
                     } else {
                         if let result = response.data {
-                            self.jobListDetails.append(contentsOf: result)
+                            self.complatedJobListDetails.append(contentsOf: result)
                         }
+                    }
+                }
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Job Listing For Map
+    func jobListingForMap(params: [String: Any],statusType:workType = .completed, completion: @escaping ( JobListModel? ,String? , String?) -> Void) {
+        NetworkManager.share.jobListingForMap(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                // Normal Flow
+                self.thisAPILastPage = response.data?.count != self.pageLimit ? true : false
+                self.jobLists = response
+                if self.pageId == 1 {
+                    self.jobListDetails.removeAll()
+                    self.jobListDetails = response.data ?? [JobListDetails]()
+                } else {
+                    if let result = response.data {
+                        self.jobListDetails.append(contentsOf: result)
                     }
                 }
                 completion(response ,"","")
