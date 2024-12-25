@@ -10,6 +10,7 @@ import UIKit
 import Alamofire
 import SVProgressHUD
 import CoreLocation
+import UniformTypeIdentifiers
 
 var userSelectedLanguage   = Language.ENGLISH.rawValue
 var GoogleMapAuthKey = ""
@@ -185,4 +186,20 @@ func convertDateToRelativeFormat(dateString: String) -> String {
     // 3. Older: Show day and time
     dateFormatter.dateFormat = "dd MMM hh:mm a"
     return dateFormatter.string(from: messageDate)
+}
+
+func getDataType(data: Data) -> String {
+    // Convert the first few bytes to a hex string
+    let header = data.prefix(4).map { String(format: "%02x", $0) }.joined()
+    
+    switch header {
+    case "25504446": // %PDF
+        return "PDF"
+    case "ffd8ffe0", "ffd8ffe1", "ffd8ffe2": // JPEG
+        return "Image (JPEG)"
+    case "89504e47": // PNG
+        return "Image (PNG)"
+    default:
+        return "Unknown"
+    }
 }

@@ -8,6 +8,7 @@
 import UIKit
 import AVFAudio
 import AVFoundation
+import PDFKit
 
 class PhotoFullDisplayViewController: UIViewController {
 
@@ -18,6 +19,9 @@ class PhotoFullDisplayViewController: UIViewController {
     
     var imageURL = ""
     var videoURL = ""
+    var pdfURL = ""
+    var imageData = Data()
+    var pdfData = Data()
     var player = AVPlayer()
     
     override func viewDidLoad() {
@@ -29,15 +33,68 @@ class PhotoFullDisplayViewController: UIViewController {
         
         if videoURL.isEmpty == false {
             setupVideo()
-        } else {
+        } else if imageURL.isEmpty == false || imageData.isEmpty == false {
             setupImages()
+        } else {
+            DispatchQueue.main.async {
+                self.openPDF()
+            }
         }
     }
 
     func setupImages () {
         self.playButton.isHidden = true
-        let placeholder = UIImage(named: "ic_profile")
-        self.fullScreenImageView.sd_setImage(with: URL(string: imageURL), placeholderImage: placeholder, options: [], completed: nil)
+        if imageURL.isEmpty == true {
+            self.fullScreenImageView.image = UIImage(data: imageData)
+        } else {
+            let placeholder = UIImage(named: "ic_profile")
+            self.fullScreenImageView.sd_setImage(with: URL(string: imageURL), placeholderImage: placeholder, options: [], completed: nil)
+        }
+    }
+    
+    func openPDF() {
+        self.playButton.isHidden = true
+        let pdfView = PDFView()
+        pdfView.autoScales = true
+        
+        // Add PDFView as a subview to videoView
+        self.videoView.addSubview(pdfView)
+        
+        // Enable Auto Layout
+        pdfView.translatesAutoresizingMaskIntoConstraints = false
+        
+        // Add constraints to make it fill the videoView
+        NSLayoutConstraint.activate([
+            pdfView.leadingAnchor.constraint(equalTo: videoView.leadingAnchor),
+            pdfView.trailingAnchor.constraint(equalTo: videoView.trailingAnchor),
+            pdfView.topAnchor.constraint(equalTo: videoView.topAnchor),
+            pdfView.bottomAnchor.constraint(equalTo: videoView.bottomAnchor)
+        ])
+        
+        // Load PDF from a remote URL
+        if pdfURL.isEmpty == false {
+            if let url = URL(string: pdfURL) {
+                let urlSession = URLSession.shared
+                urlSession.dataTask(with: url) { data, _, error in
+                    if let error = error {
+                        print("Failed to download PDF: \(error)")
+                        return
+                    }
+                    if let data = data, let document = PDFDocument(data: data) {
+                        DispatchQueue.main.async {
+                            pdfView.document = document
+                        }
+                    }
+                }.resume()
+            }
+        } else {
+            if let document = PDFDocument(data: pdfData) {
+                pdfView.document = document
+                pdfView.autoScales = true
+            } else {
+                print("Failed to create PDFDocument from the provided data.")
+            }
+        }
     }
     
     func setupVideo() {
@@ -97,5 +154,11 @@ class PhotoFullDisplayViewController: UIViewController {
             self.player.play()
             playButton.isSelected = true
         }
+    }
+}
+
+extension PhotoFullDisplayViewController: UIDocumentInteractionControllerDelegate {
+    func documentInteractionControllerViewControllerForPreview(_ controller: UIDocumentInteractionController) -> UIViewController {
+        return self
     }
 }

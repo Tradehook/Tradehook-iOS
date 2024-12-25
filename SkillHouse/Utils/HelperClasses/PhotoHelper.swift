@@ -129,7 +129,7 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
     
     // MARK: - Document Picker
     func openDocumentPicker() {
-        let documentPicker = UIDocumentPickerViewController(documentTypes: [kUTTypePDF as String, kUTTypePlainText as String], in: .import)
+        let documentPicker = UIDocumentPickerViewController(documentTypes: [kUTTypePDF as String], in: .import)
         documentPicker.delegate = self
         self.viewController?.present(documentPicker, animated: true, completion: nil)
     }

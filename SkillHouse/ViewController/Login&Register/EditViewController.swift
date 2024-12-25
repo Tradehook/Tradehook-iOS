@@ -399,7 +399,6 @@ class EditViewController: UIViewController {
         userLoginModule.userProfilePhotoUpload(imageData: imageData) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                
                 var loginModel = LoginModel()
                 loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
                 loginModel.data?.profile_picture = data?.data?.profile_picture
@@ -550,6 +549,64 @@ class EditViewController: UIViewController {
         }
         
         userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", experienceCertificate: experienceCertificate,isEditProfile: true)
+    }
+    
+    @IBAction func experienceEyeButtonAction(_ sender: Any) {
+        if let file = experienceCertificateSelectedFileLabel.text, seletedFileLabel.text != "Select File" {
+            if let _ = URL(string: file) {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+                    return
+                }
+                if file.contains(".pdf") {
+                    vc.pdfURL = file
+                } else {
+                    vc.imageURL = file
+                }
+                vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+                self.present(vc, animated: true, completion: nil)
+            } else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+                    return
+                }
+                if file.contains(".pdf") {
+                    vc.pdfData = tradeLicense
+                } else {
+                    vc.imageData = tradeLicense
+                }
+                vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+                self.present(vc, animated: true, completion: nil)
+            }
+        }
+    }
+    
+    
+    @IBAction func tradeEyeButtonAction(_ sender: Any) {
+        
+        if let file = seletedFileLabel.text, seletedFileLabel.text != "Select File" {
+            if let url = URL(string: file), url.scheme != nil, url.host != nil {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+                    return
+                }
+                if file.contains(".pdf") {
+                    vc.pdfURL = file
+                } else {
+                    vc.imageURL = file
+                }
+                vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+                self.present(vc, animated: true, completion: nil)
+            } else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+                    return
+                }
+                if file.contains(".pdf") {
+                    vc.pdfData = tradeLicense
+                } else {
+                    vc.imageData = tradeLicense
+                }
+                vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+                self.present(vc, animated: true, completion: nil)
+            }
+        }
     }
 }
 

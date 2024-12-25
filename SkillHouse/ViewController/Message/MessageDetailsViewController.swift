@@ -95,8 +95,14 @@ class MessageDetailsViewController: UIViewController {
                 
                 // Subscribe to the private channel using PusherManagerService
                 if let receiverPusherChannel = PusherManagerService.shared.subscribe(to: receiverChannelName, auth: auth) {
-                    receiverPusherChannel.bind(eventName: "pusher:subscribe") { data in
-                        print("Subscription succeeded with data: \(data)")
+//                    receiverPusherChannel.bind(eventName: "pusher:subscribe") { data in
+//                        print("Subscription succeeded with data: \(data)")
+//                    }
+                }
+                
+                DispatchQueue.main.async {
+                    PusherManagerService.shared.bind(to: receiverChannelName, eventName: "client-messageDelete") { data in
+                        print("Susccess Full Bind Call")
                     }
                 }
                 
