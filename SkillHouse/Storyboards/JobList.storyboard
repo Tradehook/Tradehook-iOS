@@ -298,19 +298,19 @@
                                                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="DkI-q8-HPQ">
                                                                         <rect key="frame" x="108" y="64.333333333333343" width="100" height="20"/>
                                                                         <subviews>
-                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_star" translatesAutoresizingMaskIntoConstraints="NO" id="kSi-dA-GUZ">
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_unfill_start" translatesAutoresizingMaskIntoConstraints="NO" id="kSi-dA-GUZ">
                                                                                 <rect key="frame" x="0.0" y="0.0" width="16" height="20"/>
                                                                             </imageView>
-                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_star" translatesAutoresizingMaskIntoConstraints="NO" id="e2f-df-FJ6">
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_unfill_start" translatesAutoresizingMaskIntoConstraints="NO" id="e2f-df-FJ6">
                                                                                 <rect key="frame" x="21" y="0.0" width="16" height="20"/>
                                                                             </imageView>
-                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_star" translatesAutoresizingMaskIntoConstraints="NO" id="Zy7-PZ-cLn">
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_unfill_start" translatesAutoresizingMaskIntoConstraints="NO" id="Zy7-PZ-cLn">
                                                                                 <rect key="frame" x="42" y="0.0" width="16" height="20"/>
                                                                             </imageView>
-                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_star" translatesAutoresizingMaskIntoConstraints="NO" id="qpz-4E-Bb5">
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_unfill_start" translatesAutoresizingMaskIntoConstraints="NO" id="qpz-4E-Bb5">
                                                                                 <rect key="frame" x="63" y="0.0" width="16" height="20"/>
                                                                             </imageView>
-                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_star" translatesAutoresizingMaskIntoConstraints="NO" id="8Ce-fD-MjR">
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_unfill_start" translatesAutoresizingMaskIntoConstraints="NO" id="8Ce-fD-MjR">
                                                                                 <rect key="frame" x="84" y="0.0" width="16" height="20"/>
                                                                             </imageView>
                                                                         </subviews>
@@ -1024,7 +1024,7 @@
         <image name="ic_filter" width="40" height="40"/>
         <image name="ic_location_pin_blue" width="11" height="14"/>
         <image name="ic_report_icon" width="34" height="34"/>
-        <image name="ic_star" width="15" height="15"/>
+        <image name="ic_unfill_start" width="20" height="19"/>
         <namedColor name="AppBlue">
             <color red="0.0" green="0.28999999165534973" blue="0.67799997329711914" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

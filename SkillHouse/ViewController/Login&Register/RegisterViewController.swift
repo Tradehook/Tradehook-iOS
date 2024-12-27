@@ -161,7 +161,7 @@ class RegisterViewController: UIViewController {
     // Register API Calling
     func userRegister(email : String,password : String,firstName : String,lastName : String,mobile: String,address: String,abn_acn:String){
         showLoder()
-        let param : [String : Any] = ["email" : email , "password" : password,"first_name":firstName,"last_name": lastName,"mobile": mobile.replacingOccurrences(of: " ", with: ""),"address": address,"abn_acn": abn_acn]
+        let param : [String : Any] = ["email" : email , "password" : password,"first_name":firstName,"last_name": lastName,"mobile": mobile.replacingOccurrences(of: " ", with: ""),"address": address,"abn_acn": abn_acn,"os":"ios","device_token":UserDefaultsHelper.share.getFCMTokon(key: .fcmDetail)]
         userLoginModule.userRegister(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {

@@ -75,7 +75,7 @@ class LoginViewController: UIViewController {
     // Login API Calling
     func LoginAPI(email : String,password : String){
         showLoder()
-        let param : [String : Any] = ["email" : email , "password" : password]
+        let param : [String : Any] = ["email" : email , "password" : password,"os":"ios","device_token":UserDefaultsHelper.share.getFCMTokon(key: .fcmDetail)]
         userLoginModule.userLogin(params : param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {

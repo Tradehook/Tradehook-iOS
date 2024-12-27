@@ -11,6 +11,18 @@ class UserDefaultsHelper {
     func storeModelToUserDefault<T>(userData : T , key : UserDefaultModelKeys) where T: Codable{
         defaults.set(try? JSONEncoder().encode(userData) , forKey: key.rawValue)
     }
+    
+    func setFCMToken(value : String , key: UserDefaultModelKeys) {
+        UserDefaults.standard.setValue(value, forKey: key.rawValue)
+    }
+    
+    func getFCMTokon(key : UserDefaultModelKeys) -> String{
+        return UserDefaults.standard.string(forKey: key.rawValue) ?? ""
+    }
+    
+    func removeFCMToken(key : UserDefaultModelKeys){
+        defaults.removeObject(forKey: key.rawValue)
+    }
 //
     func getModelDataFromUserDefults(key : UserDefaultModelKeys) -> LoginModel? {
         guard let data = defaults.data(forKey: key.rawValue) else {

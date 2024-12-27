@@ -129,6 +129,7 @@ enum UserDefaultKeys : String {
 /// UserDefault keys to store model
 enum UserDefaultModelKeys : String{
     case userDetail                                = "userDetail"
+    case fcmDetail                                 = "fcmDetail"
 }
 
 /// User Language identifiers

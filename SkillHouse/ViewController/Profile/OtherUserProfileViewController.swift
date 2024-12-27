@@ -233,43 +233,49 @@ class OtherUserProfileViewController: UIViewController {
     }
     
     func setRating(rating: String) {
+        let filledStar = UIImage(named: "ic_star") // Filled star image
+        let unfilledStar = UIImage(named: "ic_unfill_star") // Unfilled star image
+
         let ratingValue = Double(rating) ?? 0
-        if ratingValue == 5.0 || ratingValue == 4.5{
-            oneStar.isHidden = false
-            twoStar.isHidden = false
-            threeStar.isHidden = false
-            fourStar.isHidden = false
-            fiveStar.isHidden = false
-        } else if ratingValue == 4.0 || ratingValue == 3.5{
-            oneStar.isHidden = false
-            twoStar.isHidden = false
-            threeStar.isHidden = false
-            fourStar.isHidden = false
-            fiveStar.isHidden = true
-        } else if ratingValue == 3.0 || ratingValue == 2.5{
-            oneStar.isHidden = false
-            twoStar.isHidden = false
-            threeStar.isHidden = false
-            fourStar.isHidden = true
-            fiveStar.isHidden = true
-        } else if ratingValue == 2.0 || ratingValue == 1.5{
-            oneStar.isHidden = false
-            twoStar.isHidden = false
-            threeStar.isHidden = true
-            fourStar.isHidden = true
-            fiveStar.isHidden = true
-        } else if ratingValue == 1.0 {
-            oneStar.isHidden = false
-            twoStar.isHidden = true
-            threeStar.isHidden = true
-            fourStar.isHidden = true
-            fiveStar.isHidden = true
-        } else {
-            oneStar.isHidden = true
-            twoStar.isHidden = true
-            threeStar.isHidden = true
-            fourStar.isHidden = true
-            fiveStar.isHidden = true
+
+        // Set images based on rating
+        switch ratingValue {
+        case 5.0, 4.5:
+            oneStar.image = filledStar
+            twoStar.image = filledStar
+            threeStar.image = filledStar
+            fourStar.image = filledStar
+            fiveStar.image = filledStar
+        case 4.0, 3.5:
+            oneStar.image = filledStar
+            twoStar.image = filledStar
+            threeStar.image = filledStar
+            fourStar.image = filledStar
+            fiveStar.image = unfilledStar
+        case 3.0, 2.5:
+            oneStar.image = filledStar
+            twoStar.image = filledStar
+            threeStar.image = filledStar
+            fourStar.image = unfilledStar
+            fiveStar.image = unfilledStar
+        case 2.0, 1.5:
+            oneStar.image = filledStar
+            twoStar.image = filledStar
+            threeStar.image = unfilledStar
+            fourStar.image = unfilledStar
+            fiveStar.image = unfilledStar
+        case 1.0,0.5:
+            oneStar.image = filledStar
+            twoStar.image = unfilledStar
+            threeStar.image = unfilledStar
+            fourStar.image = unfilledStar
+            fiveStar.image = unfilledStar
+        default:
+            oneStar.image = unfilledStar
+            twoStar.image = unfilledStar
+            threeStar.image = unfilledStar
+            fourStar.image = unfilledStar
+            fiveStar.image = unfilledStar
         }
     }
     

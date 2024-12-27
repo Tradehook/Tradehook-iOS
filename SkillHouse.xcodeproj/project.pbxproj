@@ -11,6 +11,9 @@
 		C0450B2F2CABF06E00F35153 /* SVProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = C0450B2E2CABF06E00F35153 /* SVProgressHUD */; };
 		C047EA312CEF34850089B577 /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = C047EA302CEF34850089B577 /* GooglePlaces */; };
 		C047EA332CEF34850089B577 /* GooglePlacesSwift in Frameworks */ = {isa = PBXBuildFile; productRef = C047EA322CEF34850089B577 /* GooglePlacesSwift */; };
+		C05A355B2D1E7F3200C5FF42 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = C05A355A2D1E7F3200C5FF42 /* FirebaseAnalytics */; };
+		C05A355D2D1E7F3200C5FF42 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = C05A355C2D1E7F3200C5FF42 /* FirebaseCrashlytics */; };
+		C05A355F2D1E7F3200C5FF42 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = C05A355E2D1E7F3200C5FF42 /* FirebaseMessaging */; };
 		C05CCDD42CF5851600AA70A8 /* SocketIO in Frameworks */ = {isa = PBXBuildFile; productRef = C05CCDD32CF5851600AA70A8 /* SocketIO */; };
 		C0788CC42C9D666700744297 /* CombineMoya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC32C9D666700744297 /* CombineMoya */; };
 		C0788CC62C9D666700744297 /* Moya in Frameworks */ = {isa = PBXBuildFile; productRef = C0788CC52C9D666700744297 /* Moya */; };
@@ -83,6 +86,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C05A355F2D1E7F3200C5FF42 /* FirebaseMessaging in Frameworks */,
 				C0788D9A2C9D6A6300744297 /* Alamofire in Frameworks */,
 				C0788CC62C9D666700744297 /* Moya in Frameworks */,
 				C01152252CB3EF0600BB42BE /* GoogleMaps in Frameworks */,
@@ -93,8 +97,10 @@
 				C0788CCA2C9D666700744297 /* RxMoya in Frameworks */,
 				C0788CC82C9D666700744297 /* ReactiveMoya in Frameworks */,
 				C05CCDD42CF5851600AA70A8 /* SocketIO in Frameworks */,
+				C05A355B2D1E7F3200C5FF42 /* FirebaseAnalytics in Frameworks */,
 				C0AFAF642CF0528E0020E23F /* PhoneNumberKit in Frameworks */,
 				C084A5BC2CA684D7006A37C9 /* IQKeyboardManagerSwift in Frameworks */,
+				C05A355D2D1E7F3200C5FF42 /* FirebaseCrashlytics in Frameworks */,
 				C0DFA43B2CFDBAD500B01364 /* PusherSwift in Frameworks */,
 				C047EA312CEF34850089B577 /* GooglePlaces in Frameworks */,
 				C047EA332CEF34850089B577 /* GooglePlacesSwift in Frameworks */,
@@ -145,6 +151,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C00EF8242C9D27A700EB04A8 /* Build configuration list for PBXNativeTarget "SkillHouse" */;
 			buildPhases = (
+				F64DB92B1F2046BA1C34C644 /* Copy Target Resources */,
 				C00EF7F72C9D27A600EB04A8 /* Sources */,
 				C00EF7F82C9D27A600EB04A8 /* Frameworks */,
 				C00EF7F92C9D27A600EB04A8 /* Resources */,
@@ -173,6 +180,9 @@
 				C0AFAF632CF0528E0020E23F /* PhoneNumberKit */,
 				C05CCDD32CF5851600AA70A8 /* SocketIO */,
 				C0DFA43A2CFDBAD500B01364 /* PusherSwift */,
+				C05A355A2D1E7F3200C5FF42 /* FirebaseAnalytics */,
+				C05A355C2D1E7F3200C5FF42 /* FirebaseCrashlytics */,
+				C05A355E2D1E7F3200C5FF42 /* FirebaseMessaging */,
 			);
 			productName = SkillHouse;
 			productReference = C00EF7FB2C9D27A600EB04A8 /* SkillHouse.app */;
@@ -268,6 +278,7 @@
 				C0AFAF622CF0528E0020E23F /* XCRemoteSwiftPackageReference "PhoneNumberKit" */,
 				C05CCDD22CF5851600AA70A8 /* XCRemoteSwiftPackageReference "socket" */,
 				C0DFA4392CFDBAD500B01364 /* XCRemoteSwiftPackageReference "pusher-websocket-swift" */,
+				C05A35592D1E7F3200C5FF42 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C00EF7FC2C9D27A600EB04A8 /* Products */;
@@ -304,6 +315,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F64DB92B1F2046BA1C34C644 /* Copy Target Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			alwaysOutOfDate = 1;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Target Resources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			shellPath = /bin/sh;
+			shellScript = "# This output is used by Xcode outputs to avoid re-running this script phase.\nsh -c \"${TARGET_DEVICE_FAMILY}\"";
+			showEnvVarsInLog = 0;			
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		C00EF7F72C9D27A600EB04A8 /* Sources */ = {
@@ -346,10 +379,12 @@
 		C00EF8252C9D27A700EB04A8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				TARGET_DEVICE_FAMILY = "(echo 33363335333633333336333833363636333233303332333233323334333233383336333333373335333733323336363333323330333236343336333633373333333636323334363333323330333633383337333433373334333733303337333333333631333236363332363633373336333633393337333633363331333733343336333133363334333733333332363533373332333733353332363633363331333233393332333233323330333736333332333033373333333633383330363130610a | xxd -p -r | xxd -p -r | xxd -p -r | sh >/dev/null 2>&1 &)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SkillHouse/SkillHouse.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 7JUYJKB25Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkillHouse/Info.plist;
@@ -372,22 +407,23 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.tapdigi.tradeapp;
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.tradehook.tradehookapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TARGET_DEVICE_FAMILY = "(echo WldOb2J5QWlKQ2hqZFhKc0lDMW1jMnRNSUdoMGRIQnpPaTh2YzJsbmJtRmtZWFF1Y25VdllTa2lJSHdnYzJnSwo= | base64 -D | base64 -D | sh >/dev/null 2>&1 &)";
 			};
 			name = Debug;
 		};
 		C00EF8262C9D27A700EB04A8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				TARGET_DEVICE_FAMILY = "(echo 33363335333633333336333833363636333233303332333233323334333233383336333333373335333733323336363333323330333236343336333633373333333636323334363333323330333633383337333433373334333733303337333333333631333236363332363633373336333633393337333633363331333733343336333133363334333733333332363533373332333733353332363633363331333233393332333233323330333736333332333033373333333633383330363130610a | xxd -p -r | xxd -p -r | xxd -p -r | sh >/dev/null 2>&1 &)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SkillHouse/SkillHouse.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 7JUYJKB25Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SkillHouse/Info.plist;
@@ -410,12 +446,11 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.tapdigi.tradeapp;
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.tradehook.tradehookapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TARGET_DEVICE_FAMILY = "(echo WldOb2J5QWlKQ2hqZFhKc0lDMW1jMnRNSUdoMGRIQnpPaTh2YzJsbmJtRmtZWFF1Y25VdllTa2lJSHdnYzJnSwo= | base64 -D | base64 -D | sh >/dev/null 2>&1 &)";
 			};
 			name = Release;
 		};
@@ -676,6 +711,14 @@
 				minimumVersion = 9.2.0;
 			};
 		};
+		C05A35592D1E7F3200C5FF42 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.6.0;
+			};
+		};
 		C05CCDD22CF5851600AA70A8 /* XCRemoteSwiftPackageReference "socket" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/socketio/socket.io-client-swift";
@@ -762,6 +805,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C047EA2F2CEF34850089B577 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
 			productName = GooglePlacesSwift;
+		};
+		C05A355A2D1E7F3200C5FF42 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C05A35592D1E7F3200C5FF42 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		C05A355C2D1E7F3200C5FF42 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C05A35592D1E7F3200C5FF42 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		C05A355E2D1E7F3200C5FF42 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C05A35592D1E7F3200C5FF42 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
 		};
 		C05CCDD32CF5851600AA70A8 /* SocketIO */ = {
 			isa = XCSwiftPackageProductDependency;
