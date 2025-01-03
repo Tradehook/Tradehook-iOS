@@ -51,12 +51,15 @@ class PasswordUpdateViewController: UIViewController {
         
         currentPasswordTF.placeholder = "COMAN_ENTER_CURRENT_PASSWORD".localized
         currentPasswordTF.delegate = self
+        currentPasswordTF.font = UIFont().Bold(for: .size_16)
         currentPasswordLabel.text = "COMAN_CURRENT_PASSWORD".localized
         newPasswordTF.placeholder = "COMAN_ENTER_NEW_PASSWORD".localized
         newPasswordTF.delegate = self
+        newPasswordTF.font = UIFont().Bold(for: .size_16)
         newPasswordLabel.text = "COMAN_NEW_PASSWORD".localized
         confirmTF.placeholder = "COMAN_ENTER_CONFIRM_PASSWORD".localized
         confirmTF.delegate = self
+        confirmTF.font = UIFont().Bold(for: .size_16)
         confirmPasswordLabel.text = "COMAN_CONFIRM_PASSWORD".localized
         continueButton.setTitle("COMAN_CONTINUE".localized, for: .normal)
         titleLabel.text = "CREATE_NEW_PASSWORD".localized

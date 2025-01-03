@@ -69,11 +69,16 @@ class JobListingDetailsViewController: UIViewController {
     var jobViewInfo = PostViewModule()
     var isFlowMaping = false
     var locationManagerHalper = LocationManager()
+    var jobId = 0
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        setupUI()
+        if jobId == 0 {
+            setupUI()
+        } else {
+            jobDetailsAPIs(jobId: jobId)
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -247,6 +252,20 @@ class JobListingDetailsViewController: UIViewController {
         
         reportView.submitTapped =  { reportComment , postId in
             self.jobReport(reportComment: reportComment)
+        }
+    }
+    
+    // jobDetails APIs
+    func jobDetailsAPIs(jobId:Int){
+        jobViewModule.getJobDetails(jobId: jobId) { data, status, mes in
+            if data?.status ?? false {
+                if let details = data?.data {
+                    self.jobDetails = details
+                    self.setupUI()
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
         }
     }
     

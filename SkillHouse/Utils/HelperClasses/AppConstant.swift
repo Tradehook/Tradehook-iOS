@@ -51,6 +51,8 @@ var tokenExperiedCloser: (() -> Void)?
 var filterTypeHandlerAndPresent:(Bool,[FatchSettingSubInfo],Coordinates?,String)->Void = {_,_,_,_ in }
 var moveToEditPost:(HomeFeedDetailsModel,Bool)->Void = {_,_ in }
 var moveToHome: (() -> Void)?
+var moveToWorkTab: (() -> Void)?
+var moveToMessageTab: (() -> Void)?
 var isMapSelected = true
 var userLoginModule = LoginViewModule() // Filter Option Globle setup perpose
 
@@ -201,5 +203,22 @@ func getDataType(data: Data) -> String {
         return "Image (PNG)"
     default:
         return "Unknown"
+    }
+}
+
+var isMessageDetailShow = false
+var chatViewModule = ChatViewModule()
+// Set Active Status
+func setActiveStatus(user_id:Int,status:Int){
+    showLoder()
+    let params: [String: Any] = ["user_id":user_id,"status":status]
+    chatViewModule.setActiveStatus(params: params) { data, status, mes in
+        hideLoader()
+        // Check if the response contains valid data
+        if let data = data {
+            
+        } else {
+//            self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "")
+        }
     }
 }

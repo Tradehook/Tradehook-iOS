@@ -18,10 +18,10 @@ class ConnectionListManageViewController: UIViewController {
     var isFriendListSelecved: Bool = true
     var connectionViewModule = ConnectionViewModule()
     let refreshControl = UIRefreshControl()
+    var isNotification = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
         setupUI()
     }
     
@@ -29,13 +29,26 @@ class ConnectionListManageViewController: UIViewController {
         self.friendListButton.layer.cornerRadius = self.friendListButton.layer.frame.height / 2
         self.friendRequestListButton.layer.cornerRadius = self.friendRequestListButton.layer.frame.height / 2
         
-        self.friendListButton.layer.backgroundColor = UIColor.white.cgColor
-        self.friendListButton.setTitleColor(.darkGray, for: .normal)
-        self.friendListButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
-        
-        self.friendRequestListButton.layer.backgroundColor = UIColor.darkBlue.cgColor
-        self.friendRequestListButton.setTitleColor(.white, for: .normal)
-        self.friendRequestListButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
+        if isNotification == false {
+            isFriendListSelecved = true
+            self.friendListButton.layer.backgroundColor = UIColor.white.cgColor
+            self.friendListButton.setTitleColor(UIColor.darkColor, for: .normal)
+            self.friendListButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
+            
+            getConnectionList(statusValue: 1)
+            self.friendRequestListButton.layer.backgroundColor = UIColor.darkBlue.cgColor
+            self.friendRequestListButton.setTitleColor(.white, for: .normal)
+            self.friendRequestListButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
+        } else {
+            isFriendListSelecved = false
+            self.friendRequestListButton.layer.backgroundColor = UIColor.white.cgColor
+            self.friendRequestListButton.setTitleColor(UIColor.darkColor, for: .normal)
+            self.friendRequestListButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
+            getConnectionList(statusValue: 2)
+            self.friendListButton.layer.backgroundColor = UIColor.darkBlue.cgColor
+            self.friendListButton.setTitleColor(.white, for: .normal)
+            self.friendListButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
+        }
         
         self.connectionListManageTableView.delegate = self
         self.connectionListManageTableView.dataSource = self
@@ -47,8 +60,7 @@ class ConnectionListManageViewController: UIViewController {
         
         holdView.layer.cornerRadius = 30
         holdView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
-        getConnectionList(statusValue: 1)
-        
+       
         self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
         self.errorLabel.text = "COMEN_FRIENDLIST_EMPTY_MESSAGE".localized
         setupRefreshControl()
@@ -163,7 +175,7 @@ class ConnectionListManageViewController: UIViewController {
     @IBAction func friendListButtonAction(_ sender: Any) {
         self.isFriendListSelecved = true
         self.friendListButton.layer.backgroundColor = UIColor.white.cgColor
-        self.friendListButton.setTitleColor(.darkGray, for: .normal)
+        self.friendListButton.setTitleColor(UIColor.darkColor, for: .normal)
         
         self.friendRequestListButton.layer.backgroundColor = UIColor.darkBlue.cgColor
         self.friendRequestListButton.setTitleColor(.white, for: .normal)
@@ -183,7 +195,7 @@ class ConnectionListManageViewController: UIViewController {
     @IBAction func friendRequestButtonAction(_ sender: Any) {
         self.isFriendListSelecved = false
         self.friendRequestListButton.layer.backgroundColor = UIColor.white.cgColor
-        self.friendRequestListButton.setTitleColor(.darkGray, for: .normal)
+        self.friendRequestListButton.setTitleColor(UIColor.darkColor, for: .normal)
         
         self.friendListButton.layer.backgroundColor = UIColor.darkBlue.cgColor
         self.friendListButton.setTitleColor(.white, for: .normal)

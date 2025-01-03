@@ -18,7 +18,7 @@
 "COMAN_ENTER_CONFIRM_PASSWORD"                        = "Enter confirm password";
 "COMAN_ENTER_PASSWORD"                                = "Password at least 8 characters";
 "COMAN_EMAIL_ADDRESS"                                 = "Email Address";
-"COMAN_ENTER_EMAIL_ADDRESS"                           = "Enter email address";
+"COMAN_ENTER_EMAIL_ADDRESS"                           = "Enter address";
 "FORGOT_PASSWORD"                                     = "Forgot Password?";
 "FORGOT_PASSWORD_SUB_TITLE"                           = "No worries enter your email below and\n we will send you a reset code.";
 "COMAN_LOGIN"                                         = "Login";
@@ -155,7 +155,7 @@
 "SKILL"                                               = "Skill";
 "POST"                                                = "Post";
 "CONNECTIONS"                                         = "Connections";
-"RATING"                                              = "Rating :";
+"RATING"                                              = "Rating";
 
 // Map
 "START_DATE"                                          = "Start Date";

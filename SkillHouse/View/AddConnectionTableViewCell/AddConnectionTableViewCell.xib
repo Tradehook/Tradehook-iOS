@@ -30,7 +30,7 @@
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="H8h-hx-KDH">
-                                <rect key="frame" x="100" y="18" width="208" height="20.333333333333329"/>
+                                <rect key="frame" x="100" y="18" width="148" height="20.333333333333329"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -42,15 +42,15 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="b8U-n6-fNk">
-                                <rect key="frame" x="318" y="26" width="70" height="22"/>
+                                <rect key="frame" x="258" y="26" width="130" height="22"/>
                                 <color key="backgroundColor" name="AppBlue"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="22" id="u8W-rO-oN2"/>
-                                    <constraint firstAttribute="width" constant="70" id="zhO-7R-As6"/>
+                                    <constraint firstAttribute="width" constant="130" id="zhO-7R-As6"/>
                                 </constraints>
                                 <inset key="titleEdgeInsets" minX="10" minY="0.0" maxX="10" maxY="0.0"/>
                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                <state key="normal" title="Invite">
+                                <state key="normal" title="Already Sent">
                                     <color key="titleColor" name="white"/>
                                 </state>
                                 <connections>
@@ -88,6 +88,7 @@
                 <outlet property="profileImages" destination="DjZ-a3-8rS" id="O2l-Gf-zuM"/>
                 <outlet property="userNameLabel" destination="H8h-hx-KDH" id="EXN-qq-brz"/>
                 <outlet property="userSkillNameLabel" destination="pCG-c5-Gl6" id="1Ie-Pn-cci"/>
+                <outlet property="widthConst" destination="zhO-7R-As6" id="EYB-Jm-60w"/>
             </connections>
             <point key="canvasLocation" x="137.40458015267174" y="-16.549295774647888"/>
         </tableViewCell>

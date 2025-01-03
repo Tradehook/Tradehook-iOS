@@ -35,6 +35,8 @@ class JobViewModule{
     var pageLimit = 10
     var thisAPILastPage:Bool = false
     
+    var jobDetails = JobListDetails()
+    
     func clearData() {
         pageId = 1
         thisAPILastPage = false
@@ -180,6 +182,21 @@ class JobViewModule{
         NetworkManager.share.applyJob(params: params) { (response) in
             switch response {
             case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Job Details
+    func getJobDetails(jobId: Int, completion: @escaping ( JobDetais? ,String? , String?) -> Void) {
+        NetworkManager.share.getJobDetails(jobId: jobId) { (response) in
+            switch response {
+            case .success(let response) :
+                if let jobDetails = response.data {
+                    self.jobDetails = jobDetails
+                }
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

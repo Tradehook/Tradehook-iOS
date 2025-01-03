@@ -25,6 +25,7 @@ class MapListingViewController: UIViewController {
     var locationManagerHalper = LocationManager()
     var coordinates : Coordinates?
     var locationAddress : String?
+    var marker = GMSMarker()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -93,7 +94,6 @@ class MapListingViewController: UIViewController {
     
     func addPinToMap(latitude:Double, longitude:Double, title:String) {
         // Create a marker
-        let marker = GMSMarker()
         marker.position = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         marker.title = title
         if title.isEmpty == true {
@@ -114,6 +114,7 @@ class MapListingViewController: UIViewController {
         WorkItem?.cancel()
         let NowWorkItem = DispatchWorkItem{
             self.homeModule.clearData()
+            self.marker.map = nil
             self.jobListCollectionView.reloadData()
             let skillIds = self.skils.map { $0.id }
             if self.coordinates?.latitude != nil {

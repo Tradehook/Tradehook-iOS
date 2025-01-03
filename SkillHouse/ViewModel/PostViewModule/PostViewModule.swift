@@ -268,6 +268,18 @@ class PostViewModule{
         }
     }
     
+    //MARK: - Set Endorsement Post API
+    func setEndorsement(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.setEndorsement(params: params){ (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - POST Like Unlike API
     func postLikeUnlike(params: [String: Any], completion: @escaping ( PostLikesModel? ,String? , String?) -> Void) {
         NetworkManager.share.postLikeUnlike(params: params){ (response) in

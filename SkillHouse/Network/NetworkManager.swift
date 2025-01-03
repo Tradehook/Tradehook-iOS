@@ -177,6 +177,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Get Job Details
+    func getJobDetails(jobId: Int,completion:@escaping(Result<JobDetais,Error>)->Void) {
+        provider.request(.getJobDetails(jobId: jobId)) { (result) in
+            self.handleDecode(result: result, aliasName: "getJobDetails", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Add New Post
     func addNewPost(params: [String:Any],imageData: [Data],videoData:[Data],completion:@escaping(Result<AddPostFeedModel,Error>)->Void) {
         provider.request(.addNewPost(params: params, imageData: imageData,videoData:videoData)) { (result) in
@@ -347,6 +354,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Auth End Point
+    func setActiveStatus(params: [String:Any],completion:@escaping(Result<ActiveModel,Error>)->Void) {
+        provider.request(.setActiveStatus(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "setActiveStatus", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Send Message
     func sendMessage(params: [String:Any],file:Data, isVideo: Bool,completion:@escaping(Result<SendMessageModel,Error>)->Void) {
         provider.request(.sendMessage(params: params, file: file, isVideo: isVideo)) { (result) in
@@ -386,6 +400,13 @@ class NetworkManager: NSObject {
     func chatWithFriendUserList(params: [String:Any],completion:@escaping(Result<FatchMessageModel,Error>)->Void) {
         provider.request(.chatWithFriendUserList(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "chatWithFriendUserList", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Set Endorsement
+    func setEndorsement(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.setEndorsement(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "setEndorsement", valueToDecode: completion)
         }
     }
     

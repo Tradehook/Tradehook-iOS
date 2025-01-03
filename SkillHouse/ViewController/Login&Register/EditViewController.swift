@@ -13,6 +13,8 @@ import PhoneNumberKit
 
 class EditViewController: UIViewController {
     
+    @IBOutlet weak var experienceEyeButton: UIButton!
+    @IBOutlet weak var traderEyeButton: UIButton!
     @IBOutlet weak var experinceCertificateCloseButton: UIButton!
     @IBOutlet weak var tradeLicenseCloseButton: UIButton!
     
@@ -175,6 +177,31 @@ class EditViewController: UIViewController {
                 phoneNoTF.text = userData.data?.mobile ?? ""
                 addressTF.text = userData.data?.address ?? ""
                 abnNoTF.text = userData.data?.abn_acn ?? ""
+                
+                if userData.data?.experience_certificate?.isEmpty == false {
+                    experienceCertificateSelectedFileLabel.text = userData.data?.experience_certificate
+                    experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE".localized
+                    experinceCertificateCloseButton.isHidden = false
+                    experienceEyeButton.isHidden = false
+                } else {
+                    experienceCertificateSelectedFileLabel.text = "Select File"
+                    experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                    experinceCertificateCloseButton.isHidden = true
+                    experienceEyeButton.isHidden = true
+                }
+                
+                if userData.data?.trader_licence?.isEmpty == false {
+                    seletedFileLabel.text = userData.data?.trader_licence
+                    tradeLicenseLabel.text = "COMEN_TRADE_LICENSE_UPDATE".localized
+                    tradeLicenseCloseButton.isHidden = false
+                    traderEyeButton.isHidden = false
+                } else {
+                    seletedFileLabel.text = "Select File"
+                    tradeLicenseLabel.text = "COMEN_TRADE_LICENSE".localized
+                    tradeLicenseCloseButton.isHidden = true
+                    traderEyeButton.isHidden = true
+                }
+                
                 if isEditProfile {
                     skillId =  userData.data?.skill_id?.id ?? 0
                     skillTF.text =  userData.data?.skill_id?.name ?? ""
@@ -184,25 +211,25 @@ class EditViewController: UIViewController {
                     
 //                    self.abnDetailHoldView.isHidden = true
                     
-                    if userData.data?.trader_licence?.isEmpty == false {
-                        seletedFileLabel.text = userData.data?.trader_licence
-                        tradeLicenseLabel.text = "COMEN_TRADE_LICENSE_UPDATE".localized
-                        tradeLicenseCloseButton.isHidden = false
-                    } else {
-                        seletedFileLabel.text = "Select File"
-                        tradeLicenseLabel.text = "COMEN_TRADE_LICENSE".localized
-                        tradeLicenseCloseButton.isHidden = true
-                    }
-                    
-                    if userData.data?.experience_certificate?.isEmpty == false {
-                        experienceCertificateSelectedFileLabel.text = userData.data?.experience_certificate
-                        experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE".localized
-                        experinceCertificateCloseButton.isHidden = false
-                    } else {
-                        experienceCertificateSelectedFileLabel.text = "Select File"
-                        experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
-                        experinceCertificateCloseButton.isHidden = true
-                    }
+//                    if userData.data?.trader_licence?.isEmpty == false {
+//                        seletedFileLabel.text = userData.data?.trader_licence
+//                        tradeLicenseLabel.text = "COMEN_TRADE_LICENSE_UPDATE".localized
+//                        tradeLicenseCloseButton.isHidden = false
+//                    } else {
+//                        seletedFileLabel.text = "Select File"
+//                        tradeLicenseLabel.text = "COMEN_TRADE_LICENSE".localized
+//                        tradeLicenseCloseButton.isHidden = true
+//                    }
+//                    
+//                    if userData.data?.experience_certificate?.isEmpty == false {
+//                        experienceCertificateSelectedFileLabel.text = userData.data?.experience_certificate
+//                        experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE".localized
+//                        experinceCertificateCloseButton.isHidden = false
+//                    } else {
+//                        experienceCertificateSelectedFileLabel.text = "Select File"
+//                        experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+//                        experinceCertificateCloseButton.isHidden = true
+//                    }
                     
 //                    self.trandImagesHoldView.isHidden = true
 //                    self.trandImagesHoldHeightConst.constant = 0

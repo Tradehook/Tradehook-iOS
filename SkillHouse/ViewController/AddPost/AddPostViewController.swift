@@ -89,24 +89,28 @@ class AddPostViewController: UIViewController {
         postTitleLabel.text = "POST_TITLE".localized
         postTitleTF.placeholder = "POST_TITLE_PLACEHOLDER".localized
         postTitleTF.delegate = self
+        postTitleTF.font = UIFont().Bold(for: FontSize.size_16)
         postTitleLabel.font = UIFont().regular(for: FontSize.size_16)
         postTitleHoldView.layer.cornerRadius = postTitleHoldView.frame.size.height / 2
         
         tagAgencyLabel.text = "TAG_ENDORESMENT".localized
         tagAddButton.setTitle("TAG_ENDORESMENT_PLACEHOLDER".localized, for: .normal)
-        tagAddButton.titleLabel?.font = UIFont().regular(for: FontSize.size_16)
+        tagAddButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_16)
+        tagAddButton.setTitleColor(UIColor.appGray.withAlphaComponent(0.7), for: .normal)
         tagAgencyLabel.font = UIFont().regular(for: FontSize.size_16)
         tagAgencyHoldView.layer.cornerRadius = tagAgencyHoldView.frame.size.height / 2
         
         skillLabel.text = "SKILL".localized
         skillTF.placeholder = "SKILL_PLACEHOLDER".localized
         skillTF.delegate = self
+        skillTF.font = UIFont().Bold(for: FontSize.size_16)
         skillLabel.font = UIFont().regular(for: FontSize.size_16)
         skillHoldView.layer.cornerRadius = skillHoldView.frame.size.height / 2
         
         locationLabel.text = "LOCATION".localized
         locationTF.placeholder = "LOCATION_PLACEHOLDER".localized
         locationTF.delegate = self
+        locationTF.font = UIFont().Bold(for: FontSize.size_16)
         locationLabel.font = UIFont().regular(for: FontSize.size_16)
         locationHoldView.layer.cornerRadius = locationHoldView.frame.size.height / 2
         
@@ -157,7 +161,7 @@ class AddPostViewController: UIViewController {
         
         postDescriptionTF.delegate = self
         postDescriptionTF.text = "POST_DESCRTIPTION_PLACEHOLDER".localized
-        postDescriptionTF.font = UIFont().regular(for: FontSize.size_16)
+        postDescriptionTF.font = UIFont().Bold(for: FontSize.size_16)
         postDescriptionTF.textColor = UIColor.grayText.withAlphaComponent(0.7)
         
         self.postTitleErrorLabel.font = UIFont().regular(for: FontSize.size_12)

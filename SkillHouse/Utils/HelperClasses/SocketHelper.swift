@@ -7,44 +7,8 @@
 
 import Foundation
 import UIKit
-//import SocketIO
 import PusherSwift
-//
-//class SocketManagerService {
-//    static let shared = SocketManagerService() // Singleton instance
-//
-//    private var manager: SocketManager
-//    private var socket: SocketIOClient
-//
-//    private init() {
-//        // Replace "http://localhost:3000" with your server's URL
-//        manager = SocketManager(socketURL: URL(string: "http://localhost:3000")!, config: [.log(true), .compress])
-//        socket = manager.defaultSocket
-//    }
-//
-//    func connect() {
-//        socket.connect()
-//        socket.on(clientEvent: .connect) { data, ack in
-//            print("Socket connected")
-//        }
-//
-//        socket.on(clientEvent: .disconnect) { data, ack in
-//            print("Socket disconnected")
-//        }
-//    }
-//
-//    func disconnect() {
-//        socket.disconnect()
-//    }
-//
-//    func emit(event: String, data: [String: Any]) {
-//        socket.emit(event, data)
-//    }
-//
-//    func on(event: String, completion: @escaping ([Any], SocketAckEmitter) -> Void) {
-//        socket.on(event, callback: completion)
-//    }
-//}
+
 
 import PusherSwift
 
@@ -88,16 +52,14 @@ class PusherManagerService: PusherDelegate {
     // MARK: - PusherDelegate Methods
     func changedConnectionState(from old: ConnectionState, to new: ConnectionState) {
         print("Connection state changed from \(old.stringValue()) to \(new.stringValue())")
-            
         // Update isConnected based on the connection state
-        if new == .connected {
-            isConnected = true
-            print("Pusher successfully connected!")
+        switch new {
+        case .connected:
             delegate?.pusherManagerDidConnect(self)
-        } else {
-            isConnected = false
-            print("Pusher not connected: \(new.stringValue())")
+        case .disconnected:
             delegate?.pusherManagerDidDisconnect(self)
+        default:
+            break
         }
     }
 
@@ -117,7 +79,7 @@ class PusherManagerService: PusherDelegate {
     }
 
     // MARK: - Subscribe to a Channel
-    func subscribe(to channelName: String, auth: String) -> PusherChannel? {
+    func subscribe(to channelName: String) -> PusherChannel? {
         // Check if already subscribed to this channel
         guard subscribedChannels[channelName] == nil else {
             print("Already subscribed to \(channelName)")
@@ -125,13 +87,13 @@ class PusherManagerService: PusherDelegate {
         }
 
         // Wrap the auth token into PusherAuth object
-        let pusherAuth = PusherAuth(auth: auth)
+//        let pusherAuth = PusherAuth(auth: auth)
         
         // Log the auth token to verify it's being passed correctly
-        print("Subscribing to \(channelName) with auth: \(auth)")
+//        print("Subscribing to \(channelName) with auth: \(auth)")
 
         // Subscribe to the channel with the custom auth
-        let channel = pusher.subscribe(channelName, auth: pusherAuth)
+        let channel = pusher.subscribeToPresenceChannel(channelName: channelName)
         subscribedChannels[channelName] = channel
 
         return channel
@@ -149,7 +111,7 @@ class PusherManagerService: PusherDelegate {
     }
 
     // MARK: - Bind to an Event
-    func bind(to channelName: String, eventName: String, callback: @escaping (Any?) -> Void) {
+    func bind(to channelName: String, eventName: String, callback: @escaping (PusherEvent?) -> Void) {
         guard let channel = subscribedChannels[channelName] else {
             print("Channel \(channelName) is not subscribed")
             return

@@ -96,6 +96,9 @@ class ProfileViewController: UIViewController {
         self.connectLabel.text = "CONNECTIONS".localized
         self.ratingLabel.text = "RATING".localized
         
+        self.profileImage.layer.borderWidth = 1
+        self.profileImage.layer.borderColor = UIColor.white.cgColor
+        
         DispatchQueue.main.async {
             let viewHeight = self.view.frame.size.height
             self.collectionViewHeightConst.constant = (viewHeight - 410)
@@ -418,7 +421,10 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func connectionListAction(_ sender: Any) {
-        
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ConnectionListManageViewController) as? ConnectionListManageViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func chatMessageAction(_ sender: Any) {

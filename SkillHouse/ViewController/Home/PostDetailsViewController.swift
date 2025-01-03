@@ -13,6 +13,7 @@ protocol PostDetailsViewControllerDeleaget:AnyObject {
 
 class PostDetailsViewController: UIViewController {
 
+    @IBOutlet weak var descriptionHeightConts: NSLayoutConstraint!
     @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var profileView: UIButton!
     @IBOutlet weak var pageController: UIPageControl!
@@ -32,10 +33,15 @@ class PostDetailsViewController: UIViewController {
     var homeFeedDetails = HomeFeedDetailsModel()
     var postViewModule = PostViewModule()
     var delegate:PostDetailsViewControllerDeleaget?
+    var postId = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupUI()
+        if postId == 0 {
+            setupUI()
+        } else {
+            postDetailsAPIs(postId: postId)
+        }
     }
     
     func setupUI () {
@@ -75,7 +81,7 @@ class PostDetailsViewController: UIViewController {
             likeButton.isSelected = true
         } else {
             // Unlike
-            likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+            likeButton.setImage(UIImage(named: "ic_heartWhite"), for: .normal)
             likeButton.isSelected = false
         }
         
@@ -96,6 +102,60 @@ class PostDetailsViewController: UIViewController {
             self.errorLabel.isHidden = false
 //            self.postMediaCollectionView.isHidden = true
         }
+        
+        if homeFeedDetails.post?.is_tagged == true {
+            if self.homeFeedDetails.post?.is_endorsement == true {
+                self.endrosePostButton.isHidden = true
+            } else {
+                self.endrosePostButton.isHidden = false
+            }
+        } else {
+            self.endrosePostButton.isHidden = true
+        }
+//
+        
+        DispatchQueue.main.async {
+            self.descriptionHeightConts.constant = self.calculateLabelHeight(text: self.postDescripationTextView.text ?? "", font: self.postDescripationTextView.font ?? UIFont(), width: self.postDescripationTextView.frame.size.width)
+            self.view.layoutIfNeeded()
+        }
+    }
+    
+    func calculateLabelHeight(text: String, font: UIFont, width: CGFloat) -> CGFloat {
+        let textView = UITextView()
+        textView.font = font
+        textView.text = text
+
+        let size = textView.sizeThatFits(CGSize(width: width, height: CGFloat.greatestFiniteMagnitude))
+        return size.height
+    }
+    
+    // PostDetails APIs
+    func postDetailsAPIs(postId:Int){
+        postViewModule.getPostDetails(postId: postId) { data, status, mes in
+            if data?.status ?? false {
+                if let details = data?.data {
+                    self.homeFeedDetails.post = details
+                    self.setupUI()
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // PostDetails APIs
+    func setEndorsement(postId:Int,status:Int){
+        showLoder()
+        var param = ["post_id":postId,"status":status]
+        postViewModule.setEndorsement(params: param) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.homeFeedDetails.post?.is_endorsement = true
+                self.endrosePostButton.isHidden = true
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
     }
     
     // Like Unlike Post API
@@ -110,7 +170,7 @@ class PostDetailsViewController: UIViewController {
                         self.likeButton.isSelected = true
                     } else {
                         // Unlike
-                        self.likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+                        self.likeButton.setImage(UIImage(named: "ic_heartWhite"), for: .normal)
                         self.likeButton.isSelected = false
                     }
                     self.homeFeedDetails.post?.user_like?.type = type
@@ -147,6 +207,11 @@ class PostDetailsViewController: UIViewController {
     }
     
     @IBAction func endrosePostButtonAction(_ sender: Any) {
+        if postId == 0 {
+            setEndorsement(postId: homeFeedDetails.post?.id ?? 0, status: 1)
+        } else {
+            setEndorsement(postId: postId, status: 1)
+        }
         
     }
     

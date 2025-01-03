@@ -8,6 +8,10 @@
 import UIKit
 import PhotosUI
 
+var receiverChannelName = ""
+let currentUserId = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.id ?? 0
+let senderChannelName = "tapdigi-tradehook.\(currentUserId)"
+
 class MessageDetailsViewController: UIViewController {
 
     @IBOutlet weak var topHoldView: UIView!
@@ -36,7 +40,15 @@ class MessageDetailsViewController: UIViewController {
         setupUI()
     }
     
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        print("ViewController is being deallocated")
+    }
+    
     func setupUI () {
+        isMessageDetailShow = true
+        setActiveStatus(user_id: currentUserId, status: 1)
+        
         userProfileImage.layer.cornerRadius = userProfileImage.frame.height / 2
         userNameLabel.text = "\(userDetail.first_name ?? "")" + " " + "\(userDetail.last_name ?? "")"
         
@@ -91,20 +103,7 @@ class MessageDetailsViewController: UIViewController {
             // Check if the response contains valid data
             if let data = data, let receiverId = data.channel_data?.user_id, let auth = data.auth {
                 // Now subscribe to the private channel
-                let receiverChannelName = "private-chatify.\(receiverId)"
                 
-                // Subscribe to the private channel using PusherManagerService
-                if let receiverPusherChannel = PusherManagerService.shared.subscribe(to: receiverChannelName, auth: auth) {
-//                    receiverPusherChannel.bind(eventName: "pusher:subscribe") { data in
-//                        print("Subscription succeeded with data: \(data)")
-//                    }
-                }
-                
-                DispatchQueue.main.async {
-                    PusherManagerService.shared.bind(to: receiverChannelName, eventName: "client-messageDelete") { data in
-                        print("Susccess Full Bind Call")
-                    }
-                }
                 
             } else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "")
@@ -143,7 +142,7 @@ class MessageDetailsViewController: UIViewController {
                 if let messageDetails = data?.data {
                     self.emptyLabel.isHidden = true
                     self.chatTF.text = ""
-                    self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
+//                    self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
                     self.chatTableView.reloadData()
                     self.scrollToBottom(animated: false)
                 }
@@ -163,6 +162,13 @@ class MessageDetailsViewController: UIViewController {
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.popViewController()
+                    moveToMessageTab?()
+                    setActiveStatus(user_id: currentUserId, status: 2)
+                    PusherManagerService.shared.unsubscribe(from: receiverChannelName)
+                    PusherManagerService.shared.unsubscribe(from: senderChannelName)
+                    PusherManagerService.shared.pusher.unsubscribeAll()
+                    PusherManagerService.shared.disconnect()
+                    isMessageDetailShow = false
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -197,6 +203,13 @@ class MessageDetailsViewController: UIViewController {
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.popViewController()
+                    moveToMessageTab?()
+                    setActiveStatus(user_id: currentUserId, status: 2)
+                    PusherManagerService.shared.unsubscribe(from: receiverChannelName)
+                    PusherManagerService.shared.unsubscribe(from: senderChannelName)
+                    PusherManagerService.shared.pusher.unsubscribeAll()
+                    PusherManagerService.shared.disconnect()
+                    isMessageDetailShow = false
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -266,6 +279,13 @@ class MessageDetailsViewController: UIViewController {
     
     @IBAction func backButtonAction(_ sender: Any) {
         self.popViewController()
+        moveToMessageTab?()
+        setActiveStatus(user_id: currentUserId, status: 2)
+        PusherManagerService.shared.unsubscribe(from: receiverChannelName)
+        PusherManagerService.shared.unsubscribe(from: senderChannelName)
+        PusherManagerService.shared.pusher.unsubscribeAll()
+        PusherManagerService.shared.disconnect()
+        isMessageDetailShow = false
     }
 }
 
@@ -298,25 +318,101 @@ extension MessageDetailsViewController : UITableViewDelegate , UITableViewDataSo
 extension MessageDetailsViewController : PusherManagerServiceDelgate {
     func pusherManagerDidConnect(_ manager: PusherManagerService) {
         
-//        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "chatify.\(userDetail.id ?? 0)")
-       //        let pusherDetails =  PusherManagerService.shared.subscribe(to: "chatify.\(self.userDetail.id ?? 0)") // Public Channel
-       //        pusherDetails?.bind(eventName: "pusher:subscribe") { data in
-       //            print("Subscription succeeded with data: \(data)")
-       //        }
-               
-               authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(userDetail.id ?? 0)")
+        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(userDetail.id ?? 0)")
+//
+//
+//        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(currentUserId)")
         
-        let currentUserId = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.id ?? 0
-               authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(currentUserId)")
-               
-       //        let pusherPrivateDetails =  PusherManagerService.shared.subscribe(to: "private-chatify.\(self.userDetail.id ?? 0)") // private Channel
-       //        pusherPrivateDetails?.bind(eventName: "pusher:subscribe") { data in
-       //            print("Subscription succeeded with data: \(data)")
-       //        }
+        receiverChannelName = "tapdigi-tradehook.\(userDetail.id ?? 0)"
+        
+        // Subscribe to the Public channel using PusherManagerService == Receiver Channel
+        if let _ = PusherManagerService.shared.subscribe(to: receiverChannelName) {
+        }
+        
+        // Subscribe to the Public channel using PusherManagerService == Sender Channel
+        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
+        }
+        
+        DispatchQueue.main.async {
+            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "messaging") { data in
+                if let messageData = data {
+                    print("Susccess Full Bind Call")
+                    self.handleReceivedData(messageData.data ?? "")
+                }
+            }
+            
+            PusherManagerService.shared.bind(to: senderChannelName, eventName: "messaging") { data in
+                print("Susccess Full Bind Call")
+                if let messageData = data {
+                    self.handleReceivedData(messageData.data ?? "")
+                }
+            }
+            
+            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "client-deleteConversation") { data in
+                self.chatViewModule.fatchMessageModel.data?.removeAll()
+                self.chatTableView.reloadData()
+                self.emptyLabel.isHidden = false
+            }
+            
+            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "client-deleteConversation") { data in
+                if let deleteConversation = data {
+                    print("Susccess Set Active receiverChannelName")
+                }
+            }
+            
+            PusherManagerService.shared.bind(to: senderChannelName, eventName: "client-deleteConversation") { data in
+                if let deleteConversation = data {
+                    print("Susccess Set Active senderChannelName")
+                }
+            }
+            
+            
+            let typeingEvent = ["data":["from_id":currentUserId,"to_id":"\(self.userDetail.id ?? 0)","typing":""],"channel":receiverChannelName]
+            PusherManagerService.shared.triggerClientEvent(on: receiverChannelName, eventName: "client-typing", data: typeingEvent)
+        }
     }
     
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
-        PusherManagerService.shared.connect()
+//        PusherManagerService.shared.connect()
+    }
+    
+    private func handleReceivedData(_ data: Any) {
+        // Check if data is a valid string
+        guard let dataString = data as? String else {
+            print("Invalid data format")
+            return
+        }
+
+        do {
+            // Parse JSON string to a dictionary
+            guard let dataDict = try JSONSerialization.jsonObject(with: Data(dataString.utf8), options: []) as? [String: Any] else {
+                print("Failed to parse JSON string to dictionary")
+                return
+            }
+
+            // Convert dictionary to JSON data
+            let jsonData = try JSONSerialization.data(withJSONObject: dataDict, options: [])
+            
+            // Decode JSON data into the Message model
+            var message = try JSONDecoder().decode(FatchMessagesDetail.self, from: jsonData)
+            
+            // Add to the list of received messages
+            if message.from_id != userDetail.id {
+                message.isSender = true
+            } else {
+                message.isSender = false
+            }
+            chatViewModule.fatchMessageModel.data?.append(message)
+            print("Counter",chatViewModule.fatchMessageModel.data?.count ?? 0)
+            self.emptyLabel.isHidden = true
+            self.chatTF.text = ""
+//                    self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
+            self.chatTableView.reloadData()
+            self.scrollToBottom(animated: false)
+            print("Message received: \(message)")
+        } catch {
+            print("Failed to decode message: \(error.localizedDescription)")
+        }
     }
 }
 

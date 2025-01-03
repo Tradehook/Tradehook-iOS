@@ -10,6 +10,9 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
+        <array key="HelveticaNeue.ttc">
+            <string>HelveticaNeue</string>
+        </array>
         <array key="Proxima Nova Bold.otf">
             <string>ProximaNova-Bold</string>
         </array>
@@ -55,7 +58,7 @@
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Posted 2hrs 20mins ago" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sKk-jF-aCp">
                                                         <rect key="frame" x="43" y="29.333333333333332" width="107" height="12.333333333333332"/>
                                                         <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="10"/>
-                                                        <nil key="textColor"/>
+                                                        <color key="textColor" red="0.64313725490196072" green="0.6705882352941176" blue="0.71764705882352942" alpha="1" colorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FlG-jx-Bie">
@@ -116,7 +119,7 @@
                                                     </collectionView>
                                                     <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="Kkk-gx-GIi">
                                                         <rect key="frame" x="139.66666666666666" y="264.33333333333331" width="73" height="25.666666666666686"/>
-                                                        <color key="pageIndicatorTintColor" name="GrayText"/>
+                                                        <color key="pageIndicatorTintColor" name="white"/>
                                                         <color key="currentPageIndicatorTintColor" name="DarkBlue"/>
                                                     </pageControl>
                                                     <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xk9-Xt-8QR">
@@ -218,11 +221,11 @@
                                                         </constraints>
                                                     </stackView>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="faH-kZ-OE2">
-                                                        <rect key="frame" x="272.33333333333331" y="16" width="65.666666666666686" height="20"/>
+                                                        <rect key="frame" x="276.66666666666669" y="16" width="61.333333333333314" height="20"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Carpenter" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ne7-Qq-54x">
-                                                                <rect key="frame" x="9.9999999999999964" y="4.0000000000000009" width="45.666666666666657" height="12.333333333333336"/>
-                                                                <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="10"/>
+                                                                <rect key="frame" x="10" y="4.6666666666666856" width="41.333333333333336" height="11"/>
+                                                                <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="9"/>
                                                                 <color key="textColor" name="AppWhite"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
@@ -293,8 +296,8 @@
                                                         </constraints>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="g0J-lb-eqJ">
-                                                        <rect key="frame" x="26" y="0.0" width="241" height="22"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <rect key="frame" x="21" y="0.0" width="246" height="22"/>
+                                                        <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="17"/>
                                                         <color key="textColor" name="GrayText"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -304,7 +307,7 @@
                                                     <constraint firstItem="g0J-lb-eqJ" firstAttribute="top" secondItem="DSz-ag-zSF" secondAttribute="top" id="M5S-ho-TgM"/>
                                                     <constraint firstAttribute="bottom" secondItem="g0J-lb-eqJ" secondAttribute="bottom" id="MtG-nP-dW3"/>
                                                     <constraint firstItem="Rv4-hD-TAN" firstAttribute="leading" secondItem="DSz-ag-zSF" secondAttribute="leading" id="OEz-HZ-hfB"/>
-                                                    <constraint firstItem="g0J-lb-eqJ" firstAttribute="leading" secondItem="Rv4-hD-TAN" secondAttribute="trailing" constant="10" id="aQE-MR-BGj"/>
+                                                    <constraint firstItem="g0J-lb-eqJ" firstAttribute="leading" secondItem="Rv4-hD-TAN" secondAttribute="trailing" constant="5" id="aQE-MR-BGj"/>
                                                     <constraint firstItem="Rv4-hD-TAN" firstAttribute="top" secondItem="DSz-ag-zSF" secondAttribute="top" constant="1" id="fY8-zo-itK"/>
                                                     <constraint firstAttribute="trailing" secondItem="g0J-lb-eqJ" secondAttribute="trailing" id="xda-ws-G9o"/>
                                                 </constraints>
@@ -468,6 +471,9 @@
         </namedColor>
         <namedColor name="GrayText">
             <color red="0.60000002384185791" green="0.60000002384185791" blue="0.60000002384185791" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="white">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

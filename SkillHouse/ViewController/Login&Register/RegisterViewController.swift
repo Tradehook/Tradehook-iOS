@@ -75,6 +75,7 @@ class RegisterViewController: UIViewController {
         
         firstNameTF.placeholder = "COMAN_ENTER_FIRST_NAME".localized
         firstNameTF.delegate = self
+        firstNameTF.font = UIFont().Bold(for: .size_16)
         firstNameLabel.text = "COMAN_FIRST_NAME".localized
         firstNameHoldView.layer.cornerRadius = firstNameHoldView.frame.height / 2
         firstNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -82,6 +83,7 @@ class RegisterViewController: UIViewController {
         
         lastNameTF.placeholder = "COMAN_ENTER_LAST_NAME".localized
         lastNameTF.delegate = self
+        lastNameTF.font = UIFont().Bold(for: .size_16)
         lastNameLabel.text = "COMAN_LAST_NAME".localized
         lastNameHoldView.layer.cornerRadius = lastNameHoldView.frame.height / 2
         lastNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -89,6 +91,7 @@ class RegisterViewController: UIViewController {
         
         emailAddressTF.placeholder = "COMAN_ENTER_EMAIL_ADDRESS".localized
         emailAddressTF.delegate = self
+        emailAddressTF.font = UIFont().Bold(for: .size_16)
         emailAddressLabel.text = "COMAN_EMAIL_ADDRESS".localized
         emailAddressHoldView.layer.cornerRadius = emailAddressHoldView.frame.height / 2
         emailAddressHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -96,6 +99,7 @@ class RegisterViewController: UIViewController {
         
         phoneNumberTF.placeholder = "COMAN_ENTER_PHONE_NUMBER".localized
         phoneNumberTF.delegate = self
+        phoneNumberTF.font = UIFont().Bold(for: .size_16)
         phoneNumberLabel.text = "COMAN_PHONE_NUMBERE".localized
         phoneNumberHoldView.layer.cornerRadius = phoneNumberHoldView.frame.height / 2
         phoneNumberHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -103,6 +107,7 @@ class RegisterViewController: UIViewController {
         
         addressTF.placeholder = "COMAN_ENTER_ADDRESS".localized
         addressTF.delegate = self
+        addressTF.font = UIFont().Bold(for: .size_16)
         addressLabel.text = "COMAN_ADDRESS".localized
         addressHoldView.layer.cornerRadius = addressHoldView.frame.height / 2
         addressHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -110,6 +115,7 @@ class RegisterViewController: UIViewController {
         
         abnNumTF.placeholder = "COMAN_ENTER_ABN".localized
         abnNumTF.delegate = self
+        abnNumTF.font = UIFont().Bold(for: .size_16)
         abnNumLabel.text = "COMAN_ABN".localized
         abnNumHoldView.layer.cornerRadius = abnNumHoldView.frame.height / 2
         abnNumHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -117,6 +123,7 @@ class RegisterViewController: UIViewController {
         
         passwordNumTF.placeholder = "COMAN_ENTER_PASSWORD".localized
         passwordNumTF.delegate = self
+        passwordNumTF.font = UIFont().Bold(for: .size_16)
         passwordLabel.text = "COMAN_PASSWORD".localized
         passwordHoldView.layer.cornerRadius = passwordHoldView.frame.height / 2
         passwordHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -124,12 +131,13 @@ class RegisterViewController: UIViewController {
         
         registerButton.layer.cornerRadius = registerButton.frame.height / 2
         registerButton.setTitle("COMAN_REGISTER".localized, for: .normal)
+        registerButton.titleLabel?.font = UIFont().Bold(for: .size_15)
         
         // SIGN_IN Label
         let attributedString = NSMutableAttributedString(string: "ALREADY_SIGN_IN_MES".localized)
         let resendRange = ("ALREADY_SIGN_IN_MES".localized as NSString).range(of: "COMEN_SIGN_IN".localized)
         let firstRange = ("ALREADY_SIGN_IN_MES".localized as NSString).range(of: "COMEN_SIGN_IN_FIRST_TEXT".localized)
-        attributedString.addAttribute(.foregroundColor, value: UIColor.blue, range: resendRange)
+        attributedString.addAttribute(.foregroundColor, value: UIColor.appBlue, range: resendRange)
         attributedString.addAttribute(.foregroundColor, value: UIColor.appGrayColor?.cgColor ?? UIColor.black, range: firstRange)
         signInLabel.attributedText = attributedString
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTapOnLabel(_:)))

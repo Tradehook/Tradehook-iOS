@@ -46,6 +46,10 @@ class LoginViewController: UIViewController {
         emileLabel.text = "COMAN_EMAIL_ADDRESS".localized
         passwordLabel.text = "COMAN_PASSWORD".localized
         passwordTF.placeholder = "COMAN_ENTER_PASSWORD".localized
+        passwordTF.font = UIFont().Bold(for: FontSize.size_16)
+        emailTF.font = UIFont().Bold(for: FontSize.size_16)
+        forgetButton.titleLabel?.font = UIFont().regular(for: FontSize.size_14)
+        loginButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_15)
         passwordTF.delegate = self
         emailTF.placeholder = "COMAN_ENTER_EMAIL_ADDRESS".localized
         emailTF.delegate = self
@@ -56,6 +60,7 @@ class LoginViewController: UIViewController {
         
         loginButton.layer.cornerRadius = loginButton.frame.height/2
         createAccount.layer.cornerRadius = createAccount.frame.height/2
+        createAccount.titleLabel?.font = UIFont().Bold(for: .size_15)
         
         emailHoldView.layer.cornerRadius = emailHoldView.frame.height/2
         emailHoldView.layer.borderWidth = 1

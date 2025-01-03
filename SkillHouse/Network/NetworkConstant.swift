@@ -64,9 +64,11 @@ enum API {
     case postLikeUnlike(params : [String : Any])
     case jobLikeUnlike(params : [String : Any])
     case getPostDetails(postId: Int)
+    case getJobDetails(jobId: Int)
     case withdrawJobs(params: [String : Any])
     case complatedJobRateus(params: [String : Any])
     case markComplatedJob(jobId: Int)
+    case setEndorsement(params: [String : Any])
     
     case getConnectionList(params : [String : Any])
     case traderSearch(params : [String : Any])
@@ -76,6 +78,7 @@ enum API {
     
     // Chat Details
     case authEndpoint(params : [String : Any])
+    case setActiveStatus(params : [String : Any])
     case sendMessage(params : [String : Any],file:Data,isVideo:Bool)
     case fetchMessages(params : [String : Any])
     case chatWithFriendUserList(params : [String : Any])
@@ -94,7 +97,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.getJobDetails,.setActiveStatus,.setEndorsement:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .chatWithFriendUserList:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
@@ -160,6 +163,8 @@ extension API : TargetType {
             return "/api/v1/account/deactivate"
         case .userNotificationPreferences:
             return "/api/v1/notification/setting"
+        case .setEndorsement:
+            return "/api/v1/post/endorsement/status"
             
         case .getPostListing:
             return "/api/v1/post/listing"
@@ -182,6 +187,8 @@ extension API : TargetType {
             return "/api/v1/job/like-dislike"
         case .getPostDetails(let postId):
             return "/api/v1/post/view/\(postId)"
+        case .getJobDetails(let jobId):
+            return "/api/v1/job/view/\(jobId)"
         case .withdrawJobs:
             return "/api/v1/job/withdraw"
         case .complatedJobRateus:
@@ -204,6 +211,8 @@ extension API : TargetType {
             // Chat Details
         case .authEndpoint:
             return "/messages/api/chat/auth"
+        case .setActiveStatus:
+            return "/messages/api/setActiveStatus"
         case .sendMessage:
             return "/messages/api/sendMessage"
         case .fetchMessages:
@@ -222,9 +231,9 @@ extension API : TargetType {
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.setActiveStatus,.setEndorsement:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList,.jobListingForMap:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList,.jobListingForMap,.getJobDetails:
             return .get
         }
     }
@@ -383,12 +392,16 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .getPostDetails:
             return .requestPlain
+        case .getJobDetails:
+            return .requestPlain
         case .withdrawJobs(let param):
             return .requestData(param.toJsonData())
         case .complatedJobRateus(let param):
             return .requestData(param.toJsonData())
         case .markComplatedJob(let param):
             return .requestPlain
+        case .setEndorsement(let param):
+            return .requestData(param.toJsonData())
             
         case .getConnectionList(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
@@ -403,6 +416,8 @@ extension API : TargetType {
             
             // Chat APIs
         case .authEndpoint(let param):
+            return .requestParameters(parameters: param, encoding: JSONEncoding.default)
+        case .setActiveStatus(let param):
             return .requestParameters(parameters: param, encoding: JSONEncoding.default)
         case .sendMessage(let param, let file,let isVideo):
             var multiData: [Moya.MultipartFormData] = []

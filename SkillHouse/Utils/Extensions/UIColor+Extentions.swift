@@ -8,4 +8,5 @@ extension UIColor {
     /// #F9F7F4
     static let borderColor                                    = UIColor(named: "BorderColor") // D5DBE5
     static let appGrayColor                                   = UIColor(named: "AppGray") // A4ABB7
+    static let darkColor                                   = UIColor(named: "DarkGray") // 202124
 }

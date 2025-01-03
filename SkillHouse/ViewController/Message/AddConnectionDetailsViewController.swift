@@ -44,6 +44,7 @@ class AddConnectionDetailsViewController: UIViewController {
         
         self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
         self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
+        self.searchTF.font = UIFont().Bold(for: FontSize.size_15)
     }
     
     @objc func textFieldDidChange(textField: UITextField){
@@ -86,7 +87,7 @@ class AddConnectionDetailsViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
-                    self.connectionViewModule.allUserDetails.data?.remove(at: index)
+                    self.connectionViewModule.allUserDetails.data?[index].is_request_sent = true
                     self.connectionTableView.reloadData()
                 }
             }else {

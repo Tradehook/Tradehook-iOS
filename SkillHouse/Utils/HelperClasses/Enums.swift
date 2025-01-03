@@ -164,3 +164,18 @@ enum SideMenuWebViewOption : String {
     case help
     case terms
 }
+
+
+enum NotificationType: String {
+    case agencyJobAccept = "agency_job_accept"
+    case agencyJobRequestBidUpdate = "agency_job_request_bid_update"
+    case agencyJobWithdrawCancel = "agency_job_withdraw_cancel"
+    case agencyReportTrader = "agency_report_trader"
+    case agencyJobComplete = "agency_job_complete"
+    case upcomingJobAccept = "upcoming_job_accept"
+    case agencyEndorsementPost = "agency_endorsement_post"
+    case sendFriendRequest = "send_friend_request"
+    case acceptFriendRequest = "accept_friend_request"
+    case friendMessageSent = "friend_message_sent"
+    case agencyMessageSent = "agency_message_sent"
+}

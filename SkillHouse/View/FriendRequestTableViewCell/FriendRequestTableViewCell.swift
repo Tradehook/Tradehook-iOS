@@ -29,7 +29,7 @@ class FriendRequestTableViewCell: UITableViewCell {
         
         self.userNameLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.userSkillNameLabel.font = UIFont().regular(for: FontSize.size_13)
-        self.inviteButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_14)
+        self.inviteButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
         self.inviteButton.layer.cornerRadius = self.inviteButton.layer.frame.size.height / 2
         
         self.holdView.layer.cornerRadius = 20

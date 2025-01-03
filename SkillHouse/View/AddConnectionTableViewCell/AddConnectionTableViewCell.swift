@@ -13,6 +13,7 @@ protocol AddConnectionTableViewCellDelegate: AnyObject {
 
 class AddConnectionTableViewCell: UITableViewCell {
 
+    @IBOutlet weak var widthConst: NSLayoutConstraint!
     @IBOutlet weak var holdView: UIView!
     @IBOutlet weak var inviteButton: UIButton!
     @IBOutlet weak var userSkillNameLabel: UILabel!
@@ -28,7 +29,7 @@ class AddConnectionTableViewCell: UITableViewCell {
         
         self.userNameLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.userSkillNameLabel.font = UIFont().regular(for: FontSize.size_13)
-        self.inviteButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_14)
+        self.inviteButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_12)
         self.inviteButton.layer.cornerRadius = self.inviteButton.layer.frame.size.height / 2
         
         self.holdView.layer.cornerRadius = 20
@@ -48,6 +49,16 @@ class AddConnectionTableViewCell: UITableViewCell {
         if let image = users.profile_picture {
             let placeholder = UIImage(named: "ic_profile")
             self.profileImages.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
+        }
+        
+        if users.is_request_sent == true {
+            inviteButton.setTitle("Already Sent", for: .normal)
+            widthConst.constant = 115
+            inviteButton.isEnabled = false
+        } else {
+            inviteButton.setTitle("Invite", for: .normal)
+            widthConst.constant = 70
+            inviteButton.isEnabled = true
         }
     }
     

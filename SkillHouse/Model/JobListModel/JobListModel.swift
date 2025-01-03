@@ -15,6 +15,13 @@ struct JobListModel : Codable {
     var meta : PaginationInfo?
 }
 
+//MARK: - Job Detail Model
+struct JobDetais : Codable {
+    var status : Bool?
+    var message : String?
+    var data : JobListDetails?
+}
+
 struct JobListDetails: Codable {
     var id: Int?
     var title: String?

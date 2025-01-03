@@ -44,7 +44,7 @@ class GetYourCodeViewController: UIViewController {
         let attributedString = NSMutableAttributedString(string: "RESEND_OTP_TEXT".localized)
         let resendRange = ("RESEND_OTP_TEXT".localized as NSString).range(of: "RESEND_CODE".localized)
         let firstRange = ("RESEND_OTP_TEXT".localized as NSString).range(of: "FIRST_RANGE".localized)
-        attributedString.addAttribute(.foregroundColor, value: UIColor.blue, range: resendRange)
+        attributedString.addAttribute(.foregroundColor, value: UIColor.appBlue, range: resendRange)
         attributedString.addAttribute(.foregroundColor, value: UIColor.appGrayColor?.cgColor ?? UIColor.black, range: firstRange)
         resendLabel.attributedText = attributedString
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(resendOTP(_:)))

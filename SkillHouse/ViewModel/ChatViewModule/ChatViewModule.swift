@@ -47,6 +47,18 @@ class ChatViewModule {
         }
     }
     
+    //MARK: - Set Active Status
+    func setActiveStatus(params: [String:Any], completion: @escaping ( ActiveModel? ,String? , String?) -> Void) {
+        NetworkManager.share.setActiveStatus(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - Send Message Module
     func sendMessage(params: [String:Any],file:Data,isVideo: Bool, completion: @escaping ( SendMessageModel? ,String? , String?) -> Void) {
         NetworkManager.share.sendMessage(params: params, file: file, isVideo: isVideo) { (response) in

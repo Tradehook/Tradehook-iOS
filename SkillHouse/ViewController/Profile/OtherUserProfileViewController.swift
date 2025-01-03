@@ -96,6 +96,9 @@ class OtherUserProfileViewController: UIViewController {
         self.connectLabel.text = "CONNECTIONS".localized
         self.ratingLabel.text = "RATING".localized
         
+        self.profileImage.layer.borderWidth = 1
+        self.profileImage.layer.borderColor = UIColor.white.cgColor
+        
         DispatchQueue.main.async {
             let viewHeight = self.view.frame.size.height
             self.collectionViewHeightConst.constant = (viewHeight - 410)

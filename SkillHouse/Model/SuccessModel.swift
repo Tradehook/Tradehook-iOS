@@ -24,3 +24,7 @@ struct Base64Model: Codable {
     let message: String
     let data: String?
 }
+
+struct ActiveModel: Codable {
+    let status : Int?
+}

@@ -100,6 +100,8 @@ class TabbarViewController: UIViewController {
         setupProfileMove()
         tokenExperied()
         homeTabSelection()
+        workTabSelection()
+        messageTabSelection()
     }
     
     func tokenExperied() {
@@ -180,6 +182,25 @@ class TabbarViewController: UIViewController {
             }
             self.homeVC?.homeModule.homeFeedClearData()
             self.homeVC?.getHomeFeed()
+        }
+    }
+    
+    func workTabSelection() {
+        moveToWorkTab = {
+            self.setupTabbarView(tabView: self.workHoldView)
+            self.workIcon.image = UIImage(named: "ic_selected_work")
+            self.hideContainer(hideView: self.workContainersView)
+            self.isAddPostSelected = false
+        }
+    }
+    
+    func messageTabSelection() {
+        moveToMessageTab = {
+            self.setupTabbarView(tabView: self.messageHoldView)
+            self.messageIcon.image = UIImage(named: "ic_message_selected")
+            self.hideContainer(hideView: self.messageContainerView)
+            self.isAddPostSelected = false
+            self.messageVC?.chatWithFriendUserList(search: "")
         }
     }
     
