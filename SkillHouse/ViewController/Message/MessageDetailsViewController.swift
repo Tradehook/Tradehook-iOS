@@ -32,12 +32,18 @@ class MessageDetailsViewController: UIViewController {
     var chatViewModule = ChatViewModule()
     var postViewModule = PostViewModule()
     var mediaType = MediaPickerHelper()
-    
+    var userViewModule = LoginViewModule()
     var userDetail = UsersListInfo()
+    var isNotification = false
+    var userId = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupUI()
+        if userId == 0 {
+            setupUI()
+        } else {
+            getUserDetails()
+        }
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -91,6 +97,24 @@ class MessageDetailsViewController: UIViewController {
         
         reportView.submitTapped =  { reportComment , postId in
             self.userPostReport(modelId: postId, reportComment: reportComment)
+        }
+    }
+    
+    // Get User API
+    func getUserDetails(){
+        let param : [String : Any] = ["user_id" : userId ]
+        userLoginModule.getUserProfile(params: param) { data, status, mes in
+            if data?.status ?? false {
+                if let userDetails = data?.data {
+                    self.userDetail.id = userDetails.id
+                    self.userDetail.first_name = userDetails.first_name
+                    self.userDetail.last_name = userDetails.last_name
+                    self.userDetail.profile_picture = userDetails.profile_picture
+                    self.setupUI()
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
         }
     }
     

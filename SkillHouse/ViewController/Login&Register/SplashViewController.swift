@@ -37,7 +37,7 @@ class SplashViewController: UIViewController {
         
 //        self.getStartHoldView.layer.cornerRadius = getStartHoldView.frame.size.height / 2
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.email?.isEmpty == false {
                 // User Profile Create
                 var userDetails = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)

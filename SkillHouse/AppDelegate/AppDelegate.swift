@@ -11,9 +11,10 @@ import GoogleMaps
 import GooglePlaces
 import Firebase
 import FirebaseMessaging
+import UserNotifications
 
 @main
-class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
+class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNotificationCenterDelegate {
 
     var window: UIWindow?
     static let shareInstance = AppDelegate()
@@ -27,7 +28,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
         GMSPlacesClient.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
         FirebaseApp.configure()
         setupNotify(application: application)
-        navigate()
+//        navigate()
+        UNUserNotificationCenter.current().delegate = self
+        // Check if launched from a notification
+        if let remoteNotification = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
+            DispatchQueue.main.async {
+                let state = application.applicationState
+                switch state {
+                case .inactive, .background:
+                    // App was in background or inactive
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                        self.handleNotification(userInfo: remoteNotification)
+                    }
+                case .active:
+                    print("Active")
+                @unknown default:
+                    print("Unknown application state.")
+                }
+            }
+        }
         return true
     }
     
@@ -63,13 +82,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
     
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         print("FCM: userNotificationCenter willPresent notification")
+//        let userInfo = notification.request.content.userInfo
+//        // App was in background or inactive
+//        DispatchQueue.main.async {
+//            self.handleNotification(userInfo: userInfo)
+//        }
         completionHandler([.alert, .sound, .badge])
     }
     
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         let userInfo = response.notification.request.content.userInfo
-        print(userInfo)
-        handleNotification(userInfo: userInfo)
+        // App was in background or inactive
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            self.handleNotification(userInfo: userInfo)
+        }
         completionHandler()
     }
     
@@ -109,8 +135,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
 //            return
 //        }
         print("user info ",userInfo)
-        
-        handleNotification(userInfo: userInfo)
+        let state = application.applicationState
+        switch state {
+        case .inactive, .background:
+            // App was in background or inactive
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                self.handleNotification(userInfo: userInfo)
+            }
+        case .active:
+            print("Active")
+        @unknown default:
+            print("Unknown application state.")
+        }
     }
     
     func handleNotification(userInfo:[AnyHashable:Any]){
@@ -120,7 +156,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
                 // Login Check
                 switch types {
                     // Move To Job
-                case NotificationType.agencyJobComplete.rawValue,NotificationType.upcomingJobAccept.rawValue,NotificationType.agencyJobRequestBidUpdate.rawValue,NotificationType.agencyReportTrader.rawValue :
+                case NotificationType.agencyJobComplete.rawValue,NotificationType.upcomingJobAccept.rawValue,NotificationType.agencyJobRequestBidUpdate.rawValue,NotificationType.agencyReportTrader.rawValue,NotificationType.agencyJobWithdrawCancel.rawValue :
                   
                     if let jobId = userInfo["id"] as? String {
                         moveJobVC(notificationType: types,jobId: jobId)
@@ -154,53 +190,123 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
     }
     
     func moveJobVC(notificationType: String,jobId: String = "") {
-        window = UIWindow(frame: UIScreen.main.bounds)
-        let mainStoryboard: UIStoryboard = UIStoryboard(name: "JobList", bundle: nil)
-        let viewController = mainStoryboard.instantiateViewController(withIdentifier: "JobListingDetailsViewController") as! JobListingDetailsViewController
-        viewController.jobId = Int(jobId) ?? 0
-        let navController = UINavigationController(rootViewController: viewController)
-        window?.rootViewController = navController
-        window?.makeKeyAndVisible()
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let sceneDelegate = scene.delegate as? SceneDelegate,
+              let window = sceneDelegate.window,
+              let rootVC = window.rootViewController else {
+            print("Unable to access the window or rootViewController.")
+            return
+        }
+        
+        // Proceed with redirection using rootVC
+        // Example: Push a new view controller onto the navigation stack
+        if let navController = rootVC as? UINavigationController {
+            // Instantiate the desired view controller
+            let storyboard = UIStoryboard(name: "JobList", bundle: nil)
+            if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "JobListingDetailsViewController") as? JobListingDetailsViewController {
+                jobDetailsVC.jobId = Int(jobId) ?? 0
+                navController.pushViewController(jobDetailsVC, animated: true)
+            }
+        } else {
+            // If rootVC is not a UINavigationController, handle accordingly
+            print("Root view controller is not a UINavigationController.")
+        }
     }
     
     func movePostVC(notificationType: String,postId: String = "") {
-        window = UIWindow(frame: UIScreen.main.bounds)
-        let mainStoryboard: UIStoryboard = UIStoryboard(name: "Home", bundle: nil)
-        let viewController = mainStoryboard.instantiateViewController(withIdentifier: "PostDetailsViewController") as! PostDetailsViewController
-        viewController.postId = Int(postId) ?? 0
-        let navController = UINavigationController(rootViewController: viewController)
-        window?.rootViewController = navController
-        window?.makeKeyAndVisible()
+        
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let sceneDelegate = scene.delegate as? SceneDelegate,
+              let window = sceneDelegate.window,
+              let rootVC = window.rootViewController else {
+            print("Unable to access the window or rootViewController.")
+            return
+        }
+        
+        // Proceed with redirection using rootVC
+        // Example: Push a new view controller onto the navigation stack
+        if let navController = rootVC as? UINavigationController {
+            // Instantiate the desired view controller
+            let storyboard = UIStoryboard(name: "Home", bundle: nil)
+            if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "PostDetailsViewController") as? PostDetailsViewController {
+                jobDetailsVC.postId = Int(postId) ?? 0
+                navController.pushViewController(jobDetailsVC, animated: true)
+            }
+        } else {
+            // If rootVC is not a UINavigationController, handle accordingly
+            print("Root view controller is not a UINavigationController.")
+        }
     }
     
     func moveFriendListVC(notificationType: String) {
-        window = UIWindow(frame: UIScreen.main.bounds)
-        let mainStoryboard: UIStoryboard = UIStoryboard(name: "Home", bundle: nil)
-        let viewController = mainStoryboard.instantiateViewController(withIdentifier: "ConnectionListManageViewController") as! ConnectionListManageViewController
-        viewController.isNotification = true
-        let navController = UINavigationController(rootViewController: viewController)
-        window?.rootViewController = navController
-        window?.makeKeyAndVisible()
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let sceneDelegate = scene.delegate as? SceneDelegate,
+              let window = sceneDelegate.window,
+              let rootVC = window.rootViewController else {
+            print("Unable to access the window or rootViewController.")
+            return
+        }
+        
+        // Proceed with redirection using rootVC
+        // Example: Push a new view controller onto the navigation stack
+        if let navController = rootVC as? UINavigationController {
+            // Instantiate the desired view controller
+            let storyboard = UIStoryboard(name: "Home", bundle: nil)
+            if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "ConnectionListManageViewController") as? ConnectionListManageViewController {
+                navController.pushViewController(jobDetailsVC, animated: true)
+            }
+        } else {
+            // If rootVC is not a UINavigationController, handle accordingly
+            print("Root view controller is not a UINavigationController.")
+        }
     }
     
     func moveOtherUserVC(notificationType: String,otherUserId: String = "") {
-        window = UIWindow(frame: UIScreen.main.bounds)
-        let mainStoryboard: UIStoryboard = UIStoryboard(name: "Home", bundle: nil)
-        let viewController = mainStoryboard.instantiateViewController(withIdentifier: "OtherUserProfileViewController") as! OtherUserProfileViewController
-        viewController.userId =  Int(otherUserId) ?? 0
-        let navController = UINavigationController(rootViewController: viewController)
-        window?.rootViewController = navController
-        window?.makeKeyAndVisible()
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let sceneDelegate = scene.delegate as? SceneDelegate,
+              let window = sceneDelegate.window,
+              let rootVC = window.rootViewController else {
+            print("Unable to access the window or rootViewController.")
+            return
+        }
+        
+        // Proceed with redirection using rootVC
+        // Example: Push a new view controller onto the navigation stack
+        if let navController = rootVC as? UINavigationController {
+            // Instantiate the desired view controller
+            let storyboard = UIStoryboard(name: "Home", bundle: nil)
+            if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "OtherUserProfileViewController") as? OtherUserProfileViewController {
+                navController.pushViewController(jobDetailsVC, animated: true)
+            }
+        } else {
+            // If rootVC is not a UINavigationController, handle accordingly
+            print("Root view controller is not a UINavigationController.")
+        }
     }
     
     func moveMessegeDetailUserVC(notificationType: String,otherUserId: String = "") {
-        window = UIWindow(frame: UIScreen.main.bounds)
-        let mainStoryboard: UIStoryboard = UIStoryboard(name: "Home", bundle: nil)
-        let viewController = mainStoryboard.instantiateViewController(withIdentifier: "MessageDetailsViewController") as! MessageDetailsViewController
-//        viewController.userId =  Int(otherUserId) ?? 0
-        let navController = UINavigationController(rootViewController: viewController)
-        window?.rootViewController = navController
-        window?.makeKeyAndVisible()
+        
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let sceneDelegate = scene.delegate as? SceneDelegate,
+              let window = sceneDelegate.window,
+              let rootVC = window.rootViewController else {
+            print("Unable to access the window or rootViewController.")
+            return
+        }
+        
+        // Proceed with redirection using rootVC
+        // Example: Push a new view controller onto the navigation stack
+        if let navController = rootVC as? UINavigationController {
+            // Instantiate the desired view controller
+            let storyboard = UIStoryboard(name: "Home", bundle: nil)
+            if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "MessageDetailsViewController") as? MessageDetailsViewController {
+                jobDetailsVC.userId = Int(otherUserId) ?? 0
+                navController.pushViewController(jobDetailsVC, animated: true)
+            }
+        } else {
+            // If rootVC is not a UINavigationController, handle accordingly
+            print("Root view controller is not a UINavigationController.")
+        }
     }
 }
 
