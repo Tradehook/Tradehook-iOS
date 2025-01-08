@@ -1719,7 +1719,7 @@
                                                                         <rect key="frame" x="0.0" y="0.0" width="353" height="91.333333333333329"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6dg-ay-RpN">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="20" id="smL-2N-j49"/>
                                                                                 </constraints>
@@ -1769,7 +1769,7 @@
                                                                         <rect key="frame" x="0.0" y="106.33333333333331" width="353" height="91.333333333333314"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ic0-cb-Uoa">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="20" id="WdJ-Ju-7ik"/>
                                                                                 </constraints>
@@ -1819,7 +1819,7 @@
                                                                         <rect key="frame" x="0.0" y="212.66666666666671" width="353" height="91.333333333333343"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XjJ-7u-zeU">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="20" id="RIB-Wk-IxI"/>
                                                                                 </constraints>
@@ -1869,7 +1869,7 @@
                                                                         <rect key="frame" x="0.0" y="319" width="353" height="91.333333333333314"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Mtt-f0-l33">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="20" id="rEb-lf-cQB"/>
                                                                                 </constraints>
@@ -1919,7 +1919,7 @@
                                                                         <rect key="frame" x="0.0" y="425.33333333333337" width="353" height="91.333333333333371"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fzG-Kg-Q8O">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="20" id="QRa-V1-xnr"/>
                                                                                 </constraints>
@@ -1969,7 +1969,7 @@
                                                                         <rect key="frame" x="0.0" y="531.66666666666663" width="353" height="91"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lBS-gg-MUc">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="36"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="36"/>
                                                                                 <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="16"/>
                                                                                 <nil key="textColor"/>
                                                                                 <nil key="highlightedColor"/>
@@ -2016,7 +2016,7 @@
                                                                         <rect key="frame" x="0.0" y="637.66666666666663" width="353" height="95.333333333333371"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0DJ-HY-Qwl">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="20" id="I6t-Ze-cZJ"/>
                                                                                 </constraints>
@@ -2066,7 +2066,7 @@
                                                                         <rect key="frame" x="0.0" y="748" width="353" height="110"/>
                                                                         <subviews>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zF8-Pc-TEG">
-                                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="20" id="sbr-6X-zmD"/>
                                                                                 </constraints>
@@ -2128,7 +2128,7 @@
                                                         <rect key="frame" x="20" y="1111" width="353" height="160"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Fs-4a-Duj">
-                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" constant="20" id="S0X-FN-c11"/>
                                                                 </constraints>
@@ -2229,7 +2229,7 @@
                                                         <rect key="frame" x="20" y="1286" width="353" height="160.33333333333326"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6jt-n3-AV2">
-                                                                <rect key="frame" x="0.0" y="0.0" width="38.333333333333336" height="20"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="39.333333333333336" height="20"/>
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" constant="20" id="fvt-N2-AIB"/>
                                                                 </constraints>
@@ -2490,7 +2490,7 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemRedColor">
-            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

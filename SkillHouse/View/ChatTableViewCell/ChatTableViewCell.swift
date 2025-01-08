@@ -28,7 +28,7 @@ class ChatTableViewCell: UITableViewCell {
     @IBOutlet weak var receiverHoldView: UIView!
     @IBOutlet weak var receiverMessageTimeLabel: UILabel!
     @IBOutlet weak var receiverProfileImage: UIImageView!
-    
+    @IBOutlet weak var receiverAttchmentTimeLabel: UILabel!
     
     @IBOutlet weak var senderTextMessageBackView: UIView!
     @IBOutlet weak var senderHoldView: UIView!
@@ -40,6 +40,7 @@ class ChatTableViewCell: UITableViewCell {
     @IBOutlet weak var senderTextMessageLabel: UILabel!
     @IBOutlet weak var senderTextMessageHoldView: UIView!
     @IBOutlet weak var senderMessageTimeLabel: UILabel!
+    @IBOutlet weak var senderAttchmentTimeLabel: UILabel!
     @IBOutlet weak var senderProfileImage: UIImageView!
     
     var delegate: ChatTableViewCellDelegate?
@@ -64,6 +65,7 @@ class ChatTableViewCell: UITableViewCell {
         self.receiverProfileImage.layer.cornerRadius = self.receiverProfileImage.frame.size.height / 2
         self.receiverTextMessageLabel.font = UIFont().regular(for: FontSize.size_13)
         self.receiverMessageTimeLabel.font = UIFont().regular(for: FontSize.size_11)
+        self.receiverAttchmentTimeLabel.font = UIFont().regular(for: FontSize.size_11)
         
         self.receiverTextMessageHoldView.clipsToBounds = true
         self.receiverTextMessageHoldView.layer.cornerRadius = 20
@@ -100,6 +102,7 @@ class ChatTableViewCell: UITableViewCell {
         self.senderProfileImage.layer.cornerRadius = self.senderProfileImage.frame.size.height / 2
         self.senderTextMessageLabel.font = UIFont().regular(for: FontSize.size_13)
         self.senderMessageTimeLabel.font = UIFont().regular(for: FontSize.size_11)
+        self.senderAttchmentTimeLabel.font = UIFont().regular(for: FontSize.size_11)
         
         self.senderTextMessageHoldView.clipsToBounds = true
         self.senderTextMessageHoldView.layer.cornerRadius = 20
@@ -161,6 +164,7 @@ class ChatTableViewCell: UITableViewCell {
             self.receiverVideoHoldView.isHidden = true
             self.receiverImageHoldView.isHidden = true
             self.receiverMessageTimeLabel.text = convertDateToRelativeFormat(dateString: fatchMessagesDetail.timeAgo ?? "")
+            self.receiverAttchmentTimeLabel.text = convertDateToRelativeFormat(dateString: fatchMessagesDetail.timeAgo ?? "")
             let placeholder = UIImage(named: "ic_profile")
             self.receiverProfileImage.sd_setImage(with: URL(string: APIUrl.baseUrl + "/" + (fatchMessagesDetail.from_user?.profile_picture ?? "")), placeholderImage: placeholder, options: [], completed: nil)
             
@@ -170,6 +174,7 @@ class ChatTableViewCell: UITableViewCell {
                 self.receiverVideoHoldView.isHidden = true
                 self.receiverImageHoldView.isHidden = true
                 self.receiverTextMessageLabel.text = fatchMessagesDetail.body
+                self.receiverAttchmentTimeLabel.isHidden = true
             } else if isImage(from: fatchMessagesDetail.attachment ?? "") == false{
                 // Video
                 self.receiverTextMessageBackView.isHidden = true
@@ -179,6 +184,7 @@ class ChatTableViewCell: UITableViewCell {
                     self.receiverVideoImageHoldView.image = image
                 }
                 recevierVideo = fatchMessagesDetail.attachment ?? ""
+                self.receiverAttchmentTimeLabel.isHidden = false
             } else if isImage(from: fatchMessagesDetail.attachment ?? "") == true {
                 // Image
                 self.receiverTextMessageBackView.isHidden = true
@@ -188,6 +194,7 @@ class ChatTableViewCell: UITableViewCell {
                     let placeholder = UIImage(named: "ic_profile")
                     self.receiverImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
                 }
+                self.receiverAttchmentTimeLabel.isHidden = false
                 recevierImage = fatchMessagesDetail.attachment ?? ""
             } else {
                 // No Define any one
@@ -202,6 +209,7 @@ class ChatTableViewCell: UITableViewCell {
             self.senderVideoHoldView.isHidden = true
             self.senderImageHoldView.isHidden = true
             self.senderMessageTimeLabel.text = convertDateToRelativeFormat(dateString: fatchMessagesDetail.timeAgo ?? "")
+            self.senderAttchmentTimeLabel.text = convertDateToRelativeFormat(dateString: fatchMessagesDetail.timeAgo ?? "")
             let placeholder = UIImage(named: "ic_profile")
             self.senderProfileImage.sd_setImage(with: URL(string: APIUrl.baseUrl + "/" + (fatchMessagesDetail.from_user?.profile_picture ?? "")), placeholderImage: placeholder, options: [], completed: nil)
             
@@ -211,6 +219,7 @@ class ChatTableViewCell: UITableViewCell {
                 self.senderVideoHoldView.isHidden = true
                 self.senderImageHoldView.isHidden = true
                 self.senderTextMessageLabel.text = fatchMessagesDetail.body
+                self.senderAttchmentTimeLabel.isHidden = true
             } else if isImage(from: fatchMessagesDetail.attachment ?? "") == false{
                 // Video
                 self.senderTextMessageBackView.isHidden = true
@@ -220,6 +229,7 @@ class ChatTableViewCell: UITableViewCell {
                     self.senderVideoImageHoldView.image = image
                 }
                 senderVideo = fatchMessagesDetail.attachment ?? ""
+                self.senderAttchmentTimeLabel.isHidden = false
             } else if isImage(from: fatchMessagesDetail.attachment ?? "") == true {
                 // Image
                 self.senderTextMessageBackView.isHidden = true
@@ -230,6 +240,7 @@ class ChatTableViewCell: UITableViewCell {
                     self.senderImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
                 }
                 senderImage = fatchMessagesDetail.attachment ?? ""
+                self.senderAttchmentTimeLabel.isHidden = false
             } else {
                 // No Define any one
                 self.senderHoldView.isHidden = true

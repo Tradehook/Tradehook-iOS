@@ -14,6 +14,7 @@ protocol MessageListTableViewCellDelegate: AnyObject {
 
 class MessageListTableViewCell: UITableViewCell {
 
+    @IBOutlet weak var messageLabelTrillingConts: NSLayoutConstraint!
     @IBOutlet weak var chatMessageButton: UIButton!
     @IBOutlet weak var removeButton: UIButton!
     @IBOutlet weak var messageNumberLabel: UILabel!
@@ -63,6 +64,7 @@ class MessageListTableViewCell: UITableViewCell {
                 let placeholder = UIImage(named: "ic_profile")
                 self.profileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
             }
+            messageLabelTrillingConts.constant = 5
         } else {
             // Message Cell
             
@@ -95,6 +97,7 @@ class MessageListTableViewCell: UITableViewCell {
             messageNumberHoldView.isHidden = false
             removeButton.isHidden = true
             chatMessageButton.isHidden = true
+            messageLabelTrillingConts.constant = -30
         }
         
     }

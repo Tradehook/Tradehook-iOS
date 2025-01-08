@@ -37,20 +37,20 @@
                                     <constraint firstAttribute="width" constant="55" id="pQ6-dy-plt"/>
                                 </constraints>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Holly Golightly" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nyZ-hj-8QG">
-                                <rect key="frame" x="78.999999999999986" y="23" width="201.66666666666663" height="19.666666666666671"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Holly Golightly" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nyZ-hj-8QG">
+                                <rect key="frame" x="79" y="23" width="161" height="19.666666666666671"/>
                                 <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="16"/>
                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hi, Industry's standard dummy text.." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rWA-f7-hNi">
-                                <rect key="frame" x="78.999999999999986" y="44.666666666666664" width="201.66666666666663" height="16"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hi, Industry's standard dummy text.." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rWA-f7-hNi">
+                                <rect key="frame" x="79" y="44.666666666666664" width="161" height="31.999999999999993"/>
                                 <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="13"/>
                                 <color key="textColor" name="GrayText"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="12mins" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bWV-uG-HCk">
-                                <rect key="frame" x="290.66666666666669" y="26.333333333333329" width="45.333333333333314" height="13"/>
+                                <rect key="frame" x="296" y="26.333333333333329" width="40" height="13"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="40" id="zvT-f8-E6p"/>
                                 </constraints>
@@ -106,15 +106,16 @@
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="bWV-uG-HCk" firstAttribute="leading" secondItem="nyZ-hj-8QG" secondAttribute="trailing" constant="10" id="1oV-rX-WcJ"/>
                             <constraint firstAttribute="height" constant="91" id="2f5-aR-JCq"/>
                             <constraint firstAttribute="trailing" secondItem="bWV-uG-HCk" secondAttribute="trailing" constant="24" id="4RQ-UZ-FNT"/>
                             <constraint firstItem="nyZ-hj-8QG" firstAttribute="top" secondItem="Rft-Ge-8dT" secondAttribute="top" constant="5" id="5X7-d6-5uN"/>
+                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="rWA-f7-hNi" secondAttribute="bottom" constant="5" id="Dpc-2N-AoV"/>
                             <constraint firstItem="rWA-f7-hNi" firstAttribute="trailing" secondItem="nyZ-hj-8QG" secondAttribute="trailing" id="II7-Na-yRa"/>
                             <constraint firstItem="bWV-uG-HCk" firstAttribute="centerY" secondItem="nyZ-hj-8QG" secondAttribute="centerY" id="ILs-IH-VAR"/>
                             <constraint firstItem="rWA-f7-hNi" firstAttribute="top" secondItem="nyZ-hj-8QG" secondAttribute="bottom" constant="2" id="KIT-Ic-NTr"/>
                             <constraint firstItem="h4n-0R-VsA" firstAttribute="leading" secondItem="OJQ-mZ-AhG" secondAttribute="trailing" constant="5" id="Voc-Rh-8AK"/>
                             <constraint firstAttribute="trailing" secondItem="h4n-0R-VsA" secondAttribute="trailing" constant="10" id="W53-EN-7TG"/>
+                            <constraint firstItem="OJQ-mZ-AhG" firstAttribute="leading" secondItem="nyZ-hj-8QG" secondAttribute="trailing" constant="5" id="Ww5-ld-mPC"/>
                             <constraint firstItem="qwr-4w-yFJ" firstAttribute="top" secondItem="bWV-uG-HCk" secondAttribute="bottom" constant="6" id="YJR-q5-7iz"/>
                             <constraint firstItem="nyZ-hj-8QG" firstAttribute="leading" secondItem="Rft-Ge-8dT" secondAttribute="trailing" constant="8" symbolic="YES" id="ZmO-WA-wjN"/>
                             <constraint firstItem="h4n-0R-VsA" firstAttribute="centerY" secondItem="wgd-4f-d5B" secondAttribute="centerY" id="cWT-K2-qe3"/>
@@ -139,6 +140,7 @@
             <connections>
                 <outlet property="chatMessageButton" destination="OJQ-mZ-AhG" id="Lmh-4c-b1C"/>
                 <outlet property="holdView" destination="wgd-4f-d5B" id="gLA-wr-afc"/>
+                <outlet property="messageLabelTrillingConts" destination="Ww5-ld-mPC" id="g9R-ay-Out"/>
                 <outlet property="messageNumberHoldView" destination="qwr-4w-yFJ" id="NBD-zc-OVi"/>
                 <outlet property="messageNumberLabel" destination="rH1-NL-dgy" id="JRZ-Rl-JzS"/>
                 <outlet property="messageTimeLabel" destination="bWV-uG-HCk" id="uTa-8O-izC"/>

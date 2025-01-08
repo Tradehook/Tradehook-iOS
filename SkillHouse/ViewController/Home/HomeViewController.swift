@@ -414,8 +414,12 @@ extension HomeViewController:PostDetailsDelegate {
         alertController.addAction(cancelAction)
         if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
             if homeFeed.post?.is_owner == true {
-                alertController.addAction(editPostAction)
-                alertController.addAction(deletePost)
+                if homeFeed.post?.is_editable == true {
+                    alertController.addAction(editPostAction)
+                    alertController.addAction(deletePost)
+                } else {
+                    alertController.addAction(deletePost)
+                }
             } else {
                 alertController.addAction(unFollowAction)
                 alertController.addAction(reportAction)

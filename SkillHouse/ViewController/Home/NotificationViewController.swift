@@ -10,6 +10,7 @@ import UIKit
 class NotificationViewController: UIViewController {
 
     @IBOutlet weak var notificationTableView: UITableView!
+    @IBOutlet weak var emptyLabel: UILabel!
     
     var notificaionViewModule = PostViewModule()
     let refreshControl = UIRefreshControl()
@@ -26,6 +27,9 @@ class NotificationViewController: UIViewController {
         
         self.notificationTableView.showsVerticalScrollIndicator = false
         self.notificationTableView.showsHorizontalScrollIndicator = false
+        
+        self.emptyLabel.font = UIFont().regular(for: FontSize.size_16)
+        self.emptyLabel.text = "NOTIFICATION_EMPTY_MESSAGE".localized
         
         getAllNotificationList()
         setupRefreshControl()
@@ -49,7 +53,14 @@ class NotificationViewController: UIViewController {
             hideLoader()
             self.refreshControl.endRefreshing()
             if data?.status ?? false {
-                self.self.notificationTableView.reloadData()
+                if data?.data?.isEmpty == false {
+                    self.notificationTableView.reloadData()
+                    self.notificationTableView.isHidden = false
+                    self.emptyLabel.isHidden = true
+                } else {
+                    self.notificationTableView.isHidden = true
+                    self.emptyLabel.isHidden = false
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }

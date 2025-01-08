@@ -4559,6 +4559,12 @@
                                         <rect key="frame" x="10" y="105" width="420" height="841"/>
                                         <color key="backgroundColor" name="clear"/>
                                     </tableView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XbQ-SZ-1mD">
+                                        <rect key="frame" x="199" y="515" width="42" height="21"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                 </subviews>
                                 <color key="backgroundColor" name="LightGray"/>
                                 <constraints>
@@ -4569,6 +4575,8 @@
                                     <constraint firstAttribute="trailing" secondItem="4Y7-ZM-IyS" secondAttribute="trailing" constant="10" id="a65-l8-7mU"/>
                                     <constraint firstAttribute="bottom" secondItem="4Y7-ZM-IyS" secondAttribute="bottom" constant="10" id="lrw-8j-r0P"/>
                                     <constraint firstAttribute="trailing" secondItem="jqX-5m-UEH" secondAttribute="trailing" id="nVt-S1-VP3"/>
+                                    <constraint firstItem="XbQ-SZ-1mD" firstAttribute="centerX" secondItem="4Y7-ZM-IyS" secondAttribute="centerX" id="oTC-k5-HIq"/>
+                                    <constraint firstItem="XbQ-SZ-1mD" firstAttribute="centerY" secondItem="4Y7-ZM-IyS" secondAttribute="centerY" id="sJr-ec-PXs"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -4582,6 +4590,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="emptyLabel" destination="XbQ-SZ-1mD" id="UNF-g0-04x"/>
                         <outlet property="notificationTableView" destination="4Y7-ZM-IyS" id="lhl-W3-G7S"/>
                     </connections>
                 </viewController>

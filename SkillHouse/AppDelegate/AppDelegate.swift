@@ -253,6 +253,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
             // Instantiate the desired view controller
             let storyboard = UIStoryboard(name: "Home", bundle: nil)
             if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "ConnectionListManageViewController") as? ConnectionListManageViewController {
+                jobDetailsVC.isNotification = true
                 navController.pushViewController(jobDetailsVC, animated: true)
             }
         } else {
@@ -276,6 +277,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
             // Instantiate the desired view controller
             let storyboard = UIStoryboard(name: "Home", bundle: nil)
             if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "OtherUserProfileViewController") as? OtherUserProfileViewController {
+                jobDetailsVC.userId = Int(otherUserId) ?? 0
                 navController.pushViewController(jobDetailsVC, animated: true)
             }
         } else {

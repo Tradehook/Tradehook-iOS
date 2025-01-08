@@ -672,8 +672,12 @@ extension ProfileViewController:PostDetailsDelegate {
         alertController.addAction(cancelAction)
         if let homeFeed = postViewModule.postDetails.data?[indexPath.row] {
             if homeFeed.is_owner == true {
-                alertController.addAction(editPostAction)
-                alertController.addAction(deletePost)
+                if homeFeed.is_editable == true {
+                    alertController.addAction(editPostAction)
+                    alertController.addAction(deletePost)
+                } else {
+                    alertController.addAction(deletePost)
+                }
             } else {
                 alertController.addAction(unFollowAction)
                 alertController.addAction(reportAction)

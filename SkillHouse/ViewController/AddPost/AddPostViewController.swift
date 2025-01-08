@@ -268,9 +268,9 @@ class AddPostViewController: UIViewController {
         } else if skill_id == 0  && users.isEmpty == false{
             param  = ["title":title,"content":content,"location":location,"status":status,"users":users]
         } else if skill_id != 0  && users.isEmpty == true{
-            param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status]
+            param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":""]
         } else {
-            param = ["title":title,"content":content,"location":location,"status":status]
+            param = ["title":title,"content":content,"location":location,"status":status,"users":""]
         }
         
         postViewModule.addNewPost(params: param, imageData: imageData, videoData: videoData) { data, status, mes in
@@ -299,9 +299,9 @@ class AddPostViewController: UIViewController {
         } else if skill_id == 0  && users.isEmpty == false{
             param  = ["title":title,"content":content,"location":location,"status":status,"users":users]
         } else if skill_id != 0  && users.isEmpty == true{
-            param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status]
+            param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":""]
         } else {
-            param = ["title":title,"content":content,"location":location,"status":status]
+            param = ["title":title,"content":content,"location":location,"status":status,"users":""]
         }
         postViewModule.updatePost(params: param, imageData: imageData, videoData: videoData, postId: postId) { data, status, mes in
             hideLoader()

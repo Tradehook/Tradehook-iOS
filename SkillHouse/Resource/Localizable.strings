@@ -216,5 +216,6 @@
 "POST_DOCUMENT_VALIDATION"                            = "Please Attach document";
 "TEXT_YOUR_MESSAGE"                                   = "Text your message";
 "SEARCH_FOR_A_PEOPLE"                                 = "Search for a people";
-"SEARCH_FOR_A_MESSAGE"                                 = "Search message, people...";
+"SEARCH_FOR_A_MESSAGE"                                = "Search message, people...";
+"NOTIFICATION_EMPTY_MESSAGE"                          = "Notification not found";
 

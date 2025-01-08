@@ -101,7 +101,16 @@ class PostTableViewCell: UITableViewCell {
                 self.postWorkTypeHoldView.isHidden = true
             }
             self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
-            self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " " + (homeFeedDetails.post?.author?.last_name ?? "")
+            
+            if homeFeedDetails.post?.is_owner == true {
+                self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "")
+            } else {
+                if homeFeedDetails.post?.is_endorsement == true {
+                    self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " 🤝 " +  (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.first_name ?? "")
+                } else {
+                    self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "")
+                }
+            }
             
             if let image = homeFeedDetails.post?.author?.profile_picture {
                 let placeholder = UIImage(named: "ic_profile")

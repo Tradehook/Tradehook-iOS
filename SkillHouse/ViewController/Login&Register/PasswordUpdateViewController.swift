@@ -201,7 +201,7 @@ class PasswordUpdateViewController: UIViewController {
 //        }
         
         if newPasswordTF.text != confirmTF.text {
-            self.confirmPasswordErrorLabel.text = "COMEN_CONFIRM_PASSWORD_VALIDATION".localized
+            self.confirmPasswordErrorLabel.text = "COMEN_CONFIRM_PASSWORD_OR_NEWPASSWORD_ADDRESS_EMPTY".localized
         } else {
             self.confirmPasswordErrorLabel.text = ""
         }

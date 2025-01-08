@@ -52,6 +52,8 @@ class MessageDetailsViewController: UIViewController {
     }
     
     func setupUI () {
+        chatTableView.showsVerticalScrollIndicator = false
+        chatTableView.showsHorizontalScrollIndicator = false
         isMessageDetailShow = true
         setActiveStatus(user_id: currentUserId, status: 1)
         
@@ -298,7 +300,11 @@ class MessageDetailsViewController: UIViewController {
     }
     
     @IBAction func sendButtonAction(_ sender: Any) {
-        sendMessage(file: Data(), id: userDetail.id ?? 0, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
+        if chatTF.text?.isEmpty == false, chatTF.text?.rangeOfCharacter(from: .whitespacesAndNewlines)?.isEmpty == false  {
+            sendMessage(file: Data(), id: userDetail.id ?? 0, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
+        } else {
+            chatTF.text = ""
+        }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
