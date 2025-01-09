@@ -58,6 +58,75 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // to restore the scene back to its current state.
     }
 
+    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+        if let incomingUrl = userActivity?.webpageURL {
+            if incomingUrl.absoluteString.contains("post") { // redirect to post
+                movePostVC(postId: "")
+            } else if incomingUrl.absoluteString.contains("job") {  // redirect to job
+                moveJobVC(jobId: "")
+            }
+        }
+        return true
+    }
+    
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        if let incomingUrl = userActivity.webpageURL {
+            if incomingUrl.absoluteString.contains("post") { // redirect to post
+                movePostVC(postId: "")
+            } else if incomingUrl.absoluteString.contains("job") {  // redirect to job
+                moveJobVC(jobId: "")
+            }
+        }
+    }
+    
+    func moveJobVC(jobId: String = "") {
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let sceneDelegate = scene.delegate as? SceneDelegate,
+              let window = sceneDelegate.window,
+              let rootVC = window.rootViewController else {
+            print("Unable to access the window or rootViewController.")
+            return
+        }
+        
+        // Proceed with redirection using rootVC
+        // Example: Push a new view controller onto the navigation stack
+        if let navController = rootVC as? UINavigationController {
+            // Instantiate the desired view controller
+            let storyboard = UIStoryboard(name: "JobList", bundle: nil)
+            if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "JobListingDetailsViewController") as? JobListingDetailsViewController {
+                jobDetailsVC.jobId = Int(jobId) ?? 0
+                navController.pushViewController(jobDetailsVC, animated: true)
+            }
+        } else {
+            // If rootVC is not a UINavigationController, handle accordingly
+            print("Root view controller is not a UINavigationController.")
+        }
+    }
+    
+    func movePostVC(postId: String = "") {
+        
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let sceneDelegate = scene.delegate as? SceneDelegate,
+              let window = sceneDelegate.window,
+              let rootVC = window.rootViewController else {
+            print("Unable to access the window or rootViewController.")
+            return
+        }
+        
+        // Proceed with redirection using rootVC
+        // Example: Push a new view controller onto the navigation stack
+        if let navController = rootVC as? UINavigationController {
+            // Instantiate the desired view controller
+            let storyboard = UIStoryboard(name: "Home", bundle: nil)
+            if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "PostDetailsViewController") as? PostDetailsViewController {
+                jobDetailsVC.postId = Int(postId) ?? 0
+                navController.pushViewController(jobDetailsVC, animated: true)
+            }
+        } else {
+            // If rootVC is not a UINavigationController, handle accordingly
+            print("Root view controller is not a UINavigationController.")
+        }
+    }
 
 }
 

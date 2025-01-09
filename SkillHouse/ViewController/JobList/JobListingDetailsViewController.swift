@@ -510,9 +510,14 @@ class JobListingDetailsViewController: UIViewController {
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageViewController else {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
             return
         }
+        var userInfo = UsersListInfo()
+        userInfo.first_name = jobDetails.agency?.agency_name
+        userInfo.profile_picture =  jobDetails.agency?.logo
+        userInfo.id = jobDetails.agency?.id
+        vc.userDetail = userInfo
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

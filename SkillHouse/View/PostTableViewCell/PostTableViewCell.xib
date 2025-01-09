@@ -87,6 +87,7 @@
                                                     <constraint firstItem="z5q-h2-zl8" firstAttribute="centerY" secondItem="oX2-4Q-m1M" secondAttribute="centerY" id="98b-aH-aWX"/>
                                                     <constraint firstAttribute="trailing" secondItem="FlG-jx-Bie" secondAttribute="trailing" id="AYY-Tp-bqi"/>
                                                     <constraint firstItem="FlG-jx-Bie" firstAttribute="centerY" secondItem="oX2-4Q-m1M" secondAttribute="centerY" id="BGX-0i-tJS"/>
+                                                    <constraint firstItem="FlG-jx-Bie" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="VWh-3i-HHj" secondAttribute="trailing" constant="10" id="Emf-iO-GNr"/>
                                                     <constraint firstAttribute="height" constant="45" id="HmC-22-5Hi"/>
                                                     <constraint firstItem="LTm-Lt-Qrc" firstAttribute="top" secondItem="oX2-4Q-m1M" secondAttribute="top" id="LbZ-dk-4pC"/>
                                                     <constraint firstItem="sKk-jF-aCp" firstAttribute="top" secondItem="VWh-3i-HHj" secondAttribute="bottom" constant="2" id="Sk6-qf-kqa"/>

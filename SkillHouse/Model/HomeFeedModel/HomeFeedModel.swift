@@ -58,6 +58,7 @@ struct HomeFeedPostDetails: Codable {
     var author: AuthorDetails?
     var galleries: [UserMediaInfo]?
     var users: [UsersListInfo]?
+    var accepted_users: [UsersListInfo]?
 }
 
 struct UserLikeDetails: Codable {

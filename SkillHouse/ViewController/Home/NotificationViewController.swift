@@ -53,7 +53,7 @@ class NotificationViewController: UIViewController {
             hideLoader()
             self.refreshControl.endRefreshing()
             if data?.status ?? false {
-                if data?.data?.isEmpty == false {
+                if self.notificaionViewModule.notifyDetails.isEmpty == false {
                     self.notificationTableView.reloadData()
                     self.notificationTableView.isHidden = false
                     self.emptyLabel.isHidden = true
@@ -77,7 +77,7 @@ class NotificationViewController: UIViewController {
                 self.notificationTableView.beginUpdates()
                 self.notificationTableView.deleteRows(at: [IndexPath(row: index, section: 0)], with: .left)
                 self.notificationTableView.endUpdates()
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0 ) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5 ) {
                     self.notificationTableView.reloadData()
                 }
             }else {
@@ -117,6 +117,54 @@ extension NotificationViewController : UITableViewDelegate, UITableViewDataSourc
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 90
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        var type = notificaionViewModule.notifyDetails[indexPath.row].type ?? ""
+        
+        switch type {
+            // Move To Job
+        case NotificationType.agencyJobComplete.rawValue,NotificationType.upcomingJobAccept.rawValue,NotificationType.agencyJobRequestBidUpdate.rawValue,NotificationType.agencyReportTrader.rawValue,NotificationType.agencyJobWithdrawCancel.rawValue :
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+                return
+            }
+            vc.jobId = 0
+            self.navigationController?.pushViewController(vc, animated: true)
+            
+        case NotificationType.agencyJobAccept.rawValue :
+            // Move to Work Module
+            moveToWorkTab?()
+        case NotificationType.agencyEndorsementPost.rawValue:
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
+                return
+            }
+            vc.postId = 0
+            self.navigationController?.pushViewController(vc, animated: true)
+        case NotificationType.sendFriendRequest.rawValue :
+            // Move to Friend Request
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ConnectionListManageViewController) as? ConnectionListManageViewController else {
+                return
+            }
+            vc.isNotification = true
+            self.navigationController?.pushViewController(vc, animated: true)
+        case NotificationType.acceptFriendRequest.rawValue :
+            // Move to User Profile
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                return
+            }
+            vc.userId = 0
+            self.navigationController?.pushViewController(vc, animated: true)
+        case NotificationType.friendMessageSent.rawValue ,NotificationType.agencyMessageSent.rawValue:
+            // move to message details
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
+                return
+            }
+            vc.userId = 0
+            self.navigationController?.pushViewController(vc, animated: true)
+        default :
+            print("")
+        }
+        
     }
 }
 

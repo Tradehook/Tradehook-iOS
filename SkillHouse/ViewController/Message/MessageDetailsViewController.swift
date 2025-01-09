@@ -300,10 +300,8 @@ class MessageDetailsViewController: UIViewController {
     }
     
     @IBAction func sendButtonAction(_ sender: Any) {
-        if chatTF.text?.isEmpty == false, chatTF.text?.rangeOfCharacter(from: .whitespacesAndNewlines)?.isEmpty == false  {
+        if chatTF.text?.isEmpty == false{
             sendMessage(file: Data(), id: userDetail.id ?? 0, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
-        } else {
-            chatTF.text = ""
         }
     }
     

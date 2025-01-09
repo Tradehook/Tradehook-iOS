@@ -16,7 +16,7 @@ protocol ChatTableViewCellDelegate: AnyObject {
 }
 
 class ChatTableViewCell: UITableViewCell {
-
+    
     @IBOutlet weak var receiverTextMessageBackView: UIView!
     @IBOutlet weak var receiverVideoView: UIView!
     @IBOutlet weak var receiverVideoHoldView: UIView!
@@ -53,10 +53,10 @@ class ChatTableViewCell: UITableViewCell {
         super.awakeFromNib()
         setupUI()
     }
-
+    
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
-
+        
         // Configure the view for the selected state
     }
     
@@ -64,6 +64,7 @@ class ChatTableViewCell: UITableViewCell {
         // Receiver UI
         self.receiverProfileImage.layer.cornerRadius = self.receiverProfileImage.frame.size.height / 2
         self.receiverTextMessageLabel.font = UIFont().regular(for: FontSize.size_13)
+        self.receiverTextMessageLabel.isUserInteractionEnabled = true
         self.receiverMessageTimeLabel.font = UIFont().regular(for: FontSize.size_11)
         self.receiverAttchmentTimeLabel.font = UIFont().regular(for: FontSize.size_11)
         
@@ -80,27 +81,28 @@ class ChatTableViewCell: UITableViewCell {
         
         // Reciver Image
         self.receiverImageView.layer.maskedCorners = [.layerMinXMinYCorner, // Top-left
-                                                                .layerMaxXMinYCorner, // Top-right
-                                                                .layerMaxXMaxYCorner] // Bottom-Left
+                                                      .layerMaxXMinYCorner, // Top-right
+                                                      .layerMaxXMaxYCorner] // Bottom-Left
         self.receiverImageView.layer.borderWidth = 2
         self.receiverImageView.layer.borderColor = UIColor.borderColor?.cgColor
         
         self.receiverVideoImageHoldView.layer.maskedCorners = [.layerMinXMinYCorner, // Top-left
-                                                                .layerMaxXMinYCorner, // Top-right
-                                                                .layerMaxXMaxYCorner] // Bottom-Left
+                                                               .layerMaxXMinYCorner, // Top-right
+                                                               .layerMaxXMaxYCorner] // Bottom-Left
         self.receiverVideoImageHoldView.layer.borderWidth = 2
         self.receiverVideoImageHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         
         // Reciver Video
         self.receiverVideoView.layer.maskedCorners = [.layerMinXMinYCorner, // Top-left
-                                                                .layerMaxXMinYCorner, // Top-right
-                                                                .layerMaxXMaxYCorner] // Bottom-Left
+                                                      .layerMaxXMinYCorner, // Top-right
+                                                      .layerMaxXMaxYCorner] // Bottom-Left
         self.receiverVideoView.layer.borderWidth = 2
         self.receiverVideoView.layer.borderColor = UIColor.borderColor?.cgColor
         
         // Sender UI
         self.senderProfileImage.layer.cornerRadius = self.senderProfileImage.frame.size.height / 2
         self.senderTextMessageLabel.font = UIFont().regular(for: FontSize.size_13)
+        self.senderTextMessageLabel.isUserInteractionEnabled = true
         self.senderMessageTimeLabel.font = UIFont().regular(for: FontSize.size_11)
         self.senderAttchmentTimeLabel.font = UIFont().regular(for: FontSize.size_11)
         
@@ -112,26 +114,26 @@ class ChatTableViewCell: UITableViewCell {
         
         // Sender Text
         self.senderTextMessageHoldView.layer.maskedCorners = [.layerMinXMinYCorner, // Top-left
-                                                                .layerMaxXMinYCorner, // Top-right
-                                                                .layerMinXMaxYCorner] // Bottom-Left
+                                                              .layerMaxXMinYCorner, // Top-right
+                                                              .layerMinXMaxYCorner] // Bottom-Left
         
         // Sender Image
         self.senderImageView.layer.maskedCorners = [.layerMinXMinYCorner, // Top-left
-                                                                .layerMaxXMinYCorner, // Top-right
-                                                                .layerMinXMaxYCorner] // Bottom-Left
+                                                    .layerMaxXMinYCorner, // Top-right
+                                                    .layerMinXMaxYCorner] // Bottom-Left
         self.senderImageView.layer.borderWidth = 2
         self.senderImageView.layer.borderColor = UIColor.borderColor?.cgColor
         
         self.senderVideoImageHoldView.layer.maskedCorners = [.layerMinXMinYCorner, // Top-left
-                                                                .layerMaxXMinYCorner, // Top-right
-                                                                .layerMinXMaxYCorner] // Bottom-Left
+                                                             .layerMaxXMinYCorner, // Top-right
+                                                             .layerMinXMaxYCorner] // Bottom-Left
         self.senderVideoImageHoldView.layer.borderWidth = 2
         self.senderVideoImageHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         
         // Sender Video
         self.senderVideoView.layer.maskedCorners = [.layerMinXMinYCorner, // Top-left
-                                                                .layerMaxXMinYCorner, // Top-right
-                                                                .layerMinXMaxYCorner] // Bottom-Left
+                                                    .layerMaxXMinYCorner, // Top-right
+                                                    .layerMinXMaxYCorner] // Bottom-Left
         self.senderVideoView.layer.borderWidth = 2
         self.senderVideoView.layer.borderColor = UIColor.borderColor?.cgColor
         
@@ -156,8 +158,8 @@ class ChatTableViewCell: UITableViewCell {
     
     func setupChatUI(indexPath:IndexPath,fatchMessagesDetail:FatchMessagesDetail) {
         
-        if fatchMessagesDetail.isSender == true  {
-            // Receiver UI
+        if fatchMessagesDetail.isSender == false  {
+            // Sender UI
             self.senderHoldView.isHidden = true
             self.receiverHoldView.isHidden = false
             self.receiverTextMessageBackView.isHidden = false
@@ -167,13 +169,13 @@ class ChatTableViewCell: UITableViewCell {
             self.receiverAttchmentTimeLabel.text = convertDateToRelativeFormat(dateString: fatchMessagesDetail.timeAgo ?? "")
             let placeholder = UIImage(named: "ic_profile")
             self.receiverProfileImage.sd_setImage(with: URL(string: APIUrl.baseUrl + "/" + (fatchMessagesDetail.from_user?.profile_picture ?? "")), placeholderImage: placeholder, options: [], completed: nil)
-            
             if fatchMessagesDetail.hasAttachment == false {
                 // Text
                 self.receiverTextMessageBackView.isHidden = false
                 self.receiverVideoHoldView.isHidden = true
                 self.receiverImageHoldView.isHidden = true
-                self.receiverTextMessageLabel.text = fatchMessagesDetail.body
+                setMessageText(fatchMessagesDetail.body ?? "", chatLabel: receiverTextMessageLabel)
+                addCopyGesture(to: receiverTextMessageLabel)
                 self.receiverAttchmentTimeLabel.isHidden = true
             } else if isImage(from: fatchMessagesDetail.attachment ?? "") == false{
                 // Video
@@ -202,7 +204,7 @@ class ChatTableViewCell: UITableViewCell {
                 self.receiverHoldView.isHidden = true
             }
         } else {
-            // Sender UI
+            // Recevier UI
             self.senderHoldView.isHidden = false
             self.receiverHoldView.isHidden = true
             self.senderTextMessageBackView.isHidden = false
@@ -218,7 +220,8 @@ class ChatTableViewCell: UITableViewCell {
                 self.senderTextMessageBackView.isHidden = false
                 self.senderVideoHoldView.isHidden = true
                 self.senderImageHoldView.isHidden = true
-                self.senderTextMessageLabel.text = fatchMessagesDetail.body
+                setMessageText(fatchMessagesDetail.body ?? "", chatLabel: senderTextMessageLabel)
+                addCopyGesture(to: senderTextMessageLabel)
                 self.senderAttchmentTimeLabel.isHidden = true
             } else if isImage(from: fatchMessagesDetail.attachment ?? "") == false{
                 // Video
@@ -281,11 +284,11 @@ class ChatTableViewCell: UITableViewCell {
     func isImage(from urlString: String) -> Bool {
         let imageExtensions = ["jpg", "jpeg", "png", "gif", "bmp", "heic", "heif", "webp"]
         let videoExtensions = ["mp4", "mov", "avi", "mkv", "wmv", "flv", "webm"]
-
+        
         guard let fileExtension = urlString.split(separator: ".").last?.lowercased() else {
             return false
         }
-
+        
         if imageExtensions.contains(fileExtension) {
             return true
         } else if videoExtensions.contains(fileExtension) {
@@ -295,5 +298,79 @@ class ChatTableViewCell: UITableViewCell {
         }
     }
     
+    func setMessageText(_ text: String,chatLabel:UILabel) {
+        let attributedString = NSMutableAttributedString(string: text)
+        
+        // Detect and style URLs
+        let types: NSTextCheckingResult.CheckingType = [.link, .phoneNumber]
+        let detector = try? NSDataDetector(types: types.rawValue)
+        
+        detector?.enumerateMatches(in: text, options: [], range: NSRange(location: 0, length: text.utf16.count)) { match, _, _ in
+            guard let match = match else { return }
+            
+            // Add attributes for detected links or phone numbers
+            if let url = match.url {
+                attributedString.addAttribute(.link, value: url, range: match.range)
+            } else if match.resultType == .link {
+                let email = (text as NSString).substring(with: match.range)
+                attributedString.addAttribute(.link, value: "mailto:\(email)", range: match.range)
+            }
+        }
+        
+        chatLabel.attributedText = attributedString
+        chatLabel.textColor = UIColor.darkColor
+        chatLabel.font = UIFont().regular(for: FontSize.size_13)
+        
+        // Add tap gesture recognizer
+        let tapGesture = CustomTapGestureRecognizer(target: self, action: #selector(labelTapped(_:)))
+        tapGesture.associatedLabel = chatLabel
+        chatLabel.addGestureRecognizer(tapGesture)
+    }
     
+    @objc func labelTapped(_ gesture: CustomTapGestureRecognizer) {
+        guard let chatLabel = gesture.associatedLabel else { return }
+        guard let text = chatLabel.attributedText else { return }
+        let layoutManager = NSLayoutManager()
+        let textContainer = NSTextContainer(size: chatLabel.bounds.size)
+        let textStorage = NSTextStorage(attributedString: text)
+        
+        textContainer.lineFragmentPadding = 0
+        textContainer.lineBreakMode = chatLabel.lineBreakMode
+        textContainer.maximumNumberOfLines = chatLabel.numberOfLines
+        
+        layoutManager.addTextContainer(textContainer)
+        textStorage.addLayoutManager(layoutManager)
+        
+        let location = gesture.location(in: chatLabel)
+        let textBoundingBox = layoutManager.usedRect(for: textContainer)
+        let textOffset = CGPoint(x: (chatLabel.bounds.size.width - textBoundingBox.size.width) * 0.5 - textBoundingBox.origin.x,
+                                 y: (chatLabel.bounds.size.height - textBoundingBox.size.height) * 0.5 - textBoundingBox.origin.y)
+        let touchLocation = CGPoint(x: location.x - textOffset.x, y: location.y - textOffset.y)
+        
+        let index = layoutManager.characterIndex(for: touchLocation, in: textContainer, fractionOfDistanceBetweenInsertionPoints: nil)
+        if index < textStorage.length {
+            let attributes = textStorage.attributes(at: index, effectiveRange: nil)
+            if let link = attributes[.link] as? URL {
+                // Handle the URL
+                UIApplication.shared.open(link)
+            }
+        }
+    }
+    
+    func addCopyGesture(to label: UILabel) {
+        label.isUserInteractionEnabled = true
+        let longPressGesture = UILongPressGestureRecognizer(target: self, action: #selector(copyLabelText(_:)))
+        label.addGestureRecognizer(longPressGesture)
+    }
+
+    @objc private func copyLabelText(_ gesture: UILongPressGestureRecognizer) {
+        guard gesture.state == .began,
+              let label = gesture.view as? UILabel,
+              let text = label.text else { return }
+        UIPasteboard.general.string = text
+        
+        // Provide feedback (optional)
+        let generator = UINotificationFeedbackGenerator()
+        generator.notificationOccurred(.success)
+    }
 }

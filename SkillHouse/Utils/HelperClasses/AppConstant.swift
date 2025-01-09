@@ -222,3 +222,8 @@ func setActiveStatus(user_id:Int,status:Int){
         }
     }
 }
+
+
+class CustomTapGestureRecognizer: UITapGestureRecognizer {
+    var associatedLabel: UILabel?
+}

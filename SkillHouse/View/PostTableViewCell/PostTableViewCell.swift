@@ -103,7 +103,23 @@ class PostTableViewCell: UITableViewCell {
             self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
             
             if homeFeedDetails.post?.is_owner == true {
-                self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "")
+                var usersNameDisplay = ""
+                
+                if homeFeedDetails.post?.accepted_users?.isEmpty == false {
+                    usersNameDisplay = (homeFeedDetails.post?.author?.first_name ?? "") + " 🤝 "
+                    
+                    usersNameDisplay.append((homeFeedDetails.post?.accepted_users?.first?.first_name ?? ""))
+                    
+                    if (homeFeedDetails.post?.accepted_users?.count ?? 0) > 1 {
+                        usersNameDisplay.append(" and " + "\((homeFeedDetails.post?.accepted_users?.count ?? 0) - 1) other")
+                    }
+                    print(usersNameDisplay)
+                } else {
+                    usersNameDisplay = (homeFeedDetails.post?.author?.first_name ?? "")
+                    print(usersNameDisplay)
+                }
+                
+                self.userNameLabel.text = usersNameDisplay
             } else {
                 if homeFeedDetails.post?.is_endorsement == true {
                     self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " 🤝 " +  (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.first_name ?? "")
@@ -182,7 +198,26 @@ class PostTableViewCell: UITableViewCell {
             self.postWorkTypeHoldView.isHidden = true
         }
         self.postTimeLabel.text = timeAgoSince(dateString: homeFeedDetails.created_at ?? "")
-        self.userNameLabel.text = (homeFeedDetails.author?.first_name ?? "") + " " + (homeFeedDetails.author?.last_name ?? "")
+        
+        var usersNameDisplay = ""
+        
+        if homeFeedDetails.accepted_users?.isEmpty == false {
+            usersNameDisplay = (homeFeedDetails.author?.first_name ?? "") + " 🤝 "
+            
+            usersNameDisplay.append((homeFeedDetails.accepted_users?.first?.first_name ?? ""))
+            
+            if (homeFeedDetails.accepted_users?.count ?? 0) > 1 {
+                usersNameDisplay.append(" and " + "\((homeFeedDetails.accepted_users?.count ?? 0) - 1) other")
+            }
+            print(usersNameDisplay)
+        } else {
+            usersNameDisplay = (homeFeedDetails.author?.first_name ?? "")
+            print(usersNameDisplay)
+        }
+        
+        self.userNameLabel.text = usersNameDisplay
+        
+//        self.userNameLabel.text = (homeFeedDetails.author?.first_name ?? "") + " " + (homeFeedDetails.author?.last_name ?? "")
         
         if let image = homeFeedDetails.author?.profile_picture {
             let placeholder = UIImage(named: "ic_profile")
