@@ -16,7 +16,13 @@ struct NotificationListModel : Codable {
 
 struct NotificationInfo: Codable {
     var message: String?
+    var id: Int?
+    var title: String?
+    var time: String?
+    var data: NotificationPayloadDetails?
+}
+
+struct NotificationPayloadDetails : Codable {
     var type: String?
-    var reference_id: Int?
     var id: Int?
 }

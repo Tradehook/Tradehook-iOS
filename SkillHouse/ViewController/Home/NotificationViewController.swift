@@ -24,6 +24,8 @@ class NotificationViewController: UIViewController {
         self.notificationTableView.delegate = self
         self.notificationTableView.dataSource = self
         self.notificationTableView.register(cellId: .notificationListCell)
+        self.notificationTableView.rowHeight = UITableView.automaticDimension
+        self.notificationTableView.estimatedRowHeight = 90
         
         self.notificationTableView.showsVerticalScrollIndicator = false
         self.notificationTableView.showsHorizontalScrollIndicator = false
@@ -32,7 +34,7 @@ class NotificationViewController: UIViewController {
         self.emptyLabel.text = "NOTIFICATION_EMPTY_MESSAGE".localized
         
         getAllNotificationList()
-        setupRefreshControl()
+//        setupRefreshControl()
     }
     
     func setupRefreshControl() {
@@ -116,11 +118,12 @@ extension NotificationViewController : UITableViewDelegate, UITableViewDataSourc
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 90
+        return UITableView.automaticDimension
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        var type = notificaionViewModule.notifyDetails[indexPath.row].type ?? ""
+        let type = notificaionViewModule.notifyDetails[indexPath.row].data?.type
+        let id = notificaionViewModule.notifyDetails[indexPath.row].data?.id
         
         switch type {
             // Move To Job
@@ -128,7 +131,7 @@ extension NotificationViewController : UITableViewDelegate, UITableViewDataSourc
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
                 return
             }
-            vc.jobId = 0
+            vc.jobId = id ?? 0
             self.navigationController?.pushViewController(vc, animated: true)
             
         case NotificationType.agencyJobAccept.rawValue :
@@ -138,7 +141,7 @@ extension NotificationViewController : UITableViewDelegate, UITableViewDataSourc
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
                 return
             }
-            vc.postId = 0
+            vc.postId = id ?? 0
             self.navigationController?.pushViewController(vc, animated: true)
         case NotificationType.sendFriendRequest.rawValue :
             // Move to Friend Request
@@ -152,14 +155,14 @@ extension NotificationViewController : UITableViewDelegate, UITableViewDataSourc
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
                 return
             }
-            vc.userId = 0
+            vc.userId = id ?? 0
             self.navigationController?.pushViewController(vc, animated: true)
         case NotificationType.friendMessageSent.rawValue ,NotificationType.agencyMessageSent.rawValue:
             // move to message details
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
                 return
             }
-            vc.userId = 0
+            vc.userId = id ?? 0
             self.navigationController?.pushViewController(vc, animated: true)
         default :
             print("")

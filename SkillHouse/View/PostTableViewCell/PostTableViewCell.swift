@@ -118,8 +118,8 @@ class PostTableViewCell: UITableViewCell {
                     usersNameDisplay = (homeFeedDetails.post?.author?.first_name ?? "")
                     print(usersNameDisplay)
                 }
-                
                 self.userNameLabel.text = usersNameDisplay
+                
             } else {
                 if homeFeedDetails.post?.is_endorsement == true {
                     self.userNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " 🤝 " +  (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.first_name ?? "")

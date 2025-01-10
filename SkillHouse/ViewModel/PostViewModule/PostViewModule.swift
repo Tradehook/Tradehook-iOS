@@ -374,7 +374,7 @@ class PostViewModule{
             switch response {
             case .success(let response):
                 if let details = response.data {
-                    self.notifyLastPage = response.data?.count != self.notifyPageId ? true : false
+                    self.notifyLastPage = response.data?.count != self.notifyPageLimit ? true : false
                     if self.notifyPageId == 1 {
                         self.notifyDetails = details
                         self.notifyDetails.removeAll()

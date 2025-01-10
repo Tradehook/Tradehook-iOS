@@ -23,15 +23,15 @@
         <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="NotificationListCell" rowHeight="111" id="KGk-i7-Jjw" customClass="NotificationListCell" customModule="SkillHouse" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="401" height="111"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
                 <rect key="frame" x="0.0" y="0.0" width="401" height="111"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="J0v-0s-YY4">
-                        <rect key="frame" x="0.0" y="0.0" width="401" height="70"/>
+                        <rect key="frame" x="0.0" y="0.0" width="401" height="91"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="bell" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="4zJ-bY-cVq">
-                                <rect key="frame" x="16" y="15.666666666666668" width="40" height="38.999999999999986"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_profile" translatesAutoresizingMaskIntoConstraints="NO" id="4zJ-bY-cVq">
+                                <rect key="frame" x="10" y="25.666666666666671" width="40" height="40"/>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="KWR-SC-fv5"/>
@@ -39,28 +39,31 @@
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notification Type" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gFf-LI-vGS">
-                                <rect key="frame" x="64" y="20" width="257" height="19.666666666666671"/>
+                                <rect key="frame" x="58" y="10.000000000000002" width="233" height="19.666666666666671"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="19.666666666666671" id="C0F-x3-5Ba"/>
+                                </constraints>
                                 <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="16"/>
                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notification Text" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="y3M-WZ-E3o">
-                                <rect key="frame" x="64" y="41.666666666666664" width="257" height="16"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notification Text" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="y3M-WZ-E3o">
+                                <rect key="frame" x="58" y="31.666666666666668" width="233" height="49.333333333333329"/>
                                 <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="13"/>
                                 <color key="textColor" name="GrayText"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="12mins" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="grw-dB-X07">
-                                <rect key="frame" x="331" y="28.333333333333329" width="40" height="13"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="12mins" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="grw-dB-X07">
+                                <rect key="frame" x="291" y="68" width="100" height="13"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="40" id="q44-pz-mPu"/>
+                                    <constraint firstAttribute="width" constant="100" id="Q4E-gw-NIG"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" name="ProximaNova-Regular" family="Proxima Nova" pointSize="11"/>
                                 <color key="textColor" name="GrayText"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="i07-hP-bPZ">
-                                <rect key="frame" x="376" y="2" width="20" height="20"/>
+                                <rect key="frame" x="371" y="10" width="20" height="20"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="20" id="7N0-s6-eH7"/>
                                     <constraint firstAttribute="width" constant="20" id="cfU-oF-roI"/>
@@ -74,19 +77,19 @@
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="gFf-LI-vGS" firstAttribute="leading" secondItem="4zJ-bY-cVq" secondAttribute="trailing" constant="8" symbolic="YES" id="65J-Y5-POz"/>
-                            <constraint firstItem="gFf-LI-vGS" firstAttribute="top" secondItem="4zJ-bY-cVq" secondAttribute="top" constant="5" id="CAb-cx-p1j"/>
-                            <constraint firstItem="grw-dB-X07" firstAttribute="centerY" secondItem="gFf-LI-vGS" secondAttribute="centerY" constant="5" id="E5A-sW-Q8R"/>
-                            <constraint firstItem="y3M-WZ-E3o" firstAttribute="trailing" secondItem="gFf-LI-vGS" secondAttribute="trailing" id="HFl-55-913"/>
-                            <constraint firstItem="4zJ-bY-cVq" firstAttribute="leading" secondItem="J0v-0s-YY4" secondAttribute="leading" constant="16" id="Jkz-f8-u1S"/>
-                            <constraint firstAttribute="trailing" secondItem="i07-hP-bPZ" secondAttribute="trailing" constant="5" id="Lnt-fa-YXL"/>
+                            <constraint firstItem="grw-dB-X07" firstAttribute="leading" secondItem="gFf-LI-vGS" secondAttribute="trailing" id="Dqh-1O-VfA"/>
+                            <constraint firstItem="4zJ-bY-cVq" firstAttribute="leading" secondItem="J0v-0s-YY4" secondAttribute="leading" constant="10" id="Jkz-f8-u1S"/>
+                            <constraint firstAttribute="trailing" secondItem="i07-hP-bPZ" secondAttribute="trailing" constant="10" id="Lnt-fa-YXL"/>
                             <constraint firstItem="4zJ-bY-cVq" firstAttribute="centerY" secondItem="J0v-0s-YY4" secondAttribute="centerY" id="Otm-iQ-ZCD"/>
-                            <constraint firstItem="y3M-WZ-E3o" firstAttribute="leading" secondItem="gFf-LI-vGS" secondAttribute="leading" id="XtV-dp-6kc"/>
-                            <constraint firstItem="i07-hP-bPZ" firstAttribute="top" secondItem="J0v-0s-YY4" secondAttribute="top" constant="2" id="aU5-tJ-7Rh"/>
-                            <constraint firstAttribute="height" constant="70" id="bnn-8q-f2g"/>
-                            <constraint firstAttribute="trailing" secondItem="grw-dB-X07" secondAttribute="trailing" constant="30" id="uE6-8h-je0"/>
-                            <constraint firstItem="grw-dB-X07" firstAttribute="leading" secondItem="gFf-LI-vGS" secondAttribute="trailing" constant="10" id="xTs-4i-iZA"/>
-                            <constraint firstItem="y3M-WZ-E3o" firstAttribute="top" secondItem="gFf-LI-vGS" secondAttribute="bottom" constant="2" id="ziL-0Q-9kD"/>
+                            <constraint firstItem="gFf-LI-vGS" firstAttribute="leading" secondItem="4zJ-bY-cVq" secondAttribute="trailing" constant="8" symbolic="YES" id="Vin-Ye-hz2"/>
+                            <constraint firstItem="y3M-WZ-E3o" firstAttribute="leading" secondItem="gFf-LI-vGS" secondAttribute="leading" id="XLi-5U-3qX"/>
+                            <constraint firstItem="i07-hP-bPZ" firstAttribute="top" secondItem="J0v-0s-YY4" secondAttribute="top" constant="10" id="aU5-tJ-7Rh"/>
+                            <constraint firstAttribute="bottom" secondItem="y3M-WZ-E3o" secondAttribute="bottom" constant="10" id="buh-9L-kqZ"/>
+                            <constraint firstItem="y3M-WZ-E3o" firstAttribute="top" secondItem="gFf-LI-vGS" secondAttribute="bottom" constant="1.9999999999999929" id="cgI-Go-uw8"/>
+                            <constraint firstAttribute="trailing" secondItem="grw-dB-X07" secondAttribute="trailing" constant="10" id="e1g-ep-iob"/>
+                            <constraint firstItem="gFf-LI-vGS" firstAttribute="top" secondItem="J0v-0s-YY4" secondAttribute="top" constant="10" id="jyv-2i-aG3"/>
+                            <constraint firstAttribute="bottom" secondItem="grw-dB-X07" secondAttribute="bottom" constant="10" id="rGk-sf-0oB"/>
+                            <constraint firstItem="y3M-WZ-E3o" firstAttribute="trailing" secondItem="gFf-LI-vGS" secondAttribute="trailing" id="t92-rU-Dkx"/>
                         </constraints>
                     </view>
                 </subviews>
@@ -104,6 +107,7 @@
                 <outlet property="holdView" destination="J0v-0s-YY4" id="FLF-zg-Lh2"/>
                 <outlet property="notificaionTextLabel" destination="y3M-WZ-E3o" id="MQm-Om-WHn"/>
                 <outlet property="notificaionTimeLabel" destination="grw-dB-X07" id="kIh-bV-eh2"/>
+                <outlet property="notificationIcon" destination="4zJ-bY-cVq" id="zeK-3y-ONl"/>
                 <outlet property="notificationTypeLabel" destination="gFf-LI-vGS" id="a3o-fI-sD9"/>
                 <outlet property="notifyIcon" destination="4zJ-bY-cVq" id="wk0-bJ-EaY"/>
             </connections>
@@ -111,8 +115,8 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="bell" catalog="system" width="125" height="128"/>
         <image name="ic_black_close" width="16" height="14"/>
+        <image name="ic_profile" width="300" height="300"/>
         <namedColor name="GrayText">
             <color red="0.60000002384185791" green="0.60000002384185791" blue="0.60000002384185791" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
