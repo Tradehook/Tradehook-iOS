@@ -9,6 +9,7 @@ import UIKit
 
 class ProfileViewController: UIViewController {
 
+    @IBOutlet weak var notificationCounterLabel: UILabel!
     @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var addPostButton: UIButton!
     @IBOutlet weak var badgeLabel: UILabel!
@@ -62,6 +63,12 @@ class ProfileViewController: UIViewController {
     }
     
     func setupUI() {
+        self.notificationCounterLabel.font = UIFont().Bold(for: .size_12)
+        self.notificationCounterLabel.layer.cornerRadius = self.notificationCounterLabel.frame.height / 2
+        self.notificationCounterLabel.layer.masksToBounds = true
+        self.notificationCounterLabel.layer.borderColor = UIColor.white.cgColor
+        self.notificationCounterLabel.layer.borderWidth = 1
+        
         let layout = PinterestLayout()
         gridCollectionView.collectionViewLayout = layout
         gridCollectionView.backgroundColor = .clear
@@ -128,6 +135,10 @@ class ProfileViewController: UIViewController {
         setupRefreshControl()
         
         MediaPickerHelper.shared.delegate = self
+    }
+    
+    func setupNavNotificationCount() {
+        self.notificationCounterLabel.text = String(notificationCounter)
     }
     
     func setupRefreshControl() {

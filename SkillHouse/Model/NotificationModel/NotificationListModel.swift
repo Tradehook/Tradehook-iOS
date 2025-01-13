@@ -17,6 +17,7 @@ struct NotificationListModel : Codable {
 struct NotificationInfo: Codable {
     var message: String?
     var id: Int?
+    var is_viewed: Bool?
     var title: String?
     var time: String?
     var data: NotificationPayloadDetails?
@@ -25,4 +26,17 @@ struct NotificationInfo: Codable {
 struct NotificationPayloadDetails : Codable {
     var type: String?
     var id: Int?
+}
+ 
+
+//MARK: - User Login Info Model
+struct NotificationCounterInfo : Codable {
+    var status : Bool?
+    var message : String?
+    var data : NotificationCounter?
+}
+
+
+struct NotificationCounter : Codable {
+    var count: Int?
 }

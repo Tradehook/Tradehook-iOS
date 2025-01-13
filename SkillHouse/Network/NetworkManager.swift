@@ -410,6 +410,20 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Notification Mark Read
+    func notificationMarkRead(notificationId:Int,completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.notificationMarkRead(notificationId: notificationId)) { (result) in
+            self.handleDecode(result: result, aliasName: "notificationMarkRead", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Notification Mark Read
+    func notificationMarkUnReadCounter(completion:@escaping(Result<NotificationCounterInfo,Error>)->Void) {
+        provider.request(.notificationMarkUnReadCounter) { (result) in
+            self.handleDecode(result: result, aliasName: "notificationMarkUnReadCounter", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {
         switch result {

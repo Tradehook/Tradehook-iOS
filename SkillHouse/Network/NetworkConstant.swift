@@ -53,6 +53,8 @@ enum API {
     case userReport(params: [String:Any])
     case userAccountDeActivate
     case userNotificationPreferences
+    case notificationMarkRead(notificationId: Int)
+    case notificationMarkUnReadCounter
     
     case getPostListing(params : [String : Any])
     case getUserMediaListing(params : [String : Any])
@@ -97,7 +99,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.getJobDetails,.setActiveStatus,.setEndorsement:
+        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.notificationMarkRead,.notificationMarkUnReadCounter,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.getJobDetails,.setActiveStatus,.setEndorsement:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .chatWithFriendUserList:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
@@ -165,6 +167,10 @@ extension API : TargetType {
             return "/api/v1/notification/setting"
         case .setEndorsement:
             return "/api/v1/post/endorsement/status"
+        case .notificationMarkRead(let notificationId):
+            return "/api/v1/notification/read/\(notificationId)"
+        case .notificationMarkUnReadCounter:
+            return "/api/v1/notification/unreads"
             
         case .getPostListing:
             return "/api/v1/post/listing"
@@ -233,7 +239,7 @@ extension API : TargetType {
         switch self {
         case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.setActiveStatus,.setEndorsement:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList,.jobListingForMap,.getJobDetails:
+        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList,.jobListingForMap,.getJobDetails,.notificationMarkRead,.notificationMarkUnReadCounter:
             return .get
         }
     }
@@ -309,6 +315,10 @@ extension API : TargetType {
         case .getNotificaionList(let param):
             return .requestParameters(parameters: param, encoding: URLEncoding.default)
         case .removeNotificaion:
+            return .requestPlain
+        case .notificationMarkRead:
+            return .requestPlain
+        case .notificationMarkUnReadCounter:
             return .requestPlain
             
         case .getPostListing(let param):

@@ -27,8 +27,8 @@ func isInternetAvailable() -> Bool {
 }
 
 // SideMenu Icon & Name Array
-var sideMenuName = ["SETTINGS".localized,"CONTACT_US".localized,"NOTIFICATION".localized,"ABOUT_US".localized,"HELP_FEEDBACK".localized,"TERMS_CONDITIONS".localized]
-var sideMenuIcon = ["ic_setting","ic_contect_us","ic_sidemenu_notification","ic_about_us","ic_help","ic_terms"]
+var sideMenuName = ["SETTINGS".localized,"CONTACT_US".localized,"ABOUT_US".localized,"HELP_FEEDBACK".localized,"TERMS_CONDITIONS".localized]
+var sideMenuIcon = ["ic_setting","ic_contect_us","ic_about_us","ic_help","ic_terms"]
 
 func showLoder(isUserInteractionEnabled:Bool = true) {
     if isUserInteractionEnabled == false{
@@ -44,6 +44,7 @@ func hideLoader(){
 }
 
 // Message Button Tapped Cloaser
+var notificationCounterHandler: (() -> Void)?
 var messageButtonTappedCloaser: (() -> Void)?
 var moveToAddPost: (() -> Void)?
 var moveToProfile: (() -> Void)?
@@ -219,6 +220,36 @@ func setActiveStatus(user_id:Int,status:Int){
             
         } else {
 //            self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "")
+        }
+    }
+}
+
+var notificaionViewModule = PostViewModule()
+// Notification Mark Read
+func notificationMarkRead(notificationId:Int, success: @escaping (Bool,String) -> Void) {
+//    showLoder()
+    notificaionViewModule.notificationMarkRead(notificationId: notificationId) { data, status, mes in
+//        hideLoader()
+        if data?.status ?? false {
+            notificationMarkUnReadCounter { success, error in
+                notificationCounterHandler?()
+            }
+            success(true,"")
+        } else {
+            success(false,status ?? "")
+        }
+    }
+}
+var notificationCounter = 0
+func notificationMarkUnReadCounter(success: @escaping (Bool,String) -> Void) {
+//    showLoder()
+    notificaionViewModule.notificationMarkUnReadCounter() { data, status, mes in
+//        hideLoader()
+        if data?.status ?? false {
+            notificationCounter = data?.data?.count ?? 0
+            success(true,"")
+        } else {
+            success(false,status ?? "")
         }
     }
 }

@@ -35,7 +35,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Called when the scene will move from an active state to an inactive state.
         // This may occur due to temporary interruptions (ex. an incoming phone call).
         if isMessageDetailShow {
-            setActiveStatus(user_id: currentUserId, status: 2)
+            setActiveStatus(user_id: receiverUserId, status: 2)
             PusherManagerService.shared.unsubscribe(from: receiverChannelName)
             PusherManagerService.shared.unsubscribe(from: senderChannelName)
             PusherManagerService.shared.pusher.unsubscribeAll()
@@ -47,7 +47,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Called as the scene transitions from the background to the foreground.
         // Use this method to undo the changes made on entering the background.
         if isMessageDetailShow {
-            setActiveStatus(user_id: currentUserId, status: 1)
+            setActiveStatus(user_id: receiverUserId, status: 1)
             PusherManagerService.shared.connect()
         }
     }

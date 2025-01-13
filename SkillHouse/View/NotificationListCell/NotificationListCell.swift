@@ -37,7 +37,7 @@ class NotificationListCell: UITableViewCell {
         self.notificationIcon.layer.cornerRadius = self.notificationIcon.frame.height / 2
         self.notificationIcon.layer.borderColor = UIColor.grayText.cgColor
         self.notificationIcon.layer.borderWidth = 1
-        
+        self.holdView.layer.borderColor = UIColor.borderColor?.cgColor
         self.holdView.layer.cornerRadius = 20
         self.contentView.layer.cornerRadius = 20
     }
@@ -51,6 +51,12 @@ class NotificationListCell: UITableViewCell {
         notificaionTextLabel.text = notifyInfo.message
         notificationTypeLabel.text = notifyInfo.title ?? "Notification"
         notificaionTimeLabel.text = convertISODateString(notifyInfo.time ?? "")
+        
+        if notifyInfo.is_viewed == false {
+            self.holdView.layer.borderWidth = 1
+        } else {
+            self.holdView.layer.borderWidth = 0
+        }
     }
     
     func convertISODateString(_ isoDateString: String) -> String? {

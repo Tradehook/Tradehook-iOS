@@ -32,12 +32,13 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
         
         if sideMenuType == .aboutus {
             titleLabel.text = "ABOUT_US".localized
-            urlString = "https://tradehook.com.au/about"
+            urlString = "https://tradehook.com.au/mobile/aboutus"
         } else if sideMenuType == .help {
             titleLabel.text = "HELP_FEEDBACK".localized
-            urlString = "https://tradehook.com.au/contact"
+            urlString = "https://tradehook.com.au/mobile/contactus"
         } else {
             titleLabel.text = "TERMS_CONDITIONS".localized
+            urlString = "https://tradehook.com.au/mobile/terms"
         }
         
         DispatchQueue.main.async {
@@ -50,6 +51,8 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
             }
         }
     }
+    
+    
     
     @IBAction func backButtonAction(_ sender: Any) {
         for controller in self.navigationController!.viewControllers as Array {

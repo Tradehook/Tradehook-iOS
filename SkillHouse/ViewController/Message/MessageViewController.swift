@@ -10,6 +10,7 @@ import SocketIO
 
 class MessageViewController: UIViewController {
 
+    @IBOutlet weak var notificationCounterLabel: UILabel!
     @IBOutlet weak var messageListTableView: UITableView!
     @IBOutlet weak var searchTF: UITextField!
     @IBOutlet weak var holdView: UIView!
@@ -32,6 +33,12 @@ class MessageViewController: UIViewController {
     }
     
     func setupUI () {
+        self.notificationCounterLabel.font = UIFont().Bold(for: .size_12)
+        self.notificationCounterLabel.layer.cornerRadius = self.notificationCounterLabel.frame.height / 2
+        self.notificationCounterLabel.layer.masksToBounds = true
+        self.notificationCounterLabel.layer.borderColor = UIColor.white.cgColor
+        self.notificationCounterLabel.layer.borderWidth = 1
+        
         self.searchBarHoldView.layer.cornerRadius = self.searchBarHoldView.frame.height / 2
         holdView.layer.cornerRadius = 30
         holdView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
@@ -56,6 +63,10 @@ class MessageViewController: UIViewController {
         }
         setupRefreshControl()
         searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
+    }
+    
+    func setupNavNotificationCount() {
+        self.notificationCounterLabel.text = String(notificationCounter)
     }
     
     @objc func textFieldDidChange(textField: UITextField){

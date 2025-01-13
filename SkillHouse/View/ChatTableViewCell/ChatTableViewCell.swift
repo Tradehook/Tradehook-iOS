@@ -51,7 +51,9 @@ class ChatTableViewCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        setupUI()
+        DispatchQueue.main.async {
+            self.setupUI()
+        }
     }
     
     override func setSelected(_ selected: Bool, animated: Bool) {

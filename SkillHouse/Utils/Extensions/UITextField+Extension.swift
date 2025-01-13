@@ -117,4 +117,10 @@ extension UITextField {
     func textFieldDidBeginEditing(_ textField: UITextField) {
         
     }
+    
+    func isTextWithoutWhitespace(_ text: String) -> Bool {
+        // Trim whitespaces and newlines
+        let trimmedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !trimmedText.isEmpty
+    }
 }

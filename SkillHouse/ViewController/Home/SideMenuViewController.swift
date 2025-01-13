@@ -74,7 +74,7 @@ class SideMenuViewController: UIViewController {
 
 extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 6
+        return 5
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -98,24 +98,19 @@ extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
                 return
             }
             self.navigationController?.pushViewController(vc, animated: true)
-        } else if indexPath.row == 2 { // Notification
-            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .NotificationViewController) as? NotificationViewController else {
-                return
-            }
-            self.navigationController?.pushViewController(vc, animated: true)
-        } else if indexPath.row == 3 {
+        }  else if indexPath.row == 2 {
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
                 return
             }
             vc.sideMenuType = .aboutus
             self.navigationController?.pushViewController(vc, animated: true)
-        } else if indexPath.row == 4 {
+        } else if indexPath.row == 3 {
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
                 return
             }
             vc.sideMenuType = .help
             self.navigationController?.pushViewController(vc, animated: true)
-        } else if indexPath.row == 5 {
+        } else if indexPath.row == 4 {
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
                 return
             }

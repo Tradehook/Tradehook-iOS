@@ -10,6 +10,7 @@ import PhotosUI
 
 var receiverChannelName = ""
 let currentUserId = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.id ?? 0
+var receiverUserId = 0
 let senderChannelName = "tapdigi-tradehook.\(currentUserId)"
 
 class MessageDetailsViewController: UIViewController {
@@ -55,7 +56,6 @@ class MessageDetailsViewController: UIViewController {
         chatTableView.showsVerticalScrollIndicator = false
         chatTableView.showsHorizontalScrollIndicator = false
         isMessageDetailShow = true
-        setActiveStatus(user_id: currentUserId, status: 1)
         
         userProfileImage.layer.cornerRadius = userProfileImage.frame.height / 2
         userNameLabel.text = "\(userDetail.first_name ?? "")" + " " + "\(userDetail.last_name ?? "")"
@@ -189,7 +189,7 @@ class MessageDetailsViewController: UIViewController {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.popViewController()
                     moveToMessageTab?()
-                    setActiveStatus(user_id: currentUserId, status: 2)
+                    setActiveStatus(user_id: receiverUserId, status: 2)
                     PusherManagerService.shared.unsubscribe(from: receiverChannelName)
                     PusherManagerService.shared.unsubscribe(from: senderChannelName)
                     PusherManagerService.shared.pusher.unsubscribeAll()
@@ -212,6 +212,12 @@ class MessageDetailsViewController: UIViewController {
                 self.reportHoldView.isHidden = true
                 self.reportView.reportTextView.text = ""
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "" )
+//                setActiveStatus(user_id: receiverUserId, status: 2)
+//                PusherManagerService.shared.unsubscribe(from: receiverChannelName)
+//                PusherManagerService.shared.unsubscribe(from: senderChannelName)
+//                PusherManagerService.shared.pusher.unsubscribeAll()
+//                PusherManagerService.shared.disconnect()
+//                isMessageDetailShow = false
             }else {
                 self.reportHoldView.isHidden = true
                 self.reportView.reportTextView.text = ""
@@ -230,7 +236,7 @@ class MessageDetailsViewController: UIViewController {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.popViewController()
                     moveToMessageTab?()
-                    setActiveStatus(user_id: currentUserId, status: 2)
+                    setActiveStatus(user_id: receiverUserId, status: 2)
                     PusherManagerService.shared.unsubscribe(from: receiverChannelName)
                     PusherManagerService.shared.unsubscribe(from: senderChannelName)
                     PusherManagerService.shared.pusher.unsubscribeAll()
@@ -301,14 +307,16 @@ class MessageDetailsViewController: UIViewController {
     
     @IBAction func sendButtonAction(_ sender: Any) {
         if chatTF.text?.isEmpty == false{
-            sendMessage(file: Data(), id: userDetail.id ?? 0, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
+            if chatTF.isTextWithoutWhitespace(chatTF.text ?? "") {
+                sendMessage(file: Data(), id: userDetail.id ?? 0, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
+            }
         }
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
         self.popViewController()
         moveToMessageTab?()
-        setActiveStatus(user_id: currentUserId, status: 2)
+        setActiveStatus(user_id: receiverUserId, status: 2)
         PusherManagerService.shared.unsubscribe(from: receiverChannelName)
         PusherManagerService.shared.unsubscribe(from: senderChannelName)
         PusherManagerService.shared.pusher.unsubscribeAll()
@@ -352,6 +360,8 @@ extension MessageDetailsViewController : PusherManagerServiceDelgate {
 //        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(currentUserId)")
         
         receiverChannelName = "tapdigi-tradehook.\(userDetail.id ?? 0)"
+        receiverUserId = userDetail.id ?? 0
+        setActiveStatus(user_id: receiverUserId, status: 1)
         
         // Subscribe to the Public channel using PusherManagerService == Receiver Channel
         if let _ = PusherManagerService.shared.subscribe(to: receiverChannelName) {

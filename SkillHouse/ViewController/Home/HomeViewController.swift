@@ -10,6 +10,7 @@ import CoreLocation
 
 class HomeViewController: UIViewController {
 
+    @IBOutlet weak var notificationCounterLabel: UILabel!
     @IBOutlet weak var searchTF: UITextField!
     @IBOutlet weak var searchHoldView: UIView!
     @IBOutlet weak var errorLabel: UILabel!
@@ -30,6 +31,12 @@ class HomeViewController: UIViewController {
     }
     
     func setupUI () {
+        self.notificationCounterLabel.font = UIFont().Bold(for: .size_12)
+        self.notificationCounterLabel.layer.cornerRadius = self.notificationCounterLabel.frame.height / 2
+        self.notificationCounterLabel.layer.masksToBounds = true
+        self.notificationCounterLabel.layer.borderColor = UIColor.white.cgColor
+        self.notificationCounterLabel.layer.borderWidth = 1
+        
         self.postTableView.delegate = self
         self.postTableView.dataSource = self
         postTableView.register(cellId: .postTableViewCell)
@@ -77,6 +84,10 @@ class HomeViewController: UIViewController {
         searchTF.delegate = self
     }
     
+    func setupNavNotificationCount() {
+        self.notificationCounterLabel.text = String(notificationCounter)
+    }
+    
     func setupRefreshControl() {
         refreshControl.addTarget(self, action: #selector(refreshData(_:)), for: .valueChanged)
         postTableView.refreshControl = refreshControl
@@ -84,7 +95,7 @@ class HomeViewController: UIViewController {
     
     @objc private func refreshData(_ sender: Any) {
         homeModule.homeFeedClearData()
-        getHomeFeed()
+        getHomeFeed(loaderShow: false)
     }
     
     func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo],coordinates: Coordinates = Coordinates(),address: String = "") {
@@ -112,9 +123,11 @@ class HomeViewController: UIViewController {
     }
     
     // Home Feed Get API
-    func getHomeFeed(){
+    func getHomeFeed(loaderShow:Bool = true){
         if let location = locationManagerHalper.currentLocation {
-            showLoder()
+            if loaderShow {
+                showLoder()
+            }
             let param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":self.homeModule.pageId,"page_size":self.homeModule.pageLimit] as [String : Any]
             homeModule.homeFeed(params: param) { data, status, mes in
                 self.refreshControl.endRefreshing()

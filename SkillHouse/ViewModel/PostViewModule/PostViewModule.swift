@@ -404,6 +404,30 @@ class PostViewModule{
         }
     }
     
+    //MARK: - User Notification Mark Read
+    func notificationMarkRead(notificationId:Int,completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.notificationMarkRead(notificationId: notificationId) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Notification Mark UnRead Counter
+    func notificationMarkUnReadCounter(completion: @escaping ( NotificationCounterInfo? ,String? , String?) -> Void) {
+        NetworkManager.share.notificationMarkUnReadCounter { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - WithDrow Jobs
     func withdrowJobs(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
         NetworkManager.share.withdrowJobs(params: params){ (response) in

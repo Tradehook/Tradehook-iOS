@@ -88,6 +88,13 @@ class TabbarViewController: UIViewController {
             }
         }
         
+        notificationCounterHandler = {
+            self.homeVC?.setupNavNotificationCount()
+            self.messageVC?.setupNavNotificationCount()
+            self.workVC?.setupNavNotificationCount()
+            self.profileVC?.setupNavNotificationCount()
+        }
+        
         // Message Button Tapped Handler
         messageButtonTappedCloaser = {
             self.setupTabbarView(tabView: self.messageHoldView)
@@ -102,6 +109,17 @@ class TabbarViewController: UIViewController {
         homeTabSelection()
         workTabSelection()
         messageTabSelection()
+        
+        DispatchQueue.main.async {
+            notificationMarkUnReadCounter { success, error in
+                if success == true{
+                    self.homeVC?.setupNavNotificationCount()
+                    self.messageVC?.setupNavNotificationCount()
+                    self.workVC?.setupNavNotificationCount()
+                    self.profileVC?.setupNavNotificationCount()
+                }
+            }
+        }
     }
     
     func tokenExperied() {

@@ -28,7 +28,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
         GMSPlacesClient.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
         FirebaseApp.configure()
         setupNotify(application: application)
-//        navigate()
+        //        navigate()
         UNUserNotificationCenter.current().delegate = self
         // Check if launched from a notification
         if let remoteNotification = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
@@ -157,30 +157,53 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
                 switch types {
                     // Move To Job
                 case NotificationType.agencyJobComplete.rawValue,NotificationType.upcomingJobAccept.rawValue,NotificationType.agencyJobRequestBidUpdate.rawValue,NotificationType.agencyReportTrader.rawValue,NotificationType.agencyJobWithdrawCancel.rawValue :
-                  
-                    if let jobId = userInfo["id"] as? String {
-                        moveJobVC(notificationType: types,jobId: jobId)
+                    if let notificationId = userInfo["notification_id"] as? String {
+                        notificationMarkRead(notificationId: Int(notificationId) ?? 0) { success, error in
+                            if let jobId = userInfo["id"] as? String {
+                                self.moveJobVC(notificationType: types,jobId: jobId)
+                            }
+                        }
                     }
                 case NotificationType.agencyJobAccept.rawValue :
                     // Move to Work Module
-                    moveToWorkTab?()
+                    if let notificationId = userInfo["notification_id"] as? String {
+                        notificationMarkRead(notificationId: Int(notificationId) ?? 0) { success, error in
+                            moveToWorkTab?()
+                        }
+                    }
                 case NotificationType.agencyEndorsementPost.rawValue:
                     // Move to Post
-                    if let postId = userInfo["id"] as? String {
-                        movePostVC(notificationType: types,postId: postId)
+                    if let notificationId = userInfo["notification_id"] as? String {
+                        notificationMarkRead(notificationId: Int(notificationId) ?? 0) { success, error in
+                            if let postId = userInfo["id"] as? String {
+                                self.movePostVC(notificationType: types,postId: postId)
+                            }
+                        }
                     }
                 case NotificationType.sendFriendRequest.rawValue :
                     // Move to Friend Request
-                    moveFriendListVC(notificationType: types)
+                    if let notificationId = userInfo["notification_id"] as? String {
+                        notificationMarkRead(notificationId: Int(notificationId) ?? 0) { success, error in
+                            self.moveFriendListVC(notificationType: types)
+                        }
+                    }
                 case NotificationType.acceptFriendRequest.rawValue :
                     // Move to User Profile
-                    if let otherUserId = userInfo["id"] as? String {
-                        moveOtherUserVC(notificationType: types,otherUserId: otherUserId)
+                    if let notificationId = userInfo["notification_id"] as? String {
+                        notificationMarkRead(notificationId: Int(notificationId) ?? 0) { success, error in
+                            if let otherUserId = userInfo["id"] as? String {
+                                self.moveOtherUserVC(notificationType: types,otherUserId: otherUserId)
+                            }
+                        }
                     }
                 case NotificationType.friendMessageSent.rawValue ,NotificationType.agencyMessageSent.rawValue:
                     // move to message details
-                    if let otherUserId = userInfo["id"] as? String {
-                        moveMessegeDetailUserVC(notificationType: types,otherUserId: otherUserId)
+                    if let notificationId = userInfo["notification_id"] as? String {
+                        notificationMarkRead(notificationId: Int(notificationId) ?? 0) { success, error in
+                            if let otherUserId = userInfo["id"] as? String {
+                                self.moveMessegeDetailUserVC(notificationType: types,otherUserId: otherUserId)
+                            }
+                        }
                     }
                 default :
                     print("")

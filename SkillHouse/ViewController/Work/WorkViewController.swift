@@ -10,6 +10,7 @@ import CoreLocation
 
 class WorkViewController: UIViewController {
 
+    @IBOutlet weak var notificationCounterLabel: UILabel!
     @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var complatedLabel: UILabel!
     @IBOutlet weak var newLabel: UILabel!
@@ -28,11 +29,16 @@ class WorkViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
         setupUI()
     }
     
     func setupUI () {
+        self.notificationCounterLabel.font = UIFont().Bold(for: .size_12)
+        self.notificationCounterLabel.layer.cornerRadius = self.notificationCounterLabel.frame.height / 2
+        self.notificationCounterLabel.layer.masksToBounds = true
+        self.notificationCounterLabel.layer.borderColor = UIColor.white.cgColor
+        self.notificationCounterLabel.layer.borderWidth = 1
+        
         self.workListingTableView.delegate = self
         self.workListingTableView.dataSource = self
         self.workListingTableView.register(cellId: .workListingTableViewCell)
@@ -62,6 +68,10 @@ class WorkViewController: UIViewController {
         }
         
         setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
+    }
+    
+    func setupNavNotificationCount() {
+        self.notificationCounterLabel.text = String(notificationCounter)
     }
     
     func setupRefreshControl() {
@@ -138,6 +148,7 @@ class WorkViewController: UIViewController {
                         } else {
                             self.workListingTableView.isHidden = true
                             self.errorLabel.isHidden = false
+                            self.errorLabel.text = "COMEN_COMPLATED_ERROR_MESSAGE".localized
                         }
                     } else if self.worktype == .new {
                         if self.homeModule.newJobListDetails.count != 0 {
@@ -147,6 +158,7 @@ class WorkViewController: UIViewController {
                         } else {
                             self.workListingTableView.isHidden = true
                             self.errorLabel.isHidden = false
+                            self.errorLabel.text = "COMEN_NEW_ERROR_MESSAGE".localized
                         }
                     } else if self.worktype == .ongoing {
                         if self.homeModule.onGoingJobListDetails.count != 0 {
@@ -156,6 +168,7 @@ class WorkViewController: UIViewController {
                         } else {
                             self.workListingTableView.isHidden = true
                             self.errorLabel.isHidden = false
+                            self.errorLabel.text = "COMEN_ONGOING_ERROR_MESSAGE".localized
                         }
                     } else if self.worktype == .upcomimg{
                         if self.homeModule.upComingJobListDetails.count != 0 {
@@ -165,6 +178,7 @@ class WorkViewController: UIViewController {
                         } else {
                             self.workListingTableView.isHidden = true
                             self.errorLabel.isHidden = false
+                            self.errorLabel.text = "COMEN_UPCOMING_ERROR_MESSAGE".localized
                         }
                     }
                 }else {
@@ -191,56 +205,54 @@ class WorkViewController: UIViewController {
     
     @IBAction func onGoingButtonAction(_ sender: Any) {
         self.worktype = .ongoing
+        self.errorLabel.isHidden = true
+        self.workListingTableView.isHidden = true
         if homeModule.onGoingJobListDetails.count == 0 {
             getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId)
         } else {
             self.workListingTableView.reloadData()
             self.workListingTableView.isHidden = false
-            self.errorLabel.isHidden = true
         }
         setupTopTabbarUI(tabView: self.onGoingHoldView,tabLabel: onGoingLabel)
-        self.errorLabel.text = "COMEN_ONGOING_ERROR_MESSAGE".localized
     }
     
     @IBAction func upcomingButtonAction(_ sender: Any) {
         self.worktype = .upcomimg
+        self.errorLabel.isHidden = true
+        self.workListingTableView.isHidden = true
         if homeModule.upComingJobListDetails.count == 0 {
             getJobListing(status: workType.upcomimg.rawValue,pageId: homeModule.upComingJobPageId)
         } else {
             self.workListingTableView.reloadData()
             self.workListingTableView.isHidden = false
-            self.errorLabel.isHidden = true
         }
         setupTopTabbarUI(tabView: self.upcomingHoldView,tabLabel: upcomingLabel)
-        self.errorLabel.text = "COMEN_UPCOMING_ERROR_MESSAGE".localized
-       
     }
     
     @IBAction func newButtonAction(_ sender: Any) {
         self.worktype = .new
+        self.errorLabel.isHidden = true
+        self.workListingTableView.isHidden = true
         if homeModule.newJobListDetails.count == 0 {
             getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId)
         } else {
             self.workListingTableView.reloadData()
             self.workListingTableView.isHidden = false
-            self.errorLabel.isHidden = true
         }
         setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
-        self.errorLabel.text = "COMEN_NEW_ERROR_MESSAGE".localized
-        
     }
     
     @IBAction func complatedButtonAction(_ sender: Any) {
         self.worktype = .completed
+        self.errorLabel.isHidden = true
+        self.workListingTableView.isHidden = true
         if homeModule.complatedJobListDetails.count == 0 {
             getJobListing(status: workType.completed.rawValue,pageId: homeModule.complatedJobPageId)
         } else {
             self.workListingTableView.reloadData()
             self.workListingTableView.isHidden = false
-            self.errorLabel.isHidden = true
         }
         setupTopTabbarUI(tabView: self.completedHoldView,tabLabel: complatedLabel)
-        self.errorLabel.text = "COMEN_COMPLATED_ERROR_MESSAGE".localized
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
