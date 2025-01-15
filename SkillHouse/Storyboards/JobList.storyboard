@@ -508,6 +508,7 @@
                                                                             <constraint firstAttribute="trailing" secondItem="2kQ-4z-T7e" secondAttribute="trailing" id="QXf-hM-XQ1"/>
                                                                             <constraint firstAttribute="bottom" secondItem="2kQ-4z-T7e" secondAttribute="bottom" id="YCW-b4-JcW"/>
                                                                             <constraint firstItem="2kQ-4z-T7e" firstAttribute="top" secondItem="E8e-jT-o02" secondAttribute="top" id="ayf-4F-QHB"/>
+                                                                            <constraint firstAttribute="height" constant="80" id="u1r-qu-g1e"/>
                                                                         </constraints>
                                                                     </view>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ziS-uj-dKc">
@@ -582,6 +583,7 @@
                                                                         <constraints>
                                                                             <constraint firstAttribute="bottom" secondItem="EuH-6D-74b" secondAttribute="bottom" id="4JU-0M-XSI"/>
                                                                             <constraint firstItem="EuH-6D-74b" firstAttribute="top" secondItem="ziS-uj-dKc" secondAttribute="top" id="DLi-Zg-sld"/>
+                                                                            <constraint firstAttribute="height" constant="80" id="Sva-Lc-nui"/>
                                                                             <constraint firstAttribute="trailing" secondItem="EuH-6D-74b" secondAttribute="trailing" id="h3w-Zf-mJE"/>
                                                                             <constraint firstItem="EuH-6D-74b" firstAttribute="leading" secondItem="ziS-uj-dKc" secondAttribute="leading" id="zgw-nL-Pgn"/>
                                                                         </constraints>
@@ -612,6 +614,7 @@
                                                                             <constraint firstItem="8Ru-rV-fzl" firstAttribute="top" secondItem="oGH-Yy-tf5" secondAttribute="top" constant="12" id="eDX-j5-DJx"/>
                                                                             <constraint firstItem="4gU-4N-tBi" firstAttribute="leading" secondItem="8Ru-rV-fzl" secondAttribute="leading" id="jZs-RW-k3Y"/>
                                                                             <constraint firstItem="4gU-4N-tBi" firstAttribute="top" secondItem="8Ru-rV-fzl" secondAttribute="bottom" constant="8" id="kML-Qr-hWG"/>
+                                                                            <constraint firstAttribute="height" constant="80" id="oip-9j-47F"/>
                                                                             <constraint firstAttribute="bottom" secondItem="4gU-4N-tBi" secondAttribute="bottom" constant="12" id="xvN-gH-Pt8"/>
                                                                         </constraints>
                                                                     </view>
@@ -629,6 +632,9 @@
                                                                             </label>
                                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YqY-sf-Btg">
                                                                                 <rect key="frame" x="25" y="35.333333333333258" width="318" height="0.0"/>
+                                                                                <constraints>
+                                                                                    <constraint firstAttribute="height" id="gfd-uc-Q7V"/>
+                                                                                </constraints>
                                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                                 <nil key="textColor"/>
                                                                                 <nil key="highlightedColor"/>
@@ -789,6 +795,7 @@
                         <outlet property="applyWorkButton" destination="lY8-s0-0ya" id="7au-Nf-tR2"/>
                         <outlet property="companyLogoImage" destination="kcW-F1-evU" id="Ubl-SK-PdR"/>
                         <outlet property="companyNameLabel" destination="zf9-jL-g40" id="44B-wd-EMF"/>
+                        <outlet property="descriptionHeightConts" destination="gfd-uc-Q7V" id="KQe-Uv-dOh"/>
                         <outlet property="endDateDisplayLabel" destination="eE8-53-kST" id="cK1-Bw-KPR"/>
                         <outlet property="endDateHoldView" destination="tdw-iw-1Gu" id="R0m-LR-8l9"/>
                         <outlet property="endDateLabel" destination="Jzo-ul-HIi" id="bam-TS-LVf"/>

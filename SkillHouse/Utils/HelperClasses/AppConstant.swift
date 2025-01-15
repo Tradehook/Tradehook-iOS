@@ -211,10 +211,10 @@ var isMessageDetailShow = false
 var chatViewModule = ChatViewModule()
 // Set Active Status
 func setActiveStatus(user_id:Int,status:Int){
-    showLoder()
+//    showLoder()
     let params: [String: Any] = ["user_id":user_id,"status":status]
     chatViewModule.setActiveStatus(params: params) { data, status, mes in
-        hideLoader()
+//        hideLoader()
         // Check if the response contains valid data
         if let data = data {
             
@@ -257,4 +257,24 @@ func notificationMarkUnReadCounter(success: @escaping (Bool,String) -> Void) {
 
 class CustomTapGestureRecognizer: UITapGestureRecognizer {
     var associatedLabel: UILabel?
+}
+
+func shareLink(urlString: String, from viewController: UIViewController) {
+    guard let url = URL(string: urlString) else {
+        print("Invalid URL")
+        return
+    }
+    
+    // Create the activity view controller
+    let activityViewController = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+    
+    // Exclude unnecessary activity types (optional)
+    activityViewController.excludedActivityTypes = [
+        .addToReadingList,
+        .assignToContact,
+        .saveToCameraRoll
+    ]
+    
+    // Present the activity view controller
+    viewController.present(activityViewController, animated: true, completion: nil)
 }

@@ -12,6 +12,7 @@ import CoreLocation
 
 class JobListingDetailsViewController: UIViewController {
 
+    @IBOutlet weak var descriptionHeightConts: NSLayoutConstraint!
     @IBOutlet weak var reportButton: UIButton!
     @IBOutlet weak var applyWorkButton: UIButton!
     @IBOutlet weak var rateusHoldView: RateView!
@@ -87,8 +88,11 @@ class JobListingDetailsViewController: UIViewController {
     }
     
     func setupUI() {
+        DispatchQueue.main.async {
+            self.applyFont()
+        }
+        
         applyWorkButton.setTitle("APPLY_WORK".localized, for: .normal)
-        applyWorkButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_17)
         applyWorkButton.layer.cornerRadius = applyWorkButton.frame.height / 2
         
         
@@ -100,9 +104,7 @@ class JobListingDetailsViewController: UIViewController {
         description.append(" skill workers ")
         companyNameLabel.text = description
         
-        companyNameLabel.font = UIFont().Bold(for: FontSize.size_22)
         locationLabel.text = jobDetails.location ?? ""
-        locationLabel.font = UIFont().regular(for: FontSize.size_15)
         
         skillHoldView.layer.cornerRadius = 20
         jobStatusHoldView.layer.cornerRadius = 20
@@ -118,45 +120,49 @@ class JobListingDetailsViewController: UIViewController {
         companyLogoImage.borderWidth = 1
         
         skillLabel.text = "SKILL".localized
-        skillLabel.font = UIFont().Bold(for: FontSize.size_16)
-        skillTypeLabel.font = UIFont().regular(for: FontSize.size_16)
+        
         skillTypeLabel.text = jobDetails.skill_category ?? ""
         
         jobStatusLabel.text = "JOB_STATUS".localized
-        jobStatusLabel.font = UIFont().Bold(for: FontSize.size_16)
-        jobStatusTypeLabel.font = UIFont().regular(for: FontSize.size_16)
+        
         jobStatusTypeLabel.text = jobDetails.status
         
         noEmployessLabel.text = "NO_OF_EMPLOYESS".localized
-        noEmployessLabel.font = UIFont().Bold(for: FontSize.size_16)
-        noEmployessValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        
         noEmployessValueLabel.text = "\(jobDetails.number_of_employees ?? 0)"
         
         paymentLabel.text = "PAYMENT".localized
-        paymentLabel.font = UIFont().Bold(for: FontSize.size_16)
-        paymentValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        
         paymentValueLabel.text = "$" + (jobDetails.minimum_price ?? "") + " - " + "$" + (jobDetails.maximum_price ?? "")
         
         startDateLabel.text = "START_DATE".localized
-        startDateLabel.font = UIFont().Bold(for: FontSize.size_16)
-        startDateDisplayLabel.font = UIFont().regular(for: FontSize.size_16)
+        
         startDateDisplayLabel.text = jobDetails.start_date?.getFormattedDate(date_string: jobDetails.start_date ?? "", resultDateFormat: "dd MMM yyyy") ?? ""
         
         endDateLabel.text = "END_DATE".localized
-        endDateLabel.font = UIFont().Bold(for: FontSize.size_16)
-        endDateDisplayLabel.font = UIFont().regular(for: FontSize.size_16)
+        
         endDateDisplayLabel.text = jobDetails.end_date?.getFormattedDate(date_string: jobDetails.end_date ?? "", resultDateFormat: "dd MMM yyyy") ?? ""
         
         addressLabel.text = "COMAN_ADDRESS".localized
-        addressLabel.font = UIFont().Bold(for: FontSize.size_16)
-        addressValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        
         addressValueLabel.text = jobDetails.location ?? ""
         
         jobDescriptionLabel.text = "JOB_DESCRIPTION".localized
-        jobDescriptionLabel.font = UIFont().Bold(for: FontSize.size_16)
-        jobDescripationValueLabel.font = UIFont().regular(for: FontSize.size_16)
-        jobDescripationValueLabel.text = jobDetails.title ?? ""
         
+        if jobDetails.note?.isEmpty == false {
+            jobDescripationValueLabel.text = jobDetails.note ?? ""
+            DispatchQueue.main.async {
+                self.descriptionHeightConts.constant = self.calculateLabelHeight(text: self.jobDescripationValueLabel.text ?? "", font: self.jobDescripationValueLabel.font ?? UIFont(), width: self.jobDescripationValueLabel.frame.size.width)
+                self.view.layoutIfNeeded()
+            }
+        } else {
+            jobDescripationValueLabel.text = jobDetails.title ?? ""
+            DispatchQueue.main.async {
+                self.descriptionHeightConts.constant = self.calculateLabelHeight(text: self.jobDescripationValueLabel.text ?? "", font: self.jobDescripationValueLabel.font ?? UIFont(), width: self.jobDescripationValueLabel.frame.size.width)
+                self.view.layoutIfNeeded()
+            }
+            
+        }
         
         
         if jobDetails.image?.isEmpty == false {
@@ -253,6 +259,37 @@ class JobListingDetailsViewController: UIViewController {
         reportView.submitTapped =  { reportComment , postId in
             self.jobReport(reportComment: reportComment)
         }
+    }
+    
+    func calculateLabelHeight(text: String, font: UIFont, width: CGFloat) -> CGFloat {
+        let textView = UITextView()
+        textView.font = font
+        textView.text = text
+
+        let size = textView.sizeThatFits(CGSize(width: width, height: CGFloat.greatestFiniteMagnitude))
+        return size.height
+    }
+    
+    func applyFont() {
+        applyWorkButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_17)
+        companyNameLabel.font = UIFont().Bold(for: FontSize.size_22)
+        locationLabel.font = UIFont().regular(for: FontSize.size_15)
+        skillLabel.font = UIFont().Bold(for: FontSize.size_16)
+        skillTypeLabel.font = UIFont().regular(for: FontSize.size_16)
+        jobStatusLabel.font = UIFont().Bold(for: FontSize.size_16)
+        jobStatusTypeLabel.font = UIFont().regular(for: FontSize.size_16)
+        noEmployessLabel.font = UIFont().Bold(for: FontSize.size_16)
+        noEmployessValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        paymentLabel.font = UIFont().Bold(for: FontSize.size_16)
+        paymentValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        startDateLabel.font = UIFont().Bold(for: FontSize.size_16)
+        startDateDisplayLabel.font = UIFont().regular(for: FontSize.size_16)
+        endDateLabel.font = UIFont().Bold(for: FontSize.size_16)
+        endDateDisplayLabel.font = UIFont().regular(for: FontSize.size_16)
+        addressLabel.font = UIFont().Bold(for: FontSize.size_16)
+        addressValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        jobDescriptionLabel.font = UIFont().Bold(for: FontSize.size_16)
+        jobDescripationValueLabel.font = UIFont().regular(for: FontSize.size_16)
     }
     
     // jobDetails APIs

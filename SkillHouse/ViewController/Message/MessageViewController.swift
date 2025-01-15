@@ -87,12 +87,14 @@ class MessageViewController: UIViewController {
     
     @objc private func refreshData(_ sender: Any) {
         chatViewModule.clearDatachatWithFrdList()
-        chatWithFriendUserList(search: self.searchTF.text ?? "")
+        chatWithFriendUserList(search: self.searchTF.text ?? "",loaderShow: false)
     }
     
     // Fetch Messages Point
-    func chatWithFriendUserList(search: String){
-        showLoder()
+    func chatWithFriendUserList(search: String,loaderShow:Bool = true){
+        if loaderShow {
+            showLoder()
+        }
         let params: [String: Any] = ["page":self.chatViewModule.chatWithFrdListpageId,"page_size":self.chatViewModule.chatWithFrdListpageLimit,"term":search ]
         chatViewModule.chatWithFriendUserList(params: params) { data, status, mes in
             hideLoader()

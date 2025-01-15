@@ -17,6 +17,10 @@ class NotificationViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
         setupUI()
     }
     
@@ -44,12 +48,14 @@ class NotificationViewController: UIViewController {
     
     @objc private func refreshData(_ sender: Any) {
         notificaionViewModule.clearNotificaionDetails()
-        getAllNotificationList()
+        getAllNotificationList(isLoaderShow: false)
     }
     
     // Get All Notificaion List
-    func getAllNotificationList(){
-        showLoder()
+    func getAllNotificationList(isLoaderShow:Bool = true){
+        if isLoaderShow {
+            showLoder()
+        }
         let param = ["page":self.notificaionViewModule.notifyPageId,"page_size":notificaionViewModule.notifyPageLimit]
         notificaionViewModule.getAllNotificationList(params: param) { data, status, mes in
             hideLoader()
@@ -85,6 +91,52 @@ class NotificationViewController: UIViewController {
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
+        }
+    }
+    
+    func navigationFlow(type: String,id: Int?) {
+        switch type {
+            // Move To Job
+        case NotificationType.agencyJobComplete.rawValue,NotificationType.upcomingJobAccept.rawValue,NotificationType.agencyJobRequestBidUpdate.rawValue,NotificationType.agencyReportTrader.rawValue,NotificationType.agencyJobWithdrawCancel.rawValue :
+            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+                return
+            }
+            vc.jobId = id ?? 0
+            self.navigationController?.pushViewController(vc, animated: true)
+            
+        case NotificationType.agencyJobAccept.rawValue :
+            // Move to Work Module
+            popViewController()
+            moveToWorkTab?()
+        case NotificationType.agencyEndorsementPost.rawValue:
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
+                return
+            }
+            vc.postId = id ?? 0
+            self.navigationController?.pushViewController(vc, animated: true)
+        case NotificationType.sendFriendRequest.rawValue :
+            // Move to Friend Request
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ConnectionListManageViewController) as? ConnectionListManageViewController else {
+                return
+            }
+            vc.isNotification = true
+            self.navigationController?.pushViewController(vc, animated: true)
+        case NotificationType.acceptFriendRequest.rawValue :
+            // Move to User Profile
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                return
+            }
+            vc.userId = id ?? 0
+            self.navigationController?.pushViewController(vc, animated: true)
+        case NotificationType.friendMessageSent.rawValue ,NotificationType.agencyMessageSent.rawValue:
+            // move to message details
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
+                return
+            }
+            vc.userId = id ?? 0
+            self.navigationController?.pushViewController(vc, animated: true)
+        default :
+            print("")
         }
     }
     
@@ -126,55 +178,18 @@ extension NotificationViewController : UITableViewDelegate, UITableViewDataSourc
         let id = notificaionViewModule.notifyDetails[indexPath.row].data?.id
         let notificationId = notificaionViewModule.notifyDetails[indexPath.row].id
         
-        if let notificationId = notificationId {
-            notificationMarkRead(notificationId: notificationId) { success,error in
-                if success == true {
-                    switch type {
-                        // Move To Job
-                    case NotificationType.agencyJobComplete.rawValue,NotificationType.upcomingJobAccept.rawValue,NotificationType.agencyJobRequestBidUpdate.rawValue,NotificationType.agencyReportTrader.rawValue,NotificationType.agencyJobWithdrawCancel.rawValue :
-                        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
-                            return
-                        }
-                        vc.jobId = id ?? 0
-                        self.navigationController?.pushViewController(vc, animated: true)
-                        
-                    case NotificationType.agencyJobAccept.rawValue :
-                        // Move to Work Module
-                        moveToWorkTab?()
-                    case NotificationType.agencyEndorsementPost.rawValue:
-                        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
-                            return
-                        }
-                        vc.postId = id ?? 0
-                        self.navigationController?.pushViewController(vc, animated: true)
-                    case NotificationType.sendFriendRequest.rawValue :
-                        // Move to Friend Request
-                        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ConnectionListManageViewController) as? ConnectionListManageViewController else {
-                            return
-                        }
-                        vc.isNotification = true
-                        self.navigationController?.pushViewController(vc, animated: true)
-                    case NotificationType.acceptFriendRequest.rawValue :
-                        // Move to User Profile
-                        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
-                            return
-                        }
-                        vc.userId = id ?? 0
-                        self.navigationController?.pushViewController(vc, animated: true)
-                    case NotificationType.friendMessageSent.rawValue ,NotificationType.agencyMessageSent.rawValue:
-                        // move to message details
-                        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
-                            return
-                        }
-                        vc.userId = id ?? 0
-                        self.navigationController?.pushViewController(vc, animated: true)
-                    default :
-                        print("")
+        if notificaionViewModule.notifyDetails[indexPath.row].is_viewed == false {
+            if let notificationId = notificationId {
+                notificationMarkRead(notificationId: notificationId) { success,error in
+                    if success == true {
+                        self.navigationFlow(type: type ?? "", id: id)
+                    } else {
+                        self.showAlert(title: "COMEN_ALERT".localized, message: error )
                     }
-                } else {
-                    self.showAlert(title: "COMEN_ALERT".localized, message: error )
                 }
             }
+        } else {
+            self.navigationFlow(type: type ?? "", id: id)
         }
     }
 }

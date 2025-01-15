@@ -12,6 +12,7 @@ struct FatchMessageModel : Codable {
     var status: Bool?
     var message: String?
     var data : [FatchMessagesDetail]?
+    var meta: MetaInfo?
 }
 
 //MARK: - Send Message Model
@@ -19,6 +20,10 @@ struct SendMessageModel : Codable {
     var status: Bool?
     var message: String?
     var data : FatchMessagesDetail?
+}
+
+struct MetaInfo : Codable {
+    var total: Int?
 }
 
 struct FatchMessagesDetail: Codable {

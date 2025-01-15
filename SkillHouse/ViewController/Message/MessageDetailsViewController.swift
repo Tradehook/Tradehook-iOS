@@ -40,10 +40,12 @@ class MessageDetailsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        if userId == 0 {
-            setupUI()
-        } else {
-            getUserDetails()
+        DispatchQueue.main.async {
+            if self.userId == 0 {
+                self.setupUI()
+            } else {
+                self.getUserDetails()
+            }
         }
     }
     
@@ -122,10 +124,10 @@ class MessageDetailsViewController: UIViewController {
     
     // Auth End Point
     func authEndPoint(socket_id:String,channel_name:String){
-        showLoder()
+//        showLoder()
         let params: [String: Any] = ["socket_id":socket_id,"channel_name":channel_name]
         chatViewModule.authEndpoint(params: params) { data, status, mes in
-            hideLoader()
+//            hideLoader()
             // Check if the response contains valid data
             if let data = data, let receiverId = data.channel_data?.user_id, let auth = data.auth {
                 // Now subscribe to the private channel
@@ -142,13 +144,16 @@ class MessageDetailsViewController: UIViewController {
         showLoder()
         let params: [String: Any] = ["id":id,"page":self.chatViewModule.pageId,"page_size":self.chatViewModule.pageLimit]
         chatViewModule.fetchMessages(params: params) { data, status, mes in
-            hideLoader()
             if data?.status ?? false {
                 if self.chatViewModule.fatchMessageModel.data?.isEmpty == false {
                     self.chatTableView.reloadData()
                     self.scrollToBottom(animated: false)
                     self.emptyLabel.isHidden = true
+                    if data?.meta?.total == self.chatViewModule.fatchMessageModel.data?.count {
+                        hideLoader()
+                    }
                 } else {
+                    hideLoader()
                     self.emptyLabel.isHidden = false
                 }
             }else {
@@ -160,10 +165,10 @@ class MessageDetailsViewController: UIViewController {
     
     // send Messages Point
     func sendMessage(file:Data,id:Int,type: String,message: String,temporaryMsgId: String,isVideo: Bool){
-        showLoder()
+//        showLoder()
         let params: [String: Any] = ["id":id,"type":type,"message":message,"temporaryMsgId":temporaryMsgId]
         chatViewModule.sendMessage(params: params, file: file, isVideo: isVideo) { data, status, mes in
-            hideLoader()
+//            hideLoader()
             if data?.status ?? false {
                 if let messageDetails = data?.data {
                     self.emptyLabel.isHidden = true

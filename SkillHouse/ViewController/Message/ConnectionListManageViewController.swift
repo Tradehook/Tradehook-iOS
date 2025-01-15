@@ -74,18 +74,20 @@ class ConnectionListManageViewController: UIViewController {
     @objc private func refreshData(_ sender: Any) {
         if isFriendListSelecved {
             connectionViewModule.friendListClearData()
-            getConnectionList(statusValue: 1)
+            getConnectionList(statusValue: 1,loaderShow: false)
         } else {
             connectionViewModule.friendRequestListClearData()
-            getConnectionList(statusValue: 2)
+            getConnectionList(statusValue: 2,loaderShow: false)
         }
     }
     
     // Get Connection List
-    func getConnectionList(statusValue:Int){
+    func getConnectionList(statusValue:Int,loaderShow:Bool = true){
 //        1 == Accepted
 //        0 == Pending
-        showLoder()
+        if loaderShow {
+            showLoder()
+        }
         let params : [String: Any] = ["status":statusValue]
         connectionViewModule.getConnectionModule(params: params,status: statusValue) { data, status, mes in
             hideLoader()

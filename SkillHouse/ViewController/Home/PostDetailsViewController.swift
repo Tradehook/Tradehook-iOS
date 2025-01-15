@@ -68,30 +68,20 @@ class PostDetailsViewController: UIViewController {
         }
         self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
         
-        if homeFeedDetails.post?.is_owner == true {
-            var usersNameDisplay = ""
+        var usersNameDisplay = ""
+        
+        if homeFeedDetails.post?.accepted_users?.isEmpty == false {
+            usersNameDisplay = (homeFeedDetails.post?.author?.first_name ?? "") + " 🤝 "
             
-            if homeFeedDetails.post?.accepted_users?.isEmpty == false {
-                usersNameDisplay = (homeFeedDetails.post?.author?.first_name ?? "") + " 🤝 "
-                
-                usersNameDisplay.append((homeFeedDetails.post?.accepted_users?.first?.first_name ?? ""))
-                
-                if (homeFeedDetails.post?.accepted_users?.count ?? 0) > 1 {
-                    usersNameDisplay.append(" and " + "\((homeFeedDetails.post?.accepted_users?.count ?? 0) - 1) other")
-                }
-                print(usersNameDisplay)
-            } else {
-                usersNameDisplay = (homeFeedDetails.post?.author?.first_name ?? "")
-                print(usersNameDisplay)
+            usersNameDisplay.append((homeFeedDetails.post?.accepted_users?.first?.first_name ?? ""))
+            
+            if (homeFeedDetails.post?.accepted_users?.count ?? 0) > 1 {
+                usersNameDisplay.append(" and " + "\((homeFeedDetails.post?.accepted_users?.count ?? 0) - 1) other")
             }
-            
-            self.postUserNameLabel.text = usersNameDisplay
+            print(usersNameDisplay)
         } else {
-            if homeFeedDetails.post?.is_endorsement == true {
-                self.postUserNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "") + " 🤝 " +  (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.first_name ?? "")
-            } else {
-                self.postUserNameLabel.text = (homeFeedDetails.post?.author?.first_name ?? "")
-            }
+            usersNameDisplay = (homeFeedDetails.post?.author?.first_name ?? "")
+            print(usersNameDisplay)
         }
         
         if let image = homeFeedDetails.post?.author?.profile_picture {

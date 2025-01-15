@@ -151,13 +151,13 @@ class ProfileViewController: UIViewController {
     @objc private func refreshData(_ sender: Any) {
         if selectedType == 1 { // Photo
             postViewModule.clearPhotoData()
-            getUserMediaList(type: 1)
+            getUserMediaList(type: 1,loaderShow: false)
         } else if selectedType == 2 { // Video
             postViewModule.clearVideoData()
-            getUserMediaList(type: 2)
+            getUserMediaList(type: 2,loaderShow: false)
         } else { // Post
             postViewModule.clearPostData()
-            getUserPosts()
+            getUserPosts(loaderShow: false)
         }
     }
     
@@ -298,8 +298,10 @@ class ProfileViewController: UIViewController {
     }
     
     // Get User All Post
-    func getUserPosts(){
-        showLoder()
+    func getUserPosts(loaderShow:Bool = true){
+        if loaderShow == true {
+            showLoder()
+        }
         let param = ["page":self.postViewModule.pageId,"page_size":self.postViewModule.pageLimit] as [String : Any]
         postViewModule.getPostList(params: param) { data, status, mes in
             self.refreshControl.endRefreshing()
@@ -323,8 +325,10 @@ class ProfileViewController: UIViewController {
     }
     
     // Get User Media List Like - Video/Photo
-    func getUserMediaList(type:Int){ // Type : 1 = image,2=video
-        showLoder()
+    func getUserMediaList(type:Int,loaderShow:Bool = true){ // Type : 1 = image,2=video
+        if loaderShow {
+            showLoder()
+        }
         var param = [:] as [String : Any]
         if type == 1 {
             param = ["type":type] as [String : Any]
@@ -637,7 +641,12 @@ extension ProfileViewController:PostDetailsDelegate {
     }
     
     func jobShareTapped(indexPath: IndexPath) {
-        
+        if let jobDetails = self.postViewModule.postDetails.data?[indexPath.row] {
+            if let jobId = jobDetails.id {
+                let jobLink = APIUrl.baseUrl + "/api/job/" + "\(jobId)"
+                shareLink(urlString: jobLink, from: self)
+            }
+        }
     }
     
     func postOptionTapped(indexPath: IndexPath,moreButton: UIButton) {
@@ -733,7 +742,12 @@ extension ProfileViewController:PostDetailsDelegate {
     }
     
     func postShareTapped(indexPath: IndexPath) {
-        print("Post Share Tapped")
+        if let postDetails = self.postViewModule.postDetails.data?[indexPath.row] {
+            if let postId = postDetails.id {
+                let postLink = APIUrl.baseUrl + "/api/post/" + "\(postId)"
+                shareLink(urlString: postLink, from: self)
+            }
+        }
     }
 }
 

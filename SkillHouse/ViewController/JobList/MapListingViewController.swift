@@ -94,6 +94,7 @@ class MapListingViewController: UIViewController {
     
     func addPinToMap(latitude:Double, longitude:Double, title:String) {
         // Create a marker
+        let marker = GMSMarker()
         marker.position = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         marker.title = title
         if title.isEmpty == true {
@@ -143,7 +144,14 @@ class MapListingViewController: UIViewController {
         homeModule.jobListingForMap(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
-                self.jobListCollectionView.reloadData()
+                if data?.data?.isEmpty == false {
+                    for index in 0...(self.homeModule.jobListDetails.count - 1) {
+                        self.addPinToMap(latitude: Double(self.homeModule.jobListDetails[index].latitude ?? "") ?? 0.0, longitude: Double(self.homeModule.jobListDetails[index].longitude ?? "") ?? 0.0, title: self.homeModule.jobListDetails[index].agency?.agency_name ?? "")
+                        print("pin added",self.homeModule.jobListDetails[index].latitude ?? "")
+                        print("pin added",self.homeModule.jobListDetails[index].longitude ?? "")
+                    }
+                    self.jobListCollectionView.reloadData()
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -178,7 +186,6 @@ extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDa
         DispatchQueue.main.async {
             cell.configure(with: self.homeModule.jobListDetails[indexPath.row])
         }
-        addPinToMap(latitude: Double(homeModule.jobListDetails[indexPath.row].latitude ?? "") ?? 0.0, longitude: Double(homeModule.jobListDetails[indexPath.row].longitude ?? "") ?? 0.0, title: homeModule.jobListDetails[indexPath.row].agency?.agency_name ?? "")
         if !homeModule.thisAPILastPage {
             if (indexPath.row + 1) == homeModule.jobListDetails.count {
                 homeModule.pageId += 1

@@ -17,6 +17,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard let _ = (scene as? UIWindowScene) else { return }
+        
+        if let userActivity = connectionOptions.userActivities.first,
+           let incomingUrl = userActivity.webpageURL {
+            handleDeepLink(incomingUrl)
+        }
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
@@ -57,13 +62,45 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to save data, release shared resources, and store enough scene-specific state information
         // to restore the scene back to its current state.
     }
+    
+    private func handleDeepLink(_ incomingUrl: URL) {
+        if incomingUrl.absoluteString.contains("api/post") {
+            if let id = incomingUrl.pathComponents.last {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
+                        self.movePostVC(postId: id)
+                    }
+                }
+            }
+        } else if incomingUrl.absoluteString.contains("api/job") {
+            if let id = incomingUrl.pathComponents.last {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
+                        self.moveJobVC(jobId: id)
+                    }
+                }
+            }
+        }
+    }
 
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         if let incomingUrl = userActivity?.webpageURL {
-            if incomingUrl.absoluteString.contains("post") { // redirect to post
-                movePostVC(postId: "")
-            } else if incomingUrl.absoluteString.contains("job") {  // redirect to job
-                moveJobVC(jobId: "")
+            if incomingUrl.absoluteString.contains("api/post") { // redirect to post
+                if let id = incomingUrl.pathComponents.last {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
+                            self.movePostVC(postId: id)
+                        }
+                    }
+                }
+            } else if incomingUrl.absoluteString.contains("api/job") {  // redirect to job
+                if let id = incomingUrl.pathComponents.last {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
+                            self.moveJobVC(jobId: id)
+                        }
+                    }
+                }
             }
         }
         return true
@@ -71,10 +108,22 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
         if let incomingUrl = userActivity.webpageURL {
-            if incomingUrl.absoluteString.contains("post") { // redirect to post
-                movePostVC(postId: "")
-            } else if incomingUrl.absoluteString.contains("job") {  // redirect to job
-                moveJobVC(jobId: "")
+            if incomingUrl.absoluteString.contains("api/post") { // redirect to post
+                if let id = incomingUrl.pathComponents.last {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
+                            self.movePostVC(postId: id)
+                        }
+                    }
+                }
+            } else if incomingUrl.absoluteString.contains("api/job") {  // redirect to job
+                if let id = incomingUrl.pathComponents.last {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
+                            self.moveJobVC(jobId: id)
+                        }
+                    }
+                }
             }
         }
     }
@@ -127,6 +176,5 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             print("Root view controller is not a UINavigationController.")
         }
     }
-
 }
 

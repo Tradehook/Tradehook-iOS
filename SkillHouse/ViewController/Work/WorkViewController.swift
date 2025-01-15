@@ -82,16 +82,16 @@ class WorkViewController: UIViewController {
     @objc private func refreshData(_ sender: Any) {
         if self.worktype == .ongoing {
             homeModule.onGoingClearData()
-            getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId)
+            getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId,loaderShow: false)
         } else if self.worktype == .completed {
             homeModule.complatedClearData()
-            getJobListing(status: workType.completed.rawValue,pageId: homeModule.complatedJobPageId)
+            getJobListing(status: workType.completed.rawValue,pageId: homeModule.complatedJobPageId,loaderShow: false)
         }  else if self.worktype == .new {
             homeModule.newClearData()
-            getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId)
+            getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId,loaderShow: false)
         } else if self.worktype == .upcomimg {
             homeModule.upcomingClearData()
-            getJobListing(status: workType.upcomimg.rawValue,pageId: homeModule.upComingJobPageId)
+            getJobListing(status: workType.upcomimg.rawValue,pageId: homeModule.upComingJobPageId,loaderShow: false)
         }
     }
     
@@ -131,9 +131,11 @@ class WorkViewController: UIViewController {
     }
     
     // Home Feed Get API
-    func getJobListing(status:String,pageId:Int){
+    func getJobListing(status:String,pageId:Int,loaderShow:Bool = true){
         if let location = locationManagerHalper.currentLocation {
-            showLoder()
+            if loaderShow {
+                showLoder()
+            }
             let param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":pageId,"page_size":self.homeModule.pageLimit,"status":status] as [String : Any]
             
             homeModule.jobListing(params: param,statusType: worktype) { data, status, mes in

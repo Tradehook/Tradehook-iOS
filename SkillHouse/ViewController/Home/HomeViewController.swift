@@ -375,7 +375,12 @@ extension HomeViewController:PostDetailsDelegate {
     }
     
     func jobShareTapped(indexPath: IndexPath) {
-        
+        if let jobDetails = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+            if let jobId = jobDetails.job?.id {
+                let jobLink = APIUrl.baseUrl + "/api/job/" + "\(jobId)"
+                shareLink(urlString: jobLink, from: self)
+            }
+        }
     }
     
     func postOptionTapped(indexPath: IndexPath,moreButton: UIButton) {
@@ -477,7 +482,12 @@ extension HomeViewController:PostDetailsDelegate {
     }
     
     func postShareTapped(indexPath: IndexPath) {
-        print("Post Share Tapped")
+        if let postDetails = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+            if let postId = postDetails.post?.id {
+                let postLink = APIUrl.baseUrl + "/api/post/" + "\(postId)"
+                shareLink(urlString: postLink, from: self)
+            }
+        }
     }
 }
 
