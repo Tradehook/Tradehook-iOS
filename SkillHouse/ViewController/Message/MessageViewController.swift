@@ -98,8 +98,8 @@ class MessageViewController: UIViewController {
         let params: [String: Any] = ["page":self.chatViewModule.chatWithFrdListpageId,"page_size":self.chatViewModule.chatWithFrdListpageLimit,"term":search ]
         chatViewModule.chatWithFriendUserList(params: params) { data, status, mes in
             hideLoader()
+            self.refreshControl.endRefreshing()
             if data?.status ?? false {
-                self.refreshControl.endRefreshing()
                 if self.chatViewModule.pageId == 1 {
                     if self.chatViewModule.chatWithFrdList.data?.isEmpty == false {
                         self.messageListTableView.reloadData()
@@ -210,12 +210,14 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
             userInfo.first_name = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.name
             userInfo.profile_picture =  APIUrl.baseUrl + "/" + (chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.profile_picture ?? "")
             userInfo.id = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.id
+            userInfo.is_online = chatViewModule.chatWithFrdList.data?[indexPath.row].is_online
             vc.userDetail = userInfo
         } else {
             var userInfo = UsersListInfo()
             userInfo.first_name = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.name
             userInfo.profile_picture =  APIUrl.baseUrl + "/" + (chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.profile_picture ?? "")
             userInfo.id = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.id
+            userInfo.is_online = chatViewModule.chatWithFrdList.data?[indexPath.row].is_online
             vc.userDetail = userInfo
         }
         self.navigationController?.pushViewController(vc, animated: true)

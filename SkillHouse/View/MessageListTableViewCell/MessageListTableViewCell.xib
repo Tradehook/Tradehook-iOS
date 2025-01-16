@@ -103,6 +103,14 @@
                                     <action selector="chatMessageButtonAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="y6d-bU-ElI"/>
                                 </connections>
                             </button>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UrI-tk-aTJ">
+                                <rect key="frame" x="61" y="58" width="10" height="10"/>
+                                <color key="backgroundColor" red="0.10588235294117647" green="0.77254901960784317" blue="0.45098039215686275" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="10" id="YS1-MS-Svd"/>
+                                    <constraint firstAttribute="width" constant="10" id="oUL-iQ-chD"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
@@ -112,6 +120,7 @@
                             <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="rWA-f7-hNi" secondAttribute="bottom" constant="5" id="Dpc-2N-AoV"/>
                             <constraint firstItem="rWA-f7-hNi" firstAttribute="trailing" secondItem="nyZ-hj-8QG" secondAttribute="trailing" id="II7-Na-yRa"/>
                             <constraint firstItem="bWV-uG-HCk" firstAttribute="centerY" secondItem="nyZ-hj-8QG" secondAttribute="centerY" id="ILs-IH-VAR"/>
+                            <constraint firstItem="UrI-tk-aTJ" firstAttribute="bottom" secondItem="Rft-Ge-8dT" secondAttribute="bottom" constant="-5" id="JMW-EA-Kf3"/>
                             <constraint firstItem="rWA-f7-hNi" firstAttribute="top" secondItem="nyZ-hj-8QG" secondAttribute="bottom" constant="2" id="KIT-Ic-NTr"/>
                             <constraint firstItem="h4n-0R-VsA" firstAttribute="leading" secondItem="OJQ-mZ-AhG" secondAttribute="trailing" constant="5" id="Voc-Rh-8AK"/>
                             <constraint firstAttribute="trailing" secondItem="h4n-0R-VsA" secondAttribute="trailing" constant="10" id="W53-EN-7TG"/>
@@ -123,6 +132,7 @@
                             <constraint firstItem="rWA-f7-hNi" firstAttribute="leading" secondItem="nyZ-hj-8QG" secondAttribute="leading" id="iYI-Xg-UVu"/>
                             <constraint firstItem="OJQ-mZ-AhG" firstAttribute="centerY" secondItem="h4n-0R-VsA" secondAttribute="centerY" id="ifM-DM-Ndb"/>
                             <constraint firstItem="qwr-4w-yFJ" firstAttribute="trailing" secondItem="bWV-uG-HCk" secondAttribute="trailing" id="kVw-UD-fsJ"/>
+                            <constraint firstItem="UrI-tk-aTJ" firstAttribute="leading" secondItem="Rft-Ge-8dT" secondAttribute="trailing" constant="-10" id="n35-8x-FR9"/>
                             <constraint firstItem="Rft-Ge-8dT" firstAttribute="leading" secondItem="wgd-4f-d5B" secondAttribute="leading" constant="16" id="vww-40-4Tv"/>
                         </constraints>
                     </view>
@@ -144,6 +154,7 @@
                 <outlet property="messageNumberHoldView" destination="qwr-4w-yFJ" id="NBD-zc-OVi"/>
                 <outlet property="messageNumberLabel" destination="rH1-NL-dgy" id="JRZ-Rl-JzS"/>
                 <outlet property="messageTimeLabel" destination="bWV-uG-HCk" id="uTa-8O-izC"/>
+                <outlet property="onlineHoldView" destination="UrI-tk-aTJ" id="nQb-y3-92Y"/>
                 <outlet property="profileImageView" destination="Rft-Ge-8dT" id="KWD-kt-Ksa"/>
                 <outlet property="removeButton" destination="h4n-0R-VsA" id="h3j-y9-kLW"/>
                 <outlet property="userMessageLabel" destination="rWA-f7-hNi" id="d53-Q8-MeS"/>
@@ -154,7 +165,7 @@
     </objects>
     <resources>
         <image name="ic_blue_chat_icon" width="33" height="33"/>
-        <image name="ic_profile" width="65" height="65"/>
+        <image name="ic_profile" width="300" height="300"/>
         <namedColor name="AppBlue">
             <color red="0.0" green="0.28999999165534973" blue="0.67799997329711914" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

@@ -237,48 +237,44 @@ class OtherUserProfileViewController: UIViewController {
     
     func setRating(rating: String) {
         let filledStar = UIImage(named: "ic_star") // Filled star image
-        let unfilledStar = UIImage(named: "ic_unfill_star") // Unfilled star image
-
+        let unfilledStar = UIImage(named: "ic_unfill_start") // Unfilled star image
+        let halfIcon = UIImage(named: "ic_half_icon") // Half-filled star image
+        
         let ratingValue = Double(rating) ?? 0
 
-        // Set images based on rating
+        // Helper to assign stars
+        func assignStars(stars: [UIImage?]) {
+            oneStar.image = stars[0]
+            twoStar.image = stars[1]
+            threeStar.image = stars[2]
+            fourStar.image = stars[3]
+            fiveStar.image = stars[4]
+        }
+
+        // Assign stars based on rating value
         switch ratingValue {
-        case 5.0, 4.5:
-            oneStar.image = filledStar
-            twoStar.image = filledStar
-            threeStar.image = filledStar
-            fourStar.image = filledStar
-            fiveStar.image = filledStar
-        case 4.0, 3.5:
-            oneStar.image = filledStar
-            twoStar.image = filledStar
-            threeStar.image = filledStar
-            fourStar.image = filledStar
-            fiveStar.image = unfilledStar
-        case 3.0, 2.5:
-            oneStar.image = filledStar
-            twoStar.image = filledStar
-            threeStar.image = filledStar
-            fourStar.image = unfilledStar
-            fiveStar.image = unfilledStar
-        case 2.0, 1.5:
-            oneStar.image = filledStar
-            twoStar.image = filledStar
-            threeStar.image = unfilledStar
-            fourStar.image = unfilledStar
-            fiveStar.image = unfilledStar
-        case 1.0,0.5:
-            oneStar.image = filledStar
-            twoStar.image = unfilledStar
-            threeStar.image = unfilledStar
-            fourStar.image = unfilledStar
-            fiveStar.image = unfilledStar
+        case 5.0:
+            assignStars(stars: [filledStar, filledStar, filledStar, filledStar, filledStar])
+        case 4.5:
+            assignStars(stars: [filledStar, filledStar, filledStar, filledStar, halfIcon])
+        case 4.0:
+            assignStars(stars: [filledStar, filledStar, filledStar, filledStar, unfilledStar])
+        case 3.5:
+            assignStars(stars: [filledStar, filledStar, filledStar, halfIcon, unfilledStar])
+        case 3.0:
+            assignStars(stars: [filledStar, filledStar, filledStar, unfilledStar, unfilledStar])
+        case 2.5:
+            assignStars(stars: [filledStar, filledStar, halfIcon, unfilledStar, unfilledStar])
+        case 2.0:
+            assignStars(stars: [filledStar, filledStar, unfilledStar, unfilledStar, unfilledStar])
+        case 1.5:
+            assignStars(stars: [filledStar, halfIcon, unfilledStar, unfilledStar, unfilledStar])
+        case 1.0:
+            assignStars(stars: [filledStar, unfilledStar, unfilledStar, unfilledStar, unfilledStar])
+        case 0.5:
+            assignStars(stars: [halfIcon, unfilledStar, unfilledStar, unfilledStar, unfilledStar])
         default:
-            oneStar.image = unfilledStar
-            twoStar.image = unfilledStar
-            threeStar.image = unfilledStar
-            fourStar.image = unfilledStar
-            fiveStar.image = unfilledStar
+            assignStars(stars: [unfilledStar, unfilledStar, unfilledStar, unfilledStar, unfilledStar])
         }
     }
     

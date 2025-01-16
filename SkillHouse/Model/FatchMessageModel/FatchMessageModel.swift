@@ -38,6 +38,8 @@ struct FatchMessagesDetail: Codable {
     var created_at: String?
     var isSender: Bool?
     var timeAgo: String?
+    var unread_count: Int?
+    var is_online: Bool?
     var from_user: UserInfoModel?
     var to_user: UserInfoModel?
 }

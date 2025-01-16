@@ -87,6 +87,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
 //        DispatchQueue.main.async {
 //            self.handleNotification(userInfo: userInfo)
 //        }
+        notificationMarkUnReadCounter { success, error in
+            notificationCounterHandler?()
+        }
         completionHandler([.alert, .sound, .badge])
     }
     

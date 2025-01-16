@@ -237,8 +237,8 @@
                                             <constraint firstItem="E1V-g2-vCq" firstAttribute="centerY" secondItem="wJc-fn-Y8V" secondAttribute="centerY" id="7uq-jl-Ykh"/>
                                             <constraint firstAttribute="height" constant="95" id="AVu-TM-c2W"/>
                                             <constraint firstItem="xoK-fI-RHP" firstAttribute="leading" secondItem="wsI-tE-nlf" secondAttribute="leading" constant="23" id="HIC-q1-fp9"/>
+                                            <constraint firstAttribute="trailing" secondItem="E1V-g2-vCq" secondAttribute="trailing" constant="68" id="KVt-Mm-mqb"/>
                                             <constraint firstAttribute="bottom" secondItem="xoK-fI-RHP" secondAttribute="bottom" id="M64-iI-bwh"/>
-                                            <constraint firstItem="wJc-fn-Y8V" firstAttribute="leading" secondItem="E1V-g2-vCq" secondAttribute="trailing" constant="5" id="lab-sw-BVT"/>
                                             <constraint firstAttribute="trailing" secondItem="wJc-fn-Y8V" secondAttribute="trailing" constant="23" id="w7s-sw-I8Y"/>
                                         </constraints>
                                     </view>
@@ -709,8 +709,8 @@
                                     <constraint firstItem="r0d-ux-67K" firstAttribute="leading" secondItem="UId-SC-dt8" secondAttribute="leading" id="yjt-Bh-kSk"/>
                                 </constraints>
                             </view>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="z1L-e1-wml">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            <view hidden="YES" contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="z1L-e1-wml">
+                                <rect key="frame" x="118" y="225" width="275" height="627"/>
                                 <subviews>
                                     <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kH0-89-Imv" customClass="WithdrowView" customModule="SkillHouse" customModuleProvider="target">
                                         <rect key="frame" x="16" y="276" width="361" height="300"/>
@@ -728,8 +728,8 @@
                                     <constraint firstItem="kH0-89-Imv" firstAttribute="centerX" secondItem="z1L-e1-wml" secondAttribute="centerX" id="kWv-SQ-ldv"/>
                                 </constraints>
                             </view>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Eo0-cf-AfB">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            <view hidden="YES" contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Eo0-cf-AfB">
+                                <rect key="frame" x="111" y="199" width="282" height="653"/>
                                 <subviews>
                                     <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JMq-I4-fNf" customClass="ReportView" customModule="SkillHouse" customModuleProvider="target">
                                         <rect key="frame" x="16" y="276" width="361" height="300"/>
@@ -747,8 +747,8 @@
                                     <constraint firstItem="JMq-I4-fNf" firstAttribute="centerY" secondItem="Eo0-cf-AfB" secondAttribute="centerY" id="gNJ-3f-a2B"/>
                                 </constraints>
                             </view>
-                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2Gv-Ko-2i5">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            <view hidden="YES" contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2Gv-Ko-2i5">
+                                <rect key="frame" x="79" y="199" width="314" height="653"/>
                                 <subviews>
                                     <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bGe-Ol-qNW" customClass="RateView" customModule="SkillHouse" customModuleProvider="target">
                                         <rect key="frame" x="16" y="241" width="361" height="370"/>
@@ -821,6 +821,7 @@
                         <outlet property="rateusView" destination="2Gv-Ko-2i5" id="MUn-Ud-4J0"/>
                         <outlet property="reportButton" destination="E1V-g2-vCq" id="tWa-Ni-gXe"/>
                         <outlet property="reportHoldView" destination="Eo0-cf-AfB" id="WzD-O8-rMW"/>
+                        <outlet property="reportLeadingConts" destination="KVt-Mm-mqb" id="8iE-Ml-1NG"/>
                         <outlet property="reportView" destination="JMq-I4-fNf" id="bAY-6z-7eE"/>
                         <outlet property="skillHoldView" destination="Fj7-dA-MbB" id="YoL-9g-uMj"/>
                         <outlet property="skillLabel" destination="eza-1T-FIj" id="L6V-de-ytd"/>

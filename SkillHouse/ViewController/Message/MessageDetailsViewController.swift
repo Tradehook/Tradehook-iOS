@@ -70,7 +70,13 @@ class MessageDetailsViewController: UIViewController {
         self.emptyLabel.font = UIFont().regular(for: FontSize.size_16)
         self.emptyLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
         onlineStatusLabel.font = UIFont().regular(for: FontSize.size_13)
-        onlineStatusLabel.text = "Online"
+        if userDetail.is_online == true {
+            onlineStatusLabel.text = "Online"
+            onlineStatusImage.image = UIImage(named: "ic_online_flag")
+        } else {
+            onlineStatusLabel.text = "Offline"
+            onlineStatusImage.image = UIImage(named: "ic_offline_flag")
+        }
         
         topHoldView.layer.cornerRadius = 30
         topHoldView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
