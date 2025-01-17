@@ -107,12 +107,16 @@ class MessageListTableViewCell: UITableViewCell {
             messageTimeLabel.text = convertDateToRelativeFormat(dateString: messageDetails.timeAgo ?? "")
             messageNumberLabel.isHidden = false
             messageNumberLabel.text = "\(messageDetails.unread_count ?? 0)" // Counter not getting
-            if messageDetails.is_online == true {
+            if messageDetails.is_logged_in == true {
                 onlineHoldView.isHidden = false
             } else {
                 onlineHoldView.isHidden = true
             }
-            messageNumberHoldView.isHidden = false
+            if messageDetails.unread_count == 0 || messageDetails.unread_count == nil {
+                messageNumberHoldView.isHidden = true
+            } else {
+                messageNumberHoldView.isHidden = false
+            }
             removeButton.isHidden = true
             chatMessageButton.isHidden = true
             messageLabelTrillingConts.constant = -30

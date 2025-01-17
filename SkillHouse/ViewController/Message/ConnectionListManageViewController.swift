@@ -315,6 +315,7 @@ extension ConnectionListManageViewController: MessageListTableViewCellDelegate{
             return
         }
         vc.userDetail = connectionViewModule.friendListDetails.data?[index] ?? UsersListInfo()
+        vc.userId = connectionViewModule.friendListDetails.data?[index].id ?? 0
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

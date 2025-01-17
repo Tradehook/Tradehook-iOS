@@ -18,6 +18,9 @@ protocol PusherManagerServiceDelgate: AnyObject {
 }
 
 class PusherManagerService: PusherDelegate {
+    weak var globalDelegate: PusherManagerServiceDelgate? // Global delegate (e.g., AppDelegate)
+    private var controllerDelegates: [WeakRef<AnyObject>] = [] // Weak reference for controllers
+    
     static let shared = PusherManagerService() // Singleton instance
 
     var pusher: Pusher
@@ -25,7 +28,7 @@ class PusherManagerService: PusherDelegate {
     var isConnected: Bool = false // Tracks connection status
     var delegate: PusherManagerServiceDelgate?
 
-    private init() {
+    init() {
         // Replace "YOUR_APP_KEY" with your actual Pusher app key
         let options = PusherClientOptions(
             authMethod: .endpoint(authEndpoint: "https://tradehook.com.au/messages/api/chat/auth"), // Auth endpoint
@@ -52,12 +55,13 @@ class PusherManagerService: PusherDelegate {
     // MARK: - PusherDelegate Methods
     func changedConnectionState(from old: ConnectionState, to new: ConnectionState) {
         print("Connection state changed from \(old.stringValue()) to \(new.stringValue())")
-        // Update isConnected based on the connection state
         switch new {
         case .connected:
-            delegate?.pusherManagerDidConnect(self)
+            globalDelegate?.pusherManagerDidConnect(self)
+            notifyDelegates { ($0 as? PusherManagerServiceDelgate)?.pusherManagerDidConnect(self) }
         case .disconnected:
-            delegate?.pusherManagerDidDisconnect(self)
+            globalDelegate?.pusherManagerDidDisconnect(self)
+            notifyDelegates { ($0 as? PusherManagerServiceDelgate)?.pusherManagerDidDisconnect(self) }
         default:
             break
         }
@@ -142,5 +146,25 @@ class PusherManagerService: PusherDelegate {
             return true
         }
         return false
+    }
+    
+    // MARK: - Add/Remove Controller Delegates
+    func addDelegate(_ delegate: AnyObject) {
+        if !controllerDelegates.contains(where: { $0.value === delegate }) {
+            controllerDelegates.append(WeakRef(value: delegate))
+        }
+    }
+    
+    func removeDelegate(_ delegate: AnyObject) {
+        controllerDelegates.removeAll { $0.value === delegate }
+    }
+    
+    // Notify all delegates
+    private func notifyDelegates(_ action: (AnyObject) -> Void) {
+        for delegate in controllerDelegates {
+            if let strongDelegate = delegate.value {
+                action(strongDelegate)
+            }
+        }
     }
 }

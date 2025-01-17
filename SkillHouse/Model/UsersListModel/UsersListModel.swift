@@ -25,6 +25,7 @@ struct UsersListInfo : Codable {
     var address: String?
     var abn_acn: String?
     var is_online: Bool?
+    var is_logged_in: Bool?
     var over_all_rating: String?
     var logo: String?
     var is_request_sent: Bool?

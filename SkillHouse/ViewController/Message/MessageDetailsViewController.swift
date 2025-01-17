@@ -7,14 +7,14 @@
 
 import UIKit
 import PhotosUI
+import IQKeyboardManagerSwift
 
 var receiverChannelName = ""
-let currentUserId = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.id ?? 0
 var receiverUserId = 0
-let senderChannelName = "tapdigi-tradehook.\(currentUserId)"
 
 class MessageDetailsViewController: UIViewController {
 
+    @IBOutlet weak var chatBottomConts: NSLayoutConstraint!
     @IBOutlet weak var topHoldView: UIView!
     @IBOutlet weak var emptyLabel: UILabel!
     @IBOutlet weak var attachButton: UIButton!
@@ -41,8 +41,9 @@ class MessageDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         DispatchQueue.main.async {
+            self.setupUI()
+            self.userProfileImage.layer.cornerRadius = self.userProfileImage.frame.height / 2
             if self.userId == 0 {
-                self.setupUI()
             } else {
                 self.getUserDetails()
             }
@@ -54,7 +55,39 @@ class MessageDetailsViewController: UIViewController {
         print("ViewController is being deallocated")
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        IQKeyboardManager.shared.enable = false
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow(notification:)), name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide(notification:)), name: UIResponder.keyboardWillHideNotification, object: nil)
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        IQKeyboardManager.shared.enable = true
+        NotificationCenter.default.removeObserver(self, name: UIResponder.keyboardWillShowNotification, object: nil)
+                NotificationCenter.default.removeObserver(self, name: UIResponder.keyboardWillHideNotification, object: nil)
+    }
+    
+    @objc func keyboardWillShow(notification: Notification) {
+        if let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect {
+            chatBottomConts.constant = keyboardFrame.height
+            UIView.animate(withDuration: 0.3) {
+                self.view.layoutIfNeeded()
+            }
+            scrollToBottom(animated: false)
+        }
+    }
+    
+    @objc func keyboardWillHide(notification: Notification) {
+        chatBottomConts.constant = 0
+        UIView.animate(withDuration: 0.3) {
+            self.view.layoutIfNeeded()
+        }
+    }
+    
     func setupUI () {
+        
         chatTableView.showsVerticalScrollIndicator = false
         chatTableView.showsHorizontalScrollIndicator = false
         isMessageDetailShow = true
@@ -70,7 +103,7 @@ class MessageDetailsViewController: UIViewController {
         self.emptyLabel.font = UIFont().regular(for: FontSize.size_16)
         self.emptyLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
         onlineStatusLabel.font = UIFont().regular(for: FontSize.size_13)
-        if userDetail.is_online == true {
+        if userDetail.is_logged_in == true {
             onlineStatusLabel.text = "Online"
             onlineStatusImage.image = UIImage(named: "ic_online_flag")
         } else {
@@ -94,8 +127,9 @@ class MessageDetailsViewController: UIViewController {
         self.chatTableView.rowHeight = UITableView.automaticDimension
         self.chatTableView.estimatedRowHeight = 100
         
-        PusherManagerService.shared.connect()
-        PusherManagerService.shared.delegate = self
+//        PusherManagerService.shared.connect()
+//        PusherManagerService.shared.delegate = self
+        PusherManagerService.shared.addDelegate(self)
         
         fetchMessages(id: userDetail.id ?? 0)
         MediaPickerHelper.shared.delegate = self
@@ -108,6 +142,8 @@ class MessageDetailsViewController: UIViewController {
         reportView.submitTapped =  { reportComment , postId in
             self.userPostReport(modelId: postId, reportComment: reportComment)
         }
+        
+        pusherConnectionHandler()
     }
     
     // Get User API
@@ -120,6 +156,8 @@ class MessageDetailsViewController: UIViewController {
                     self.userDetail.first_name = userDetails.first_name
                     self.userDetail.last_name = userDetails.last_name
                     self.userDetail.profile_picture = userDetails.profile_picture
+                    self.userDetail.is_online = userDetails.is_online
+                    self.userDetail.is_logged_in = userDetails.is_logged_in
                     self.setupUI()
                 }
             }else {
@@ -202,9 +240,9 @@ class MessageDetailsViewController: UIViewController {
                     moveToMessageTab?()
                     setActiveStatus(user_id: receiverUserId, status: 2)
                     PusherManagerService.shared.unsubscribe(from: receiverChannelName)
-                    PusherManagerService.shared.unsubscribe(from: senderChannelName)
-                    PusherManagerService.shared.pusher.unsubscribeAll()
-                    PusherManagerService.shared.disconnect()
+//                    PusherManagerService.shared.unsubscribe(from: senderChannelName)
+//                    PusherManagerService.shared.pusher.unsubscribeAll()
+//                    PusherManagerService.shared.disconnect()
                     isMessageDetailShow = false
                 }
             }else {
@@ -249,9 +287,9 @@ class MessageDetailsViewController: UIViewController {
                     moveToMessageTab?()
                     setActiveStatus(user_id: receiverUserId, status: 2)
                     PusherManagerService.shared.unsubscribe(from: receiverChannelName)
-                    PusherManagerService.shared.unsubscribe(from: senderChannelName)
-                    PusherManagerService.shared.pusher.unsubscribeAll()
-                    PusherManagerService.shared.disconnect()
+//                    PusherManagerService.shared.unsubscribe(from: senderChannelName)
+//                    PusherManagerService.shared.pusher.unsubscribeAll()
+//                    PusherManagerService.shared.disconnect()
                     isMessageDetailShow = false
                 }
             }else {
@@ -308,6 +346,55 @@ class MessageDetailsViewController: UIViewController {
         self.present(alertController, animated: true, completion: nil)
     }
     
+    func pusherConnectionHandler() {
+        receiverChannelName = "tapdigi-tradehook.\(userDetail.id ?? 0)"
+        receiverUserId = userDetail.id ?? 0
+        setActiveStatus(user_id: receiverUserId, status: 1)
+        
+        // Subscribe to the Public channel using PusherManagerService == Receiver Channel
+        if let _ = PusherManagerService.shared.subscribe(to: receiverChannelName) {
+        }
+        
+        // Subscribe to the Public channel using PusherManagerService == Sender Channel
+        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
+        }
+        
+        DispatchQueue.main.async {
+            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "messaging") { data in
+                if let messageData = data {
+                    print("Susccess Full Bind Call")
+                    self.handleReceivedData(messageData.data ?? "")
+                }
+            }
+            
+            PusherManagerService.shared.bind(to: senderChannelName, eventName: "messaging") { data in
+                print("Susccess Full Bind Call")
+                if let messageData = data {
+                    self.handleReceivedData(messageData.data ?? "")
+                }
+            }
+            
+            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "client-deleteConversation") { data in
+                self.chatViewModule.fatchMessageModel.data?.removeAll()
+                self.chatTableView.reloadData()
+                self.emptyLabel.isHidden = false
+            }
+            
+            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "user_status_offline") { data in
+                self.onlineStatusLabel.text = "Offline"
+                self.onlineStatusImage.image = UIImage(named: "ic_offline_flag")
+            }
+            
+            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "user_status_online") { data in
+                self.onlineStatusLabel.text = "Online"
+                self.onlineStatusImage.image = UIImage(named: "ic_online_flag")
+            }
+            
+            let typeingEvent = ["data":["from_id":currentUserId,"to_id":"\(self.userDetail.id ?? 0)","typing":""],"channel":receiverChannelName]
+            PusherManagerService.shared.triggerClientEvent(on: receiverChannelName, eventName: "client-typing", data: typeingEvent)
+        }
+    }
+    
     @IBAction func attachButtonAction(_ sender: Any) {
         MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
     }
@@ -325,13 +412,14 @@ class MessageDetailsViewController: UIViewController {
     }
     
     @IBAction func backButtonAction(_ sender: Any) {
+        PusherManagerService.shared.removeDelegate(self)
         self.popViewController()
         moveToMessageTab?()
         setActiveStatus(user_id: receiverUserId, status: 2)
         PusherManagerService.shared.unsubscribe(from: receiverChannelName)
-        PusherManagerService.shared.unsubscribe(from: senderChannelName)
-        PusherManagerService.shared.pusher.unsubscribeAll()
-        PusherManagerService.shared.disconnect()
+//        PusherManagerService.shared.unsubscribe(from: senderChannelName)
+//        PusherManagerService.shared.pusher.unsubscribeAll()
+//        PusherManagerService.shared.disconnect()
         isMessageDetailShow = false
     }
 }
@@ -370,59 +458,12 @@ extension MessageDetailsViewController : PusherManagerServiceDelgate {
 //
 //        authEndPoint(socket_id: PusherManagerService.shared.pusher.connection.socketId ?? "", channel_name: "private-chatify.\(currentUserId)")
         
-        receiverChannelName = "tapdigi-tradehook.\(userDetail.id ?? 0)"
-        receiverUserId = userDetail.id ?? 0
-        setActiveStatus(user_id: receiverUserId, status: 1)
         
-        // Subscribe to the Public channel using PusherManagerService == Receiver Channel
-        if let _ = PusherManagerService.shared.subscribe(to: receiverChannelName) {
-        }
-        
-        // Subscribe to the Public channel using PusherManagerService == Sender Channel
-        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
-        }
-        
-        DispatchQueue.main.async {
-            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "messaging") { data in
-                if let messageData = data {
-                    print("Susccess Full Bind Call")
-                    self.handleReceivedData(messageData.data ?? "")
-                }
-            }
-            
-            PusherManagerService.shared.bind(to: senderChannelName, eventName: "messaging") { data in
-                print("Susccess Full Bind Call")
-                if let messageData = data {
-                    self.handleReceivedData(messageData.data ?? "")
-                }
-            }
-            
-            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "client-deleteConversation") { data in
-                self.chatViewModule.fatchMessageModel.data?.removeAll()
-                self.chatTableView.reloadData()
-                self.emptyLabel.isHidden = false
-            }
-            
-            PusherManagerService.shared.bind(to: receiverChannelName, eventName: "client-deleteConversation") { data in
-                if let deleteConversation = data {
-                    print("Susccess Set Active receiverChannelName")
-                }
-            }
-            
-            PusherManagerService.shared.bind(to: senderChannelName, eventName: "client-deleteConversation") { data in
-                if let deleteConversation = data {
-                    print("Susccess Set Active senderChannelName")
-                }
-            }
-            
-            
-            let typeingEvent = ["data":["from_id":currentUserId,"to_id":"\(self.userDetail.id ?? 0)","typing":""],"channel":receiverChannelName]
-            PusherManagerService.shared.triggerClientEvent(on: receiverChannelName, eventName: "client-typing", data: typeingEvent)
-        }
     }
     
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
 //        PusherManagerService.shared.connect()
+        PusherManagerService.shared.connect()
     }
     
     private func handleReceivedData(_ data: Any) {

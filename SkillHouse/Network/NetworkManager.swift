@@ -354,10 +354,17 @@ class NetworkManager: NSObject {
         }
     }
     
-    //MARK: - Auth End Point
+    //MARK: - Set Active Status
     func setActiveStatus(params: [String:Any],completion:@escaping(Result<ActiveModel,Error>)->Void) {
         provider.request(.setActiveStatus(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "setActiveStatus", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Set Online Status
+    func setOnlineStatus(params: [String:Any],completion:@escaping(Result<ActiveModel,Error>)->Void) {
+        provider.request(.setOnlineStatus(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "setOnlineStatus", valueToDecode: completion)
         }
     }
     

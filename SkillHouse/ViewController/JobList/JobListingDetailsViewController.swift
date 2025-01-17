@@ -305,7 +305,7 @@ class JobListingDetailsViewController: UIViewController {
         let unfilledStar = UIImage(named: "ic_unfill_start") // Unfilled star image
         let halfIcon = UIImage(named: "ic_half_icon") // Half-filled star image
         
-        let ratingValue = Double(rating) ?? 0
+        let ratingValue = (Double(rating) ?? 0).rounded(toNearest: 0.5)
 
         // Helper to assign stars
         func assignStars(stars: [UIImage?]) {
@@ -545,6 +545,7 @@ class JobListingDetailsViewController: UIViewController {
         userInfo.profile_picture =  jobDetails.agency?.logo
         userInfo.id = jobDetails.agency?.id
         vc.userDetail = userInfo
+        vc.userId = jobDetails.agency?.id ?? 0
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

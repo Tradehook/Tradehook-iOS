@@ -21,6 +21,8 @@ struct UserModelInfo: Codable {
     var email: String?
     var mobile: String?
     var address: String?
+    var is_online: Bool?
+    var is_logged_in: Bool?
     var abn_acn: String?
     var skill_id: FatchSettingSubInfo?
     var badge_id: FatchSettingSubInfo?

@@ -59,6 +59,18 @@ class ChatViewModule {
         }
     }
     
+    //MARK: - Set Online Status
+    func setOnlineStatus(params: [String:Any], completion: @escaping ( ActiveModel? ,String? , String?) -> Void) {
+        NetworkManager.share.setOnlineStatus(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - Send Message Module
     func sendMessage(params: [String:Any],file:Data,isVideo: Bool, completion: @escaping ( SendMessageModel? ,String? , String?) -> Void) {
         NetworkManager.share.sendMessage(params: params, file: file, isVideo: isVideo) { (response) in
@@ -134,16 +146,9 @@ class ChatViewModule {
         NetworkManager.share.chatWithFriendUserList(params: params) { (response) in
             switch response {
             case .success(let response) :
-                self.chatWithFrdListAPILastPage = response.data?.count != self.chatWithFrdListpageLimit ? true : false
-                if self.chatWithFrdListpageId == 1 {
-                    self.chatWithFrdList.data?.removeAll()
-                    self.chatWithFrdList = FatchMessageModel()
-                    self.chatWithFrdList.data = response.data
-                } else {
-                    if let result = response.data {
-                        self.chatWithFrdList.data?.append(contentsOf: result)
-                    }
-                }
+                self.chatWithFrdList.data?.removeAll()
+                self.chatWithFrdList = FatchMessageModel()
+                self.chatWithFrdList.data = response.data
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

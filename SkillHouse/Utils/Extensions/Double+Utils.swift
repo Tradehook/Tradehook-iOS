@@ -20,4 +20,8 @@ extension Double {
 //    func getLocalPrice(local: Locale) -> String {
 //        NumberFormatter.getLocalCurrancy(price: NSNumber(value: self), local: local)
 //    }
+    
+    func rounded(toNearest value: Double) -> Double {
+           return (self / value).rounded() * value
+       }
 }

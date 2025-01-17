@@ -23,7 +23,7 @@ class MessageViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        PusherManagerService.shared.addDelegate(self)
         setupUI()
     }
     
@@ -95,21 +95,18 @@ class MessageViewController: UIViewController {
         if loaderShow {
             showLoder()
         }
-        let params: [String: Any] = ["page":self.chatViewModule.chatWithFrdListpageId,"page_size":self.chatViewModule.chatWithFrdListpageLimit,"term":search ]
+        let params: [String: Any] = ["term":search ]
         chatViewModule.chatWithFriendUserList(params: params) { data, status, mes in
             hideLoader()
             self.refreshControl.endRefreshing()
             if data?.status ?? false {
-                if self.chatViewModule.pageId == 1 {
-                    if self.chatViewModule.chatWithFrdList.data?.isEmpty == false {
-                        self.messageListTableView.reloadData()
-                        self.emptyLabel.isHidden = true
-                    } else {
-                        self.emptyLabel.isHidden = false
-                    }
-                } else {
-                    self.emptyLabel.isHidden = true
+                if self.chatViewModule.chatWithFrdList.data?.isEmpty == false {
                     self.messageListTableView.reloadData()
+                    self.messageListTableView.isHidden = false
+                    self.emptyLabel.isHidden = true
+                } else {
+                    self.messageListTableView.isHidden = true
+                    self.emptyLabel.isHidden = false
                 }
             }else {
                 self.emptyLabel.isHidden = false
@@ -186,12 +183,12 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
             cell.setupUI(indexPath: indexPath,messageDetails: messageInfo)
         }
         
-        if !chatViewModule.chatWithFrdListAPILastPage {
-            if (indexPath.row + 1) == chatViewModule.chatWithFrdList.data?.count {
-                chatViewModule.chatWithFrdListpageId += 1
-                self.chatWithFriendUserList(search: self.searchTF.text ?? "")
-            }
-        }
+//        if !chatViewModule.chatWithFrdListAPILastPage {
+//            if (indexPath.row + 1) == chatViewModule.chatWithFrdList.data?.count {
+//                chatViewModule.chatWithFrdListpageId += 1
+//                self.chatWithFriendUserList(search: self.searchTF.text ?? "")
+//            }
+//        }
         return cell
     }
     
@@ -211,6 +208,8 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
             userInfo.profile_picture =  APIUrl.baseUrl + "/" + (chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.profile_picture ?? "")
             userInfo.id = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.id
             userInfo.is_online = chatViewModule.chatWithFrdList.data?[indexPath.row].is_online
+            userInfo.is_logged_in = chatViewModule.chatWithFrdList.data?[indexPath.row].is_logged_in
+            vc.userId = chatViewModule.chatWithFrdList.data?[indexPath.row].to_user?.id ?? 0
             vc.userDetail = userInfo
         } else {
             var userInfo = UsersListInfo()
@@ -218,6 +217,8 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
             userInfo.profile_picture =  APIUrl.baseUrl + "/" + (chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.profile_picture ?? "")
             userInfo.id = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.id
             userInfo.is_online = chatViewModule.chatWithFrdList.data?[indexPath.row].is_online
+            userInfo.is_logged_in = chatViewModule.chatWithFrdList.data?[indexPath.row].is_logged_in
+            vc.userId = chatViewModule.chatWithFrdList.data?[indexPath.row].from_user?.id ?? 0
             vc.userDetail = userInfo
         }
         self.navigationController?.pushViewController(vc, animated: true)
@@ -225,3 +226,20 @@ extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
 }
 
 
+extension MessageViewController: PusherManagerServiceDelgate {
+    func pusherManagerDidConnect(_ manager: PusherManagerService) {
+        print("Pusher Connected in ChatViewController")
+        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
+        }
+        
+        PusherManagerService.shared.bind(to: senderChannelName, eventName: "new_contact_update") { data in
+            self.chatViewModule.clearDatachatWithFrdList()
+            self.chatWithFriendUserList(search: self.searchTF.text ?? "",loaderShow: false)
+        }
+    }
+
+    func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
+        print("Pusher Disconnected in ChatViewController")
+        PusherManagerService.shared.connect()
+    }
+}

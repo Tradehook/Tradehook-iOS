@@ -40,6 +40,7 @@ struct FatchMessagesDetail: Codable {
     var timeAgo: String?
     var unread_count: Int?
     var is_online: Bool?
+    var is_logged_in: Bool?
     var from_user: UserInfoModel?
     var to_user: UserInfoModel?
 }

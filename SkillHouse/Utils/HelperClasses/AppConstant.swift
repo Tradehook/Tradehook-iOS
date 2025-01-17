@@ -207,16 +207,34 @@ func getDataType(data: Data) -> String {
     }
 }
 
+class WeakRef<T: AnyObject> {
+    weak var value: T?
+    init(value: T) {
+        self.value = value
+    }
+}
+
+let currentUserId = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.id ?? 0
+let senderChannelName = "tapdigi-tradehook.\(currentUserId)"
+
 var isMessageDetailShow = false
 var chatViewModule = ChatViewModule()
 // Set Active Status
 func setActiveStatus(user_id:Int,status:Int){
-//    showLoder()
     let params: [String: Any] = ["user_id":user_id,"status":status]
     chatViewModule.setActiveStatus(params: params) { data, status, mes in
-//        hideLoader()
-        // Check if the response contains valid data
-        if let data = data {
+        if data != nil {
+            
+        } else {
+//            self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "")
+        }
+    }
+}
+
+func setOnlineStatus(status:Int){
+    let params: [String: Any] = ["is_logged_in":status]
+    chatViewModule.setOnlineStatus(params: params) { data, status, mes in
+        if data != nil {
             
         } else {
 //            self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "")

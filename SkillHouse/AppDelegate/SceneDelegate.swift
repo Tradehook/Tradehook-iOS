@@ -41,11 +41,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // This may occur due to temporary interruptions (ex. an incoming phone call).
         if isMessageDetailShow {
             setActiveStatus(user_id: receiverUserId, status: 2)
-            PusherManagerService.shared.unsubscribe(from: receiverChannelName)
-            PusherManagerService.shared.unsubscribe(from: senderChannelName)
-            PusherManagerService.shared.pusher.unsubscribeAll()
-            PusherManagerService.shared.disconnect()
         }
+        PusherManagerService.shared.unsubscribe(from: receiverChannelName)
+        PusherManagerService.shared.unsubscribe(from: senderChannelName)
+        PusherManagerService.shared.pusher.unsubscribeAll()
+        PusherManagerService.shared.disconnect()
+        setOnlineStatus(status: 0)
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
@@ -53,8 +54,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to undo the changes made on entering the background.
         if isMessageDetailShow {
             setActiveStatus(user_id: receiverUserId, status: 1)
-            PusherManagerService.shared.connect()
         }
+        PusherManagerService.shared.connect()
+        setOnlineStatus(status: 1)
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
