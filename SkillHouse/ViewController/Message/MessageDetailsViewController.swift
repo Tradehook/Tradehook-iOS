@@ -193,7 +193,7 @@ class MessageDetailsViewController: UIViewController {
                     self.chatTableView.reloadData()
                     self.scrollToBottom(animated: false)
                     self.emptyLabel.isHidden = true
-                    if data?.meta?.total == self.chatViewModule.fatchMessageModel.data?.count {
+                    if data?.meta?.total ?? 0 <= self.chatViewModule.fatchMessageModel.data?.count ?? 0 {
                         hideLoader()
                     }
                 } else {
@@ -201,6 +201,7 @@ class MessageDetailsViewController: UIViewController {
                     self.emptyLabel.isHidden = false
                 }
             }else {
+                hideLoader()
                 self.emptyLabel.isHidden = false
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -350,25 +351,24 @@ class MessageDetailsViewController: UIViewController {
         receiverChannelName = "tapdigi-tradehook.\(userDetail.id ?? 0)"
         receiverUserId = userDetail.id ?? 0
         setActiveStatus(user_id: receiverUserId, status: 1)
+        PusherManagerService.shared.unsubscribe(from: receiverChannelName)
         
-        // Subscribe to the Public channel using PusherManagerService == Receiver Channel
-        if let _ = PusherManagerService.shared.subscribe(to: receiverChannelName) {
-        }
         
-        // Subscribe to the Public channel using PusherManagerService == Sender Channel
-        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
-        }
         
         DispatchQueue.main.async {
+            // Subscribe to the Public channel using PusherManagerService == Receiver Channel
+            if let _ = PusherManagerService.shared.subscribe(to: receiverChannelName) {
+            }
+            
             PusherManagerService.shared.bind(to: receiverChannelName, eventName: "messaging") { data in
                 if let messageData = data {
-                    print("Susccess Full Bind Call")
+                    print("Susccess Full Bind Call Receiver ")
                     self.handleReceivedData(messageData.data ?? "")
                 }
             }
             
             PusherManagerService.shared.bind(to: senderChannelName, eventName: "messaging") { data in
-                print("Susccess Full Bind Call")
+                print("Susccess Full Bind Call Sender")
                 if let messageData = data {
                     self.handleReceivedData(messageData.data ?? "")
                 }
@@ -389,9 +389,6 @@ class MessageDetailsViewController: UIViewController {
                 self.onlineStatusLabel.text = "Online"
                 self.onlineStatusImage.image = UIImage(named: "ic_online_flag")
             }
-            
-            let typeingEvent = ["data":["from_id":currentUserId,"to_id":"\(self.userDetail.id ?? 0)","typing":""],"channel":receiverChannelName]
-            PusherManagerService.shared.triggerClientEvent(on: receiverChannelName, eventName: "client-typing", data: typeingEvent)
         }
     }
     

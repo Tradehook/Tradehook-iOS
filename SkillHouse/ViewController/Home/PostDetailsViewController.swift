@@ -258,7 +258,10 @@ class PostDetailsViewController: UIViewController {
     }
     
     @IBAction func shareButtonAction(_ sender: Any) {
-        
+        if let postId = homeFeedDetails.post?.id {
+            let postLink = APIUrl.baseUrl + "/api/post/" + "\(postId)"
+            shareLink(urlString: postLink, from: self)
+        }
     }
 }
 

@@ -29,7 +29,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
         GMSPlacesClient.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
         FirebaseApp.configure()
         setupNotify(application: application)
-        setOnlineStatus(status: 1)
+        if let user = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id {// User Login and account Done
+            setOnlineStatus(status: 1)
+        }
         PusherManagerService.shared.connect()
         PusherManagerService.shared.delegate = self // Set AppDelegate as the initial delegate
         //        navigate()
@@ -348,8 +350,8 @@ extension AppDelegate: PusherManagerServiceDelgate {
         print("Pusher Connected App Delegate")
         // Notify controllers or handle global connection state
         // Subscribe to the Public channel using PusherManagerService == Sender Channel
-        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
-        }
+//        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
+//        }
     }
 
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {

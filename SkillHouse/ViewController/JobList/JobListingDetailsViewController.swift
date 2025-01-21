@@ -89,9 +89,7 @@ class JobListingDetailsViewController: UIViewController {
     }
     
     func setupUI() {
-        DispatchQueue.main.async {
-            self.applyFont()
-        }
+        self.applyFont()
         
         applyWorkButton.setTitle("APPLY_WORK".localized, for: .normal)
         applyWorkButton.layer.cornerRadius = applyWorkButton.frame.height / 2
