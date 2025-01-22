@@ -39,6 +39,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneWillResignActive(_ scene: UIScene) {
         // Called when the scene will move from an active state to an inactive state.
         // This may occur due to temporary interruptions (ex. an incoming phone call).
+        setOnlineStatus(status: 0)
         if isMessageDetailShow {
             setActiveStatus(user_id: receiverUserId, status: 2)
         }
@@ -46,17 +47,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         PusherManagerService.shared.unsubscribe(from: senderChannelName)
         PusherManagerService.shared.pusher.unsubscribeAll()
         PusherManagerService.shared.disconnect()
-        setOnlineStatus(status: 0)
+        
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
         // Called as the scene transitions from the background to the foreground.
         // Use this method to undo the changes made on entering the background.
+        setOnlineStatus(status: 1)
         if isMessageDetailShow {
             setActiveStatus(user_id: receiverUserId, status: 1)
         }
         PusherManagerService.shared.connect()
-//        setOnlineStatus(status: 1)
+        
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
