@@ -183,7 +183,7 @@ class HomeViewController: UIViewController {
                     }
                 }
             }else {
-                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+//                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
     }
