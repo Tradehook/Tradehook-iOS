@@ -350,8 +350,8 @@ extension AppDelegate: PusherManagerServiceDelgate {
         print("Pusher Connected App Delegate")
         // Notify controllers or handle global connection state
         // Subscribe to the Public channel using PusherManagerService == Sender Channel
-//        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
-//        }
+        if let _ = PusherManagerService.shared.subscribe(to: senderChannelName) {
+        }
     }
 
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
