@@ -77,8 +77,20 @@ class CommentViewController: UIViewController {
         postViewModule.getPostComment(postId: post_id) { data, status, mes in
             if data?.status ?? false {
                 self.commentTableView.reloadData()
+                self.scrollToBottom(animated: true)
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    func scrollToBottom(animated: Bool) {
+        let numberOfSections = commentTableView.numberOfSections
+        if numberOfSections > 0 {
+            let numberOfRows = commentTableView.numberOfRows(inSection: numberOfSections - 1)
+            if numberOfRows > 0 {
+                let indexPath = IndexPath(row: numberOfRows - 1, section: numberOfSections - 1)
+                commentTableView.scrollToRow(at: indexPath, at: .bottom, animated: animated)
             }
         }
     }
@@ -125,6 +137,7 @@ class CommentViewController: UIViewController {
         if sendCommentTF.text?.isEmpty == false{
             if sendCommentTF.isTextWithoutWhitespace(sendCommentTF.text ?? "") {
                 addPostComment(comment: sendCommentTF.text ?? "", post_id: postId)
+                self.sendCommentTF.text = ""
             }
         }
     }
