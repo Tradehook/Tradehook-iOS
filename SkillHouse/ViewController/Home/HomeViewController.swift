@@ -31,6 +31,7 @@ class HomeViewController: UIViewController {
     }
     
     func setupUI () {
+        showLoder()
         self.notificationCounterLabel.font = UIFont().Bold(for: .size_12)
         self.notificationCounterLabel.layer.cornerRadius = self.notificationCounterLabel.frame.height / 2
         self.notificationCounterLabel.layer.masksToBounds = true
@@ -82,6 +83,7 @@ class HomeViewController: UIViewController {
             attributes: [NSAttributedString.Key.foregroundColor: UIColor.black]
         )
         searchTF.delegate = self
+        jobNeedToComplated()
     }
     
     func setupNavNotificationCount() {
@@ -142,10 +144,12 @@ class HomeViewController: UIViewController {
                         self.postTableView.isHidden = true
                     }
                 }else {
+                    hideLoader()
                     self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
                 }
             }
         } else {
+            hideLoader()
             self.refreshControl.endRefreshing()
         }
     }
@@ -159,6 +163,25 @@ class HomeViewController: UIViewController {
             if data?.status ?? false {
                 self.homeModule.homeFeedClearData()
                 self.getHomeFeed()
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Delete Post API
+    func jobNeedToComplated(){
+        postViewModule.jobNeedToComplated() { data, status, mes in
+            if data?.status ?? false {
+                if let jobDetails = data?.data {
+                    self.showAlert(title: "COMEN_ALERT".localized, message: "JOB_NEED_TO_COMPLATED".localized) {
+                        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+                            return
+                        }
+                        vc.jobDetails = jobDetails
+                        self.navigationController?.pushViewController(vc, animated: true)
+                    }
+                }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }

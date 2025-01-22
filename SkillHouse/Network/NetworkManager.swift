@@ -431,6 +431,14 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - job Need To Complated
+    func jobNeedToComplated(completion:@escaping(Result<JobDetais,Error>)->Void) {
+        provider.request(.jobNeedToComplated) { (result) in
+            self.handleDecode(result: result, aliasName: "jobNeedToComplated", valueToDecode: completion)
+        }
+    }
+    
+    
     //MARK: - Decode data
     func handleDecode<T>(result : Result<Moya.Response,MoyaError>, aliasName: String? = nil, valueToDecode : @escaping (Result<T,Error>)->Void) where T: Codable {
         switch result {

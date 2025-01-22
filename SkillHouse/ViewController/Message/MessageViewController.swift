@@ -59,7 +59,7 @@ class MessageViewController: UIViewController {
         )
         
         DispatchQueue.main.async {
-            self.chatWithFriendUserList(search: self.searchTF.text ?? "")
+            self.chatWithFriendUserList(search: self.searchTF.text ?? "",loaderShow: false)
         }
         setupRefreshControl()
         searchTF.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
@@ -97,7 +97,9 @@ class MessageViewController: UIViewController {
         }
         let params: [String: Any] = ["term":search ]
         chatViewModule.chatWithFriendUserList(params: params) { data, status, mes in
-            hideLoader()
+            if loaderShow {
+                hideLoader()
+            }
             self.refreshControl.endRefreshing()
             if data?.status ?? false {
                 if self.chatViewModule.chatWithFrdList.data?.isEmpty == false {

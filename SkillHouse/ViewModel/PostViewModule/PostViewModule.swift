@@ -463,4 +463,16 @@ class PostViewModule{
             }
         }
     }
+    
+    //MARK: - Mark Complated Job Rateus
+    func jobNeedToComplated(completion: @escaping ( JobDetais? ,String? , String?) -> Void) {
+        NetworkManager.share.jobNeedToComplated(){ (response) in
+            switch response {
+            case .success(let response):
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
 }

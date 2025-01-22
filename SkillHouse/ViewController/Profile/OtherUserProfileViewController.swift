@@ -286,7 +286,9 @@ class OtherUserProfileViewController: UIViewController {
         let param = ["page":self.postViewModule.otherUserPageId,"page_size":self.postViewModule.otherUserPageLimit,"author_id":userId] as [String : Any]
         postViewModule.getOtherUserPostList(params: param) { data, status, mes in
             self.refreshControl.endRefreshing()
-            hideLoader()
+            if loaderShow {
+                hideLoader()
+            }
             if data?.status ?? false {
                 if self.postViewModule.otherUserPostDetails.data?.count != 0 {
                     self.postTableView.reloadData()
@@ -319,7 +321,9 @@ class OtherUserProfileViewController: UIViewController {
 //            param = ["type":type,"page":self.postViewModule.videoPageId,"page_size":postViewModule.videoPageLimit] as [String : Any]
         }
         postViewModule.getOtherUserMediaListing(params: param, type: type) { data, status, mes in
-            hideLoader()
+            if loaderShow {
+                hideLoader()
+            }
             self.gridMediaControl.endRefreshing()
             if data?.status ?? false {
                 if self.selectedType == 1 {

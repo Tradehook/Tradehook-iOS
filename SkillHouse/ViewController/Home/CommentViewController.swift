@@ -122,7 +122,11 @@ class CommentViewController: UIViewController {
     }
     
     @IBAction func sendCommenButtonAction(_ sender: Any) {
-        addPostComment(comment: sendCommentTF.text ?? "", post_id: postId)
+        if sendCommentTF.text?.isEmpty == false{
+            if sendCommentTF.isTextWithoutWhitespace(sendCommentTF.text ?? "") {
+                addPostComment(comment: sendCommentTF.text ?? "", post_id: postId)
+            }
+        }
     }
 }
 

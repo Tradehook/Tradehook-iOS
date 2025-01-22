@@ -218,4 +218,5 @@
 "SEARCH_FOR_A_PEOPLE"                                 = "Search for a people";
 "SEARCH_FOR_A_MESSAGE"                                = "Search message, people...";
 "NOTIFICATION_EMPTY_MESSAGE"                          = "Notification not found";
+"JOB_NEED_TO_COMPLATED"                               = "You have not marked as completed for completed job. Please do it";
 

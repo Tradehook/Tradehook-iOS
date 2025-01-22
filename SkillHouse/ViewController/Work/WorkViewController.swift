@@ -64,7 +64,7 @@ class WorkViewController: UIViewController {
         locationManagerHalper.startUpdatingLocation()
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            self.getJobListing(status: workType.new.rawValue,pageId: self.homeModule.onGoingJobPageId)
+            self.getJobListing(status: workType.new.rawValue,pageId: self.homeModule.onGoingJobPageId,loaderShow: false)
         }
         
         setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
@@ -139,7 +139,9 @@ class WorkViewController: UIViewController {
             let param = ["latitude":location.coordinate.latitude,"logitude":location.coordinate.longitude,"page":pageId,"page_size":self.homeModule.pageLimit,"status":status] as [String : Any]
             
             homeModule.jobListing(params: param,statusType: worktype) { data, status, mes in
-                hideLoader()
+                if loaderShow {
+                    hideLoader()
+                }
                 self.refreshControl.endRefreshing()
                 if data?.status ?? false {
                     if self.worktype == .completed {

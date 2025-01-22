@@ -56,7 +56,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             setActiveStatus(user_id: receiverUserId, status: 1)
         }
         PusherManagerService.shared.connect()
-        setOnlineStatus(status: 1)
+//        setOnlineStatus(status: 1)
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {

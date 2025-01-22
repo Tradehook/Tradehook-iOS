@@ -38,7 +38,7 @@ class TabbarViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        setOnlineStatus(status: 1)
         setupUI()
     }
     

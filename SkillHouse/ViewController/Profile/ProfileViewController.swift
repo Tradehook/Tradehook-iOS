@@ -51,10 +51,10 @@ class ProfileViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        getUserPosts()
-        getUserMediaList(type: 2) // Image
+        getUserPosts(loaderShow: false)
+        getUserMediaList(type: 2,loaderShow: false) // Image
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            self.getUserMediaList(type: 1) // Video
+            self.getUserMediaList(type: 1,loaderShow: false) // Video
         }
     }
     
@@ -301,7 +301,9 @@ class ProfileViewController: UIViewController {
         let param = ["page":self.postViewModule.pageId,"page_size":self.postViewModule.pageLimit] as [String : Any]
         postViewModule.getPostList(params: param) { data, status, mes in
             self.refreshControl.endRefreshing()
-            hideLoader()
+            if loaderShow == true {
+                hideLoader()
+            }
             if data?.status ?? false {
                 if self.postViewModule.postDetails.data?.count != 0 {
                     self.postTableView.reloadData()
@@ -334,7 +336,9 @@ class ProfileViewController: UIViewController {
 //            param = ["type":type,"page":self.postViewModule.videoPageId,"page_size":postViewModule.videoPageLimit] as [String : Any]
         }
         postViewModule.getUserMediaListing(params: param, type: type) { data, status, mes in
-            hideLoader()
+            if loaderShow {
+                hideLoader()
+            }
             self.gridMediaControl.endRefreshing()
             if data?.status ?? false {
                 if self.selectedType == 1 {

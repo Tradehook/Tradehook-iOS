@@ -354,7 +354,7 @@ class EditViewController: UIViewController {
                     loginModel.data?.profile_picture = data?.data?.profile_picture
                     loginModel.data?.status = data?.data?.status
                     UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
-                    setOnlineStatus(status: 1)
+//                    setOnlineStatus(status: 1)
                     guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
                         return
                     }

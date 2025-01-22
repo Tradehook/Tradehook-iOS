@@ -98,7 +98,7 @@ class LoginViewController: UIViewController {
                     if let skillInfo = data?.data?.skill_id {
                         if skillInfo.id != 0 {
                             // User Profile Complated
-                            setOnlineStatus(status: 1)
+//                            setOnlineStatus(status: 1)
                             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .TabbarViewController) as? TabbarViewController else {
                                 return
                             }
