@@ -239,7 +239,7 @@ class MessageDetailsViewController: UIViewController {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.popViewController()
                     moveToMessageTab?()
-                    setActiveStatus(user_id: receiverUserId, status: 2)
+                    setActiveStatus(user_id: receiverUserId, status: 2)  // Offline
                     PusherManagerService.shared.unsubscribe(from: receiverChannelName)
 //                    PusherManagerService.shared.unsubscribe(from: senderChannelName)
 //                    PusherManagerService.shared.pusher.unsubscribeAll()
@@ -286,7 +286,7 @@ class MessageDetailsViewController: UIViewController {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.popViewController()
                     moveToMessageTab?()
-                    setActiveStatus(user_id: receiverUserId, status: 2)
+                    setActiveStatus(user_id: receiverUserId, status: 2) // Offline
                     PusherManagerService.shared.unsubscribe(from: receiverChannelName)
 //                    PusherManagerService.shared.unsubscribe(from: senderChannelName)
 //                    PusherManagerService.shared.pusher.unsubscribeAll()
@@ -350,7 +350,7 @@ class MessageDetailsViewController: UIViewController {
     func pusherConnectionHandler() {
         receiverChannelName = "tapdigi-tradehook.\(userDetail.id ?? 0)"
         receiverUserId = userDetail.id ?? 0
-        setActiveStatus(user_id: receiverUserId, status: 1)
+        setActiveStatus(user_id: receiverUserId, status: 1) // Online
         PusherManagerService.shared.unsubscribe(from: receiverChannelName)
         
         
@@ -412,7 +412,7 @@ class MessageDetailsViewController: UIViewController {
         PusherManagerService.shared.removeDelegate(self)
         self.popViewController()
         moveToMessageTab?()
-        setActiveStatus(user_id: receiverUserId, status: 2)
+        setActiveStatus(user_id: receiverUserId, status: 2)  // Offline
         PusherManagerService.shared.unsubscribe(from: receiverChannelName)
 //        PusherManagerService.shared.unsubscribe(from: senderChannelName)
 //        PusherManagerService.shared.pusher.unsubscribeAll()

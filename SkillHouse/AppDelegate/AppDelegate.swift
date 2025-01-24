@@ -30,7 +30,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
         FirebaseApp.configure()
         setupNotify(application: application)
         if let user = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id {// User Login and account Done
-            setOnlineStatus(status: 1)
+            setOnlineStatus(status: 1) // 1 = Online
         }
         PusherManagerService.shared.connect()
         PusherManagerService.shared.delegate = self // Set AppDelegate as the initial delegate
