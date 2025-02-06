@@ -793,6 +793,7 @@
                         <outlet property="addressLabel" destination="8Ru-rV-fzl" id="QYM-a8-t8j"/>
                         <outlet property="addressValueLabel" destination="4gU-4N-tBi" id="iAZ-68-x3K"/>
                         <outlet property="applyWorkButton" destination="lY8-s0-0ya" id="7au-Nf-tR2"/>
+                        <outlet property="applyWorkButtonHeightConts" destination="edF-SE-qBH" id="ehP-2s-z34"/>
                         <outlet property="companyLogoImage" destination="kcW-F1-evU" id="Ubl-SK-PdR"/>
                         <outlet property="companyNameLabel" destination="zf9-jL-g40" id="44B-wd-EMF"/>
                         <outlet property="descriptionHeightConts" destination="gfd-uc-Q7V" id="KQe-Uv-dOh"/>

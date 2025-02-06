@@ -24,10 +24,14 @@ class RegisterViewController: UIViewController {
     @IBOutlet weak var firstNameHoldView: UIView!
     @IBOutlet weak var firstNameTF: UITextField!
     @IBOutlet weak var firstNameLabel: UILabel!
-    
+    @IBOutlet weak var passwordInfoPopupButton: UIButton!
     @IBOutlet weak var lastNameHoldView: UIView!
     @IBOutlet weak var lastNameTF: UITextField!
     @IBOutlet weak var lastNameLabel: UILabel!
+    
+    @IBOutlet weak var passwordInfoBackView: UIView!
+    @IBOutlet weak var passwordInfoInnerView: UIView!
+    @IBOutlet weak var hideInfoButton: UIButton!
     
     @IBOutlet weak var emailAddressHoldView: UIView!
     @IBOutlet weak var emailAddressTF: UITextField!
@@ -57,7 +61,7 @@ class RegisterViewController: UIViewController {
     
     //MARK: - Variables
     var userLoginModule = LoginViewModule()
-    
+    var addressPostalCode : String = ""
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -69,6 +73,9 @@ class RegisterViewController: UIViewController {
         topHoldView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
         topHoldBGImageView.layer.cornerRadius = 30
         topHoldBGImageView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
+        passwordInfoInnerView.layer.cornerRadius = 16.0
+        passwordInfoInnerView.layer.masksToBounds = true
+        self.passwordInfoBackView.backgroundColor = UIColor.init(red: 0, green: 0, blue: 0, alpha: 0.3)
         titleLabel.text = "HELLO_TEXT".localized
         subTitleLabel.text = "REGISTAION_SUBTITLE".localized
         scrollView.setContentOffset(.zero, animated: false)
@@ -167,9 +174,9 @@ class RegisterViewController: UIViewController {
     }
     
     // Register API Calling
-    func userRegister(email : String,password : String,firstName : String,lastName : String,mobile: String,address: String,abn_acn:String){
+    func userRegister(email : String,password : String,firstName : String,lastName : String,mobile: String,address: String,abn_acn:String, postalCode:String){
         showLoder()
-        let param : [String : Any] = ["email" : email , "password" : password,"first_name":firstName,"last_name": lastName,"mobile": mobile.replacingOccurrences(of: " ", with: ""),"address": address,"abn_acn": abn_acn,"os":"ios","device_token":UserDefaultsHelper.share.getFCMTokon(key: .fcmDetail)]
+        let param : [String : Any] = ["email" : email , "password" : password,"first_name":firstName,"last_name": lastName,"mobile": mobile.replacingOccurrences(of: " ", with: ""),"address": address,"pincode": postalCode,"abn_acn": abn_acn,"os":"ios","device_token":UserDefaultsHelper.share.getFCMTokon(key: .fcmDetail)]
         userLoginModule.userRegister(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
@@ -189,6 +196,10 @@ class RegisterViewController: UIViewController {
     // Function to handle the tap on the label
     @objc func handleTapOnLabel(_ gesture: UITapGestureRecognizer) {
         popViewController()
+    }
+    
+    @IBAction func hideInfoButtonAction(_ sender: Any) {
+        passwordInfoBackView.isHidden = true
     }
     
     @IBAction func registerButtonAction(_ sender: Any) {
@@ -234,6 +245,12 @@ class RegisterViewController: UIViewController {
             self.addressErrorLabel.text = ""
         }
         
+        if addressPostalCode == "" {
+            addressErrorLabel.text = "COMEN_ADDRESS_VALID".localized
+        } else {
+            self.addressErrorLabel.text = ""
+        }
+        
         if abnNumTF.text?.count ?? 0 < 9 || abnNumTF.text?.count ?? 0 > 11 {
             abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
         } else {
@@ -262,7 +279,11 @@ class RegisterViewController: UIViewController {
             return
         }
         
-        userRegister(email: emailAddressTF.text ?? "", password: passwordNumTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized , lastName: (lastNameTF.text ?? "").capitalized , mobile: phoneNumberTF.text ?? "", address: addressTF.text ?? "", abn_acn: abnNumTF.text ?? "")
+        userRegister(email: emailAddressTF.text ?? "", password: passwordNumTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized , lastName: (lastNameTF.text ?? "").capitalized , mobile: phoneNumberTF.text ?? "", address: addressTF.text ?? "", abn_acn: abnNumTF.text ?? "", postalCode: addressPostalCode)
+    }
+    
+    @IBAction func passwordInfoPopupButtonAction(_ sender: Any) {
+        passwordInfoBackView.isHidden = false
     }
     
     @IBAction func passwordHideUnhideButtonAction(_ sender: Any) {
@@ -315,6 +336,12 @@ extension RegisterViewController : UITextFieldDelegate {
 extension RegisterViewController: GMSAutocompleteViewControllerDelegate {
     func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
         dismiss(animated: true, completion: nil)
+        if let postalCode = getPostalCode(from: place.addressComponents ?? []) {
+            print("Postal Code: \(postalCode)")
+            addressPostalCode = postalCode
+        } else {
+            print("Postal Code not found")
+        }
         addressTF.text = place.formattedAddress ?? ""
     }
     
@@ -325,5 +352,14 @@ extension RegisterViewController: GMSAutocompleteViewControllerDelegate {
     
     func wasCancelled(_ viewController: GMSAutocompleteViewController) {
         dismiss(animated: true, completion: nil)
+    }
+    
+    func getPostalCode(from addressComponents: [GMSAddressComponent]) -> String? {
+        for component in addressComponents {
+            if component.types.contains("postal_code") {
+                return component.name
+            }
+        }
+        return nil
     }
 }

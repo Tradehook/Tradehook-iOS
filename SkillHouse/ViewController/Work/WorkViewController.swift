@@ -334,12 +334,16 @@ extension WorkViewController: UITableViewDelegate , UITableViewDataSource {
             return
         }
         if worktype == .completed {
+            vc.jobId = homeModule.complatedJobListDetails[indexPath.row].id ?? 0
             vc.jobDetails = homeModule.complatedJobListDetails[indexPath.row]
         } else if worktype == .upcomimg {
+            vc.jobId = homeModule.upComingJobListDetails[indexPath.row].id ?? 0
             vc.jobDetails = homeModule.upComingJobListDetails[indexPath.row]
         } else if worktype == .ongoing {
+            vc.jobId = homeModule.onGoingJobListDetails[indexPath.row].id ?? 0
             vc.jobDetails = homeModule.onGoingJobListDetails[indexPath.row]
         } else if worktype == .new {
+            vc.jobId = homeModule.newJobListDetails[indexPath.row].id ?? 0
             vc.jobDetails = homeModule.newJobListDetails[indexPath.row]
         }
         self.navigationController?.pushViewController(vc, animated: true)

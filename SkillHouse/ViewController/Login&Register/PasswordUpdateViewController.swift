@@ -31,6 +31,11 @@ class PasswordUpdateViewController: UIViewController {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var topHoldBGImageView: UIImageView!
     @IBOutlet weak var topHoldView: UIView!
+    @IBOutlet weak var passwordInfoPopupButton: UIButton!
+    @IBOutlet weak var confirmPasswordInfoPopupButton: UIButton!
+    @IBOutlet weak var passwordInfoBackView: UIView!
+    @IBOutlet weak var passwordInfoInnerView: UIView!
+    @IBOutlet weak var hideInfoButton: UIButton!
     
     //MARK: - Variables
     var userLoginModule = LoginViewModule()
@@ -48,7 +53,9 @@ class PasswordUpdateViewController: UIViewController {
         topHoldView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
         topHoldBGImageView.layer.cornerRadius = 30
         topHoldBGImageView.layer.maskedCorners = [.layerMaxXMaxYCorner, .layerMinXMaxYCorner]
-        
+        passwordInfoInnerView.layer.cornerRadius = 16.0
+        passwordInfoInnerView.layer.masksToBounds = true
+        self.passwordInfoBackView.backgroundColor = UIColor.init(red: 0, green: 0, blue: 0, alpha: 0.3)
         currentPasswordTF.placeholder = "COMAN_ENTER_CURRENT_PASSWORD".localized
         currentPasswordTF.delegate = self
         currentPasswordTF.font = UIFont().Bold(for: .size_16)
@@ -125,6 +132,13 @@ class PasswordUpdateViewController: UIViewController {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
+    }
+    
+    @IBAction func hideInfoButtonAction(_ sender: Any) {
+        passwordInfoBackView.isHidden = true
+    }
+    @IBAction func passwordInfoPopupButtonAction(_ sender: Any) {
+        passwordInfoBackView.isHidden = false
     }
 
     @IBAction func currentPasswordHideUnhideButtonAction(_ sender: Any) {

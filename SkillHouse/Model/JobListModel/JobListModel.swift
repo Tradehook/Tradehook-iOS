@@ -43,6 +43,7 @@ struct JobListDetails: Codable {
     var is_applied: Int?
     var skill_category: String?
     var agency: JobDetailsAgency?
+    var has_rated: Bool?
 }
 
 struct JobDetailsAgency : Codable {

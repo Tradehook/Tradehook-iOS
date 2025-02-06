@@ -540,6 +540,10 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
                 if let image = postViewModule.userImagesList[indexPath.row].path {
                     cell.setupImages(image: image)
                 }
+                if let postId = postViewModule.userImagesList[indexPath.row].post_id {
+                    cell.chooseProfileImage.tag = postId
+                    cell.chooseProfileImage.addTarget(self, action: #selector(chooseProfileImageButton(_:)), for: .touchUpInside)
+                }
             }
             
             if !postViewModule.imageLastPage {
@@ -556,6 +560,10 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
                     cell.player.pause()
                     cell.setupVideoView(videoURL: video)
                 }
+                if let postId = postViewModule.userVideoList[indexPath.row].post_id {
+                    cell.chooseProfileImage.tag = postId
+                    cell.chooseProfileImage.addTarget(self, action: #selector(chooseProfileVideoButton(_:)), for: .touchUpInside)
+                }
             }
             if !postViewModule.videoLastPage {
                 if (indexPath.row + 1) == postViewModule.userVideoList.count {
@@ -566,6 +574,31 @@ extension ProfileViewController: UICollectionViewDataSource,UICollectionViewDele
             return cell
         }
     }
+    
+    @objc func chooseProfileImageButton(_ sender: UIButton) {
+        let postId = sender.tag
+        print("Button clicked for postId: \(postId)")
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
+            return
+        }
+        vc.postId = postId
+        vc.sourceView = "Profile"
+//        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    @objc func chooseProfileVideoButton(_ sender: UIButton) {
+        let postId = sender.tag
+        print("Button clicked for postId: \(postId)")
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
+            return
+        }
+        vc.postId = postId
+        vc.sourceView = "Profile"
+//        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
 }
 
 extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {

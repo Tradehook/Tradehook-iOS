@@ -22,4 +22,6 @@ struct FatchSettingSubInfo : Codable {
     var id: Int?
     var name: String?
     var isSelected: Bool?
+    var minimum_range: Int?
+    var maximum_range: Int?
 }

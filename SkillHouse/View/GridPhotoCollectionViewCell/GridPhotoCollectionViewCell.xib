@@ -24,13 +24,22 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_test_post" translatesAutoresizingMaskIntoConstraints="NO" id="nKd-Vi-FvS">
                                 <rect key="frame" x="0.0" y="0.0" width="135" height="142"/>
                             </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aTi-az-Gtr">
+                                <rect key="frame" x="0.0" y="0.0" width="135" height="142"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" name="clear"/>
                         <constraints>
+                            <constraint firstItem="aTi-az-Gtr" firstAttribute="leading" secondItem="9iV-gK-bkY" secondAttribute="leading" id="HRK-RM-Yha"/>
                             <constraint firstItem="nKd-Vi-FvS" firstAttribute="leading" secondItem="9iV-gK-bkY" secondAttribute="leading" id="Nc9-QA-tk3"/>
                             <constraint firstItem="nKd-Vi-FvS" firstAttribute="top" secondItem="9iV-gK-bkY" secondAttribute="top" id="PnN-gJ-9oT"/>
+                            <constraint firstAttribute="trailing" secondItem="aTi-az-Gtr" secondAttribute="trailing" id="Soe-qi-h5m"/>
                             <constraint firstAttribute="trailing" secondItem="nKd-Vi-FvS" secondAttribute="trailing" id="drt-aB-TmQ"/>
                             <constraint firstAttribute="bottom" secondItem="nKd-Vi-FvS" secondAttribute="bottom" id="ePX-48-uRo"/>
+                            <constraint firstAttribute="bottom" secondItem="aTi-az-Gtr" secondAttribute="bottom" id="qFW-Bo-0xO"/>
+                            <constraint firstItem="aTi-az-Gtr" firstAttribute="top" secondItem="9iV-gK-bkY" secondAttribute="top" id="tgw-BO-R73"/>
                         </constraints>
                     </view>
                 </subviews>
@@ -45,6 +54,7 @@
             </constraints>
             <size key="customSize" width="135" height="142"/>
             <connections>
+                <outlet property="chooseProfileImage" destination="aTi-az-Gtr" id="a9Z-dp-hG8"/>
                 <outlet property="profileImage" destination="nKd-Vi-FvS" id="8D2-o8-yww"/>
             </connections>
             <point key="canvasLocation" x="168.70229007633588" y="0.0"/>

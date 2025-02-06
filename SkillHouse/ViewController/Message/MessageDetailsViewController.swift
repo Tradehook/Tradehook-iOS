@@ -37,7 +37,7 @@ class MessageDetailsViewController: UIViewController {
     var userDetail = UsersListInfo()
     var isNotification = false
     var userId = 0
-    
+    var isMessageSending : Bool = false
     override func viewDidLoad() {
         super.viewDidLoad()
         DispatchQueue.main.async {
@@ -218,12 +218,14 @@ class MessageDetailsViewController: UIViewController {
                 if let messageDetails = data?.data {
                     self.emptyLabel.isHidden = true
                     self.chatTF.text = ""
+                    self.isMessageSending = false
 //                    self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
                     self.chatTableView.reloadData()
                     self.scrollToBottom(animated: false)
                 }
             }else {
                 self.chatTF.text = ""
+                self.isMessageSending = false
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
@@ -402,7 +404,8 @@ class MessageDetailsViewController: UIViewController {
     
     @IBAction func sendButtonAction(_ sender: Any) {
         if chatTF.text?.isEmpty == false{
-            if chatTF.isTextWithoutWhitespace(chatTF.text ?? "") {
+            if chatTF.isTextWithoutWhitespace(chatTF.text ?? "") && isMessageSending == false {
+                self.isMessageSending = true
                 sendMessage(file: Data(), id: userDetail.id ?? 0, type: "user", message: chatTF.text ?? "", temporaryMsgId: UUID().uuidString, isVideo: false)
             }
         }
@@ -460,7 +463,13 @@ extension MessageDetailsViewController : PusherManagerServiceDelgate {
     
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
 //        PusherManagerService.shared.connect()
-        PusherManagerService.shared.connect()
+//        PusherManagerService.shared.connect()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { // Add a delay before reconnecting
+            if !PusherManagerService.shared.isConnected { // Ensure it’s not already connected
+                print("Reconnecting Pusher...")
+                PusherManagerService.shared.connect()
+            }
+        }
     }
     
     private func handleReceivedData(_ data: Any) {
@@ -533,11 +542,11 @@ extension MessageDetailsViewController: MediaPickerDelegate {
     func convertMovToMp4(inputURL: URL, outputURL: URL, completion: @escaping (Bool, Error?) -> Void) {
         let fileSize = getFileSize(for: inputURL)
         
-        // Check if the file size is greater than 10 MB (10 * 1024 * 1024 bytes)
-        if fileSize > 10 * 1024 * 1024 {
+        // Check if the file size is greater than 25 MB (10 * 1024 * 1024 bytes)
+        if fileSize > 25 * 1024 * 1024 {
             DispatchQueue.main.async {
                 hideLoader()
-                self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 10 MB. Please select a smaller file.")
+                self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 25 MB. Please select a smaller file.")
             }
             completion(false, nil) // Call completion with failure
             return
@@ -554,7 +563,8 @@ extension MessageDetailsViewController: MediaPickerDelegate {
             return
         }
 
-        guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetLowQuality) else {
+        // AVAssetExportPresetLowQuality  AVAssetExportPresetMediumQuality  AVAssetExportPreset1920x1080` (for HD)   AVAssetExportPreset1280x720` (for a balance of quality and size)
+        guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPreset1280x720) else {
             hideLoader()
             print("Could not create AVAssetExportSession")
             completion(false, nil)

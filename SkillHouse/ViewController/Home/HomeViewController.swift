@@ -178,6 +178,7 @@ class HomeViewController: UIViewController {
                         guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
                             return
                         }
+                        vc.jobId = jobDetails.id ?? 0
                         vc.jobDetails = jobDetails
                         self.navigationController?.pushViewController(vc, animated: true)
                     }
@@ -336,6 +337,7 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
                 return
             }
             if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row].job {
+                vc.jobId = homeFeed.id ?? 0
                 vc.jobDetails = homeFeed
             }
             self.navigationController?.pushViewController(vc, animated: true)

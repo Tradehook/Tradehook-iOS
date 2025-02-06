@@ -10,7 +10,8 @@ import UIKit
 class GridPhotoCollectionViewCell: UICollectionViewCell {
 
     @IBOutlet weak var profileImage: UIImageView!
-    
+    @IBOutlet weak var chooseProfileImage: UIButton!
+
     override func awakeFromNib() {
         super.awakeFromNib()
         

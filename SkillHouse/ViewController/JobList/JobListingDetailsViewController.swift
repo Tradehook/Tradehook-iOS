@@ -16,6 +16,7 @@ class JobListingDetailsViewController: UIViewController {
     @IBOutlet weak var descriptionHeightConts: NSLayoutConstraint!
     @IBOutlet weak var reportButton: UIButton!
     @IBOutlet weak var applyWorkButton: UIButton!
+    @IBOutlet weak var applyWorkButtonHeightConts: NSLayoutConstraint!
     @IBOutlet weak var rateusHoldView: RateView!
     @IBOutlet weak var rateusView: UIView!
     @IBOutlet weak var withdrowJobHoldView: WithdrowView!
@@ -103,7 +104,7 @@ class JobListingDetailsViewController: UIViewController {
         description.append(" skill workers ")
         companyNameLabel.text = description
         
-        locationLabel.text = jobDetails.location ?? ""
+        locationLabel.text = jobDetails.agency?.address ?? ""
         
         skillHoldView.layer.cornerRadius = 20
         jobStatusHoldView.layer.cornerRadius = 20
@@ -142,7 +143,7 @@ class JobListingDetailsViewController: UIViewController {
         
         endDateDisplayLabel.text = jobDetails.end_date?.getFormattedDate(date_string: jobDetails.end_date ?? "", resultDateFormat: "dd MMM yyyy") ?? ""
         
-        addressLabel.text = "COMAN_ADDRESS".localized
+        addressLabel.text = "COMPANY_ADDRESS".localized
         
         addressValueLabel.text = jobDetails.location ?? ""
         
@@ -196,6 +197,7 @@ class JobListingDetailsViewController: UIViewController {
             reportButton.isHidden = true
             if jobDetails.is_applied == 1 {
                 messageButton.isHidden = false
+                applyWorkButton.isHidden = true
                 applyWorkButton.setTitle("UPDATE_BID_PRICE".localized, for: .normal)
             } else {
                 applyWorkButton.setTitle("APPLY_WORK".localized, for: .normal)
@@ -214,10 +216,18 @@ class JobListingDetailsViewController: UIViewController {
             messageButton.isHidden = false
             reportButton.isHidden = true
         } else if jobDetails.status == "Completed" {
-            applyWorkButton.setTitle("COMEN_RATE_NOW".localized, for: .normal)
-            messageButton.isHidden = true
-            reportButton.isHidden = false
-            reportLeadingConts.constant = 23
+            if jobDetails.has_rated == true {
+                self.messageButton.isHidden = true
+                self.reportButton.isHidden = false
+                self.applyWorkButton.isHidden = true
+                self.applyWorkButtonHeightConts.constant = self.applyWorkButton.isHidden == true ? 0 : 48
+                self.rateusView.isHidden = true
+            } else {
+                applyWorkButton.setTitle("COMEN_RATE_NOW".localized, for: .normal)
+                messageButton.isHidden = true
+                reportButton.isHidden = false
+                reportLeadingConts.constant = 23
+            }
         }
         
         // Withdrow Setup
@@ -251,6 +261,8 @@ class JobListingDetailsViewController: UIViewController {
         reportView.submitTapped =  { reportComment , postId in
             self.jobReport(reportComment: reportComment)
         }
+        
+        applyWorkButtonHeightConts.constant = applyWorkButton.isHidden == true ? 0 : 48
     }
     
     func calculateLabelHeight(text: String, font: UIFont, width: CGFloat) -> CGFloat {
@@ -452,8 +464,10 @@ class JobListingDetailsViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
-                    self.applyWorkButton.setTitle("UPDATE_BID_PRICE".localized, for: .normal)
+//                    self.applyWorkButton.setTitle("UPDATE_BID_PRICE".localized, for: .normal)
+                    self.applyWorkButton.isHidden = true
                     self.messageButton.isHidden = false
+                    self.applyWorkButtonHeightConts.constant = self.applyWorkButton.isHidden == true ? 0 : 48
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -489,6 +503,7 @@ class JobListingDetailsViewController: UIViewController {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.messageButton.isHidden = true
                     self.applyWorkButton.isHidden = true
+                    self.applyWorkButtonHeightConts.constant = self.applyWorkButton.isHidden == true ? 0 : 48
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -506,8 +521,11 @@ class JobListingDetailsViewController: UIViewController {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.messageButton.isHidden = true
                     self.applyWorkButton.isHidden = true
+                    self.applyWorkButtonHeightConts.constant = self.applyWorkButton.isHidden == true ? 0 : 48
+                    self.rateusView.isHidden = true
                 }
             }else {
+                self.rateusView.isHidden = true
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }

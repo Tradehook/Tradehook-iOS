@@ -167,6 +167,7 @@ extension JobListingViewController: UITableViewDelegate , UITableViewDataSource 
         let navController = UINavigationController(rootViewController: vc)
         navController.modalPresentationStyle = .fullScreen  // Optional
         vc.isFlowMaping = true
+        vc.jobId = homeModule.jobListDetails[indexPath.row].id ?? 0
         vc.jobDetails = homeModule.jobListDetails[indexPath.row]
         present(navController, animated: true, completion: nil)
     }

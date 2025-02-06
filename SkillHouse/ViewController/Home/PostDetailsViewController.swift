@@ -34,12 +34,18 @@ class PostDetailsViewController: UIViewController {
     var postViewModule = PostViewModule()
     var delegate:PostDetailsViewControllerDeleaget?
     var postId = 0
-    
+    var sourceView: String = ""
+
     override func viewDidLoad() {
         super.viewDidLoad()
         if postId == 0 {
             setupUI()
         } else {
+            if sourceView == "Profile" {
+                self.endrosePostButton.isHidden = true
+            } else {
+                self.endrosePostButton.isHidden = false
+            }
             postDetailsAPIs(postId: postId)
         }
     }

@@ -18,6 +18,7 @@ struct UserMediaDetailModel : Codable {
 
 struct UserMediaInfo : Codable {
     var id: Int?
+    var post_id: Int?
     var type: Int?
     var path: String?
     var pickedImage: Bool?

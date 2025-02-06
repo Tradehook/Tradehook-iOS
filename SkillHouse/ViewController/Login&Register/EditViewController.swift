@@ -207,7 +207,12 @@ class EditViewController: UIViewController {
                     skillTF.text =  userData.data?.skill_id?.name ?? ""
                     
                     experienceId =  userData.data?.badge_id?.id ?? 0
-                    experienceTF.text =  userData.data?.badge_id?.name ?? ""
+//                    experienceTF.text =  userData.data?.badge_id?.name ?? ""
+                    if userData.data?.badge_id?.maximum_range ?? 0 > 0 {
+                        experienceTF.text =  "\(userData.data?.badge_id?.name ?? "") (\(userData.data?.badge_id?.minimum_range ?? 0)-\(userData.data?.badge_id?.maximum_range ?? 0) years)"
+                    } else {
+                        experienceTF.text =  userData.data?.badge_id?.name ?? ""
+                    }
                     
 //                    self.abnDetailHoldView.isHidden = true
                     
@@ -280,7 +285,12 @@ class EditViewController: UIViewController {
                     self.skillTF.text =  userDetails.skill_id?.name ?? ""
                     
                     self.experienceId =  userDetails.badge_id?.id ?? 0
-                    self.experienceTF.text =  userDetails.badge_id?.name ?? ""
+//                    self.experienceTF.text =  userDetails.badge_id?.name ?? ""
+                    if userDetails.badge_id?.maximum_range ?? 0 > 0 {
+                        self.experienceTF.text =  "\(userDetails.badge_id?.name ?? "") (\(userDetails.badge_id?.minimum_range ?? 0)-\(userDetails.badge_id?.maximum_range ?? 0) years)"
+                    } else {
+                        self.experienceTF.text =  userDetails.badge_id?.name ?? ""
+                    }
                     
 //                    self.abnDetailHoldView.isHidden = true
                     self.abnDetailHoldView.isUserInteractionEnabled = false
@@ -373,16 +383,27 @@ class EditViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 DispatchQueue.main.async {
-                    
-                    let experienceValues = data?.data?.badges?.map { $0.name }
+//                    let experienceValues = data?.data?.badges?.map { $0.name }
+                    let experienceValues = data?.data?.badges
                     let experienceIds = data?.data?.badges?.map { $0.id }
                     let skillsValue = data?.data?.skills?.map { $0.name }
                     let skillsIds = data?.data?.skills?.map { $0.id }
                     
                     self.experienceTF.placeholder = "COMEN_EXPERINCE_ENTER_RANGE".localized
+                    var experienceArray : [String] = []
                     if let value = experienceValues {
-                        self.experienceTF.optionArray = value.compactMap { $0 }
+//                        self.experienceTF.optionArray = value.compactMap { $0 }
+                        for experience in value {
+                            if experience.maximum_range ?? 0 > 0 {
+                                let experienceString = "\(experience.name ?? "") (\(experience.minimum_range ?? 0)-\(experience.maximum_range ?? 0) years)"
+                                experienceArray.append(experienceString)
+                            } else {
+                                let experienceString = "\(experience.name ?? "")"
+                                experienceArray.append(experienceString)
+                            }
+                        }
                     }
+                    self.experienceTF.optionArray = experienceArray
                     self.experienceTF.rowBackgroundColor = .white
                     self.experienceTF.selectedRowColor = .lightGray
                     self.experienceTF.arrowSize = 12 // Optional: Change the size of the arrow

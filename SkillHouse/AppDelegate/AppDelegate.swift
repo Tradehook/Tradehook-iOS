@@ -356,7 +356,13 @@ extension AppDelegate: PusherManagerServiceDelgate {
 
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
         print("Pusher Disconnected App Delegate")
-        PusherManagerService.shared.connect()
+//        PusherManagerService.shared.connect()
         // Handle disconnection
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { // Add a delay before reconnecting
+            if !PusherManagerService.shared.isConnected { // Ensure it’s not already connected
+                print("Reconnecting Pusher...")
+                PusherManagerService.shared.connect()
+            }
+        }
     }
 }

@@ -13,7 +13,8 @@ class GridVideoCollectionViewCell: UICollectionViewCell {
 
     @IBOutlet weak var videoView: UIView!
     @IBOutlet weak var playButton: UIButton!
-    
+    @IBOutlet weak var chooseProfileImage: UIButton!
+
     var player = AVPlayer()
     
     override func awakeFromNib() {

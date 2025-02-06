@@ -445,20 +445,6 @@ class AddPostViewController: UIViewController {
             }
         })
         
-        let photoLibraryAction = UIAlertAction(title: "Choose Photos", style: .default, handler: { (alert: UIAlertAction!) -> Void in
-            if #available(iOS 14.0, *) {
-                var configuration = PHPickerConfiguration()
-                configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
-                configuration.filter = .any(of: [.images]) // Allow both photos and videos
-                
-                let picker = PHPickerViewController(configuration: configuration)
-                picker.delegate = self
-                self.present(picker, animated: true, completion: nil)
-            } else {
-                //            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
-            }
-        })
-        
         let videoLibraryAction = UIAlertAction(title: "Choose Video", style: .default, handler: { (alert: UIAlertAction!) -> Void in
             if #available(iOS 14.0, *) {
                 if isVideoAttachementRequired == true {
@@ -477,10 +463,26 @@ class AddPostViewController: UIViewController {
             }
         })
         
+        let photoLibraryAction = UIAlertAction(title: "Choose Photos", style: .default, handler: { (alert: UIAlertAction!) -> Void in
+            if #available(iOS 14.0, *) {
+                var configuration = PHPickerConfiguration()
+                configuration.selectionLimit = 0 // 0 means no limit on selection (infinite)
+                configuration.filter = .any(of: [.images]) // Allow both photos and videos
+                
+                let picker = PHPickerViewController(configuration: configuration)
+                picker.delegate = self
+                self.present(picker, animated: true, completion: nil)
+            } else {
+                //            MediaPickerHelper.shared.presentCamera(on: self,isBothSelecred: true)
+            }
+        })
+        
+
+        
         alertController.addAction(cancelAction)
         alertController.addAction(photoAction)
-        alertController.addAction(photoLibraryAction)
         alertController.addAction(videoLibraryAction)
+        alertController.addAction(photoLibraryAction)
         if let popoverController = alertController.popoverPresentationController {
             popoverController.sourceView = addPhotoButton
         }
@@ -890,11 +892,11 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
     func convertMovToMp4(inputURL: URL, outputURL: URL, completion: @escaping (Bool, Error?) -> Void) {
         let fileSize = getFileSize(for: inputURL)
         
-        // Check if the file size is greater than 10 MB (10 * 1024 * 1024 bytes)
-        if fileSize > 10 * 1024 * 1024 {
+        // Check if the file size is greater than 25 MB (10 * 1024 * 1024 bytes)
+        if fileSize > 25 * 1024 * 1024 {
             DispatchQueue.main.async {
                 hideLoader()
-                self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 10 MB. Please select a smaller file.")
+                self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 25 MB. Please select a smaller file.")
             }
             completion(false, nil) // Call completion with failure
             return
@@ -910,8 +912,8 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
             completion(false, nil)
             return
         }
-
-        guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetLowQuality) else {
+        // AVAssetExportPresetLowQuality  AVAssetExportPresetMediumQuality  AVAssetExportPreset1920x1080` (for HD)   AVAssetExportPreset1280x720` (for a balance of quality and size)
+        guard let exportSession = AVAssetExportSession(asset: asset, presetName: AVAssetExportPreset1280x720) else {
             hideLoader()
             print("Could not create AVAssetExportSession")
             completion(false, nil)

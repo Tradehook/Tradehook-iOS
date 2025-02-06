@@ -22,6 +22,16 @@
                         <rect key="frame" x="0.0" y="0.0" width="210" height="190"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="60x-uH-pLm">
+                        <rect key="frame" x="0.0" y="0.0" width="210" height="190"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" image="ic_play"/>
+                        <state key="selected" image="ic_pause"/>
+                        <connections>
+                            <action selector="playButtonAction:" destination="gTV-IL-0wX" eventType="touchUpInside" id="E0u-d4-Hcl"/>
+                        </connections>
+                    </button>
                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bHl-H1-tVF">
                         <rect key="frame" x="82.666666666666671" y="72.666666666666671" width="45" height="45"/>
                         <constraints>
@@ -40,14 +50,19 @@
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <constraints>
                 <constraint firstItem="bHl-H1-tVF" firstAttribute="centerY" secondItem="v3D-vm-qqI" secondAttribute="centerY" id="2pT-w5-slM"/>
+                <constraint firstItem="60x-uH-pLm" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="3sz-b9-Dlx"/>
                 <constraint firstItem="v3D-vm-qqI" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="EwM-OS-J6W"/>
+                <constraint firstAttribute="trailing" secondItem="60x-uH-pLm" secondAttribute="trailing" id="GG9-IL-TfK"/>
+                <constraint firstAttribute="bottom" secondItem="60x-uH-pLm" secondAttribute="bottom" id="N7G-xR-NA2"/>
                 <constraint firstAttribute="trailing" secondItem="v3D-vm-qqI" secondAttribute="trailing" id="NND-rr-McI"/>
+                <constraint firstItem="60x-uH-pLm" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="OaN-QK-lxp"/>
                 <constraint firstItem="bHl-H1-tVF" firstAttribute="centerX" secondItem="v3D-vm-qqI" secondAttribute="centerX" id="aN1-xD-wjS"/>
                 <constraint firstItem="v3D-vm-qqI" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="gJz-Ib-pHG"/>
                 <constraint firstAttribute="bottom" secondItem="v3D-vm-qqI" secondAttribute="bottom" id="zX9-9Y-Xxv"/>
             </constraints>
             <size key="customSize" width="210" height="190"/>
             <connections>
+                <outlet property="chooseProfileImage" destination="60x-uH-pLm" id="dYn-jM-ymg"/>
                 <outlet property="playButton" destination="bHl-H1-tVF" id="jbE-nn-WtN"/>
                 <outlet property="videoView" destination="v3D-vm-qqI" id="uMA-wj-oNP"/>
             </connections>

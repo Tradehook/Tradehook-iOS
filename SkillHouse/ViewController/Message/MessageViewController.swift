@@ -242,6 +242,12 @@ extension MessageViewController: PusherManagerServiceDelgate {
 
     func pusherManagerDidDisconnect(_ manager: PusherManagerService) {
         print("Pusher Disconnected in ChatViewController")
-        PusherManagerService.shared.connect()
+//        PusherManagerService.shared.connect()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { // Add a delay before reconnecting
+            if !PusherManagerService.shared.isConnected { // Ensure it’s not already connected
+                print("Reconnecting Pusher...")
+                PusherManagerService.shared.connect()
+            }
+        }
     }
 }

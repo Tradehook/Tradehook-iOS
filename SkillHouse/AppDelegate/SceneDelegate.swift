@@ -69,7 +69,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     
     private func handleDeepLink(_ incomingUrl: URL) {
         if incomingUrl.absoluteString.contains("api/post") {
-            if let id = incomingUrl.pathComponents.last {
+            if let id = incomingUrl.pathComponents.last, Int(id) != 0 {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                     if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
                         self.movePostVC(postId: id)
@@ -77,7 +77,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 }
             }
         } else if incomingUrl.absoluteString.contains("api/job") {
-            if let id = incomingUrl.pathComponents.last {
+            if let id = incomingUrl.pathComponents.last, Int(id) != 0 {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                     if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
                         self.moveJobVC(jobId: id)
@@ -90,7 +90,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         if let incomingUrl = userActivity?.webpageURL {
             if incomingUrl.absoluteString.contains("api/post") { // redirect to post
-                if let id = incomingUrl.pathComponents.last {
+                if let id = incomingUrl.pathComponents.last, Int(id) != 0 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                         if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
                             self.movePostVC(postId: id)
@@ -98,7 +98,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                     }
                 }
             } else if incomingUrl.absoluteString.contains("api/job") {  // redirect to job
-                if let id = incomingUrl.pathComponents.last {
+                if let id = incomingUrl.pathComponents.last, Int(id) != 0 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                         if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
                             self.moveJobVC(jobId: id)
@@ -113,7 +113,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
         if let incomingUrl = userActivity.webpageURL {
             if incomingUrl.absoluteString.contains("api/post") { // redirect to post
-                if let id = incomingUrl.pathComponents.last {
+                if let id = incomingUrl.pathComponents.last, Int(id) != 0 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                         if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
                             self.movePostVC(postId: id)
@@ -121,7 +121,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                     }
                 }
             } else if incomingUrl.absoluteString.contains("api/job") {  // redirect to job
-                if let id = incomingUrl.pathComponents.last {
+                if let id = incomingUrl.pathComponents.last, Int(id) != 0 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                         if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id?.name?.isEmpty == false {
                             self.moveJobVC(jobId: id)
