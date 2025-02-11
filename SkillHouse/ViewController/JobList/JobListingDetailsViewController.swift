@@ -217,14 +217,14 @@ class JobListingDetailsViewController: UIViewController {
             reportButton.isHidden = true
         } else if jobDetails.status == "Completed" {
             if jobDetails.has_rated == true {
-                self.messageButton.isHidden = true
+                self.messageButton.isHidden = false
                 self.reportButton.isHidden = false
                 self.applyWorkButton.isHidden = true
                 self.applyWorkButtonHeightConts.constant = self.applyWorkButton.isHidden == true ? 0 : 48
                 self.rateusView.isHidden = true
             } else {
                 applyWorkButton.setTitle("COMEN_RATE_NOW".localized, for: .normal)
-                messageButton.isHidden = true
+                messageButton.isHidden = false
                 reportButton.isHidden = false
                 reportLeadingConts.constant = 23
             }
@@ -519,7 +519,7 @@ class JobListingDetailsViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
-                    self.messageButton.isHidden = true
+                    self.messageButton.isHidden = false
                     self.applyWorkButton.isHidden = true
                     self.applyWorkButtonHeightConts.constant = self.applyWorkButton.isHidden == true ? 0 : 48
                     self.rateusView.isHidden = true

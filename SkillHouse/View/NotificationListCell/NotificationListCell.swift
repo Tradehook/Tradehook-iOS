@@ -43,7 +43,7 @@ class NotificationListCell: UITableViewCell {
     }
     
     @IBAction func closeButton(_ sender: Any) {
-        delegate?.removeNotification(index: 0)
+        delegate?.removeNotification(index: indexPath?.row ?? 0)
     }
     
     func setupNotificationDetails(notifyInfo: NotificationInfo,indexPath:IndexPath) {

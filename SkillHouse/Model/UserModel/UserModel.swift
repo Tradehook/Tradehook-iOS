@@ -32,7 +32,14 @@ struct UserModelInfo: Codable {
     var over_all_rating: String?
     var trader_licence: String?
     var experience_certificate: String?
+    var new_experience_certificate: [ExperienceCertificateInfo?]
     var token: String?
     var status: Int?
     var notification_status: Int?
+}
+
+struct ExperienceCertificateInfo : Codable {
+    var id: Int?
+    var user_id: Int?
+    var path: String?
 }

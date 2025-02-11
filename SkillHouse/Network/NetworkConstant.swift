@@ -27,7 +27,7 @@ enum API {
     case login(params : [String : Any])
     case logout
     case register(params : [String : Any])
-    case userProfileEdit(params : [String : Any],imageData : Data,isEditProfile :Bool,experienceCertificate:Data)
+    case userProfileEdit(params : [String : Any],imageData : Data,isEditProfile :Bool,experienceCertificate:[Data])
     case forgetPasswordOTPRequest(params : [String : Any])
     case otpVerify(params : [String : Any])
     case emailOTPVerify(params : [String : Any])
@@ -121,7 +121,8 @@ extension API : TargetType {
         case .register:
             return "/api/v1/user/register"
         case .userProfileEdit:
-            return "/api/v1/profile/update"
+            return "/api/v1/profile/edit"
+//            return "/api/v1/profile/update"
         case .userProfileImageUpload:
             return "/api/v1/user/profile-image"
         case .forgetPasswordOTPRequest:
@@ -267,15 +268,42 @@ extension API : TargetType {
                     multiData.append( MultipartFormData(provider: .data(traderLicence), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg"))
                 }
                
-            } else if experienceCertificate.isEmpty == false {
-                if getDataType(data: traderLicence) == "PDF" {
-                    multiData.append(MultipartFormData(provider: .data(experienceCertificate), name: "experience_certificate", fileName: "experience_certificate.pdf", mimeType: "experience_certificate/pdf"))
-                } else {
-                    multiData.append(MultipartFormData(provider: .data(experienceCertificate), name: "experience_certificate", fileName: "experience_certificate.jpg", mimeType: "experience_certificate/jpeg"))
+            }
+//            else if experienceCertificate.isEmpty == false {
+//                if getDataType(data: traderLicence) == "PDF" {
+//                    multiData.append(MultipartFormData(provider: .data(experienceCertificate), name: "experience_certificate", fileName: "experience_certificate.pdf", mimeType: "experience_certificate/pdf"))
+//                } else {
+//                    multiData.append(MultipartFormData(provider: .data(experienceCertificate), name: "experience_certificate", fileName: "experience_certificate.jpg", mimeType: "experience_certificate/jpeg"))
+//                }
+//            }
+             if !experienceCertificate.isEmpty {
+                for (index, experienceImageData) in experienceCertificate.enumerated() {
+                    let keyName = "new_experience_certificate[]"
+
+                    if getDataType(data: experienceImageData) == "PDF" {
+                        multiData.append(
+                            MultipartFormData(
+                                provider: .data(experienceImageData),
+                                name: keyName, // Using experience_certificate[] as the key
+                                fileName: "experience_certificate_\(index).pdf",
+                                mimeType: "application/pdf"
+                            )
+                        )
+                    } else {
+                        multiData.append(
+                            MultipartFormData(
+                                provider: .data(experienceImageData),
+                                name: keyName, // Using experience_certificate[] as the key
+                                fileName: "experience_certificate_\(index).jpg",
+                                mimeType: "image/jpeg"
+                            )
+                        )
+                    }
                 }
             }
             
-            if traderLicence.isEmpty == true && experienceCertificate.isEmpty == true {
+//            if traderLicence.isEmpty == true && experienceCertificate.isEmpty == true {
+            if traderLicence.isEmpty == true && experienceCertificate.count <= 0 {
                 return .requestData(param.toJsonData())
             } else {
                 return .uploadCompositeMultipart(multiData, urlParameters: param)

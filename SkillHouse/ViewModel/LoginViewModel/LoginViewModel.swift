@@ -71,7 +71,7 @@ class LoginViewModule{
     }
     
     //MARK: - User Edit API
-    func userProfileEdit(params: [String: Any],imageData: Data,isEditProfile:Bool,experienceCertificate:Data, completion: @escaping ( UserModel? ,String? , String?) -> Void) {
+    func userProfileEdit(params: [String: Any],imageData: Data,isEditProfile:Bool,experienceCertificate:[Data], completion: @escaping ( UserModel? ,String? , String?) -> Void) {
         NetworkManager.share.userProfileEdit(params: params,imageData: imageData,isEditProfile: isEditProfile, experienceCertificate: experienceCertificate) { (response) in
             switch response {
             case .success(let response) :

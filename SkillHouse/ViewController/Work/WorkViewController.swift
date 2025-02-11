@@ -290,35 +290,43 @@ extension WorkViewController: UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = workListingTableView.dequeue(cellId: .workListingTableViewCell, indexPath: indexPath) as! WorkListingTableViewCell
         if worktype == .completed {
-            cell.configure(with: homeModule.complatedJobListDetails[indexPath.row])
-            if !homeModule.complatedAPILastPage {
-                if (indexPath.row + 1) == homeModule.complatedJobListDetails.count {
-                    homeModule.complatedJobPageId += 1
-                    getJobListing(status: self.worktype.rawValue, pageId: homeModule.complatedJobPageId)
+            if indexPath.row < homeModule.complatedJobListDetails.count {
+                cell.configure(with: homeModule.complatedJobListDetails[indexPath.row])
+                if !homeModule.complatedAPILastPage {
+                    if (indexPath.row + 1) == homeModule.complatedJobListDetails.count {
+                        homeModule.complatedJobPageId += 1
+                        getJobListing(status: self.worktype.rawValue, pageId: homeModule.complatedJobPageId)
+                    }
                 }
             }
         } else if worktype == .new {
-            cell.configure(with: homeModule.newJobListDetails[indexPath.row])
-            if !homeModule.newJobAPILastPage {
-                if (indexPath.row + 1) == homeModule.newJobListDetails.count {
-                    homeModule.newJobPageId += 1
-                    getJobListing(status: self.worktype.rawValue, pageId: homeModule.newJobPageId)
+            if indexPath.row < homeModule.newJobListDetails.count {
+                cell.configure(with: homeModule.newJobListDetails[indexPath.row])
+                if !homeModule.newJobAPILastPage {
+                    if (indexPath.row + 1) == homeModule.newJobListDetails.count {
+                        homeModule.newJobPageId += 1
+                        getJobListing(status: self.worktype.rawValue, pageId: homeModule.newJobPageId)
+                    }
                 }
             }
         } else if worktype == .ongoing {
-            cell.configure(with: homeModule.onGoingJobListDetails[indexPath.row])
-            if !homeModule.onGoingJobAPILastPage {
-                if (indexPath.row + 1) == homeModule.onGoingJobListDetails.count {
-                    homeModule.onGoingJobPageId += 1
-                    getJobListing(status: self.worktype.rawValue, pageId: homeModule.onGoingJobPageId)
+            if indexPath.row < homeModule.onGoingJobListDetails.count {
+                cell.configure(with: homeModule.onGoingJobListDetails[indexPath.row])
+                if !homeModule.onGoingJobAPILastPage {
+                    if (indexPath.row + 1) == homeModule.onGoingJobListDetails.count {
+                        homeModule.onGoingJobPageId += 1
+                        getJobListing(status: self.worktype.rawValue, pageId: homeModule.onGoingJobPageId)
+                    }
                 }
             }
         } else {
-            cell.configure(with: homeModule.upComingJobListDetails[indexPath.row])
-            if !homeModule.upComingAPILastPage {
-                if (indexPath.row + 1) == homeModule.upComingJobListDetails.count {
-                    homeModule.upComingJobPageId += 1
-                    getJobListing(status: self.worktype.rawValue, pageId: homeModule.upComingJobPageId)
+            if indexPath.row < homeModule.upComingJobListDetails.count {
+                cell.configure(with: homeModule.upComingJobListDetails[indexPath.row])
+                if !homeModule.upComingAPILastPage {
+                    if (indexPath.row + 1) == homeModule.upComingJobListDetails.count {
+                        homeModule.upComingJobPageId += 1
+                        getJobListing(status: self.worktype.rawValue, pageId: homeModule.upComingJobPageId)
+                    }
                 }
             }
         }

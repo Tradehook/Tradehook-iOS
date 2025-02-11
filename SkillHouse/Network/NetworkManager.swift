@@ -59,7 +59,7 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - User Profile Edit API
-    func userProfileEdit(params: [String:Any],imageData: Data,isEditProfile:Bool,experienceCertificate:Data, completion:@escaping(Result<UserModel,Error>)->Void) {
+    func userProfileEdit(params: [String:Any],imageData: Data,isEditProfile:Bool,experienceCertificate:[Data], completion:@escaping(Result<UserModel,Error>)->Void) {
         provider.request(.userProfileEdit(params: params,imageData: imageData, isEditProfile: isEditProfile, experienceCertificate: experienceCertificate)) { (result) in
             self.handleDecode(result: result, aliasName: "userProfileEdit", valueToDecode: completion)
         }

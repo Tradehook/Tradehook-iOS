@@ -14,8 +14,12 @@ import PhoneNumberKit
 class EditViewController: UIViewController {
     
     @IBOutlet weak var experienceEyeButton: UIButton!
+    @IBOutlet weak var experienceEyeButton2: UIButton!
+    @IBOutlet weak var experienceEyeButton3: UIButton!
     @IBOutlet weak var traderEyeButton: UIButton!
     @IBOutlet weak var experinceCertificateCloseButton: UIButton!
+    @IBOutlet weak var experinceCertificateCloseButton2: UIButton!
+    @IBOutlet weak var experinceCertificateCloseButton3: UIButton!
     @IBOutlet weak var tradeLicenseCloseButton: UIButton!
     
     @IBOutlet weak var saveButton: UIButton!
@@ -56,6 +60,20 @@ class EditViewController: UIViewController {
     @IBOutlet weak var experienceCertificateLabel: UILabel!
     @IBOutlet weak var experienceCertificateHoldView: UIView!
     
+    @IBOutlet weak var experienceCertificateFileHoldView2: UIView!
+    @IBOutlet weak var experienceCertificateSelectedHeightConts2: NSLayoutConstraint!
+    @IBOutlet weak var experienceCertificateSelectedFileErrorLabel2: UILabel!
+    @IBOutlet weak var experienceCertificateSelectedFileLabel2: UILabel!
+    @IBOutlet weak var experienceCertificateLabel2: UILabel!
+    @IBOutlet weak var experienceCertificateHoldView2: UIView!
+    
+    @IBOutlet weak var experienceCertificateFileHoldView3: UIView!
+    @IBOutlet weak var experienceCertificateSelectedHeightConts3: NSLayoutConstraint!
+    @IBOutlet weak var experienceCertificateSelectedFileErrorLabel3: UILabel!
+    @IBOutlet weak var experienceCertificateSelectedFileLabel3: UILabel!
+    @IBOutlet weak var experienceCertificateLabel3: UILabel!
+    @IBOutlet weak var experienceCertificateHoldView3: UIView!
+    
     @IBOutlet weak var abnDetailHoldView: UIView!
     @IBOutlet weak var seletedFileLabel: UILabel!
     @IBOutlet weak var addressTF: UITextField!
@@ -78,11 +96,14 @@ class EditViewController: UIViewController {
     var experienceId = 0
     var tradeLicense = Data()
     var experienceCertificate = Data()
+    var experienceCertificate2 = Data()
+    var experienceCertificate3 = Data()
     var isProfileUpdate = false
     var isEditProfile = false
     var isTradeLicense = false
     var userProfileVisit = false
     var userId: Int?
+    var experienceImage: Int = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -139,7 +160,9 @@ class EditViewController: UIViewController {
         abnNoHoldView.layer.cornerRadius = abnNoHoldView.frame.height / 2
         tradeLicenseHoldView.layer.cornerRadius = 20
         experienceCertificateFileHoldView.layer.cornerRadius = 20
-        
+        experienceCertificateFileHoldView2.layer.cornerRadius = 20
+        experienceCertificateFileHoldView3.layer.cornerRadius = 20
+
         firstNameHoldView.layer.borderWidth = 1
         lastNameHoldView.layer.borderWidth = 1
         emailHoldView.layer.borderWidth = 1
@@ -149,7 +172,9 @@ class EditViewController: UIViewController {
         abnNoHoldView.layer.borderWidth = 1
         tradeLicenseHoldView.layer.borderWidth = 1
         experienceCertificateFileHoldView.layer.borderWidth = 1
-        
+        experienceCertificateFileHoldView2.layer.borderWidth = 1
+        experienceCertificateFileHoldView3.layer.borderWidth = 1
+
         firstNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         lastNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         emailHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -159,7 +184,9 @@ class EditViewController: UIViewController {
         abnNoHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         tradeLicenseHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         experienceCertificateFileHoldView.layer.borderColor = UIColor.borderColor?.cgColor
-        
+        experienceCertificateFileHoldView2.layer.borderColor = UIColor.borderColor?.cgColor
+        experienceCertificateFileHoldView3.layer.borderColor = UIColor.borderColor?.cgColor
+
         self.backButton.isHidden = true
         
         
@@ -188,6 +215,108 @@ class EditViewController: UIViewController {
                     experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
                     experinceCertificateCloseButton.isHidden = true
                     experienceEyeButton.isHidden = true
+                }
+                
+                if userData.data?.new_experience_certificate.count ?? 0 > 0 {
+                    if userData.data?.new_experience_certificate.count ?? 0 >= 1 {
+                        experienceCertificateSelectedFileLabel.text = userData.data?.new_experience_certificate[0]?.path
+                        experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE".localized
+                        experinceCertificateCloseButton.isHidden = false
+                        experienceEyeButton.isHidden = false
+                        
+                        if let url = URL(string: userData.data?.new_experience_certificate[0]?.path ?? "") {
+                            let task = URLSession.shared.dataTask(with: url) { data, response, error in
+                                if let error = error {
+                                    print("Error loading data: \(error.localizedDescription)")
+                                    return
+                                }
+                                
+                                if let data = data {
+                                    let nsData = data as NSData
+                                    print("Data loaded successfully: \(nsData.length) bytes")
+                                    self.experienceCertificate = data
+                                }
+                            }
+                            task.resume()
+                        }
+                        
+                    } else {
+                        experienceCertificateSelectedFileLabel.text = "Select File"
+                        experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                        experinceCertificateCloseButton.isHidden = true
+                        experienceEyeButton.isHidden = true
+                    }
+                    if userData.data?.new_experience_certificate.count ?? 0 >= 2 {
+                        experienceCertificateSelectedFileLabel2.text = userData.data?.new_experience_certificate[1]?.path
+                        experienceCertificateLabel2.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE".localized
+                        experinceCertificateCloseButton2.isHidden = false
+                        experienceEyeButton2.isHidden = false
+                        
+                        if let url = URL(string: userData.data?.new_experience_certificate[1]?.path ?? "") {
+                            let task = URLSession.shared.dataTask(with: url) { data, response, error in
+                                if let error = error {
+                                    print("Error loading data: \(error.localizedDescription)")
+                                    return
+                                }
+                                
+                                if let data = data {
+                                    let nsData = data as NSData
+                                    print("Data loaded successfully: \(nsData.length) bytes")
+                                    self.experienceCertificate2 = data
+                                }
+                            }
+                            task.resume()
+                        }
+                        
+                    } else {
+                        experienceCertificateSelectedFileLabel2.text = "Select File"
+                        experienceCertificateLabel2.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                        experinceCertificateCloseButton2.isHidden = true
+                        experienceEyeButton2.isHidden = true
+                    }
+                    if userData.data?.new_experience_certificate.count ?? 0 >= 3 {
+                        experienceCertificateSelectedFileLabel3.text = userData.data?.new_experience_certificate[2]?.path
+                        experienceCertificateLabel3.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE".localized
+                        experinceCertificateCloseButton3.isHidden = false
+                        experienceEyeButton3.isHidden = false
+                        
+                        if let url = URL(string: userData.data?.new_experience_certificate[2]?.path ?? "") {
+                            let task = URLSession.shared.dataTask(with: url) { data, response, error in
+                                if let error = error {
+                                    print("Error loading data: \(error.localizedDescription)")
+                                    return
+                                }
+                                
+                                if let data = data {
+                                    let nsData = data as NSData
+                                    print("Data loaded successfully: \(nsData.length) bytes")
+                                    self.experienceCertificate3 = data
+                                }
+                            }
+                            task.resume()
+                        }
+                        
+                    } else {
+                        experienceCertificateSelectedFileLabel3.text = "Select File"
+                        experienceCertificateLabel3.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                        experinceCertificateCloseButton3.isHidden = true
+                        experienceEyeButton3.isHidden = true
+                    }
+                } else {
+                    experienceCertificateSelectedFileLabel.text = "Select File"
+                    experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                    experinceCertificateCloseButton.isHidden = true
+                    experienceEyeButton.isHidden = true
+                    
+                    experienceCertificateSelectedFileLabel2.text = "Select File"
+                    experienceCertificateLabel2.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                    experinceCertificateCloseButton2.isHidden = true
+                    experienceEyeButton2.isHidden = true
+                    
+                    experienceCertificateSelectedFileLabel3.text = "Select File"
+                    experienceCertificateLabel3.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+                    experinceCertificateCloseButton3.isHidden = true
+                    experienceEyeButton3.isHidden = true
                 }
                 
                 if userData.data?.trader_licence?.isEmpty == false {
@@ -298,6 +427,8 @@ class EditViewController: UIViewController {
                     self.trandImagesHoldHeightConst.constant = 0
                     
                     self.experienceCertificateSelectedHeightConts.constant = 0
+                    self.experienceCertificateSelectedHeightConts2.constant = 0
+                    self.experienceCertificateSelectedHeightConts3.constant = 0
                     self.experienceCertificateHoldView.isHidden = true
                     
                     self.emailView.isUserInteractionEnabled = false
@@ -326,7 +457,7 @@ class EditViewController: UIViewController {
 
     
     // User Profile Edit API Calling
-    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,experienceCertificate:Data,isEditProfile:Bool = false){
+    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,experienceCertificate:[Data],isEditProfile:Bool = false){
         showLoder()
         let param : [String : Any] = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address]
         print(param)
@@ -350,6 +481,7 @@ class EditViewController: UIViewController {
                     loginModel.data?.status = data?.data?.status
                     loginModel.data?.trader_licence = data?.data?.trader_licence
                     loginModel.data?.experience_certificate = data?.data?.experience_certificate
+                    loginModel.data?.new_experience_certificate = data?.data?.new_experience_certificate ?? []
                     UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
                     self.popViewController()
                 } else {
@@ -357,6 +489,7 @@ class EditViewController: UIViewController {
                     loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
                     loginModel.data?.trader_licence = data?.data?.trader_licence
                     loginModel.data?.experience_certificate = data?.data?.experience_certificate
+                    loginModel.data?.new_experience_certificate = data?.data?.new_experience_certificate ?? []
                     loginModel.data?.skill_id = data?.data?.skill_id
                     loginModel.data?.id = data?.data?.id
                     loginModel.data?.badge_id = data?.data?.badge_id
@@ -464,9 +597,26 @@ class EditViewController: UIViewController {
     }
     
     @IBAction func experienceCertificateSelectedFileButton(_ sender: Any) {
+        experienceImage = 1
         isProfileUpdate = false
         isTradeLicense = false
         experienceCertificateSelectedFileErrorLabel.text = ""
+        MediaPickerHelper.shared.presentMediaOptions(on: self)
+    }
+    
+    @IBAction func experienceCertificateSelectedFileButton2(_ sender: Any) {
+        experienceImage = 2
+        isProfileUpdate = false
+        isTradeLicense = false
+        experienceCertificateSelectedFileErrorLabel2.text = ""
+        MediaPickerHelper.shared.presentMediaOptions(on: self)
+    }
+    
+    @IBAction func experienceCertificateSelectedFileButton3(_ sender: Any) {
+        experienceImage = 3
+        isProfileUpdate = false
+        isTradeLicense = false
+        experienceCertificateSelectedFileErrorLabel3.text = ""
         MediaPickerHelper.shared.presentMediaOptions(on: self)
     }
     
@@ -478,6 +628,18 @@ class EditViewController: UIViewController {
         self.experienceCertificateSelectedFileLabel.text = "Select File"
         experienceCertificate = Data()
         self.experienceCertificateLabel.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+    }
+    
+    @IBAction func experinceCertificateCloseButtonAction2(_ sender: Any) {
+        self.experienceCertificateSelectedFileLabel2.text = "Select File"
+        experienceCertificate2 = Data()
+        self.experienceCertificateLabel2.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
+    }
+    
+    @IBAction func experinceCertificateCloseButtonAction3(_ sender: Any) {
+        self.experienceCertificateSelectedFileLabel3.text = "Select File"
+        experienceCertificate3 = Data()
+        self.experienceCertificateLabel3.text = "COMEN_TRADE_EXPERIENCE_CERTIFICATE".localized
     }
     
     @IBAction func tradeLicenseCloseButtonAction(_ sender: Any) {
@@ -597,11 +759,78 @@ class EditViewController: UIViewController {
             return
         }
         
-        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", experienceCertificate: experienceCertificate,isEditProfile: true)
+        var experienceImageArray : [Data] = []
+        if experienceCertificate.isEmpty != true {
+            experienceImageArray.append(experienceCertificate)
+        }
+        if experienceCertificate2.isEmpty != true {
+            experienceImageArray.append(experienceCertificate2)
+        }
+        if experienceCertificate3.isEmpty != true {
+            experienceImageArray.append(experienceCertificate3)
+        }
+        
+        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", experienceCertificate: experienceImageArray,isEditProfile: true)
     }
     
     @IBAction func experienceEyeButtonAction(_ sender: Any) {
-        if let file = experienceCertificateSelectedFileLabel.text, seletedFileLabel.text != "Select File" {
+        if let file = experienceCertificateSelectedFileLabel.text, experienceCertificateSelectedFileLabel.text != "Select File" {
+            if let _ = URL(string: file) {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+                    return
+                }
+                if file.contains(".pdf") {
+                    vc.pdfURL = file
+                } else {
+                    vc.imageURL = file
+                }
+                vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+                self.present(vc, animated: true, completion: nil)
+            } else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+                    return
+                }
+                if file.contains(".pdf") {
+                    vc.pdfData = tradeLicense
+                } else {
+                    vc.imageData = tradeLicense
+                }
+                vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+                self.present(vc, animated: true, completion: nil)
+            }
+        }
+    }
+    
+    @IBAction func experienceEyeButtonAction2(_ sender: Any) {
+        if let file = experienceCertificateSelectedFileLabel2.text, experienceCertificateSelectedFileLabel2.text != "Select File" {
+            if let _ = URL(string: file) {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+                    return
+                }
+                if file.contains(".pdf") {
+                    vc.pdfURL = file
+                } else {
+                    vc.imageURL = file
+                }
+                vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+                self.present(vc, animated: true, completion: nil)
+            } else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
+                    return
+                }
+                if file.contains(".pdf") {
+                    vc.pdfData = tradeLicense
+                } else {
+                    vc.imageData = tradeLicense
+                }
+                vc.modalPresentationStyle = .fullScreen // Optional: Set presentation style
+                self.present(vc, animated: true, completion: nil)
+            }
+        }
+    }
+    
+    @IBAction func experienceEyeButtonAction3(_ sender: Any) {
+        if let file = experienceCertificateSelectedFileLabel3.text, experienceCertificateSelectedFileLabel3.text != "Select File" {
             if let _ = URL(string: file) {
                 guard let vc = self.loadViewController(Storyboard: .home, ViewController: .photoFullDisplayViewController) as? PhotoFullDisplayViewController else {
                     return
@@ -677,12 +906,35 @@ extension EditViewController: MediaPickerDelegate {
                         self.seletedFileLabel.text = fileName
                     }
                 } else {
-                    experienceCertificate = imageData
-                    if fileName.isEmpty == true {
-                        self.experienceCertificateSelectedFileLabel.text = "captured_photo_\(UUID().uuidString).jpg"
-                    } else {
-                        self.experienceCertificateSelectedFileLabel.text = fileName
+                    if experienceImage == 1 {
+                        self.experienceEyeButton.isHidden = false
+                        self.experinceCertificateCloseButton.isHidden = false
+                        experienceCertificate = imageData
+                        if fileName.isEmpty == true {
+                            self.experienceCertificateSelectedFileLabel.text = "captured_photo_\(UUID().uuidString).jpg"
+                        } else {
+                            self.experienceCertificateSelectedFileLabel.text = fileName
+                        }
+                    } else if experienceImage == 2 {
+                        self.experienceEyeButton2.isHidden = false
+                        self.experinceCertificateCloseButton2.isHidden = false
+                        experienceCertificate2 = imageData
+                        if fileName.isEmpty == true {
+                            self.experienceCertificateSelectedFileLabel2.text = "captured_photo_\(UUID().uuidString).jpg"
+                        } else {
+                            self.experienceCertificateSelectedFileLabel2.text = fileName
+                        }
+                    } else if experienceImage == 3 {
+                        self.experienceEyeButton3.isHidden = false
+                        self.experinceCertificateCloseButton3.isHidden = false
+                        experienceCertificate3 = imageData
+                        if fileName.isEmpty == true {
+                            self.experienceCertificateSelectedFileLabel3.text = "captured_photo_\(UUID().uuidString).jpg"
+                        } else {
+                            self.experienceCertificateSelectedFileLabel3.text = fileName
+                        }
                     }
+
                 }
             }
         }
@@ -695,8 +947,22 @@ extension EditViewController: MediaPickerDelegate {
                 tradeLicense = data
                 self.seletedFileLabel.text = file.lastPathComponent
             } else {
-                experienceCertificate = data
-                self.experienceCertificateSelectedFileLabel.text = file.lastPathComponent
+                if experienceImage == 1 {
+                    self.experienceEyeButton.isHidden = false
+                    self.experinceCertificateCloseButton.isHidden = false
+                    experienceCertificate = data
+                    self.experienceCertificateSelectedFileLabel.text = file.lastPathComponent
+                } else if experienceImage == 2 {
+                    self.experienceEyeButton2.isHidden = false
+                    self.experinceCertificateCloseButton2.isHidden = false
+                    experienceCertificate2 = data
+                    self.experienceCertificateSelectedFileLabel.text = file.lastPathComponent
+                } else if experienceImage == 3 {
+                    self.experienceEyeButton3.isHidden = false
+                    self.experinceCertificateCloseButton3.isHidden = false
+                    experienceCertificate3 = data
+                    self.experienceCertificateSelectedFileLabel.text = file.lastPathComponent
+                }
             }
         } catch {
             print("Error loading data: \(error)")
