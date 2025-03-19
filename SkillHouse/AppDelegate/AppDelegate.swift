@@ -86,6 +86,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
         }
     }
     
+    func messaging(_ messaging: Messaging, didRefreshRegistrationToken fcmToken: String) {
+        print("Firebase registration token: \(fcmToken)")
+        UserDefaultsHelper.share.setFCMToken(value: fcmToken, key: .fcmDetail)
+    }
+    
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         print("FCM: userNotificationCenter willPresent notification")
 //        let userInfo = notification.request.content.userInfo
@@ -111,7 +116,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let token = deviceToken.map { String(format: "%02.2hhx", $0) }.joined()
         print("Device Token: \(token)")
-        Messaging.messaging().setAPNSToken(deviceToken, type: .unknown)
+//        Messaging.messaging().setAPNSToken(deviceToken, type: .unknown)
+        Messaging.messaging().apnsToken = deviceToken
     }
 //
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {

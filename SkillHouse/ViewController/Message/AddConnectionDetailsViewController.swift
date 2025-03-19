@@ -17,10 +17,13 @@ class AddConnectionDetailsViewController: UIViewController {
     
     var connectionViewModule = ConnectionViewModule()
     var WorkItem : DispatchWorkItem?
-    
+    var isSearchConnection : Bool = false
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        if isSearchConnection == true {
+            searchTF.becomeFirstResponder()
+        }
     }
     
     func setupUI() {

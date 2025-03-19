@@ -766,29 +766,100 @@
                                     <constraint firstItem="bGe-Ol-qNW" firstAttribute="leading" secondItem="2Gv-Ko-2i5" secondAttribute="leading" constant="16" id="tUR-UL-lsR"/>
                                 </constraints>
                             </view>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VG9-Fa-h8n">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="woF-c7-2mD">
+                                        <rect key="frame" x="30" y="326" width="333" height="200"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UZn-I8-Cya">
+                                                <rect key="frame" x="16" y="25" width="301" height="80"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="80" id="hrN-P1-3Gv"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vrq-YV-C3z">
+                                                <rect key="frame" x="16" y="125" width="143" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="j6B-fa-08z"/>
+                                                </constraints>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="Accept">
+                                                    <color key="titleColor" systemColor="systemGreenColor"/>
+                                                </state>
+                                                <connections>
+                                                    <action selector="acceptJobExtensionButtonAction:" destination="ye4-0u-Qg0" eventType="touchUpInside" id="jJ0-bZ-7AB"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZoE-mR-3nS">
+                                                <rect key="frame" x="174" y="125" width="143" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="acB-Me-yIO"/>
+                                                </constraints>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="Reject">
+                                                    <color key="titleColor" systemColor="systemRedColor"/>
+                                                </state>
+                                                <connections>
+                                                    <action selector="rejectJobExtensionButtonAction:" destination="ye4-0u-Qg0" eventType="touchUpInside" id="xrM-ob-LMd"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="ZoE-mR-3nS" secondAttribute="trailing" constant="16" id="DOV-y1-r9h"/>
+                                            <constraint firstAttribute="centerX" secondItem="vrq-YV-C3z" secondAttribute="trailing" constant="7.5" id="Evt-Xf-8DU"/>
+                                            <constraint firstItem="ZoE-mR-3nS" firstAttribute="top" secondItem="UZn-I8-Cya" secondAttribute="bottom" constant="20" id="FMX-D7-L4v"/>
+                                            <constraint firstItem="vrq-YV-C3z" firstAttribute="top" secondItem="UZn-I8-Cya" secondAttribute="bottom" constant="20" id="NaT-ra-2AV"/>
+                                            <constraint firstAttribute="bottom" secondItem="vrq-YV-C3z" secondAttribute="bottom" constant="25" id="Q0z-Nd-eAX"/>
+                                            <constraint firstItem="UZn-I8-Cya" firstAttribute="top" secondItem="woF-c7-2mD" secondAttribute="top" constant="25" id="YZ2-Qn-2VU"/>
+                                            <constraint firstItem="vrq-YV-C3z" firstAttribute="leading" secondItem="woF-c7-2mD" secondAttribute="leading" constant="16" id="hpT-W9-ThT"/>
+                                            <constraint firstAttribute="bottom" secondItem="ZoE-mR-3nS" secondAttribute="bottom" constant="25" id="ryn-xE-szc"/>
+                                            <constraint firstAttribute="trailing" secondItem="UZn-I8-Cya" secondAttribute="trailing" constant="16" id="tGC-6e-Fp4"/>
+                                            <constraint firstItem="ZoE-mR-3nS" firstAttribute="leading" secondItem="woF-c7-2mD" secondAttribute="centerX" constant="7.5" id="te3-Xz-wen"/>
+                                            <constraint firstAttribute="height" constant="200" id="ujR-0h-ddO"/>
+                                            <constraint firstItem="UZn-I8-Cya" firstAttribute="leading" secondItem="woF-c7-2mD" secondAttribute="leading" constant="16" id="uoU-KG-G25"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.29999999999999999" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="woF-c7-2mD" secondAttribute="trailing" constant="30" id="NwY-mq-jHk"/>
+                                    <constraint firstItem="woF-c7-2mD" firstAttribute="centerY" secondItem="VG9-Fa-h8n" secondAttribute="centerY" id="i4k-fL-twd"/>
+                                    <constraint firstItem="woF-c7-2mD" firstAttribute="leading" secondItem="VG9-Fa-h8n" secondAttribute="leading" constant="30" id="ily-T5-DS2"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="JiP-1d-FNJ"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="z1L-e1-wml" firstAttribute="bottom" secondItem="yeu-Ot-IMc" secondAttribute="bottom" id="3FY-dy-i0k"/>
                             <constraint firstItem="Eo0-cf-AfB" firstAttribute="top" secondItem="z1L-e1-wml" secondAttribute="top" id="ISL-0O-D9m"/>
+                            <constraint firstAttribute="bottom" secondItem="VG9-Fa-h8n" secondAttribute="bottom" id="IY6-R7-pQy"/>
                             <constraint firstItem="JiP-1d-FNJ" firstAttribute="trailing" secondItem="2Gv-Ko-2i5" secondAttribute="trailing" id="URQ-fi-nzO"/>
                             <constraint firstAttribute="top" secondItem="2Gv-Ko-2i5" secondAttribute="top" id="WA2-1b-vde"/>
                             <constraint firstItem="Eo0-cf-AfB" firstAttribute="leading" secondItem="z1L-e1-wml" secondAttribute="leading" id="XBG-jH-ROw"/>
                             <constraint firstItem="JiP-1d-FNJ" firstAttribute="leading" secondItem="z1L-e1-wml" secondAttribute="leading" id="XY9-BG-2Bw"/>
                             <constraint firstItem="Eo0-cf-AfB" firstAttribute="trailing" secondItem="z1L-e1-wml" secondAttribute="trailing" id="XfX-gK-pmU"/>
                             <constraint firstItem="JiP-1d-FNJ" firstAttribute="trailing" secondItem="UId-SC-dt8" secondAttribute="trailing" id="ZsZ-el-I4M"/>
+                            <constraint firstItem="VG9-Fa-h8n" firstAttribute="leading" secondItem="JiP-1d-FNJ" secondAttribute="leading" id="aXm-wI-hsp"/>
                             <constraint firstItem="Eo0-cf-AfB" firstAttribute="bottom" secondItem="z1L-e1-wml" secondAttribute="bottom" id="ci9-V1-f8I"/>
                             <constraint firstAttribute="bottom" secondItem="UId-SC-dt8" secondAttribute="bottom" id="hDz-Iu-jkK"/>
                             <constraint firstItem="UId-SC-dt8" firstAttribute="top" secondItem="yeu-Ot-IMc" secondAttribute="top" id="iWU-yq-vHF"/>
                             <constraint firstItem="2Gv-Ko-2i5" firstAttribute="leading" secondItem="JiP-1d-FNJ" secondAttribute="leading" id="ozR-9C-K82"/>
+                            <constraint firstItem="VG9-Fa-h8n" firstAttribute="top" secondItem="yeu-Ot-IMc" secondAttribute="top" id="qDY-JB-rUB"/>
                             <constraint firstAttribute="top" secondItem="z1L-e1-wml" secondAttribute="top" id="qrf-Na-bhT"/>
+                            <constraint firstItem="VG9-Fa-h8n" firstAttribute="trailing" secondItem="JiP-1d-FNJ" secondAttribute="trailing" id="tyU-Wj-X1V"/>
                             <constraint firstItem="z1L-e1-wml" firstAttribute="trailing" secondItem="JiP-1d-FNJ" secondAttribute="trailing" id="wD0-0F-4UE"/>
                             <constraint firstItem="UId-SC-dt8" firstAttribute="leading" secondItem="JiP-1d-FNJ" secondAttribute="leading" id="xi1-4E-14g"/>
                             <constraint firstItem="2Gv-Ko-2i5" firstAttribute="bottom" secondItem="yeu-Ot-IMc" secondAttribute="bottom" id="ybk-NK-WGF"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="acceptButton" destination="vrq-YV-C3z" id="fdO-cV-2Cj"/>
                         <outlet property="addressHoldView" destination="oGH-Yy-tf5" id="ZJy-Fq-iEn"/>
                         <outlet property="addressLabel" destination="8Ru-rV-fzl" id="QYM-a8-t8j"/>
                         <outlet property="addressValueLabel" destination="4gU-4N-tBi" id="iAZ-68-x3K"/>
@@ -805,6 +876,9 @@
                         <outlet property="jobDescripationHoldView" destination="dfL-fu-1gk" id="Otb-7H-zs7"/>
                         <outlet property="jobDescripationValueLabel" destination="YqY-sf-Btg" id="K31-45-caf"/>
                         <outlet property="jobDescriptionLabel" destination="3bJ-so-4py" id="Tqa-Vt-y9m"/>
+                        <outlet property="jobExtensionInnerView" destination="woF-c7-2mD" id="Sg4-yG-I8c"/>
+                        <outlet property="jobExtensionLabel" destination="UZn-I8-Cya" id="fF7-I1-XBk"/>
+                        <outlet property="jobExtensionView" destination="VG9-Fa-h8n" id="ta5-RA-JrD"/>
                         <outlet property="jobStatusHoldView" destination="1gg-M7-uI9" id="tkr-iY-NDo"/>
                         <outlet property="jobStatusLabel" destination="qGa-sT-Tzr" id="8hs-ef-5bi"/>
                         <outlet property="jobStatusTypeLabel" destination="qgB-cd-fkV" id="jch-xM-Y62"/>
@@ -820,6 +894,7 @@
                         <outlet property="paymentValueLabel" destination="DXk-rU-9mf" id="Jvs-GM-ewG"/>
                         <outlet property="rateusHoldView" destination="bGe-Ol-qNW" id="nsZ-jt-T2O"/>
                         <outlet property="rateusView" destination="2Gv-Ko-2i5" id="MUn-Ud-4J0"/>
+                        <outlet property="rejectButton" destination="ZoE-mR-3nS" id="KId-f6-fWh"/>
                         <outlet property="reportButton" destination="E1V-g2-vCq" id="tWa-Ni-gXe"/>
                         <outlet property="reportHoldView" destination="Eo0-cf-AfB" id="WzD-O8-rMW"/>
                         <outlet property="reportLeadingConts" destination="KVt-Mm-mqb" id="8iE-Ml-1NG"/>
@@ -1057,6 +1132,12 @@
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

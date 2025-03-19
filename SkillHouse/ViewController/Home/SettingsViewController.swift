@@ -21,7 +21,9 @@ class SettingsViewController: UIViewController {
     @IBOutlet weak var topHoldView: UIView!
     @IBOutlet weak var profileImage: UIImageView!
     @IBOutlet weak var settingLabel: UILabel!
-    
+    @IBOutlet weak var feedPreferencesHoldView: UIView!
+    @IBOutlet weak var feedPreferenceLabel: UILabel!
+
     var userLoginModule = LoginViewModule()
     
     override func viewDidLoad() {
@@ -36,7 +38,9 @@ class SettingsViewController: UIViewController {
         deActivateProfileHoldView.layer.cornerRadius = 10
         changePasswordHoldView.layer.cornerRadius = 10
         messageNotificationHoldView.layer.cornerRadius = 10
+        feedPreferencesHoldView.layer.cornerRadius = 10
         
+        feedPreferenceLabel.text = "FEED_PREFERENCES".localized
         settingLabel.text = "SETTINGS".localized
         accountLabel.text = "ACCOUNT".localized
         deactivateProfileLabel.text = "DEACTIVATE_PROFILE".localized
@@ -130,5 +134,42 @@ class SettingsViewController: UIViewController {
     
     @IBAction func messageNotificationSwicthAction(_ sender: Any) {
         userNotificationPreferences()
+    }
+    
+    @IBAction func feedPreferenceButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .UserPreferencesViewController) as? UserPreferencesViewController else {
+            return
+        }
+//        vc.delegate = self
+//        if self.selectedUser.isEmpty == false {
+//            self.selectedUser.removeLast()
+//        }
+//        vc.selectedUser = self.selectedUser
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+}
+
+extension SettingsViewController: UserPreferencesViewControllerDelegate {
+    func didSelectSkill(_ skill: [UserPreferencesInfo]) {
+//        if !user.isEmpty {
+//            var dummyUser = UsersListInfo()
+//            dummyUser.first_name = "COMAN_ADD_MORE".localized
+//            selectedUser = user
+//            selectedUser.append(dummyUser)
+//            tagUserDisplayCollectionView.reloadData()
+//            self.collectionViewHeightConst.constant = 100
+//            tagUserDisplayCollectionView.isHidden = false
+//            tagCollectionHoldView.isHidden = false
+//            tagUserHoldViewHeightConst.constant = 0
+//            tagCollectionTopConst.constant = 0
+//            tagAgencyHoldView.isHidden = true
+//        } else {
+//            collectionViewHeightConst.constant = 0
+//            tagUserDisplayCollectionView.isHidden = true
+//            tagCollectionHoldView.isHidden = true
+//            tagUserHoldViewHeightConst.constant = 44
+//            tagAgencyHoldView.isHidden = false
+//        }
     }
 }

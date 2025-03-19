@@ -97,7 +97,8 @@ class NotificationViewController: UIViewController {
     func navigationFlow(type: String,id: Int?) {
         switch type {
             // Move To Job
-        case NotificationType.agencyJobComplete.rawValue,NotificationType.upcomingJobAccept.rawValue,NotificationType.agencyJobRequestBidUpdate.rawValue,NotificationType.agencyReportTrader.rawValue,NotificationType.agencyJobWithdrawCancel.rawValue :
+        case
+            NotificationType.agencyExtendDate.rawValue, NotificationType.agencyJobComplete.rawValue,NotificationType.upcomingJobAccept.rawValue,NotificationType.agencyJobRequestBidUpdate.rawValue,NotificationType.agencyReportTrader.rawValue,NotificationType.agencyJobWithdrawCancel.rawValue :
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
                 return
             }
@@ -108,7 +109,7 @@ class NotificationViewController: UIViewController {
             // Move to Work Module
             popViewController()
             moveToWorkTab?()
-        case NotificationType.agencyEndorsementPost.rawValue:
+        case NotificationType.agencyEndorsementPost.rawValue,  NotificationType.postComment.rawValue, NotificationType.postLike.rawValue, NotificationType.postCommentLike.rawValue:
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
                 return
             }
@@ -122,11 +123,16 @@ class NotificationViewController: UIViewController {
             vc.isNotification = true
             self.navigationController?.pushViewController(vc, animated: true)
         case NotificationType.acceptFriendRequest.rawValue :
-            // Move to User Profile
-            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+//            // Move to User Profile
+//            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+//                return
+//            }
+//            vc.userId = id ?? 0
+            // Move to Friend Request
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ConnectionListManageViewController) as? ConnectionListManageViewController else {
                 return
             }
-            vc.userId = id ?? 0
+            vc.isNotification = false
             self.navigationController?.pushViewController(vc, animated: true)
         case NotificationType.friendMessageSent.rawValue ,NotificationType.agencyMessageSent.rawValue:
             // move to message details

@@ -115,7 +115,7 @@ class RegisterViewController: UIViewController {
         addressTF.placeholder = "COMAN_ENTER_ADDRESS".localized
         addressTF.delegate = self
         addressTF.font = UIFont().Bold(for: .size_16)
-        addressLabel.text = "COMAN_ADDRESS".localized
+        addressLabel.text = "COMAN_ADDRESS_SIGNUP".localized
         addressHoldView.layer.cornerRadius = addressHoldView.frame.height / 2
         addressHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         addressHoldView.layer.borderWidth = 1

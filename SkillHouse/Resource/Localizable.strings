@@ -41,13 +41,15 @@
 "REGISTAION_SUBTITLE"                                 = "Create your account to continue";
 "COMAN_FIRST_NAME"                                    = "First Name";
 "COMAN_ENTER_FIRST_NAME"                              = "First Name";
+"COMAN_ENTER_OTHER_SKILL"                             = "Enter other skill";
 "COMAN_LAST_NAME"                                     = "Last Name";
 "COMAN_ENTER_LAST_NAME"                               = "Last Name";
 "COMAN_PHONE_NUMBERE"                                 = "Phone Number";
 "COMAN_ENTER_PHONE_NUMBER"                            = "Enter Phone Number";
 "COMAN_PHONE_NUMBERE"                                 = "Phone Number";
 "COMAN_ENTER_PHONE_NUMBER"                            = "Enter Phone Number";
-"COMAN_ADDRESS"                                       = "Address";
+"COMAN_ADDRESS"                                       = "Street Address";
+"COMAN_ADDRESS_SIGNUP"                                = "Address";
 "COMPANY_ADDRESS"                                     = "Job Location";
 "COMAN_ENTER_ADDRESS"                                 = "Enter Address";
 "COMAN_ABN"                                           = "ABN (Australian Business number)";
@@ -82,6 +84,7 @@
 "COMEN_PASSWORD_VALIDATION"                           = "Please enter valid password";
 "COMEN_PASSWORD_ADDRESS_EMPTY"                        = "Please enter password";
 "COMEN_FIRSTNAME_EMPTY"                               = "Please enter first name";
+"COMEN_OTHERSKILL_EMPTY"                              = "Please enter other skill";
 "COMEN_LASTNAME_EMPTY"                                = "Please enter last name";
 "COMEN_PHONE_NO_EMPTY"                                = "Please enter phone number";
 "COMEN_PHONE_NO_VALIDATION"                           = "Please enter valid phone number";
@@ -109,6 +112,7 @@
 "COMEN_NEW_ERROR_MESSAGE"                             = "New Job not available.";
 "COMEN_COMPLATED_ERROR_MESSAGE"                       = "Completed Job not available.";
 "COMEN_WITHDROW"                                      = "Withdraw Application";
+"COMEN_EXTEND"                                        = "Company had extended this job end date. Are you accept or reject it.";
 "COMEN_MARK_COMPLETED"                                = "Mark as Completed";
 "COMEN_RATE_NOW"                                      = "Rate now";
 "COMEN_HOMEFEED_EMPTY_MESSAGE"                        = "Data not found";
@@ -127,6 +131,7 @@
 "TERMS_CONDITIONS"                                    = "Terms & Conditions ";
 "ACCOUNT"                                             = "Account ";
 "DEACTIVATE_PROFILE"                                  = "Deactivate Profile ";
+"FEED_PREFERENCES"                                    = "Feed Preferences ";
 "CHANGE_PASSWORD"                                     = "Change Password";
 "NOTIFICATION"                                        = "Notification";
 "MESSAGE_NOTIFICATION"                                = "Message Notifications";
@@ -185,8 +190,8 @@
 "LOCATION"                                            = "Location";
 "LOCATION_PLACEHOLDER"                                = "Enter Location";
 "SKILL_PLACEHOLDER"                                   = "Enter Your Skill";
-"TAG_ENDORESMENT"                                     = "Tag Companies/Connections for Endorsements";
-"TAG_ENDORESMENT_PLACEHOLDER"                         = "Select Tag Company";
+"TAG_ENDORESMENT"                                     = "Endorsements";
+"TAG_ENDORESMENT_PLACEHOLDER"                         = "Tag companies/connections";
 "APPLY_JOB_BID_AMONUNT"                               = "Enter your pay expectation";
 "ENTER_AMOUNT"                                        = "Enter Amount";
 "PLEASE_APPLY_JOB_BID_AMONUNT"                        = "Please Enter your pay expectation";
@@ -221,4 +226,5 @@
 "SEARCH_FOR_A_MESSAGE"                                = "Search message, people...";
 "NOTIFICATION_EMPTY_MESSAGE"                          = "Notification not found";
 "JOB_NEED_TO_COMPLATED"                               = "You have not marked as completed for completed job. Please do it";
-
+"SEARCH_FOR_A_CATEGORY"                               = "Search for a skill category";
+"SAVE_SKILL"                                          = "Save preferences";

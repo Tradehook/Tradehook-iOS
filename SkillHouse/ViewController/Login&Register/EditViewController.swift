@@ -51,6 +51,9 @@ class EditViewController: UIViewController {
     @IBOutlet weak var firstNameTF: UITextField!
     @IBOutlet weak var firstNameLabel: UILabel!
     @IBOutlet weak var profileImage: UIImageView!
+    @IBOutlet weak var otherSkillView: UIView!
+    @IBOutlet weak var otherSkillHoldView: UIView!
+    @IBOutlet weak var otherSkillTF: UITextField!
     
     @IBOutlet weak var addressView: UIView!
     @IBOutlet weak var experienceCertificateFileHoldView: UIView!
@@ -90,6 +93,7 @@ class EditViewController: UIViewController {
     @IBOutlet weak var phoneNoErrorLabel: UILabel!
     @IBOutlet weak var addressErrorLabel: UILabel!
     @IBOutlet weak var emailErrorLabel: UILabel!
+    @IBOutlet weak var otherSkillErrorLabel: UILabel!
     //MARK: - Variables
     var userLoginModule = LoginViewModule()
     var skillId = 0
@@ -104,13 +108,14 @@ class EditViewController: UIViewController {
     var userProfileVisit = false
     var userId: Int?
     var experienceImage: Int = 0
-    
+    var selectedSkillText = ""
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
     }
     
     func setupUI () {
+        otherSkillHoldView.isHidden = true
         addressTF.placeholder = "COMAN_ENTER_ADDRESS".localized
         addreseLabel.text = "COMAN_ADDRESS".localized
         addressHoldView.layer.cornerRadius = addressHoldView.frame.height / 2
@@ -139,12 +144,16 @@ class EditViewController: UIViewController {
         self.abnNoTF.placeholder = "COMAN_ENTER_ABN".localized
         self.abnNoTF.delegate = self
         self.addressTF.delegate = self
+        self.otherSkillTF.placeholder = "COMAN_ENTER_OTHER_SKILL".localized
+        self.otherSkillTF.delegate = self
         
         self.editProfileLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.skillTF.font = UIFont().Bold(for: FontSize.size_16)
         self.experienceTF.font = UIFont().Bold(for: FontSize.size_16)
         self.seletedFileLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.experienceCertificateSelectedFileLabel.font = UIFont().Bold(for: FontSize.size_16)
+        self.experienceCertificateSelectedFileLabel2.font = UIFont().Bold(for: FontSize.size_16)
+        self.experienceCertificateSelectedFileLabel3.font = UIFont().Bold(for: FontSize.size_16)
         self.experienceCertificateLabel.font = UIFont().regular(for: FontSize.size_16)
         
         self.saveButton.layer.cornerRadius = self.saveButton.frame.height / 2
@@ -158,6 +167,8 @@ class EditViewController: UIViewController {
         skillHoldView.layer.cornerRadius = skillHoldView.frame.height / 2
         experienceHoldView.layer.cornerRadius = experienceHoldView.frame.height / 2
         abnNoHoldView.layer.cornerRadius = abnNoHoldView.frame.height / 2
+        otherSkillView.layer.cornerRadius = otherSkillView.frame.height / 2
+        otherSkillView.layer.cornerRadius = 20
         tradeLicenseHoldView.layer.cornerRadius = 20
         experienceCertificateFileHoldView.layer.cornerRadius = 20
         experienceCertificateFileHoldView2.layer.cornerRadius = 20
@@ -174,7 +185,7 @@ class EditViewController: UIViewController {
         experienceCertificateFileHoldView.layer.borderWidth = 1
         experienceCertificateFileHoldView2.layer.borderWidth = 1
         experienceCertificateFileHoldView3.layer.borderWidth = 1
-
+        otherSkillView.layer.borderWidth = 1
         firstNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         lastNameHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         emailHoldView.layer.borderColor = UIColor.borderColor?.cgColor
@@ -186,7 +197,7 @@ class EditViewController: UIViewController {
         experienceCertificateFileHoldView.layer.borderColor = UIColor.borderColor?.cgColor
         experienceCertificateFileHoldView2.layer.borderColor = UIColor.borderColor?.cgColor
         experienceCertificateFileHoldView3.layer.borderColor = UIColor.borderColor?.cgColor
-
+        otherSkillView.layer.borderColor = UIColor.borderColor?.cgColor
         self.backButton.isHidden = true
         
         
@@ -324,6 +335,23 @@ class EditViewController: UIViewController {
                     tradeLicenseLabel.text = "COMEN_TRADE_LICENSE_UPDATE".localized
                     tradeLicenseCloseButton.isHidden = false
                     traderEyeButton.isHidden = false
+                    
+                    if let url = URL(string: userData.data?.trader_licence ?? "") {
+                        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+                            if let error = error {
+                                print("Error loading data: \(error.localizedDescription)")
+                                return
+                            }
+                            
+                            if let data = data {
+                                let nsData = data as NSData
+                                print("Data loaded successfully: \(nsData.length) bytes")
+                                self.tradeLicense = data
+                            }
+                        }
+                        task.resume()
+                    }
+                    
                 } else {
                     seletedFileLabel.text = "Select File"
                     tradeLicenseLabel.text = "COMEN_TRADE_LICENSE".localized
@@ -383,9 +411,14 @@ class EditViewController: UIViewController {
                 }
             }
         }
+        
+        self.otherSkillErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.firstNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.lastNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.selectedFileErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.experienceCertificateSelectedFileErrorLabel.font = UIFont().regular(for: FontSize.size_12)
+        self.experienceCertificateSelectedFileErrorLabel2.font = UIFont().regular(for: FontSize.size_12)
+        self.experienceCertificateSelectedFileErrorLabel3.font = UIFont().regular(for: FontSize.size_12)
         self.experienceErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.abnErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.experienceErrorLabel.font = UIFont().regular(for: FontSize.size_12)
@@ -457,11 +490,17 @@ class EditViewController: UIViewController {
 
     
     // User Profile Edit API Calling
-    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,experienceCertificate:[Data],isEditProfile:Bool = false){
+    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,otherSkill:String,experienceCertificate:[Data],isEditProfile:Bool = false){
         showLoder()
-        let param : [String : Any] = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address]
-        print(param)
-        userLoginModule.userProfileEdit(params: param,imageData: trader_licence, isEditProfile: isEditProfile, experienceCertificate: experienceCertificate) { data, status, mes in
+        
+        var params : [String : Any] = [:]
+        if otherSkill == "" {
+            params  = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address]
+        } else {
+            params  = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address, "other_skill": otherSkill]
+        }
+        print(params)
+        userLoginModule.userProfileEdit(params: params,imageData: trader_licence, isEditProfile: isEditProfile, experienceCertificate: experienceCertificate) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 if self.isEditProfile {
@@ -566,6 +605,12 @@ class EditViewController: UIViewController {
                             self.skillId = skillId
                             self.skillErrorLabel.text = ""
                             print("Experience ID: \(skillId)")
+                            self.selectedSkillText = selectedText
+                            if selectedText == "Others" || selectedText == "others" {
+                                self.otherSkillHoldView.isHidden = false
+                            } else {
+                                self.otherSkillHoldView.isHidden = true
+                            }
                         }
                     }
                 }
@@ -689,6 +734,13 @@ class EditViewController: UIViewController {
             self.skillErrorLabel.text = "COMEN_PHONE_SKILL_VALIDATION".localized
         } else {
             self.skillErrorLabel.text = ""
+            if selectedSkillText == "Others" || selectedSkillText == "others" {
+                if otherSkillTF.text?.isEmpty == true {
+                    self.otherSkillErrorLabel.text = "COMEN_OTHERSKILL_EMPTY" .localized
+                } else {
+                    self.otherSkillErrorLabel.text = ""
+                }
+            }
         }
         
         if experienceId == 0 {
@@ -727,6 +779,20 @@ class EditViewController: UIViewController {
 //            } else {
 //                self.experienceCertificateSelectedFileErrorLabel.text = ""
 //            }
+        } else {
+            if tradeLicense.isEmpty {
+                self.selectedFileErrorLabel.text = "COMEN_TREADE_LICENSE".localized
+                return
+            } else {
+                self.selectedFileErrorLabel.text = ""
+            }
+
+            if experienceCertificate.isEmpty && experienceCertificate2.isEmpty && experienceCertificate3.isEmpty {
+                self.experienceCertificateSelectedFileErrorLabel.text = "COMEN_EXPERIENCE_CERTIFICATE".localized
+                return
+            } else {
+                self.experienceCertificateSelectedFileErrorLabel.text = ""
+            }
         }
         
         if addressTF.text?.isEmpty == true {
@@ -755,7 +821,8 @@ class EditViewController: UIViewController {
             skillErrorLabel.text?.isEmpty == false ||
             phoneNoErrorLabel.text?.isEmpty == false ||
             lastNameErrorLabel.text?.isEmpty == false ||
-            firstNameErrorLabel.text?.isEmpty == false  {
+            firstNameErrorLabel.text?.isEmpty == false ||
+            otherSkillErrorLabel.text?.isEmpty == false{
             return
         }
         
@@ -769,8 +836,7 @@ class EditViewController: UIViewController {
         if experienceCertificate3.isEmpty != true {
             experienceImageArray.append(experienceCertificate3)
         }
-        
-        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", experienceCertificate: experienceImageArray,isEditProfile: true)
+        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", otherSkill: otherSkillTF.text ?? "", experienceCertificate: experienceImageArray,isEditProfile: true)
     }
     
     @IBAction func experienceEyeButtonAction(_ sender: Any) {
@@ -1000,6 +1066,8 @@ extension EditViewController : UITextFieldDelegate {
             experienceErrorLabel.text = ""
         } else if skillTF == textField {
             skillErrorLabel.text = ""
+        }  else if otherSkillTF == textField {
+            otherSkillErrorLabel.text = ""
         }
     }
 }

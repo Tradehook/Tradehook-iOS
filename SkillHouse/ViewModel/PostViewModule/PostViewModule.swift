@@ -464,6 +464,19 @@ class PostViewModule{
         }
     }
     
+    //MARK: - Mark Extended Job request
+    func markExtendedJob(jobId: Int, status: Int,completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        let params : [String:Any] = ["job_id": jobId, "status": status]
+        NetworkManager.share.markExtendedJob(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - Mark Complated Job Rateus
     func jobNeedToComplated(completion: @escaping ( JobDetais? ,String? , String?) -> Void) {
         NetworkManager.share.jobNeedToComplated(){ (response) in

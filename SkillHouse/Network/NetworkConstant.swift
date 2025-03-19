@@ -37,6 +37,8 @@ enum API {
     case jobNeedToComplated
     
     case fatchSetting
+    case fatchUserPreference
+    case updateUserPreference(params : [String : Any])
     case userProfileImageUpload(imageData : Data)
     case getUserProfile(params : [String : Any])
     
@@ -71,6 +73,7 @@ enum API {
     case withdrawJobs(params: [String : Any])
     case complatedJobRateus(params: [String : Any])
     case markComplatedJob(jobId: Int)
+    case markExtendedJob(params : [String : Any])
     case setEndorsement(params: [String : Any])
     
     case getConnectionList(params : [String : Any])
@@ -101,7 +104,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.notificationMarkRead,.notificationMarkUnReadCounter,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.getJobDetails,.setActiveStatus,.setEndorsement,.setOnlineStatus,.jobNeedToComplated:
+        case .logout,.fatchUserPreference,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword, .updateUserPreference, .emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.notificationMarkRead,.notificationMarkUnReadCounter,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.markExtendedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.getJobDetails,.setActiveStatus,.setEndorsement,.setOnlineStatus,.jobNeedToComplated:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .chatWithFriendUserList:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
@@ -142,6 +145,10 @@ extension API : TargetType {
             
         case .fatchSetting:
             return "/api/v1/settings"
+        case .fatchUserPreference:
+            return "/api/v1/user/get-preferences"
+        case .updateUserPreference:
+            return "/api/v1/user/set-preferences"
         case .getUserProfile:
             return "/api/v1/user/profile"
         case .getNotificaionList:
@@ -206,8 +213,8 @@ extension API : TargetType {
             return "/api/v1/job/review"
         case .markComplatedJob(let jobId):
             return "/api/v1/job/completed/\(jobId)"
-            
-            
+        case .markExtendedJob:
+            return "/api/v1/job/extend-date"
         case .getConnectionList:
             return "/api/v1/connection/listing"
         case .traderSearch:
@@ -244,9 +251,9 @@ extension API : TargetType {
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.setActiveStatus,.setEndorsement,.setOnlineStatus:
+        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword, .updateUserPreference,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.markExtendedJob,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.setActiveStatus,.setEndorsement,.setOnlineStatus:
             return .post
-        case .logout ,.fatchSetting,.getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList,.jobListingForMap,.getJobDetails,.notificationMarkRead,.notificationMarkUnReadCounter,.jobNeedToComplated:
+        case .logout ,.fatchSetting, .fatchUserPreference, .getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList,.jobListingForMap,.getJobDetails,.notificationMarkRead,.notificationMarkUnReadCounter,.jobNeedToComplated:
             return .get
         }
     }
@@ -304,6 +311,9 @@ extension API : TargetType {
             
 //            if traderLicence.isEmpty == true && experienceCertificate.isEmpty == true {
             if traderLicence.isEmpty == true && experienceCertificate.count <= 0 {
+//                var apiParam : [String : Any] = param
+//                apiParam["new_experience_certificate[]"] = ""
+//                return .requestData(apiParam.toJsonData())
                 return .requestData(param.toJsonData())
             } else {
                 return .uploadCompositeMultipart(multiData, urlParameters: param)
@@ -324,6 +334,10 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .fatchSetting:
             return .requestPlain
+        case .fatchUserPreference:
+            return .requestPlain
+        case .updateUserPreference(let param):
+            return .requestData(param.toJsonData())
         case .getUserProfile(let param):
             if param.isEmpty == false {
                 return .requestParameters(parameters: param, encoding: URLEncoding.default)
@@ -446,6 +460,8 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .markComplatedJob(let param):
             return .requestPlain
+        case .markExtendedJob(let param):
+            return .requestData(param.toJsonData())
         case .setEndorsement(let param):
             return .requestData(param.toJsonData())
             

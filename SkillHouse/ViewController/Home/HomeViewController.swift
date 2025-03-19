@@ -18,6 +18,13 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var reportView: ReportView!
     @IBOutlet weak var postTableView: UITableView!
     
+    @IBOutlet weak var connectionsHoldView: UIView!
+    @IBOutlet weak var connectionsInnerView: UIView!
+    @IBOutlet weak var collectionView: UICollectionView!
+    @IBOutlet weak var connectionSearchTF: UITextField!
+    @IBOutlet weak var connectionSearchHoldView: UIView!
+    @IBOutlet weak var shareButton: UIButton!
+    
     var homeModule = JobViewModule()
     var postViewModule = PostViewModule()
     var connectionViewModule = ConnectionViewModule()
@@ -290,6 +297,10 @@ class HomeViewController: UIViewController {
         self.navigationController?.view.layer.add(transition, forKey: nil)
         self.navigationController?.pushViewController(vc, animated: true)
     }
+    
+    @IBAction func shareOptionButtonAction(_ sender: Any) {
+        
+    }
 }
 
 extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
@@ -540,6 +551,7 @@ extension HomeViewController: UITextFieldDelegate {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .AddConnectionViewController) as? AddConnectionDetailsViewController else {
             return false
         }
+        vc.isSearchConnection = true
         self.navigationController?.pushViewController(vc, animated: true)
         
         return false

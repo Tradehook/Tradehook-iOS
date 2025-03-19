@@ -33,9 +33,11 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
         if sideMenuType == .aboutus {
             titleLabel.text = "ABOUT_US".localized
             urlString = "https://tradehook.com.au/mobile/aboutus"
+        } else if sideMenuType == .contactus {
+            urlString = "https://tradehook.com.au/mobile/contactus"
         } else if sideMenuType == .help {
             titleLabel.text = "HELP_FEEDBACK".localized
-            urlString = "https://tradehook.com.au/mobile/contactus"
+            urlString = "https://docs.google.com/forms/d/e/1FAIpQLSeqGUicas219VNHvdC_5F2RdwYqIYA5U_AdSTiVKo2FwWSRJg/viewform"
         } else {
             titleLabel.text = "TERMS_CONDITIONS".localized
             urlString = "https://tradehook.com.au/mobile/terms"

@@ -135,6 +135,20 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Fatch User preference API
+    func fatchUserPreference( completion:@escaping(Result<UserPreferencesModel,Error>)->Void) {
+        provider.request(.fatchUserPreference) { (result) in
+            self.handleDecode(result: result, aliasName: "fatchUserPreference", valueToDecode: completion)
+        }
+    }
+    
+    //MARK: - Update User preference API
+    func updateUserPreference(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.updateUserPreference(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "updateUserPreference", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Job Listing API
     func jobListing( params: [String:Any],completion:@escaping(Result<JobListModel,Error>)->Void) {
         provider.request(.jobListing(params: params)) { (result) in
@@ -345,6 +359,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    
+    //MARK: - Mark Extended Job Request
+    func markExtendedJob(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.markExtendedJob(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "markExtendedJob", valueToDecode: completion)
+        }
+    }
     // Chat Module
     
     //MARK: - Auth End Point

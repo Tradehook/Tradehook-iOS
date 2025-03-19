@@ -276,6 +276,7 @@ class AddPostViewController: UIViewController {
         postViewModule.addNewPost(params: param, imageData: imageData, videoData: videoData) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
+                self.addPostButton.isUserInteractionEnabled = true
                 self.freshPostDetailsSetup()
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized) {
                     if self.isEditScreenToMove == false {
@@ -285,6 +286,7 @@ class AddPostViewController: UIViewController {
                     }
                 }
             }else {
+                self.addPostButton.isUserInteractionEnabled = true
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
@@ -306,6 +308,7 @@ class AddPostViewController: UIViewController {
         postViewModule.updatePost(params: param, imageData: imageData, videoData: videoData, postId: postId) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
+                self.addPostButton.isUserInteractionEnabled = true
                 if let homeFeed = data?.data {
                     self.setPostDetails(homeFeed: homeFeed)
                 }
@@ -317,6 +320,7 @@ class AddPostViewController: UIViewController {
                     }
                 }
             }else {
+                self.addPostButton.isUserInteractionEnabled = true
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
@@ -564,11 +568,11 @@ class AddPostViewController: UIViewController {
             postDescriptionErrorLabel.text = ""
         }
         
-        if locationTF.text?.isEmpty == true {
-            locationErrorLabel.text = "POST_LOCATION_VALIDATION".localized
-        } else {
-            locationErrorLabel.text = ""
-        }
+//        if locationTF.text?.isEmpty == true {
+//            locationErrorLabel.text = "POST_LOCATION_VALIDATION".localized
+//        } else {
+//            locationErrorLabel.text = ""
+//        }
         
 //        if skillId == 0 {
 //            skillErrorLabel.text = "POST_SKILL_VALIDATION".localized
@@ -643,6 +647,7 @@ class AddPostViewController: UIViewController {
             let tagUserId = selectedUser.map { $0.id }
             tagsUserString  = tagUserId.compactMap { $0 }.map { String($0) }.joined(separator: ",")
         }
+        addPostButton.isUserInteractionEnabled = false
         
         if !isEditPost {
             addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData)

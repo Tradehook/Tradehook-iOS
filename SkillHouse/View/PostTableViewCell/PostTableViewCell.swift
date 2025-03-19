@@ -144,11 +144,14 @@ class PostTableViewCell: UITableViewCell {
             self.companyDetailHoldView.isHidden = false
             self.postHoldView.isHidden = true
             var description = ""
-            description.append(" required ")
+//            description.append(" required ")
+            description.append(" is looking for ")
             description.append("\(homeFeedDetails.job?.number_of_employees ?? 0) ")
             description.append(homeFeedDetails.job?.skill_category ?? "")
-            description.append(" experience range from ")
+//            description.append(" experience range from ")
+            description.append(" with ")
             description.append(homeFeedDetails.job?.experiance_range ?? "")
+            description.append(" experience.")
             
             let noEmployessLabelAttributedString = NSMutableAttributedString()
             noEmployessLabelAttributedString.appendBoldText(homeFeedDetails.job?.agency?.agency_name ?? "", size: .size_13,color: .black)

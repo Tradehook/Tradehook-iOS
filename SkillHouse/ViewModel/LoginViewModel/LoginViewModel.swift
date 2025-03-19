@@ -206,6 +206,31 @@ class LoginViewModule{
         }
     }
     
+    //MARK: - Fatch User preference API
+    func fatchUserPreference(completion: @escaping ( UserPreferencesModel? ,String? , String?) -> Void) {
+        NetworkManager.share.fatchUserPreference { (response) in
+            switch response {
+            case .success(let response) :
+//                self.fetchSettingDetails = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Update User Preference API
+    func updateUserPreference(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.updateUserPreference(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - Get Users List API
     func getUserList(params: [String: Any],completion: @escaping ( UsersListModel? ,String? , String?) -> Void) {
         NetworkManager.share.getUserList(params: params) { (response) in

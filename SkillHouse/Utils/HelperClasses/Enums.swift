@@ -66,6 +66,7 @@ enum ViewControllerIdentifiers: String {
     case SideMenuViewController                       = "SideMenuViewController"
     case CommentViewController                        = "CommentViewController"
     case TagUserViewController                        = "TagUserViewController"
+    case UserPreferencesViewController                        = "UserPreferencesViewController"
     case NotificationViewController                   = "NotificationViewController"
     case AddConnectionViewController                  = "AddConnectionDetailsViewController"
     case ConnectionListManageViewController           = "ConnectionListManageViewController"
@@ -119,6 +120,7 @@ enum TableViewCellIdentifiers: String {
     case addConnectionTableViewCell                      = "AddConnectionTableViewCell"
     case friendRequestTableViewCell                      = "FriendRequestTableViewCell"
     case chatTableViewCell                               = "ChatTableViewCell"
+    case UserSkillTableViewCell                          = "UserSkillTableViewCell"
 }
 
 /// UserDefault keys (Bool, String, etc...)
@@ -163,6 +165,7 @@ enum SideMenuWebViewOption : String {
     case aboutus
     case help
     case terms
+    case contactus
 }
 
 
@@ -178,4 +181,8 @@ enum NotificationType: String {
     case acceptFriendRequest = "accept_friend_request"
     case friendMessageSent = "friend_message_sent"
     case agencyMessageSent = "agency_message_sent"
+    case agencyExtendDate = "agency_extend_date"
+    case postComment = "Post Comment"
+    case postCommentLike = "Post Comment Like"
+    case postLike = "Post Like"
 }

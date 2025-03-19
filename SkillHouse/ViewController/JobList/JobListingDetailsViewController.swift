@@ -61,6 +61,12 @@ class JobListingDetailsViewController: UIViewController {
     @IBOutlet weak var addressLabel: UILabel!
     @IBOutlet weak var addressHoldView: UIView!
     
+    @IBOutlet weak var jobExtensionView: UIView!
+    @IBOutlet weak var jobExtensionInnerView: UIView!
+    @IBOutlet weak var jobExtensionLabel: UILabel!
+    @IBOutlet weak var acceptButton: UIButton!
+    @IBOutlet weak var rejectButton: UIButton!
+    
     @IBOutlet weak var mapHoldView: GMSMapView!
     
     @IBOutlet weak var jobDescripationHoldView: UIView!
@@ -98,10 +104,14 @@ class JobListingDetailsViewController: UIViewController {
         
         var description = ""
         description.append(jobDetails.agency?.agency_name ?? "")
-        description.append(" need ")
+//        description.append(" need ")
+        description.append(" is looking for ")
         description.append("\(jobDetails.number_of_employees ?? 0) ")
         description.append(jobDetails.skill_category ?? "")
-        description.append(" skill workers ")
+//        description.append(" skill workers ")
+        description.append(" with ")
+        description.append(jobDetails.experiance_range ?? "")
+        description.append(" experience.")
         companyNameLabel.text = description
         
         locationLabel.text = jobDetails.agency?.address ?? ""
@@ -119,6 +129,17 @@ class JobListingDetailsViewController: UIViewController {
         companyLogoImage.borderColor = UIColor.borderColor
         companyLogoImage.borderWidth = 1
         
+        jobExtensionInnerView.layer.cornerRadius = 16
+        acceptButton.layer.cornerRadius = 16
+        acceptButton.layer.masksToBounds = true
+        acceptButton.layer.borderColor = UIColor.green.cgColor
+        acceptButton.titleLabel?.textColor = UIColor.green
+        acceptButton.layer.borderWidth = 0.5
+        rejectButton.layer.cornerRadius = 16
+        rejectButton.layer.masksToBounds = true
+        rejectButton.layer.borderColor = UIColor.red.cgColor
+        rejectButton.titleLabel?.textColor = UIColor.red
+        rejectButton.layer.borderWidth = 0.5
         skillLabel.text = "SKILL".localized
         
         skillTypeLabel.text = jobDetails.skill_category ?? ""
@@ -206,8 +227,20 @@ class JobListingDetailsViewController: UIViewController {
         } else if jobDetails.status == "Ongoing" {
             if isCurrentDateTimeGreaterThan4PM(receivedDateString: jobDetails.end_date ?? "") {
                 applyWorkButton.setTitle("COMEN_MARK_COMPLETED".localized, for: .normal)
+                if jobDetails.is_job_extended == 1 {
+                    self.jobExtensionView.isHidden = false
+                    jobExtensionLabel.text = "COMEN_EXTEND".localized
+                } else {
+                    self.jobExtensionView.isHidden = true
+                }
             } else {
                 applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
+                if jobDetails.is_job_extended == 1 {
+                    self.jobExtensionView.isHidden = false
+                    jobExtensionLabel.text = "COMEN_EXTEND".localized
+                } else {
+                    self.jobExtensionView.isHidden = true
+                }
             }
             messageButton.isHidden = false
             reportButton.isHidden = false
@@ -294,6 +327,9 @@ class JobListingDetailsViewController: UIViewController {
         addressValueLabel.font = UIFont().regular(for: FontSize.size_16)
         jobDescriptionLabel.font = UIFont().Bold(for: FontSize.size_16)
         jobDescripationValueLabel.font = UIFont().regular(for: FontSize.size_16)
+        acceptButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_16)
+        rejectButton.titleLabel?.font = UIFont().Bold(for: FontSize.size_16)
+        jobExtensionLabel.font = UIFont().regular(for: FontSize.size_16)
     }
     
     // jobDetails APIs
@@ -371,9 +407,9 @@ class JobListingDetailsViewController: UIViewController {
         // Extract the year, month, and day from the received date
         let components = calendar.dateComponents([.year, .month, .day], from: receivedDate)
         
-        // Create a new Date object for 4 PM on the same day
+        // Create a new Date object for 6 PM on the same day
         var fourPMComponents = components
-        fourPMComponents.hour = 16 // 4 PM
+        fourPMComponents.hour = 18 // 6 PM
         fourPMComponents.minute = 0
         fourPMComponents.second = 0
         guard let fourPMDate = calendar.date(from: fourPMComponents) else {
@@ -538,13 +574,23 @@ class JobListingDetailsViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
-                    if self.isFlowMaping {
-                        print("Don't go back")
-                        self.dismissView()
-                    } else {
-                        print("back Done")
-                        self.popViewController()
-                    }
+                    self.jobExtensionView.isHidden = true
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // Job Extended Request API
+    func extendJobRequest(status: Int){
+        showLoder()
+        jobViewInfo.markExtendedJob(jobId: jobDetails.id ?? 0, status: status) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.jobExtensionView.isHidden = true
+                    self.jobDetailsAPIs(jobId: self.jobDetails.id ?? 0)
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
@@ -593,6 +639,14 @@ class JobListingDetailsViewController: UIViewController {
             print("back Done")
             popViewController()
         }
+    }
+    
+    @IBAction func acceptJobExtensionButtonAction(_ sender: Any) {
+        extendJobRequest(status: 1)
+    }
+    
+    @IBAction func rejectJobExtensionButtonAction(_ sender: Any) {
+        extendJobRequest(status: 2)
     }
 }
 

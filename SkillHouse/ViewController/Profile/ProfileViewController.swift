@@ -476,6 +476,8 @@ class ProfileViewController: UIViewController {
         self.postTableView.isHidden = false
         self.gridCollectionView.isHidden = true
         setupTopTabbarUI(tabView: self.postHoldView,tabLabel: postSectionLabel)
+        postViewModule.clearPostData()
+        getUserPosts(loaderShow: false)
         if self.postViewModule.postDetails.data?.count != 0 {
             self.errorLabel.isHidden = true
             self.postTableView.isHidden = false
@@ -493,6 +495,8 @@ class ProfileViewController: UIViewController {
         self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.videoHoldView,tabLabel: videoLabel)
         type = 2
+        postViewModule.clearVideoData()
+        getUserMediaList(type: 2,loaderShow: false)
         if self.postViewModule.userVideoList.count != 0 {
             self.errorLabel.isHidden = true
             self.gridCollectionView.isHidden = false
@@ -511,6 +515,8 @@ class ProfileViewController: UIViewController {
         self.gridCollectionView.isHidden = false
         setupTopTabbarUI(tabView: self.photoHoldView,tabLabel: photoLabel)
         type = 1
+        postViewModule.clearPhotoData()
+        getUserMediaList(type: 1,loaderShow: false)
         if self.postViewModule.userImagesList.count != 0 {
             self.errorLabel.isHidden = true
             self.gridCollectionView.isHidden = false

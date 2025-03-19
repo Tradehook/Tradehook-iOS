@@ -94,9 +94,13 @@ extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
             }
             self.navigationController?.pushViewController(vc, animated: true)
         } else if indexPath.row == 1 { // Contect Us
-            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ContectUsViewController) as? ContectUsViewController else {
+//            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ContectUsViewController) as? ContectUsViewController else {
+//                return
+//            }
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
                 return
             }
+            vc.sideMenuType = .contactus
             self.navigationController?.pushViewController(vc, animated: true)
         }  else if indexPath.row == 2 {
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {

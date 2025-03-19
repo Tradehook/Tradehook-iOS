@@ -39,10 +39,14 @@ class JobListCollectionViewCell: UICollectionViewCell {
     func configure(with job: JobListDetails) {
         var description = ""
         description.append(job.agency?.agency_name ?? "")
-        description.append(" need ")
+//        description.append(" need ")
+        description.append(" is looking for ")
         description.append("\(job.number_of_employees ?? 0) ")
         description.append(job.skill_category ?? "")
-        description.append(" skill workers ")
+//        description.append(" skill workers ")
+        description.append(" with ")
+        description.append(job.experiance_range ?? "")
+        description.append(" experience.")
         descriptionLabel.text = description
         
         locationLabel.text = job.location ?? ""
