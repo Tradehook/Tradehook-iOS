@@ -214,8 +214,10 @@ class WorkViewController: UIViewController {
         if homeModule.onGoingJobListDetails.count == 0 {
             getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId)
         } else {
-            self.workListingTableView.reloadData()
-            self.workListingTableView.isHidden = false
+            homeModule.onGoingClearData()
+            getJobListing(status: workType.ongoing.rawValue,pageId: homeModule.onGoingJobPageId,loaderShow: false)
+//            self.workListingTableView.reloadData()
+//            self.workListingTableView.isHidden = false
         }
         setupTopTabbarUI(tabView: self.onGoingHoldView,tabLabel: onGoingLabel)
     }
@@ -227,8 +229,10 @@ class WorkViewController: UIViewController {
         if homeModule.upComingJobListDetails.count == 0 {
             getJobListing(status: workType.upcomimg.rawValue,pageId: homeModule.upComingJobPageId)
         } else {
-            self.workListingTableView.reloadData()
-            self.workListingTableView.isHidden = false
+            homeModule.upcomingClearData()
+            getJobListing(status: workType.upcomimg.rawValue,pageId: homeModule.upComingJobPageId,loaderShow: false)
+//            self.workListingTableView.reloadData()
+//            self.workListingTableView.isHidden = false
         }
         setupTopTabbarUI(tabView: self.upcomingHoldView,tabLabel: upcomingLabel)
     }
@@ -240,8 +244,10 @@ class WorkViewController: UIViewController {
         if homeModule.newJobListDetails.count == 0 {
             getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId)
         } else {
-            self.workListingTableView.reloadData()
-            self.workListingTableView.isHidden = false
+            homeModule.newClearData()
+            getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId,loaderShow: false)
+//            self.workListingTableView.reloadData()
+//            self.workListingTableView.isHidden = false
         }
         setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
     }
@@ -253,8 +259,10 @@ class WorkViewController: UIViewController {
         if homeModule.complatedJobListDetails.count == 0 {
             getJobListing(status: workType.completed.rawValue,pageId: homeModule.complatedJobPageId)
         } else {
-            self.workListingTableView.reloadData()
-            self.workListingTableView.isHidden = false
+            homeModule.complatedClearData()
+            getJobListing(status: workType.completed.rawValue,pageId: homeModule.complatedJobPageId,loaderShow: false)
+//            self.workListingTableView.reloadData()
+//            self.workListingTableView.isHidden = false
         }
         setupTopTabbarUI(tabView: self.completedHoldView,tabLabel: complatedLabel)
     }

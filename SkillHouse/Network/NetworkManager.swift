@@ -44,6 +44,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - UpdateUserDeviceInfo API
+    func updateUserDeviceInfo(params: [String:Any], completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.updateUserDeviceInfo(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "UpdateUserDeviceInfo", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Logout API
     func requestLogout( completion:@escaping(Result<SuccessModel,Error>)->Void) {
         provider.request(.logout) { (result) in

@@ -129,6 +129,8 @@ class UserPreferencesViewController: UIViewController {
             }
             selectedId.removeLast()
             self.setUserPreference(skill: selectedId)
+        } else {
+            self.setUserPreference(skill: "")
         }
     }
     

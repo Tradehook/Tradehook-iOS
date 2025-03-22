@@ -37,6 +37,11 @@ class HomeViewController: UIViewController {
         setupUI()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        jobNeedToComplated()
+    }
+    
     func setupUI () {
         showLoder()
         self.notificationCounterLabel.font = UIFont().Bold(for: .size_12)
@@ -90,7 +95,7 @@ class HomeViewController: UIViewController {
             attributes: [NSAttributedString.Key.foregroundColor: UIColor.black]
         )
         searchTF.delegate = self
-        jobNeedToComplated()
+//        jobNeedToComplated()
     }
     
     func setupNavNotificationCount() {

@@ -45,6 +45,19 @@ class LoginViewModule{
         }
     }
     
+    //MARK: - UpdateUserDeviceInfo API
+    func updateUserDeviceInfo(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.updateUserDeviceInfo(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+//                self.loginModel = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - User Logout API
     func userLogout( completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
         NetworkManager.share.requestLogout { (response) in

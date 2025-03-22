@@ -28,6 +28,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
         GMSServices.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
         GMSPlacesClient.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
         FirebaseApp.configure()
+        UNUserNotificationCenter.current().delegate = self
         setupNotify(application: application)
         if let user = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.skill_id {// User Login and account Done
             setOnlineStatus(status: 1) // 1 = Online
@@ -35,7 +36,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
         PusherManagerService.shared.connect()
         PusherManagerService.shared.delegate = self // Set AppDelegate as the initial delegate
         //        navigate()
-        UNUserNotificationCenter.current().delegate = self
+//        UNUserNotificationCenter.current().delegate = self
         // Check if launched from a notification
         if let remoteNotification = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
             DispatchQueue.main.async {
@@ -83,6 +84,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
             }
             print("FCM",token)
             UserDefaultsHelper.share.setFCMToken(value: token, key: .fcmDetail)
+            self.updateUserDeviceInfo(deviceToken: token)
         }
     }
     
@@ -162,6 +164,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
         @unknown default:
             print("Unknown application state.")
         }
+    }
+    
+    // updateUserDeviceInfo API Calling
+    func updateUserDeviceInfo(deviceToken : String){
+        if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "" != "" {
+//            showLoder()
+            let param : [String : Any] = ["device_name":"ios","device_token":UserDefaultsHelper.share.getFCMTokon(key: .fcmDetail)]
+            userLoginModule.updateUserDeviceInfo(params : param) { data, status, mes in
+//                hideLoader()
+                if data?.status ?? false {
+                }else {
+    //                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+                }
+            }
+        }
+
     }
     
     func handleNotification(userInfo:[AnyHashable:Any]){

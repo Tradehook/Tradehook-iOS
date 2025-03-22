@@ -27,6 +27,7 @@ enum API {
     case login(params : [String : Any])
     case logout
     case register(params : [String : Any])
+    case updateUserDeviceInfo(params : [String : Any])
     case userProfileEdit(params : [String : Any],imageData : Data,isEditProfile :Bool,experienceCertificate:[Data])
     case forgetPasswordOTPRequest(params : [String : Any])
     case otpVerify(params : [String : Any])
@@ -104,7 +105,7 @@ extension API : TargetType {
     /// Header parameter
     var headers: [String : String]? {
         switch self {
-        case .logout,.fatchUserPreference,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword, .updateUserPreference, .emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.notificationMarkRead,.notificationMarkUnReadCounter,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.markExtendedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.getJobDetails,.setActiveStatus,.setEndorsement,.setOnlineStatus,.jobNeedToComplated:
+        case .updateUserDeviceInfo,.logout,.fatchUserPreference,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest,.otpVerify,.forgetpassword,.updatePassword, .updateUserPreference, .emailOTPVerify,.getUserProfile,.jobListingForMap,.jobListing,.homeFeed,.getPostListing,.addNewPost,.updateNewPost,.applyJob,.getUsersList,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.getPostDetails,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.getPostCommentList,.userReport,.userAccountDeActivate,.userNotificationPreferences,.notificationMarkRead,.notificationMarkUnReadCounter,.removePostMedia,.getNotificaionList,.removeNotificaion,.getConnectionList,.connectionAcceptOrReject,.removeConnection,.addConnection,.traderSearch,.withdrawJobs,.complatedJobRateus,.markComplatedJob,.markExtendedJob,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.getJobDetails,.setActiveStatus,.setEndorsement,.setOnlineStatus,.jobNeedToComplated:
             return ["X-Requested-With": "XMLHttpRequest","Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
         case .chatWithFriendUserList:
             return ["Content-Type":"application/json","Authorization": "Bearer " + (UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.token ?? "")]
@@ -123,6 +124,8 @@ extension API : TargetType {
             return "/api/v1/user/logout"
         case .register:
             return "/api/v1/user/register"
+        case .updateUserDeviceInfo:
+            return "/api/v1/user/update-device-token"
         case .userProfileEdit:
             return "/api/v1/profile/edit"
 //            return "/api/v1/profile/update"
@@ -195,7 +198,7 @@ extension API : TargetType {
             return "/api/v1/post/add"
         case .updateNewPost(_,_,_,let postId):
             return "/api/v1/post/update/\(postId)"
-        case .removePostMedia:
+         case .removePostMedia:
             return "/api/v1/post/media/delete"
         case .deletePost:
             return "/api/v1/post/delete"
@@ -251,7 +254,7 @@ extension API : TargetType {
     /// API method types
     var method: Moya.Method {
         switch self {
-        case .login,.register,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword, .updateUserPreference,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.markExtendedJob,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.setActiveStatus,.setEndorsement,.setOnlineStatus:
+        case .login,.register,.updateUserDeviceInfo,.userProfileEdit,.userProfileImageUpload,.forgetPasswordOTPRequest ,.otpVerify,.forgetpassword,.updatePassword, .updateUserPreference,.emailOTPVerify,.addNewPost,.updateNewPost,.applyJob,.getUserMediaListing,.getOtherUserMediaListing,.deletePost,.postLikeUnlike,.jobLikeUnlike,.addPostComment,.commentLikeDislike,.userReport,.removePostMedia,.connectionAcceptOrReject,.removeConnection,.addConnection,.markExtendedJob,.withdrawJobs,.complatedJobRateus,.authEndpoint,.sendMessage,.fetchMessages,.makeSeen,.deleteConversation,.blockUser,.setActiveStatus,.setEndorsement,.setOnlineStatus:
             return .post
         case .logout ,.fatchSetting, .fatchUserPreference, .getUserProfile,.jobListing,.getPostListing,.homeFeed,.getUsersList,.getPostDetails,.getPostCommentList,.userAccountDeActivate,.userNotificationPreferences,.getNotificaionList,.removeNotificaion,.getConnectionList,.traderSearch,.markComplatedJob,.chatWithFriendUserList,.jobListingForMap,.getJobDetails,.notificationMarkRead,.notificationMarkUnReadCounter,.jobNeedToComplated:
             return .get
@@ -265,6 +268,8 @@ extension API : TargetType {
         case .login(let param):
             return .requestData(param.toJsonData())
         case .register(let param):
+            return .requestData(param.toJsonData())
+        case .updateUserDeviceInfo(let param):
             return .requestData(param.toJsonData())
         case .userProfileEdit(let param,let traderLicence,_,let experienceCertificate):
             var multiData: [Moya.MultipartFormData] = []

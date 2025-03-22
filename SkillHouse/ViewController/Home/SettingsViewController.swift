@@ -121,7 +121,7 @@ class SettingsViewController: UIViewController {
     }
     
     @IBAction func deActivateProfileButtonAction(_ sender: Any) {
-        let alertController = UIAlertController(title: title, message: "Are you sure you want to deative your profile", preferredStyle: .alert)
+        let alertController = UIAlertController(title: title, message: "Are you sure to deactivate your profile", preferredStyle: .alert)
         let okAction = UIAlertAction(title: "OK", style: .default) { _ in
             self.userAccountDeActivate()
         }

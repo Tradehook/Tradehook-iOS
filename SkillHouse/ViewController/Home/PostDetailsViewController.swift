@@ -29,7 +29,8 @@ class PostDetailsViewController: UIViewController {
     @IBOutlet weak var workTypeLabel: UILabel!
     @IBOutlet weak var postImagesHoldView: UIView!
     @IBOutlet weak var endrosePostButton: UIButton!
-    
+    @IBOutlet weak var locationHoldView: UIView!
+    @IBOutlet weak var locationBottomView: UIView!
     var homeFeedDetails = HomeFeedDetailsModel()
     var postViewModule = PostViewModule()
     var delegate:PostDetailsViewControllerDeleaget?
@@ -94,7 +95,14 @@ class PostDetailsViewController: UIViewController {
             let placeholder = UIImage(named: "ic_profile")
             self.postUserProfileImageView.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
         }
-        locationLabel.text = homeFeedDetails.post?.location
+        if let postlocation = homeFeedDetails.post?.location {
+            locationLabel.text = homeFeedDetails.post?.location
+            locationHoldView.isHidden = false
+            locationBottomView.isHidden = false
+        } else {
+            locationHoldView.isHidden = true
+            locationBottomView.isHidden = true
+        }
         
         if homeFeedDetails.post?.user_like?.type == 1 {
             // Like

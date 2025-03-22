@@ -780,19 +780,19 @@ class EditViewController: UIViewController {
 //                self.experienceCertificateSelectedFileErrorLabel.text = ""
 //            }
         } else {
-            if tradeLicense.isEmpty {
-                self.selectedFileErrorLabel.text = "COMEN_TREADE_LICENSE".localized
-                return
-            } else {
-                self.selectedFileErrorLabel.text = ""
-            }
-
-            if experienceCertificate.isEmpty && experienceCertificate2.isEmpty && experienceCertificate3.isEmpty {
-                self.experienceCertificateSelectedFileErrorLabel.text = "COMEN_EXPERIENCE_CERTIFICATE".localized
-                return
-            } else {
-                self.experienceCertificateSelectedFileErrorLabel.text = ""
-            }
+//            if tradeLicense.isEmpty {
+//                self.selectedFileErrorLabel.text = "COMEN_TREADE_LICENSE".localized
+//                return
+//            } else {
+//                self.selectedFileErrorLabel.text = ""
+//            }
+//
+//            if experienceCertificate.isEmpty && experienceCertificate2.isEmpty && experienceCertificate3.isEmpty {
+//                self.experienceCertificateSelectedFileErrorLabel.text = "COMEN_EXPERIENCE_CERTIFICATE".localized
+//                return
+//            } else {
+//                self.experienceCertificateSelectedFileErrorLabel.text = ""
+//            }
         }
         
         if addressTF.text?.isEmpty == true {

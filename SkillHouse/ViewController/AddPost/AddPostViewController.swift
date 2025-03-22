@@ -55,6 +55,13 @@ class AddPostViewController: UIViewController {
     @IBOutlet weak var postDescriptionLabel: UILabel!
     @IBOutlet weak var addPhotoHoldView: UIView!
     
+    @IBOutlet weak var otherSkillView: UIView!
+    @IBOutlet weak var otherSkillHoldView: UIView!
+    @IBOutlet weak var otherSkillTF: UITextField!
+    @IBOutlet weak var otherSkillErrorLabel: UILabel!
+    @IBOutlet weak var otherSkillViewHeightConst: NSLayoutConstraint!
+    @IBOutlet weak var otherSkillViewTopConst: NSLayoutConstraint!
+
     var postViewModule = PostViewModule()
     var userViewModule = LoginViewModule()
     var imagesData = [Data]()
@@ -66,6 +73,8 @@ class AddPostViewController: UIViewController {
     var isEditPost = false
     var mediaType = MediaPickerHelper()
     var isEditScreenToMove = false
+    var selectedSkillText = ""
+    var userSkillCategory: [Int] = []
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -73,9 +82,20 @@ class AddPostViewController: UIViewController {
         DispatchQueue.main.async {
             self.setupUI()
         }
+        
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "RefreshAddPostScreen"), object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(RefreshAddPostScreen(notification:)),
+                                               name: NSNotification.Name(rawValue: "RefreshAddPostScreen"),
+                                               object: nil)
     }
     
     func setupUI () {
+        self.selectedSkillText = ""
+        self.otherSkillTF.text = ""
+        self.otherSkillView.isHidden = true
+        self.otherSkillViewTopConst.constant = 13
+        self.otherSkillViewHeightConst.constant = 0
         addPhotoHoldView.layer.cornerRadius = 30
         
         saveButton.setTitle("COMEN_SAVE".localized, for: .normal)
@@ -113,6 +133,11 @@ class AddPostViewController: UIViewController {
         locationTF.font = UIFont().Bold(for: FontSize.size_16)
         locationLabel.font = UIFont().regular(for: FontSize.size_16)
         locationHoldView.layer.cornerRadius = locationHoldView.frame.size.height / 2
+        
+        otherSkillTF.placeholder = "COMAN_ENTER_OTHER_SKILL".localized
+        otherSkillTF.delegate = self
+        otherSkillTF.font = UIFont().Bold(for: FontSize.size_16)
+        otherSkillHoldView.layer.cornerRadius = locationHoldView.frame.size.height / 2
         
         postDescriptionLabel.text = "POST_DESCRIPTION".localized
         postDescriptionLabel.font = UIFont().regular(for: FontSize.size_16)
@@ -170,7 +195,7 @@ class AddPostViewController: UIViewController {
         self.skillErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.tagAgencyErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.imageOrvideoErrorLabel.font = UIFont().regular(for: FontSize.size_12)
-        
+        self.otherSkillErrorLabel.font = UIFont().regular(for: FontSize.size_12)
 //        @objc func openSearch() {
 //            let autocompleteController = GMSAutocompleteViewController()
 //            autocompleteController.delegate = self
@@ -178,7 +203,18 @@ class AddPostViewController: UIViewController {
 //        }
     }
     
+    @objc func RefreshAddPostScreen(notification: NSNotification) {
+        freshPostDetailsSetup()
+    }
+    
     func freshPostDetailsSetup() {
+        skillTF.selectedIndex = nil
+        fatchSetting()
+        self.selectedSkillText = ""
+        self.otherSkillTF.text = ""
+        self.otherSkillView.isHidden = true
+        self.otherSkillViewTopConst.constant = 13
+        self.otherSkillViewHeightConst.constant = 0
         self.postTitleTF.text = ""
         self.postDescriptionTF.text = "POST_DESCRTIPTION_PLACEHOLDER".localized
         postDescriptionTF.textColor = UIColor.grayText.withAlphaComponent(0.7)
@@ -234,7 +270,9 @@ class AddPostViewController: UIViewController {
                 
                 let skillsValue = data?.data?.skills?.map { $0.name }
                 let skillsIds = data?.data?.skills?.map { $0.id }
-                
+                if let userSkillsIds = data?.data?.skills?.compactMap({ $0.id }) {
+                    self.userSkillCategory = userSkillsIds
+                }
                 self.skillTF.placeholder = "COMEN_ENTER_SKILL".localized
                 if let value = skillsValue {
                     self.skillTF.optionArray = value.compactMap { $0 } // The options to display
@@ -250,6 +288,16 @@ class AddPostViewController: UIViewController {
                         self.skillId = skillId
                         self.skillErrorLabel.text = ""
                         print("Experience ID: \(skillId)")
+                        self.selectedSkillText = selectedText
+                        if selectedText == "Others" || selectedText == "others" {
+                            self.otherSkillView.isHidden = false
+                            self.otherSkillViewTopConst.constant = 15
+                            self.otherSkillViewHeightConst.constant = 60
+                        } else {
+                            self.otherSkillView.isHidden = true
+                            self.otherSkillViewTopConst.constant = 13
+                            self.otherSkillViewHeightConst.constant = 0
+                        }
                     }
                 }
             }else {
@@ -259,7 +307,7 @@ class AddPostViewController: UIViewController {
     }
     
     // Add New Post
-    func addNewPost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:String,videoData:[Data]){
+    func addNewPost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:String,otherSkill:String,videoData:[Data]){
         showLoder()
         var param = [String : Any]()
         
@@ -271,6 +319,10 @@ class AddPostViewController: UIViewController {
             param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":""]
         } else {
             param = ["title":title,"content":content,"location":location,"status":status,"users":""]
+        }
+        
+        if otherSkill != "" {
+            param["other_skill"] = otherSkill
         }
         
         postViewModule.addNewPost(params: param, imageData: imageData, videoData: videoData) { data, status, mes in
@@ -293,7 +345,7 @@ class AddPostViewController: UIViewController {
     }
     
     // Update Post
-    func updatePost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:String,videoData:[Data],postId:Int){
+    func updatePost(imageData:[Data],title:String,content:String,location:String,skill_id:Int,status:Int,users:String,otherSkill:String,videoData:[Data],postId:Int){
         showLoder()
         var param = [String : Any]()
         if skill_id != 0 && users.isEmpty == false {
@@ -304,6 +356,9 @@ class AddPostViewController: UIViewController {
             param  = ["title":title,"content":content,"location":location,"skill_id":skill_id,"status":status,"users":""]
         } else {
             param = ["title":title,"content":content,"location":location,"status":status,"users":""]
+        }
+        if otherSkill != "" {
+            param["other_skill"] = otherSkill
         }
         postViewModule.updatePost(params: param, imageData: imageData, videoData: videoData, postId: postId) { data, status, mes in
             hideLoader()
@@ -364,6 +419,12 @@ class AddPostViewController: UIViewController {
         self.locationTF.text = homeFeed.location
         self.skillTF.text = homeFeed.skill_id?.name
         self.skillId = homeFeed.skill_id?.id ?? 0
+        if let index = self.userSkillCategory.firstIndex(of: self.skillId ) {
+            self.skillTF.selectedIndex = index
+        } else {
+            print("Value not found")
+            self.skillTF.selectedIndex = nil
+        }
         self.isEditPost = true
         self.postMediaCollectionView.reloadData()
         self.imageOrvideoErrorLabel.text = ""
@@ -534,10 +595,14 @@ class AddPostViewController: UIViewController {
         } else {
             if postViewModule.postDetail.data?.galleries?.isEmpty == false {
                 if postViewModule.postDetail.data?.galleries?[pageController.currentPage].pickedImage == true {
-                    self.postViewModule.postDetail.data?.galleries?.remove(at: self.pageController.currentPage)
-                    self.postMediaCollectionView.reloadData()
-                    self.imageOrvideoErrorLabel.text = ""
-                    self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
+                    if postViewModule.postDetail.data?.galleries?.count == 1 {
+                        showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHOTO_VIDEO_ERROR_MESSAGE".localized)
+                    }  else {
+                        self.postViewModule.postDetail.data?.galleries?.remove(at: self.pageController.currentPage)
+                        self.postMediaCollectionView.reloadData()
+                        self.imageOrvideoErrorLabel.text = ""
+                        self.pageController.numberOfPages = self.postViewModule.postDetail.data?.galleries?.count ?? 0
+                    }
                 } else {
                     if postViewModule.postDetail.data?.galleries?.count == 1 {
                         showAlert(title: "COMEN_ALERT".localized, message: "COMEN_PHOTO_VIDEO_ERROR_MESSAGE".localized)
@@ -579,6 +644,19 @@ class AddPostViewController: UIViewController {
 //        } else {
 //            skillErrorLabel.text = ""
 //        }
+        
+        if skillId == 0 {
+//            skillErrorLabel.text = "POST_SKILL_VALIDATION".localized
+        } else {
+            skillErrorLabel.text = ""
+            if selectedSkillText == "Others" || selectedSkillText == "others" {
+                if otherSkillTF.text?.isEmpty == true {
+                    self.otherSkillErrorLabel.text = "COMEN_OTHERSKILL_EMPTY" .localized
+                } else {
+                    self.otherSkillErrorLabel.text = ""
+                }
+            }
+        }
         
 //        if selectedUser.isEmpty {
 //            tagAgencyErrorLabel.text = "POST_AGENCY_VALIDATION".localized
@@ -650,9 +728,9 @@ class AddPostViewController: UIViewController {
         addPostButton.isUserInteractionEnabled = false
         
         if !isEditPost {
-            addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData)
+            addNewPost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, otherSkill: otherSkillTF.text ?? "", videoData: self.videoData)
         } else {
-            updatePost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, videoData: self.videoData, postId: postViewModule.postDetail.data?.id ?? 0)
+            updatePost(imageData: self.imagesData, title: self.postTitleTF.text ?? "", content: postDescriptionTF.text ?? "", location: locationTF.text ?? "", skill_id: skillId, status: 1, users: tagsUserString, otherSkill: otherSkillTF.text ?? "", videoData: self.videoData, postId: postViewModule.postDetail.data?.id ?? 0)
         }
     }
 }

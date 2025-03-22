@@ -172,6 +172,7 @@ class TabbarViewController: UIViewController {
     
     func setupEditPostDetials() {
         moveToEditPost = {  homeFeedDetails, isProfileToEdit in
+            NotificationCenter.default.post(name: NSNotification.Name(rawValue: "RefreshAddPostScreen"), object: nil)
             self.profileIcon.image = UIImage(named: "ic_profile_unselected")
             self.homeIcon.image = UIImage(named: "ic_unselected_home")
             self.workIcon.image = UIImage(named: "ic_unselected_work")
