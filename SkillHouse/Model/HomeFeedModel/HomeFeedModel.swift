@@ -44,6 +44,7 @@ struct HomeFeedPostDetails: Codable {
     var is_editable: Bool?
     var is_tagged: Bool?
     var is_owner: Bool?
+    var is_connection: Bool?
     var location: String?
     var short_description: String?
     var content: String?

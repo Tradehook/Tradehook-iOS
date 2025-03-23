@@ -19,18 +19,24 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var postTableView: UITableView!
     
     @IBOutlet weak var connectionsHoldView: UIView!
+    @IBOutlet weak var connectionsClearView: UIView!
     @IBOutlet weak var connectionsInnerView: UIView!
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var connectionSearchTF: UITextField!
     @IBOutlet weak var connectionSearchHoldView: UIView!
     @IBOutlet weak var shareButton: UIButton!
+    @IBOutlet weak var connectionErrorLabel: UILabel!
+    @IBOutlet weak var sendMessageButton: UIButton!
     
+    var chatViewModule = ChatViewModule()
     var homeModule = JobViewModule()
     var postViewModule = PostViewModule()
     var connectionViewModule = ConnectionViewModule()
     let refreshControl = UIRefreshControl()
     var locationManagerHalper = LocationManager()
-    
+    var selectedPostIndex : Int? = nil
+    var selectedConnections : [UsersListInfo] = []
+    var sharedLinkType : String = ""
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -49,6 +55,17 @@ class HomeViewController: UIViewController {
         self.notificationCounterLabel.layer.masksToBounds = true
         self.notificationCounterLabel.layer.borderColor = UIColor.white.cgColor
         self.notificationCounterLabel.layer.borderWidth = 1
+        
+        collectionView.register(ConnectionRecentCell.nib(), forCellWithReuseIdentifier: ConnectionRecentCell.reuseIdentifier)
+        
+        connectionsInnerView.layer.cornerRadius = 16.0
+        connectionsInnerView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        connectionSearchHoldView.layer.cornerRadius = 16.0
+        connectionSearchHoldView.layer.masksToBounds = true
+        self.shareButton.layer.cornerRadius = 16.0
+        self.shareButton.layer.masksToBounds = true
+        self.sendMessageButton.layer.cornerRadius = 16.0
+        self.sendMessageButton.layer.masksToBounds = true
         
         self.postTableView.delegate = self
         self.postTableView.dataSource = self
@@ -95,7 +112,15 @@ class HomeViewController: UIViewController {
             attributes: [NSAttributedString.Key.foregroundColor: UIColor.black]
         )
         searchTF.delegate = self
+        connectionSearchTF.delegate = self
 //        jobNeedToComplated()
+        
+        let tap = UITapGestureRecognizer(target: self, action: #selector(self.handleTap(_:)))
+        connectionsClearView.addGestureRecognizer(tap)
+    }
+    
+    @objc func handleTap(_ sender: UITapGestureRecognizer? = nil) {
+        self.connectionsHoldView.isHidden = true
     }
     
     func setupNavNotificationCount() {
@@ -279,6 +304,26 @@ class HomeViewController: UIViewController {
         }
     }
     
+    // Get Connection List
+    func getConnectionList(statusValue:Int){
+        showLoder()
+        let params : [String: Any] = ["status":statusValue]
+        connectionViewModule.getConnectionModule(params: params,status: statusValue) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                if self.connectionViewModule.friendListDetails.data?.isEmpty == false {
+                    self.collectionView.reloadData()
+                    self.connectionErrorLabel.isHidden = true
+                } else {
+                    self.connectionErrorLabel.isHidden = false
+                    self.connectionErrorLabel.text = "COMEN_FRIENDLIST_EMPTY_MESSAGE".localized
+                }
+            } else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     @IBAction func messageButtonAction(_ sender: Any) {
 //        messageButtonTappedCloaser?()
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .NotificationViewController) as? NotificationViewController else {
@@ -304,8 +349,111 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func shareOptionButtonAction(_ sender: Any) {
+        self.connectionsHoldView.isHidden = true
+        
+        if sharedLinkType == "Post" {
+            if let postDetails = self.homeModule.homeFeedDetails.data?[selectedPostIndex ?? 0] {
+                if let postId = postDetails.post?.id {
+                    let postLink = APIUrl.baseUrl + "/api/post/" + "\(postId)"
+                    shareLink(urlString: postLink, from: self)
+                }
+            }
+        } else {
+            if let jobDetails = self.homeModule.homeFeedDetails.data?[selectedPostIndex ?? 0] {
+                if let jobId = jobDetails.job?.id {
+                    let jobLink = APIUrl.baseUrl + "/api/job/" + "\(jobId)"
+                    shareLink(urlString: jobLink, from: self)
+                }
+            }
+        }
         
     }
+    
+    @IBAction func sendMessageButtonAction(_ sender: Any) {
+
+        if let postDetails = self.homeModule.homeFeedDetails.data?[selectedPostIndex ?? 0] {
+            
+            var sharedLinkString : String = ""
+            if sharedLinkType == "Post" {
+                let postId = postDetails.post?.id ?? 0
+                sharedLinkString = APIUrl.baseUrl + "/api/post/\(postId)"
+            } else {
+                let jobId = postDetails.job?.id ?? 0
+                sharedLinkString = APIUrl.baseUrl + "/api/job/" + "\(jobId)"
+            }
+            
+            let totalUsers = selectedConnections.count  // Track total users
+            var completedRequests = 0  // Track completed API calls
+            
+            guard totalUsers > 0 else { return } // No users selected, exit early
+            
+            showLoder() // Show loader before making API calls
+            for user in selectedConnections {
+                if let userId = user.id {
+                    sendMessage(
+                        file: Data(),
+                        id: userId,
+                        type: "user",
+                        message: sharedLinkString,
+                        temporaryMsgId: UUID().uuidString,
+                        isVideo: false
+                    ) { success in
+                        // Increment completed requests count
+                        completedRequests += 1
+                        
+                        // Hide loader only when all requests are completed
+                        if completedRequests == totalUsers {
+                            hideLoader()
+                            self.connectionsHoldView.isHidden = true
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    func shareWithConnection(selecteduserInfo : UsersListInfo) {
+        
+        if self.selectedConnections.count > 0 {
+            let exists = selectedConnections.contains { $0.id == selecteduserInfo.id }
+            if exists == true {
+                // Check if it exists and remove
+                selectedConnections.removeAll { dict in
+                    if let id = dict.id {
+                        return id == selecteduserInfo.id
+                    }
+                    return false
+                }
+            } else {
+                selectedConnections.append(selecteduserInfo)
+            }
+        } else {
+            selectedConnections.append(selecteduserInfo)
+        }
+        if self.selectedConnections.count > 0 {
+            self.sendMessageButton.isHidden = false
+        } else {
+            self.sendMessageButton.isHidden = true
+        }
+        self.collectionView.reloadData()
+    }
+    
+    
+    
+    // send Messages Point
+    func sendMessage(file: Data, id: Int, type: String, message: String, temporaryMsgId: String, isVideo: Bool, completion: @escaping (Bool) -> Void) {
+        let params: [String: Any] = ["id": id, "type": type, "message": message, "temporaryMsgId": temporaryMsgId]
+        
+        chatViewModule.sendMessage(params: params, file: file, isVideo: isVideo) { data, status, mes in
+            if data?.status ?? false {
+                completion(true)  // Notify success
+            } else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "")
+                completion(false) // Notify failure
+            }
+        }
+    }
+    
 }
 
 extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
@@ -416,12 +564,19 @@ extension HomeViewController:PostDetailsDelegate {
     }
     
     func jobShareTapped(indexPath: IndexPath) {
-        if let jobDetails = self.homeModule.homeFeedDetails.data?[indexPath.row] {
-            if let jobId = jobDetails.job?.id {
-                let jobLink = APIUrl.baseUrl + "/api/job/" + "\(jobId)"
-                shareLink(urlString: jobLink, from: self)
-            }
-        }
+        selectedConnections.removeAll()
+        sharedLinkType = "Job"
+        self.selectedPostIndex = indexPath.row
+        self.sendMessageButton.isHidden = true
+        self.connectionsHoldView.isHidden = false
+        self.getConnectionList(statusValue: 1)
+        
+//        if let jobDetails = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+//            if let jobId = jobDetails.job?.id {
+//                let jobLink = APIUrl.baseUrl + "/api/job/" + "\(jobId)"
+//                shareLink(urlString: jobLink, from: self)
+//            }
+//        }
     }
     
     func postOptionTapped(indexPath: IndexPath,moreButton: UIButton) {
@@ -480,7 +635,9 @@ extension HomeViewController:PostDetailsDelegate {
                     alertController.addAction(deletePost)
                 }
             } else {
-                alertController.addAction(unFollowAction)
+                if homeFeed.post?.is_connection == true {
+                    alertController.addAction(unFollowAction)
+                }
                 alertController.addAction(reportAction)
             }
         }
@@ -523,12 +680,18 @@ extension HomeViewController:PostDetailsDelegate {
     }
     
     func postShareTapped(indexPath: IndexPath) {
-        if let postDetails = self.homeModule.homeFeedDetails.data?[indexPath.row] {
-            if let postId = postDetails.post?.id {
-                let postLink = APIUrl.baseUrl + "/api/post/" + "\(postId)"
-                shareLink(urlString: postLink, from: self)
-            }
-        }
+        selectedConnections.removeAll()
+        sharedLinkType = "Post"
+        self.selectedPostIndex = indexPath.row
+        self.sendMessageButton.isHidden = true
+        self.connectionsHoldView.isHidden = false
+        self.getConnectionList(statusValue: 1)
+//        if let postDetails = self.homeModule.homeFeedDetails.data?[indexPath.row] {
+//            if let postId = postDetails.post?.id {
+//                let postLink = APIUrl.baseUrl + "/api/post/" + "\(postId)"
+//                shareLink(urlString: postLink, from: self)
+//            }
+//        }
     }
 }
 
@@ -555,6 +718,9 @@ extension HomeViewController: UITextFieldDelegate {
     func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .AddConnectionViewController) as? AddConnectionDetailsViewController else {
             return false
+        }
+        if connectionsHoldView.isHidden == false {
+            connectionsHoldView.isHidden = true
         }
         vc.isSearchConnection = true
         self.navigationController?.pushViewController(vc, animated: true)
