@@ -716,7 +716,7 @@ class AddPostViewController: UIViewController {
 //            return
 //        }
         
-        if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || imageOrvideoErrorLabel.text?.isEmpty == false {
+        if postTitleErrorLabel.text?.isEmpty == false || postDescriptionErrorLabel.text?.isEmpty == false || locationErrorLabel.text?.isEmpty == false || imageOrvideoErrorLabel.text?.isEmpty == false || otherSkillErrorLabel.text?.isEmpty == false {
             return
         }
         

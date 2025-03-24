@@ -31,11 +31,26 @@ class PostDetailsViewController: UIViewController {
     @IBOutlet weak var endrosePostButton: UIButton!
     @IBOutlet weak var locationHoldView: UIView!
     @IBOutlet weak var locationBottomView: UIView!
+    
+    @IBOutlet weak var connectionsHoldView: UIView!
+    @IBOutlet weak var connectionsClearView: UIView!
+    @IBOutlet weak var connectionsInnerView: UIView!
+    @IBOutlet weak var connectionTitleLabel: UILabel!
+    @IBOutlet weak var collectionView: UICollectionView!
+    @IBOutlet weak var connectionSearchTF: UITextField!
+    @IBOutlet weak var connectionSearchHoldView: UIView!
+    @IBOutlet weak var shareButton: UIButton!
+    @IBOutlet weak var connectionErrorLabel: UILabel!
+    @IBOutlet weak var sendMessageButton: UIButton!
+    
+    var connectionViewModule = ConnectionViewModule()
     var homeFeedDetails = HomeFeedDetailsModel()
     var postViewModule = PostViewModule()
     var delegate:PostDetailsViewControllerDeleaget?
     var postId = 0
     var sourceView: String = ""
+    var selectedPostIndex : Int? = nil
+    var selectedConnections : [UsersListInfo] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -62,6 +77,19 @@ class PostDetailsViewController: UIViewController {
         self.postMediaCollectionView.layer.cornerRadius = 30
         self.postMediaCollectionView.layer.borderColor = UIColor.borderColor?.cgColor
         self.postMediaCollectionView.layer.borderWidth = 1
+        
+        collectionView.register(ConnectionRecentCell.nib(), forCellWithReuseIdentifier: ConnectionRecentCell.reuseIdentifier)
+        
+        connectionsInnerView.layer.cornerRadius = 16.0
+        connectionsInnerView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        connectionSearchHoldView.layer.cornerRadius = 16.0
+        connectionSearchHoldView.layer.masksToBounds = true
+        self.shareButton.layer.cornerRadius = 16.0
+        self.shareButton.layer.masksToBounds = true
+        self.sendMessageButton.layer.cornerRadius = 16.0
+        self.sendMessageButton.layer.masksToBounds = true
+        self.connectionTitleLabel.font = UIFont().Bold(for: FontSize.size_16)
+        self.connectionTitleLabel.text = "COMEN_CONNECTION_MESSAGE".localized
         
         self.postTItleLabel.text = homeFeedDetails.post?.title
         self.postDescripationTextView.text = homeFeedDetails.post?.content
@@ -142,11 +170,18 @@ class PostDetailsViewController: UIViewController {
             self.endrosePostButton.isHidden = true
         }
 //
+        connectionSearchTF.delegate = self
+        let tap = UITapGestureRecognizer(target: self, action: #selector(self.handleTap(_:)))
+        connectionsClearView.addGestureRecognizer(tap)
         
         DispatchQueue.main.async {
             self.descriptionHeightConts.constant = self.calculateLabelHeight(text: self.postDescripationTextView.text ?? "", font: self.postDescripationTextView.font ?? UIFont(), width: self.postDescripationTextView.frame.size.width)
             self.view.layoutIfNeeded()
         }
+    }
+    
+    @objc func handleTap(_ sender: UITapGestureRecognizer? = nil) {
+        self.connectionsHoldView.isHidden = true
     }
     
     func calculateLabelHeight(text: String, font: UIFont, width: CGFloat) -> CGFloat {
@@ -208,6 +243,34 @@ class PostDetailsViewController: UIViewController {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
+    }
+    
+    // Get Connection List
+    func getConnectionList(statusValue:Int){
+        showLoder()
+        let params : [String: Any] = ["status":statusValue]
+        connectionViewModule.getConnectionModule(params: params,status: statusValue) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                if self.connectionViewModule.friendListDetails.data?.isEmpty == false {
+                    self.collectionView.reloadData()
+                    self.connectionErrorLabel.isHidden = true
+                } else {
+                    self.connectionErrorLabel.isHidden = false
+                    self.connectionErrorLabel.text = "COMEN_FRIENDLIST_EMPTY_MESSAGE".localized
+                }
+            } else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    @IBAction func messageButtonAction(_ sender: Any) {
+//        messageButtonTappedCloaser?()
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .NotificationViewController) as? NotificationViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func profileViewButtonAction(_ sender: Any) {
@@ -272,29 +335,170 @@ class PostDetailsViewController: UIViewController {
     }
     
     @IBAction func shareButtonAction(_ sender: Any) {
+        selectedConnections.removeAll()
+        self.selectedPostIndex = 1
+        self.sendMessageButton.isHidden = true
+        self.connectionsHoldView.isHidden = false
+        self.getConnectionList(statusValue: 1)
+        
+//        if let postId = homeFeedDetails.post?.id {
+//            let postLink = APIUrl.baseUrl + "/api/post/" + "\(postId)"
+//            shareLink(urlString: postLink, from: self)
+//        }
+    }
+    
+    @IBAction func shareOptionButtonAction(_ sender: Any) {
+        self.connectionsHoldView.isHidden = true
+
         if let postId = homeFeedDetails.post?.id {
             let postLink = APIUrl.baseUrl + "/api/post/" + "\(postId)"
             shareLink(urlString: postLink, from: self)
+        }
+       
+    }
+    
+    @IBAction func sendMessageButtonAction(_ sender: Any) {
+
+        if let postId = self.homeFeedDetails.post?.id {
+            
+            var sharedLinkString : String = ""
+            sharedLinkString = APIUrl.baseUrl + "/api/post/\(postId)"
+
+            let totalUsers = selectedConnections.count  // Track total users
+            var completedRequests = 0  // Track completed API calls
+            
+            guard totalUsers > 0 else { return } // No users selected, exit early
+            
+            showLoder() // Show loader before making API calls
+            for user in selectedConnections {
+                if let userId = user.id {
+                    sendMessage(
+                        file: Data(),
+                        id: userId,
+                        type: "user",
+                        message: sharedLinkString,
+                        temporaryMsgId: UUID().uuidString,
+                        isVideo: false
+                    ) { success in
+                        // Increment completed requests count
+                        completedRequests += 1
+                        
+                        // Hide loader only when all requests are completed
+                        if completedRequests == totalUsers {
+                            hideLoader()
+                            self.connectionsHoldView.isHidden = true
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    func shareWithConnection(selecteduserInfo : UsersListInfo) {
+        
+        if self.selectedConnections.count > 0 {
+            let exists = selectedConnections.contains { $0.id == selecteduserInfo.id }
+            if exists == true {
+                // Check if it exists and remove
+                selectedConnections.removeAll { dict in
+                    if let id = dict.id {
+                        return id == selecteduserInfo.id
+                    }
+                    return false
+                }
+            } else {
+                selectedConnections.append(selecteduserInfo)
+            }
+        } else {
+            selectedConnections.append(selecteduserInfo)
+        }
+        if self.selectedConnections.count > 0 {
+            self.sendMessageButton.isHidden = false
+        } else {
+            self.sendMessageButton.isHidden = true
+        }
+        self.collectionView.reloadData()
+    }
+    
+    
+    
+    // send Messages Point
+    func sendMessage(file: Data, id: Int, type: String, message: String, temporaryMsgId: String, isVideo: Bool, completion: @escaping (Bool) -> Void) {
+        let params: [String: Any] = ["id": id, "type": type, "message": message, "temporaryMsgId": temporaryMsgId]
+        
+        chatViewModule.sendMessage(params: params, file: file, isVideo: isVideo) { data, status, mes in
+            if data?.status ?? false {
+                completion(true)  // Notify success
+            } else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "")
+                completion(false) // Notify failure
+            }
         }
     }
 }
 
 extension PostDetailsViewController: UICollectionViewDelegateFlowLayout,UICollectionViewDataSource,UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return homeFeedDetails.post?.galleries?.count ?? 0
+        if collectionView == self.collectionView {
+            return connectionViewModule.friendListDetails.data?.count ?? 0
+        } else {
+            return homeFeedDetails.post?.galleries?.count ?? 0
+        }
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = postMediaCollectionView.dequeue(cellId: .postMediaPlayerCollectionView, indexPath: indexPath) as! PostMediaPlayerCollectionView
-        if let postMedia = homeFeedDetails.post?.galleries {
-            cell.player.pause()
-            cell.setupUI(postMedias: postMedia,indexPath: indexPath)
+        
+        if collectionView == self.collectionView {
+            let cell = collectionView.dequeueCell(ConnectionRecentCell.self, withIdentifier: ConnectionRecentCell.reuseIdentifier, for: indexPath)
+        
+            if indexPath.row < connectionViewModule.friendListDetails.data?.count ?? 0 {
+                if let connectionData = connectionViewModule.friendListDetails.data?[indexPath.row] {
+                  
+                    var isSelected : Bool = false
+                    if self.selectedConnections.count > 0 {
+                        let exists = selectedConnections.contains { $0.id == connectionData.id }
+                        isSelected = exists
+                    }
+                    cell.setup(firstName: connectionData.first_name ?? "", lastName: connectionData.last_name ?? "", imageUrl: connectionData.profile_picture ?? "", isSelectd:isSelected)
+                }
+            }
+            return cell
+        } else {
+            let cell = postMediaCollectionView.dequeue(cellId: .postMediaPlayerCollectionView, indexPath: indexPath) as! PostMediaPlayerCollectionView
+            if let postMedia = homeFeedDetails.post?.galleries {
+                cell.player.pause()
+                cell.setupUI(postMedias: postMedia,indexPath: indexPath)
+            }
+            return cell
         }
-        return cell
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        return CGSize(width: postMediaCollectionView.frame.width, height: postMediaCollectionView.frame.height)
+        
+        if collectionView == self.collectionView {
+            if (UIDevice.current.userInterfaceIdiom == .pad) {
+                return CGSize(width: (UIScreen.main.bounds.size.width - 72)/4 , height: (UIScreen.main.bounds.size.width - 72)/4 + 50)
+            } else {
+                return CGSize(width: (UIScreen.main.bounds.size.width - 72)/4 , height: (UIScreen.main.bounds.size.width - 72)/4 + 50)
+            }
+        } else {
+            return CGSize(width: postMediaCollectionView.frame.width, height: postMediaCollectionView.frame.height)
+        }
+        
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, shouldSelectItemAt indexPath: IndexPath) -> Bool {
+        
+        if collectionView == self.collectionView {
+            if indexPath.row < connectionViewModule.friendListDetails.data?.count ?? 0 {
+                if let connectionData = connectionViewModule.friendListDetails.data?[indexPath.row] {
+                    self.shareWithConnection(selecteduserInfo: connectionData)
+                }
+            }
+         
+            return true
+        }
+        return true
     }
     
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
@@ -303,5 +507,20 @@ extension PostDetailsViewController: UICollectionViewDelegateFlowLayout,UICollec
         
         // Update the page control
         pageController.currentPage = currentPage
+    }
+}
+
+extension PostDetailsViewController: UITextFieldDelegate {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .AddConnectionViewController) as? AddConnectionDetailsViewController else {
+            return false
+        }
+        if connectionsHoldView.isHidden == false {
+            connectionsHoldView.isHidden = true
+        }
+        vc.isSearchConnection = true
+        self.navigationController?.pushViewController(vc, animated: true)
+        
+        return false
     }
 }

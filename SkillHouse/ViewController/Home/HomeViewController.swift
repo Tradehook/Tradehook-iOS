@@ -21,6 +21,7 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var connectionsHoldView: UIView!
     @IBOutlet weak var connectionsClearView: UIView!
     @IBOutlet weak var connectionsInnerView: UIView!
+    @IBOutlet weak var connectionTitleLabel: UILabel!
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var connectionSearchTF: UITextField!
     @IBOutlet weak var connectionSearchHoldView: UIView!
@@ -66,6 +67,8 @@ class HomeViewController: UIViewController {
         self.shareButton.layer.masksToBounds = true
         self.sendMessageButton.layer.cornerRadius = 16.0
         self.sendMessageButton.layer.masksToBounds = true
+        self.connectionTitleLabel.font = UIFont().Bold(for: FontSize.size_16)
+        self.connectionTitleLabel.text = "COMEN_CONNECTION_MESSAGE".localized
         
         self.postTableView.delegate = self
         self.postTableView.dataSource = self
