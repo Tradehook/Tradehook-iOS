@@ -537,6 +537,7 @@ class JobListingDetailsViewController: UIViewController {
             hideLoader()
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.withdrowJobView.isHidden = true
                     self.messageButton.isHidden = true
                     self.applyWorkButton.isHidden = true
                     self.applyWorkButtonHeightConts.constant = self.applyWorkButton.isHidden == true ? 0 : 48

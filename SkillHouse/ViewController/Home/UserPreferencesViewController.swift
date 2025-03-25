@@ -89,6 +89,7 @@ class UserPreferencesViewController: UIViewController {
             if data?.status ?? false {
 //                self.skills = data?.data?.skills
 //                self.userListTableView.reloadData()
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: "RefreshHomeFeedData"), object: nil)
                 let alert = UIAlertController(title: "COMEN_SUCCESS".localized,
                                                   message: data?.message ?? "",
                                                   preferredStyle: UIAlertController.Style.alert)

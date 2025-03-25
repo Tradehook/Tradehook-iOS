@@ -42,6 +42,11 @@ class HomeViewController: UIViewController {
         super.viewDidLoad()
 
         setupUI()
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "RefreshHomeFeedData"), object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(RefreshHomeFeedData(notification:)),
+                                               name: NSNotification.Name(rawValue: "RefreshHomeFeedData"),
+                                               object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -122,6 +127,11 @@ class HomeViewController: UIViewController {
         connectionsClearView.addGestureRecognizer(tap)
     }
     
+    @objc func RefreshHomeFeedData(notification: NSNotification) {
+        homeModule.homeFeedClearData()
+        getHomeFeed(loaderShow: false)
+    }
+
     @objc func handleTap(_ sender: UITapGestureRecognizer? = nil) {
         self.connectionsHoldView.isHidden = true
     }
