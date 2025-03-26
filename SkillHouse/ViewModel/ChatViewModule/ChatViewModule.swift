@@ -105,6 +105,29 @@ class ChatViewModule {
         }
     }
     
+    func fetchRefreshMessages(params: [String:Any], completion: @escaping ( FatchMessageModel? ,String? , String?) -> Void) {
+        NetworkManager.share.fetchMessages(params: params) { (response) in
+            switch response {
+            case .success(let response) :
+                self.thisAPILastPage = response.data?.count != self.pageLimit ? true : true
+                if self.pageId == 1 {
+                    if let result = response.data {
+                        let countIndex = self.fatchMessageModel.data?.count ?? 0
+                            self.fatchMessageModel.data?.insert(contentsOf: result.reversed(), at: countIndex)
+                    }
+                } else {
+                    if let result = response.data {
+                        let countIndex = self.fatchMessageModel.data?.count ?? 0
+                        self.fatchMessageModel.data?.insert(contentsOf: result.reversed(), at: countIndex)
+                    }
+                }
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - Make Seen Module
     func makeSeen(params: [String:Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
         NetworkManager.share.makeSeen(params: params) { (response) in

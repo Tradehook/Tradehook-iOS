@@ -44,7 +44,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
                 switch state {
                 case .inactive, .background:
                     // App was in background or inactive
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                         self.handleNotification(userInfo: remoteNotification)
                     }
                 case .active:
@@ -109,7 +109,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         let userInfo = response.notification.request.content.userInfo
         // App was in background or inactive
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             self.handleNotification(userInfo: userInfo)
         }
         completionHandler()
@@ -156,7 +156,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
         switch state {
         case .inactive, .background:
             // App was in background or inactive
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                 self.handleNotification(userInfo: userInfo)
             }
         case .active:
@@ -236,6 +236,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
                             if let otherUserId = userInfo["id"] as? String {
                                 self.moveMessegeDetailUserVC(notificationType: types,otherUserId: otherUserId)
                             }
+                        }
+                    } else {
+                        if let otherUserId = userInfo["id"] as? String {
+                            self.moveMessegeDetailUserVC(notificationType: types,otherUserId: otherUserId)
                         }
                     }
                 default :
@@ -344,27 +348,34 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
     
     func moveMessegeDetailUserVC(notificationType: String,otherUserId: String = "") {
         
-        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-              let sceneDelegate = scene.delegate as? SceneDelegate,
-              let window = sceneDelegate.window,
-              let rootVC = window.rootViewController else {
-            print("Unable to access the window or rootViewController.")
-            return
-        }
-        
-        // Proceed with redirection using rootVC
-        // Example: Push a new view controller onto the navigation stack
-        if let navController = rootVC as? UINavigationController {
-            // Instantiate the desired view controller
-            let storyboard = UIStoryboard(name: "Home", bundle: nil)
-            if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "MessageDetailsViewController") as? MessageDetailsViewController {
-                jobDetailsVC.userId = Int(otherUserId) ?? 0
-                navController.pushViewController(jobDetailsVC, animated: true)
-            }
+        if let topVC = UIApplication.getTopViewController(), topVC is MessageDetailsViewController {
+            var notificationDic : [ String : Any] = [:]
+            notificationDic["UserId"] = Int(otherUserId) ?? 0
+            NotificationCenter.default.post(name: NSNotification.Name(rawValue: "RefreshMessageScreenData"), object: notificationDic)
         } else {
-            // If rootVC is not a UINavigationController, handle accordingly
-            print("Root view controller is not a UINavigationController.")
+            guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+                  let sceneDelegate = scene.delegate as? SceneDelegate,
+                  let window = sceneDelegate.window,
+                  let rootVC = window.rootViewController else {
+                print("Unable to access the window or rootViewController.")
+                return
+            }
+            
+            // Proceed with redirection using rootVC
+            // Example: Push a new view controller onto the navigation stack
+            if let navController = rootVC as? UINavigationController {
+                // Instantiate the desired view controller
+                let storyboard = UIStoryboard(name: "Home", bundle: nil)
+                if let jobDetailsVC = storyboard.instantiateViewController(withIdentifier: "MessageDetailsViewController") as? MessageDetailsViewController {
+                    jobDetailsVC.userId = Int(otherUserId) ?? 0
+                    navController.pushViewController(jobDetailsVC, animated: true)
+                }
+            } else {
+                // If rootVC is not a UINavigationController, handle accordingly
+                print("Root view controller is not a UINavigationController.")
+            }
         }
+
     }
 }
 
@@ -389,4 +400,64 @@ extension AppDelegate: PusherManagerServiceDelgate {
             }
         }
     }
+}
+public extension UIApplication {
+    class func getTopViewController(base: UIViewController? = UIApplication.shared.keyWindow?.rootViewController) -> UIViewController? {
+
+        if let nav = base as? UINavigationController {
+            return getTopViewController(base: nav.visibleViewController)
+
+        } else if let tab = base as? UITabBarController, let selected = tab.selectedViewController {
+            return getTopViewController(base: selected)
+
+        } else if let presented = base?.presentedViewController {
+            return getTopViewController(base: presented)
+        }
+        return base
+    }
+    
+    class func getPreviousViewController(base: UIViewController? = UIApplication.shared.keyWindow?.rootViewController) -> UIViewController? {
+
+        if let nav = base as? UINavigationController {
+            
+            let viewControllers = nav.viewControllers
+            let count = viewControllers.count
+            var view : UIViewController
+            if count >= 2 {
+               let vc1 = nav.viewControllers[(viewControllers.count - 1) - 1]
+                view = vc1
+                return view
+            }
+            return getPreviousViewController(base: nav.visibleViewController)
+        } else if let tab = base as? UITabBarController, let selected = tab.selectedViewController {
+            return getPreviousViewController(base: selected)
+
+        } else if let presented = base?.presentedViewController {
+            return getPreviousViewController(base: presented)
+        }
+        return base
+    }
+    
+    class func getLastPreviousViewController(base: UIViewController? = UIApplication.shared.keyWindow?.rootViewController) -> UIViewController? {
+
+        if let nav = base as? UINavigationController {
+            
+            let viewControllers = nav.viewControllers
+            let count = viewControllers.count
+            var view : UIViewController
+            if count >= 2 {
+               let vc1 = nav.viewControllers[(viewControllers.count) - 1]
+                view = vc1
+                return view
+            }
+            return getLastPreviousViewController(base: nav.visibleViewController)
+        } else if let tab = base as? UITabBarController, let selected = tab.selectedViewController {
+            return getLastPreviousViewController(base: selected)
+
+        } else if let presented = base?.presentedViewController {
+            return getLastPreviousViewController(base: presented)
+        }
+        return base
+    }
+    
 }

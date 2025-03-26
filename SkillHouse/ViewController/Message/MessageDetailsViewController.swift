@@ -60,6 +60,11 @@ class MessageDetailsViewController: UIViewController {
         IQKeyboardManager.shared.enable = false
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow(notification:)), name: UIResponder.keyboardWillShowNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide(notification:)), name: UIResponder.keyboardWillHideNotification, object: nil)
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "RefreshMessageScreenData"), object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(RefreshMessageScreenData(notification:)),
+                                               name: NSNotification.Name(rawValue: "RefreshMessageScreenData"),
+                                               object: nil)
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -84,6 +89,21 @@ class MessageDetailsViewController: UIViewController {
         UIView.animate(withDuration: 0.3) {
             self.view.layoutIfNeeded()
         }
+    }
+    
+    @objc func RefreshMessageScreenData(notification: NSNotification) {
+        let messageDic = notification.object as! NSDictionary
+        let userId = messageDic["UserId"] as? Int ?? 0
+        if userId != 0 {
+            self.chatViewModule.clearData()
+            self.userId = userId
+            self.getUserDetails()
+        }
+    }
+    
+    func reloadMessageData() {
+//        self.chatViewModule.clearData()
+        self.ReloadMessages(id: userId )
     }
     
     func setupUI () {
@@ -208,6 +228,27 @@ class MessageDetailsViewController: UIViewController {
         }
     }
     
+    // Refresh Messages Point
+    func ReloadMessages(id:Int){
+        let currentpageNumber : Int = 1
+        let params: [String: Any] = ["id":id,"page":currentpageNumber,"page_size":self.chatViewModule.pageLimit]
+        chatViewModule.fetchRefreshMessages(params: params) { data, status, mes in
+            if data?.status ?? false {
+                if self.chatViewModule.fatchMessageModel.data?.isEmpty == false {
+                    self.chatTableView.reloadData()
+                    self.scrollToBottom(animated: false)
+                    self.emptyLabel.isHidden = true
+
+                } else {
+                    self.emptyLabel.isHidden = false
+                }
+            }else {
+                self.emptyLabel.isHidden = false
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
     // send Messages Point
     func sendMessage(file:Data,id:Int,type: String,message: String,temporaryMsgId: String,isVideo: Bool){
 //        showLoder()
@@ -220,8 +261,9 @@ class MessageDetailsViewController: UIViewController {
                     self.chatTF.text = ""
                     self.isMessageSending = false
 //                    self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
-                    self.chatTableView.reloadData()
-                    self.scrollToBottom(animated: false)
+                    self.reloadMessageData()
+//                    self.chatTableView.reloadData()
+//                    self.scrollToBottom(animated: false)
                 }
             }else {
                 self.chatTF.text = ""
@@ -492,20 +534,24 @@ extension MessageDetailsViewController : PusherManagerServiceDelgate {
             // Decode JSON data into the Message model
             var message = try JSONDecoder().decode(FatchMessagesDetail.self, from: jsonData)
             
-            // Add to the list of received messages
-            if message.from_id != userDetail.id {
-                message.isSender = true
-            } else {
-                message.isSender = false
+            let exists = chatViewModule.fatchMessageModel.data?.contains{ $0.id == message.id}
+            if exists == false && message.id != nil {
+                // Add to the list of received messages
+                if message.from_id != userDetail.id {
+                    message.isSender = true
+                } else {
+                    message.isSender = false
+                }
+                chatViewModule.fatchMessageModel.data?.append(message)
+                print("Counter",chatViewModule.fatchMessageModel.data?.count ?? 0)
+                self.emptyLabel.isHidden = true
+                self.chatTF.text = ""
+    //                    self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
+                self.chatTableView.reloadData()
+                self.scrollToBottom(animated: false)
+                print("Message received: \(message)")
             }
-            chatViewModule.fatchMessageModel.data?.append(message)
-            print("Counter",chatViewModule.fatchMessageModel.data?.count ?? 0)
-            self.emptyLabel.isHidden = true
-            self.chatTF.text = ""
-//                    self.chatViewModule.fatchMessageModel.data?.append(messageDetails)
-            self.chatTableView.reloadData()
-            self.scrollToBottom(animated: false)
-            print("Message received: \(message)")
+
         } catch {
             print("Failed to decode message: \(error.localizedDescription)")
         }

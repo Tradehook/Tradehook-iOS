@@ -32,7 +32,8 @@ class JobListingDetailsViewController: UIViewController {
     @IBOutlet weak var threeStar: UIImageView!
     @IBOutlet weak var twoStar: UIImageView!
     @IBOutlet weak var oneStar: UIImageView!
-    
+    @IBOutlet weak var jobInfoScrollView: UIView!
+
     @IBOutlet weak var paymentValueLabel: UILabel!
     @IBOutlet weak var paymentLabel: UILabel!
     @IBOutlet weak var paymentHoldView: UIView!
@@ -86,6 +87,8 @@ class JobListingDetailsViewController: UIViewController {
         if jobId == 0 {
             setupUI()
         } else {
+            jobInfoScrollView.isHidden = true
+            applyWorkButton.isHidden = true
             jobDetailsAPIs(jobId: jobId)
         }
     }
@@ -335,6 +338,8 @@ class JobListingDetailsViewController: UIViewController {
     // jobDetails APIs
     func jobDetailsAPIs(jobId:Int){
         jobViewModule.getJobDetails(jobId: jobId) { data, status, mes in
+            self.jobInfoScrollView.isHidden = false
+            self.applyWorkButton.isHidden = false
             if data?.status ?? false {
                 if let details = data?.data {
                     self.jobDetails = details
@@ -591,6 +596,8 @@ class JobListingDetailsViewController: UIViewController {
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.jobExtensionView.isHidden = true
+                    self.applyWorkButton.isHidden = true
+                    self.jobInfoScrollView.isHidden = true
                     self.jobDetailsAPIs(jobId: self.jobDetails.id ?? 0)
                 }
             }else {

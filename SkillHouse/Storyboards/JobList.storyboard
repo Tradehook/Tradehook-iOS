@@ -879,6 +879,7 @@
                         <outlet property="jobExtensionInnerView" destination="woF-c7-2mD" id="Sg4-yG-I8c"/>
                         <outlet property="jobExtensionLabel" destination="UZn-I8-Cya" id="fF7-I1-XBk"/>
                         <outlet property="jobExtensionView" destination="VG9-Fa-h8n" id="ta5-RA-JrD"/>
+                        <outlet property="jobInfoScrollView" destination="A3f-gR-wN5" id="zt0-mB-GUf"/>
                         <outlet property="jobStatusHoldView" destination="1gg-M7-uI9" id="tkr-iY-NDo"/>
                         <outlet property="jobStatusLabel" destination="qGa-sT-Tzr" id="8hs-ef-5bi"/>
                         <outlet property="jobStatusTypeLabel" destination="qgB-cd-fkV" id="jch-xM-Y62"/>

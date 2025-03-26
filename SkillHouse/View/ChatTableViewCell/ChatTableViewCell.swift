@@ -171,7 +171,8 @@ class ChatTableViewCell: UITableViewCell {
             self.receiverAttchmentTimeLabel.text = convertDateToRelativeFormat(dateString: fatchMessagesDetail.timeAgo ?? "")
             let placeholder = UIImage(named: "ic_profile")
             self.receiverProfileImage.sd_setImage(with: URL(string: APIUrl.baseUrl + "/" + (fatchMessagesDetail.from_user?.profile_picture ?? "")), placeholderImage: placeholder, options: [], completed: nil)
-            if fatchMessagesDetail.hasAttachment == false {
+            let attachmentUrlString = fatchMessagesDetail.attachment ?? ""
+            if fatchMessagesDetail.hasAttachment == false || attachmentUrlString == "" {
                 // Text
                 self.receiverTextMessageBackView.isHidden = false
                 self.receiverVideoHoldView.isHidden = true
@@ -179,7 +180,7 @@ class ChatTableViewCell: UITableViewCell {
                 setMessageText(fatchMessagesDetail.body ?? "", chatLabel: receiverTextMessageLabel)
                 addCopyGesture(to: receiverTextMessageLabel)
                 self.receiverAttchmentTimeLabel.isHidden = true
-            } else if isImage(from: fatchMessagesDetail.attachment ?? "") == false{
+            } else if isImage(from: fatchMessagesDetail.attachment ?? "") == false && attachmentUrlString != "" {
                 // Video
                 self.receiverTextMessageBackView.isHidden = true
                 self.receiverVideoHoldView.isHidden = false
@@ -189,7 +190,7 @@ class ChatTableViewCell: UITableViewCell {
                 }
                 recevierVideo = fatchMessagesDetail.attachment ?? ""
                 self.receiverAttchmentTimeLabel.isHidden = false
-            } else if isImage(from: fatchMessagesDetail.attachment ?? "") == true {
+            } else if isImage(from: fatchMessagesDetail.attachment ?? "") == true && attachmentUrlString != "" {
                 // Image
                 self.receiverTextMessageBackView.isHidden = true
                 self.receiverVideoHoldView.isHidden = true
@@ -216,8 +217,9 @@ class ChatTableViewCell: UITableViewCell {
             self.senderAttchmentTimeLabel.text = convertDateToRelativeFormat(dateString: fatchMessagesDetail.timeAgo ?? "")
             let placeholder = UIImage(named: "ic_profile")
             self.senderProfileImage.sd_setImage(with: URL(string: APIUrl.baseUrl + "/" + (fatchMessagesDetail.from_user?.profile_picture ?? "")), placeholderImage: placeholder, options: [], completed: nil)
-            
-            if fatchMessagesDetail.hasAttachment == false {
+            let attachmentUrlString = fatchMessagesDetail.attachment ?? ""
+
+            if fatchMessagesDetail.hasAttachment == false || attachmentUrlString == ""{
                 // Text
                 self.senderTextMessageBackView.isHidden = false
                 self.senderVideoHoldView.isHidden = true
@@ -225,7 +227,7 @@ class ChatTableViewCell: UITableViewCell {
                 setMessageText(fatchMessagesDetail.body ?? "", chatLabel: senderTextMessageLabel)
                 addCopyGesture(to: senderTextMessageLabel)
                 self.senderAttchmentTimeLabel.isHidden = true
-            } else if isImage(from: fatchMessagesDetail.attachment ?? "") == false{
+            } else if isImage(from: fatchMessagesDetail.attachment ?? "") == false  && attachmentUrlString != ""{
                 // Video
                 self.senderTextMessageBackView.isHidden = true
                 self.senderVideoHoldView.isHidden = false
@@ -235,7 +237,7 @@ class ChatTableViewCell: UITableViewCell {
                 }
                 senderVideo = fatchMessagesDetail.attachment ?? ""
                 self.senderAttchmentTimeLabel.isHidden = false
-            } else if isImage(from: fatchMessagesDetail.attachment ?? "") == true {
+            } else if isImage(from: fatchMessagesDetail.attachment ?? "") == true  && attachmentUrlString != "" {
                 // Image
                 self.senderTextMessageBackView.isHidden = true
                 self.senderVideoHoldView.isHidden = true
