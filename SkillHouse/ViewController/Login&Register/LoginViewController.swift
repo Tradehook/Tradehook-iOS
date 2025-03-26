@@ -74,7 +74,7 @@ class LoginViewController: UIViewController {
         
         self.emailErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.passwordErrorLabel.font = UIFont().regular(for: FontSize.size_12)
-        
+        chatViewModule.clearDatachatWithFrdList()
     }
     
     // Login API Calling

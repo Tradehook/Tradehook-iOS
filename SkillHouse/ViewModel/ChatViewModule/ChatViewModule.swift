@@ -111,10 +111,9 @@ class ChatViewModule {
             case .success(let response) :
                 self.thisAPILastPage = response.data?.count != self.pageLimit ? true : true
                 if self.pageId == 1 {
-                    if let result = response.data {
-                        let countIndex = self.fatchMessageModel.data?.count ?? 0
-                            self.fatchMessageModel.data?.insert(contentsOf: result.reversed(), at: countIndex)
-                    }
+                    self.fatchMessageModel.data?.removeAll()
+                    self.fatchMessageModel = FatchMessageModel()
+                    self.fatchMessageModel.data = response.data?.reversed()
                 } else {
                     if let result = response.data {
                         let countIndex = self.fatchMessageModel.data?.count ?? 0

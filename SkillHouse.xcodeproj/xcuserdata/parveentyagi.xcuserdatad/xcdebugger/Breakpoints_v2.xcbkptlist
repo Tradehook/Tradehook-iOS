@@ -66,36 +66,6 @@
             endingLineNumber = "180"
             landmarkName = "userRegister(email:password:firstName:lastName:mobile:address:abn_acn:postalCode:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "6B6506D6-3A93-446A-8E35-61505C089CCF - 8d166335a05b643e"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.RegisterViewController.userRegister(email: Swift.String, password: Swift.String, firstName: Swift.String, lastName: Swift.String, mobile: Swift.String, address: Swift.String, abn_acn: Swift.String, postalCode: Swift.String) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Login&amp;Register/RegisterViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "180"
-                  endingLineNumber = "180">
-               </Location>
-               <Location
-                  uuid = "6B6506D6-3A93-446A-8E35-61505C089CCF - f9d661310c3c98f0"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Optional&lt;SkillHouse.LoginModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; () in SkillHouse.RegisterViewController.userRegister(email: Swift.String, password: Swift.String, firstName: Swift.String, lastName: Swift.String, mobile: Swift.String, address: Swift.String, abn_acn: Swift.String, postalCode: Swift.String) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Login&amp;Register/RegisterViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "180"
-                  endingLineNumber = "180">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -112,36 +82,6 @@
             endingLineNumber = "760"
             landmarkName = "collectionView(_:cellForItemAt:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "9D25289B-1A22-4D1A-AB9A-4AA73BF0AE3E - 26e928d5427cd144"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.ProfileViewController.collectionView(_: __C.UICollectionView, cellForItemAt: Foundation.IndexPath) -&gt; __C.UICollectionViewCell"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Profile/ProfileViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "760"
-                  endingLineNumber = "760">
-               </Location>
-               <Location
-                  uuid = "9D25289B-1A22-4D1A-AB9A-4AA73BF0AE3E - 26e928d5427cd144"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.ProfileViewController.collectionView(_: __C.UICollectionView, cellForItemAt: Foundation.IndexPath) -&gt; __C.UICollectionViewCell"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Profile/ProfileViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "760"
-                  endingLineNumber = "760">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -222,36 +162,6 @@
             endingLineNumber = "80"
             landmarkName = "handleDeepLink(_:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "FBE4EDCE-0251-4AB2-9C31-7F2A3E4A4A3B - 2c9889b475b61408"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.SceneDelegate.handleDeepLink(Foundation.URL) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/AppDelegate/SceneDelegate.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "80"
-                  endingLineNumber = "80">
-               </Location>
-               <Location
-                  uuid = "FBE4EDCE-0251-4AB2-9C31-7F2A3E4A4A3B - 2c9889b475b61408"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.SceneDelegate.handleDeepLink(Foundation.URL) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/AppDelegate/SceneDelegate.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "80"
-                  endingLineNumber = "80">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -284,36 +194,6 @@
             endingLineNumber = "101"
             landmarkName = "application(_:open:options:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "B618AED9-2B7C-4BD8-9240-0758E247EF21 - 8231acaf16653698"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.SceneDelegate.application(_: __C.UIApplication, open: Foundation.URL, options: Swift.Dictionary&lt;__C.UIApplicationOpenURLOptionsKey, Any&gt;) -&gt; Swift.Bool"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/AppDelegate/SceneDelegate.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "101"
-                  endingLineNumber = "101">
-               </Location>
-               <Location
-                  uuid = "B618AED9-2B7C-4BD8-9240-0758E247EF21 - 8231acaf16653698"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.SceneDelegate.application(_: __C.UIApplication, open: Foundation.URL, options: Swift.Dictionary&lt;__C.UIApplicationOpenURLOptionsKey, Any&gt;) -&gt; Swift.Bool"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/AppDelegate/SceneDelegate.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "101"
-                  endingLineNumber = "101">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -330,36 +210,6 @@
             endingLineNumber = "102"
             landmarkName = "application(_:open:options:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "D0A09B2F-8D33-4837-B144-E547791B3AC3 - 8231acaf16653167"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.SceneDelegate.application(_: __C.UIApplication, open: Foundation.URL, options: Swift.Dictionary&lt;__C.UIApplicationOpenURLOptionsKey, Any&gt;) -&gt; Swift.Bool"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/AppDelegate/SceneDelegate.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "102"
-                  endingLineNumber = "102">
-               </Location>
-               <Location
-                  uuid = "D0A09B2F-8D33-4837-B144-E547791B3AC3 - c103d3fe342190f0"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #2 @Swift.MainActor () -&gt; () in SkillHouse.SceneDelegate.application(_: __C.UIApplication, open: Foundation.URL, options: Swift.Dictionary&lt;__C.UIApplicationOpenURLOptionsKey, Any&gt;) -&gt; Swift.Bool"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/AppDelegate/SceneDelegate.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "102"
-                  endingLineNumber = "102">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -584,36 +434,6 @@
             endingLineNumber = "503"
             landmarkName = "userProfilEdit(email:firstName:lastName:mobile:abn_acn:skill_category_id:badge_id:trader_licence:address:otherSkill:experienceCertificate:isEditProfile:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "00CCB7DF-2DAA-4C8C-AA2C-482D18A75D92 - 10d653961440ffc4"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.EditViewController.userProfilEdit(email: Swift.String, firstName: Swift.String, lastName: Swift.String, mobile: Swift.String, abn_acn: Swift.String, skill_category_id: Swift.Int, badge_id: Swift.Int, trader_licence: Foundation.Data, address: Swift.String, otherSkill: Swift.String, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, isEditProfile: Swift.Bool) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "503"
-                  endingLineNumber = "503">
-               </Location>
-               <Location
-                  uuid = "00CCB7DF-2DAA-4C8C-AA2C-482D18A75D92 - f090a26510d04f85"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; () in SkillHouse.EditViewController.userProfilEdit(email: Swift.String, firstName: Swift.String, lastName: Swift.String, mobile: Swift.String, abn_acn: Swift.String, skill_category_id: Swift.Int, badge_id: Swift.Int, trader_licence: Foundation.Data, address: Swift.String, otherSkill: Swift.String, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, isEditProfile: Swift.Bool) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "503"
-                  endingLineNumber = "503">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -646,36 +466,6 @@
             endingLineNumber = "88"
             landmarkName = "userProfileEdit(params:imageData:isEditProfile:experienceCertificate:completion:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "F7CD4ABD-3459-41B6-9EEC-1D30C2E3D4AE - 4cf10ec01693c752"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.LoginViewModule.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "88"
-                  endingLineNumber = "88">
-               </Location>
-               <Location
-                  uuid = "F7CD4ABD-3459-41B6-9EEC-1D30C2E3D4AE - 2e1ce10e66a19c8a"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "88"
-                  endingLineNumber = "88">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -692,50 +482,6 @@
             endingLineNumber = "90"
             landmarkName = "userProfileEdit(params:imageData:isEditProfile:experienceCertificate:completion:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "3B401A3D-09CE-4581-AAD2-B46E6B92F448 - 2e1ce10e66a19d54"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "90"
-                  endingLineNumber = "90">
-               </Location>
-               <Location
-                  uuid = "3B401A3D-09CE-4581-AAD2-B46E6B92F448 - 2e1ce10e66a19d54"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "90"
-                  endingLineNumber = "90">
-               </Location>
-               <Location
-                  uuid = "3B401A3D-09CE-4581-AAD2-B46E6B92F448 - 2e1ce10e66a19d54"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "90"
-                  endingLineNumber = "90">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -752,50 +498,6 @@
             endingLineNumber = "89"
             landmarkName = "userProfileEdit(params:imageData:isEditProfile:experienceCertificate:completion:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "9D26DBF9-5A70-4D0B-B7A3-D6B88207B3FE - 2e1ce10e66a19d54"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "90"
-                  endingLineNumber = "90">
-               </Location>
-               <Location
-                  uuid = "9D26DBF9-5A70-4D0B-B7A3-D6B88207B3FE - 2e1ce10e66a19d54"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "90"
-                  endingLineNumber = "90">
-               </Location>
-               <Location
-                  uuid = "9D26DBF9-5A70-4D0B-B7A3-D6B88207B3FE - 2e1ce10e66a19d54"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Optional&lt;SkillHouse.UserModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "90"
-                  endingLineNumber = "90">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -812,36 +514,6 @@
             endingLineNumber = "70"
             landmarkName = "userProfileEdit(params:imageData:isEditProfile:experienceCertificate:completion:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "E9AE68B1-9E58-4A54-969D-D162A60E2658 - a3fe6a0076bebafc"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.NetworkManager.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/Network/NetworkManager.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "70"
-                  endingLineNumber = "70">
-               </Location>
-               <Location
-                  uuid = "E9AE68B1-9E58-4A54-969D-D162A60E2658 - f9e88b8480696692"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;Moya.Response, Moya.MoyaError&gt;) -&gt; () in SkillHouse.NetworkManager.userProfileEdit(params: Swift.Dictionary&lt;Swift.String, Any&gt;, imageData: Foundation.Data, isEditProfile: Swift.Bool, experienceCertificate: Swift.Array&lt;Foundation.Data&gt;, completion: (Swift.Result&lt;SkillHouse.UserModel, Swift.Error&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/Network/NetworkManager.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "70"
-                  endingLineNumber = "70">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -1114,36 +786,6 @@
             endingLineNumber = "594"
             landmarkName = "extendJobRequest(status:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "F55CEC2E-0512-40A9-A6FE-E8F6580FC43D - 247b1b6e06013a2b"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.JobListingDetailsViewController.extendJobRequest(status: Swift.Int) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/JobList/JobListingDetailsViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "594"
-                  endingLineNumber = "594">
-               </Location>
-               <Location
-                  uuid = "F55CEC2E-0512-40A9-A6FE-E8F6580FC43D - 29c92bfbf83fef77"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Optional&lt;SkillHouse.SuccessModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; () in SkillHouse.JobListingDetailsViewController.extendJobRequest(status: Swift.Int) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/JobList/JobListingDetailsViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "594"
-                  endingLineNumber = "594">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -1192,50 +834,6 @@
             endingLineNumber = "239"
             landmarkName = "updateUserPreference(params:completion:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "A98FC20F-9ECD-48E9-8822-38111F9E5560 - b812259f0fcfe245"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.SuccessModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.updateUserPreference(params: Swift.Dictionary&lt;Swift.String, Any&gt;, completion: (Swift.Optional&lt;SkillHouse.SuccessModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "239"
-                  endingLineNumber = "239">
-               </Location>
-               <Location
-                  uuid = "A98FC20F-9ECD-48E9-8822-38111F9E5560 - b812259f0fcfe245"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.SuccessModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.updateUserPreference(params: Swift.Dictionary&lt;Swift.String, Any&gt;, completion: (Swift.Optional&lt;SkillHouse.SuccessModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "239"
-                  endingLineNumber = "239">
-               </Location>
-               <Location
-                  uuid = "A98FC20F-9ECD-48E9-8822-38111F9E5560 - b812259f0fcfe245"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Result&lt;SkillHouse.SuccessModel, Swift.Error&gt;) -&gt; () in SkillHouse.LoginViewModule.updateUserPreference(params: Swift.Dictionary&lt;Swift.String, Any&gt;, completion: (Swift.Optional&lt;SkillHouse.SuccessModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewModel/LoginViewModel/LoginViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "239"
-                  endingLineNumber = "239">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -1332,36 +930,6 @@
             endingLineNumber = "189"
             landmarkName = "tableView(_:didSelectRowAt:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "7B0AFAE2-5115-4C31-8FAB-F687E105B922 - 7c0e18dd077137f4"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.NotificationViewController.tableView(_: __C.UITableView, didSelectRowAt: Foundation.IndexPath) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Home/NotificationViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "189"
-                  endingLineNumber = "189">
-               </Location>
-               <Location
-                  uuid = "7B0AFAE2-5115-4C31-8FAB-F687E105B922 - e7660af9b998710e"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Bool, Swift.String) -&gt; () in SkillHouse.NotificationViewController.tableView(_: __C.UITableView, didSelectRowAt: Foundation.IndexPath) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Home/NotificationViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "189"
-                  endingLineNumber = "189">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -1394,36 +962,6 @@
             endingLineNumber = "249"
             landmarkName = "notificationMarkRead(notificationId:success:)"
             landmarkType = "9">
-            <Locations>
-               <Location
-                  uuid = "CCA653D9-F2AF-4502-AE52-EE4F70355BED - 61d4e8da53122bed"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.notificationMarkRead(notificationId: Swift.Int, success: (Swift.Bool, Swift.String) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/Utils/HelperClasses/AppConstant.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "249"
-                  endingLineNumber = "249">
-               </Location>
-               <Location
-                  uuid = "CCA653D9-F2AF-4502-AE52-EE4F70355BED - 4896f7d7dfa2e409"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Optional&lt;SkillHouse.SuccessModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; () in SkillHouse.notificationMarkRead(notificationId: Swift.Int, success: (Swift.Bool, Swift.String) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/Utils/HelperClasses/AppConstant.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "249"
-                  endingLineNumber = "249">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -1440,36 +978,6 @@
             endingLineNumber = "252"
             landmarkName = "notificationMarkRead(notificationId:success:)"
             landmarkType = "9">
-            <Locations>
-               <Location
-                  uuid = "C67139A9-387A-4FA8-9046-1DA3E7421F05 - 4896f7d7dfa2e5aa"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Optional&lt;SkillHouse.SuccessModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; () in SkillHouse.notificationMarkRead(notificationId: Swift.Int, success: (Swift.Bool, Swift.String) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/Utils/HelperClasses/AppConstant.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "252"
-                  endingLineNumber = "252">
-               </Location>
-               <Location
-                  uuid = "C67139A9-387A-4FA8-9046-1DA3E7421F05 - 81512e06b89fa91a"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Bool, Swift.String) -&gt; () in closure #1 (Swift.Optional&lt;SkillHouse.SuccessModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; () in SkillHouse.notificationMarkRead(notificationId: Swift.Int, success: (Swift.Bool, Swift.String) -&gt; ()) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/Utils/HelperClasses/AppConstant.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "252"
-                  endingLineNumber = "252">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -1534,36 +1042,6 @@
             endingLineNumber = "81"
             landmarkName = "removeNotification(reference_id:index:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "11FEAF28-BC68-49F4-9F39-855A89F43A4E - ba438375b9796f19"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.NotificationViewController.removeNotification(reference_id: Swift.Int, index: Swift.Int) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Home/NotificationViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "81"
-                  endingLineNumber = "81">
-               </Location>
-               <Location
-                  uuid = "11FEAF28-BC68-49F4-9F39-855A89F43A4E - d0af1d376dfb8c91"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Optional&lt;SkillHouse.SuccessModel&gt;, Swift.Optional&lt;Swift.String&gt;, Swift.Optional&lt;Swift.String&gt;) -&gt; () in SkillHouse.NotificationViewController.removeNotification(reference_id: Swift.Int, index: Swift.Int) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Home/NotificationViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "81"
-                  endingLineNumber = "81">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -1900,36 +1378,6 @@
             endingLineNumber = "579"
             landmarkName = "selectedImages(_:fileName:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "A96092D7-B33C-4CEC-85F9-D003C2744509 - 2f926321c099569f"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.MessageDetailsViewController.selectedImages(_: __C.UIImage, fileName: Swift.String) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Message/MessageDetailsViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "579"
-                  endingLineNumber = "579">
-               </Location>
-               <Location
-                  uuid = "A96092D7-B33C-4CEC-85F9-D003C2744509 - 2f926321c099569f"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "SkillHouse.MessageDetailsViewController.selectedImages(_: __C.UIImage, fileName: Swift.String) -&gt; ()"
-                  moduleName = "SkillHouse.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/parveentyagi/Desktop/Codes/Tradehook/SkillHouse/SkillHouse/ViewController/Message/MessageDetailsViewController.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "579"
-                  endingLineNumber = "579">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
