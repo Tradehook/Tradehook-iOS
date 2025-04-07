@@ -642,7 +642,10 @@ extension HomeViewController:PostDetailsDelegate {
         if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row] {
             if homeFeed.post?.is_owner == true {
                 if homeFeed.post?.is_editable == true {
-                    alertController.addAction(editPostAction)
+                    let postTimeAgo = postTimeAgoSince(dateString: homeFeed.post?.created_at ?? "")
+                    if postTimeAgo < 2 {
+                        alertController.addAction(editPostAction)
+                    }
                     alertController.addAction(deletePost)
                 } else {
                     alertController.addAction(deletePost)

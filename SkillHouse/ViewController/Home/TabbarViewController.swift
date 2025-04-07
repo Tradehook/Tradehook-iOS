@@ -272,6 +272,7 @@ class TabbarViewController: UIViewController {
     @IBAction func profileButtonAction(_ sender: Any) {
         setupTabbarView(tabView: self.profileHoldVIew)
         profileIcon.image = UIImage(named: "ic_selected_profile")
+        profileVC?.refreshProfileScreenData()
         hideContainer(hideView: profileContainerView)
         isAddPostSelected = false
     }

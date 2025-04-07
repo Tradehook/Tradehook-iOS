@@ -98,6 +98,38 @@ func timeAgoSince(dateString: String) -> String {
     return result
 }
 
+// To Post time ago
+func postTimeAgoSince(dateString: String) -> Int {
+    // Define the input date format (ISO8601 with fractional seconds)
+    let dateFormatter = DateFormatter()
+    dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ"
+    dateFormatter.timeZone = .current
+
+    // Convert the input date string to a Date object
+    guard let date = dateFormatter.date(from: dateString) else {
+        return 0
+    }
+
+    // Calculate the time difference in seconds
+    let timeDifference = Date().timeIntervalSince(date)
+
+    // Calculate days, hours, and minutes
+    let minutes = Int(timeDifference) / 60
+    let hours = minutes / 60
+    let days = hours / 24
+
+    let remainingHours = hours % 24
+    let remainingMinutes = minutes % 60
+
+    // Construct the output string based on the time difference
+    var result = 0
+
+    if days > 0 {
+        result = days
+    }
+    return result
+}
+
 
 // User Picked Images Or Video Model
 struct UserPickedMedia  {

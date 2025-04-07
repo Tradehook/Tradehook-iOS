@@ -109,7 +109,8 @@
 "COMEN_POSTS_ERROR_MESSAGE"                           = "Posts not available.";
 "COMEN_ONGOING_ERROR_MESSAGE"                         = "Ongoing Job not available.";
 "COMEN_UPCOMING_ERROR_MESSAGE"                        = "Upcoming Job not available.";
-"COMEN_NEW_ERROR_MESSAGE"                             = "New Job not available.";
+//"COMEN_NEW_ERROR_MESSAGE"                             = "New Job not available.";
+"COMEN_NEW_ERROR_MESSAGE"                             = "Applied Job not available.";
 "COMEN_COMPLATED_ERROR_MESSAGE"                       = "Completed Job not available.";
 "COMEN_WITHDROW"                                      = "Withdraw Application";
 "COMEN_EXTEND"                                        = "Company had extended this job end date. Are you accept or reject it.";
@@ -148,7 +149,7 @@
 // Work Section
 "ONGOING"                                             = "Ongoing";
 "UPCOMING"                                            = "Upcoming";
-"NEW"                                                 = "New";
+"NEW"                                                 = "Applied";
 "COMPLATED"                                           = "Completed";
 "ENDROSE_POST"                                        = "Endrose Post";
 "SEARCH_PLACEHOLDER"                                  = "Search job";

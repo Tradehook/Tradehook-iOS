@@ -44,7 +44,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
                 switch state {
                 case .inactive, .background:
                     // App was in background or inactive
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                         self.handleNotification(userInfo: remoteNotification)
                     }
                 case .active:

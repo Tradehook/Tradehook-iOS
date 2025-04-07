@@ -896,7 +896,10 @@ extension OtherUserProfileViewController:PostDetailsDelegate {
         if let homeFeed = postViewModule.otherUserPostDetails.data?[indexPath.row] {
             if homeFeed.is_owner == true {
                 if homeFeed.is_editable == true {
-                    alertController.addAction(editPostAction)
+                    let postTimeAgo = postTimeAgoSince(dateString: homeFeed.created_at ?? "")
+                    if postTimeAgo < 2 {
+                        alertController.addAction(editPostAction)
+                    }
                     alertController.addAction(deletePost)
                 } else {
                     alertController.addAction(deletePost)

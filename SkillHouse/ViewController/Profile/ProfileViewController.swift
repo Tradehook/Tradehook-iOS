@@ -167,6 +167,20 @@ class ProfileViewController: UIViewController {
         connectionsClearView.addGestureRecognizer(tap)
     }
     
+    func refreshProfileScreenData(){
+        postViewModule.clearPhotoData()
+        postViewModule.clearVideoData()
+        postViewModule.clearPostData()
+        gridCollectionView.delegate = nil
+        gridCollectionView.dataSource = nil
+        getUserPosts(loaderShow: false)
+        getUserMediaList(type: 2,loaderShow: false) // Image
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.getUserMediaList(type: 1,loaderShow: false) // Video
+        }
+        self.setupUI()
+    }
+    
     @objc func handleTap(_ sender: UITapGestureRecognizer? = nil) {
         self.connectionsHoldView.isHidden = true
     }
@@ -956,7 +970,10 @@ extension ProfileViewController:PostDetailsDelegate {
         if let homeFeed = postViewModule.postDetails.data?[indexPath.row] {
             if homeFeed.is_owner == true {
                 if homeFeed.is_editable == true {
-                    alertController.addAction(editPostAction)
+                    let postTimeAgo = postTimeAgoSince(dateString: homeFeed.created_at ?? "")
+                    if postTimeAgo < 2 {
+                        alertController.addAction(editPostAction)
+                    }
                     alertController.addAction(deletePost)
                 } else {
                     alertController.addAction(deletePost)
