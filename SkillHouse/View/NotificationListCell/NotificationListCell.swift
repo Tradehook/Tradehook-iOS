@@ -103,17 +103,12 @@ class NotificationListCell: UITableViewCell {
         // Construct the output string based on the time difference
         var result = ""
 
-        if days == 1 {
-            result += "\(days) day"
-        }
-        else if days > 1 {
-            result += "\(days) days"
-        }
-        else if remainingHours > 0 {
-            result += "\(remainingHours) hrs"
-        }
-        else if remainingMinutes > 0 {
-            result += "\(remainingMinutes) mins"
+        if days > 0 {
+            result += days == 1 ? "\(days) day " : "\(days) days "
+        } else if remainingHours > 0 {
+            result += remainingHours == 1 ? "\(remainingHours) hr " : "\(remainingHours) hrs "
+        } else if remainingMinutes > 0 {
+            result += remainingMinutes == 1 ? "\(remainingMinutes) min " : "\(remainingMinutes) mins "
         }
         return result
     }

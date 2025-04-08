@@ -41,9 +41,10 @@ class MessageDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         DispatchQueue.main.async {
-            self.setupUI()
+//            self.setupUI()
             self.userProfileImage.layer.cornerRadius = self.userProfileImage.frame.height / 2
             if self.userId == 0 {
+                self.setupUI()
             } else {
                 self.getUserDetails()
             }
@@ -102,8 +103,9 @@ class MessageDetailsViewController: UIViewController {
     }
     
     func reloadMessageData() {
-//        self.chatViewModule.clearData()
-        self.ReloadMessages(id: userId )
+        self.chatViewModule.clearData()
+//        self.ReloadMessages(id: userId )
+        self.getUserDetails()
     }
     
     func setupUI () {

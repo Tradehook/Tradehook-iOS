@@ -260,6 +260,7 @@ class TabbarViewController: UIViewController {
         workIcon.image = UIImage(named: "ic_selected_work")
         hideContainer(hideView: workContainersView)
         isAddPostSelected = false
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "RefreshWorkScreenData"), object: nil)
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {

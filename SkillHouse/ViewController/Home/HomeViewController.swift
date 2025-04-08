@@ -230,6 +230,7 @@ class HomeViewController: UIViewController {
                         }
                         vc.jobId = jobDetails.id ?? 0
                         vc.jobDetails = jobDetails
+                        vc.sourceViewScreen = "HomeFeed"
                         self.navigationController?.pushViewController(vc, animated: true)
                     }
                 }
@@ -516,6 +517,7 @@ extension HomeViewController: UITableViewDelegate, UITableViewDataSource {
             if let homeFeed = homeModule.homeFeedDetails.data?[indexPath.row].job {
                 vc.jobId = homeFeed.id ?? 0
                 vc.jobDetails = homeFeed
+                vc.sourceViewScreen = "HomeFeed"
             }
             self.navigationController?.pushViewController(vc, animated: true)
         }

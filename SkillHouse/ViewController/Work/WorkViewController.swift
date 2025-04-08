@@ -30,6 +30,11 @@ class WorkViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "RefreshWorkScreenData"), object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(RefreshWorkScreenData(notification:)),
+                                               name: NSNotification.Name(rawValue: "RefreshWorkScreenData"),
+                                               object: nil)
     }
     
     func setupUI () {
@@ -67,6 +72,19 @@ class WorkViewController: UIViewController {
             self.getJobListing(status: workType.new.rawValue,pageId: self.homeModule.onGoingJobPageId,loaderShow: false)
         }
         
+        setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
+    }
+    
+    @objc func RefreshWorkScreenData(notification: NSNotification) {
+        self.worktype = .new
+        self.errorLabel.isHidden = true
+        self.workListingTableView.isHidden = true
+        if homeModule.newJobListDetails.count == 0 {
+            getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId)
+        } else {
+            homeModule.newClearData()
+            getJobListing(status: workType.new.rawValue,pageId: homeModule.newJobPageId,loaderShow: false)
+        }
         setupTopTabbarUI(tabView: self.newHoldView,tabLabel: newLabel)
     }
     

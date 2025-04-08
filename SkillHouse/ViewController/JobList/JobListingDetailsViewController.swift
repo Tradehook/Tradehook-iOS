@@ -80,6 +80,7 @@ class JobListingDetailsViewController: UIViewController {
     var isFlowMaping = false
     var locationManagerHalper = LocationManager()
     var jobId = 0
+    var sourceViewScreen : String = ""
     
     
     override func viewDidLoad() {
@@ -644,6 +645,9 @@ class JobListingDetailsViewController: UIViewController {
             print("Don't go back")
             dismissView()
         } else {
+            if self.sourceViewScreen == "HomeFeed" {
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: "RefreshHomeFeedData"), object: nil)
+            }
             print("back Done")
             popViewController()
         }
