@@ -104,7 +104,8 @@ class MessageListTableViewCell: UITableViewCell {
                 }
             }
             messageTimeLabel.isHidden = false
-            messageTimeLabel.text = convertDateToRelativeFormat(dateString: messageDetails.timeAgo ?? "")
+//            messageTimeLabel.text = convertDateToRelativeFormat(dateString: messageDetails.timeAgo ?? "")
+            messageTimeLabel.text = convertDateTimeString(dateString: messageDetails.timeAgo ?? "")
             messageNumberLabel.isHidden = false
             messageNumberLabel.text = "\(messageDetails.unread_count ?? 0)" // Counter not getting
             if messageDetails.is_logged_in == true {

@@ -84,17 +84,24 @@ func timeAgoSince(dateString: String) -> String {
     // Construct the output string based on the time difference
     var result = "Posted "
 
-    if days > 0 {
-        result += "\(days)days "
+    if days == 1 {
+        result += "\(days) day "
     }
-    if remainingHours > 0 {
+    else if days > 1 {
+        result += "\(days) days "
+    }
+    else if remainingHours > 0 {
         result += "\(remainingHours)hrs "
     }
-    if remainingMinutes > 0 {
+    else if remainingMinutes > 0 {
         result += "\(remainingMinutes)mins "
     }
-
-    result += "ago"
+    if timeDifference < 60 {
+      result += "Just now"
+    } else {
+        result += "ago"
+    }
+    
     return result
 }
 
@@ -118,8 +125,8 @@ func postTimeAgoSince(dateString: String) -> Int {
     let hours = minutes / 60
     let days = hours / 24
 
-    let remainingHours = hours % 24
-    let remainingMinutes = minutes % 60
+//    let remainingHours = hours % 24
+//    let remainingMinutes = minutes % 60
 
     // Construct the output string based on the time difference
     var result = 0
@@ -188,6 +195,48 @@ struct Coordinates : Codable {
 //    return "\(relativeTime) at \(timeString)"
 //}
 
+// To Date & time
+func convertDateTimeString(dateString: String) -> String {
+    // Define the input date format (ISO8601 with fractional seconds)
+    let dateFormatter = DateFormatter()
+    dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ"
+    dateFormatter.timeZone = .current
+
+    // Convert the input date string to a Date object
+    guard let date = dateFormatter.date(from: dateString) else {
+        return ""
+    }
+
+    // Calculate the time difference in seconds
+    let timeDifference = Date().timeIntervalSince(date)
+
+    // Calculate days, hours, and minutes
+    let minutes = Int(timeDifference) / 60
+    let hours = minutes / 60
+    let days = hours / 24
+
+    let remainingHours = hours % 24
+    let remainingMinutes = minutes % 60
+
+    // Construct the output string based on the time difference
+    var result = ""
+
+    if days == 1 {
+        result += "\(days) day"
+    }
+    else if days > 1 {
+        result += "\(days) days"
+    }
+    else if remainingHours > 0 {
+        result += "\(remainingHours) hrs"
+    }
+    else if remainingMinutes > 0 {
+        result += "\(remainingMinutes) mins"
+    } else if timeDifference < 60 {
+        result += "Just now"
+    }
+    return result
+}
 
 func convertDateToRelativeFormat(dateString: String) -> String {
     let isoFormatter = ISO8601DateFormatter()

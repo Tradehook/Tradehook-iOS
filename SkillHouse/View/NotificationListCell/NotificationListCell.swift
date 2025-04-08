@@ -50,7 +50,7 @@ class NotificationListCell: UITableViewCell {
         self.indexPath = indexPath
         notificaionTextLabel.text = notifyInfo.message
         notificationTypeLabel.text = notifyInfo.title ?? "Notification"
-        notificaionTimeLabel.text = convertISODateString(notifyInfo.time ?? "")
+        notificaionTimeLabel.text = convertDateTimeString(dateString: notifyInfo.time ?? "")
         
         if notifyInfo.is_viewed == false {
             self.holdView.layer.borderWidth = 1
@@ -75,5 +75,46 @@ class NotificationListCell: UITableViewCell {
         
         // Convert the Date object to the desired string format
         return outputFormatter.string(from: date)
+    }
+    
+    // To Date & time
+    func convertDateTimeString(dateString: String) -> String {
+        // Define the input date format (ISO8601 with fractional seconds)
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ"
+        dateFormatter.timeZone = .current
+
+        // Convert the input date string to a Date object
+        guard let date = dateFormatter.date(from: dateString) else {
+            return ""
+        }
+
+        // Calculate the time difference in seconds
+        let timeDifference = Date().timeIntervalSince(date)
+
+        // Calculate days, hours, and minutes
+        let minutes = Int(timeDifference) / 60
+        let hours = minutes / 60
+        let days = hours / 24
+
+        let remainingHours = hours % 24
+        let remainingMinutes = minutes % 60
+
+        // Construct the output string based on the time difference
+        var result = ""
+
+        if days == 1 {
+            result += "\(days) day"
+        }
+        else if days > 1 {
+            result += "\(days) days"
+        }
+        else if remainingHours > 0 {
+            result += "\(remainingHours) hrs"
+        }
+        else if remainingMinutes > 0 {
+            result += "\(remainingMinutes) mins"
+        }
+        return result
     }
 }
