@@ -273,6 +273,8 @@ extension API : TargetType {
             return .requestData(param.toJsonData())
         case .userProfileEdit(let param,let traderLicence,_,let experienceCertificate):
             var multiData: [Moya.MultipartFormData] = []
+            var apiParam : [String : Any] = param
+            
             if traderLicence.isEmpty == false {
                 if getDataType(data: traderLicence) == "PDF" {
                     multiData.append( MultipartFormData(provider: .data(traderLicence), name: "trader_licence", fileName: "trader_licence.pdf", mimeType: "trader_licence/pdf"))
@@ -280,6 +282,8 @@ extension API : TargetType {
                     multiData.append( MultipartFormData(provider: .data(traderLicence), name: "trader_licence", fileName: "trader_licence.jpg", mimeType: "trader_licence/jpeg"))
                 }
                
+            } else {
+                apiParam["trader_licence"] = ""
             }
 //            else if experienceCertificate.isEmpty == false {
 //                if getDataType(data: traderLicence) == "PDF" {
@@ -312,6 +316,8 @@ extension API : TargetType {
                         )
                     }
                 }
+            } else {
+                apiParam["new_experience_certificate"] = ""
             }
             
 //            if traderLicence.isEmpty == true && experienceCertificate.isEmpty == true {
@@ -319,9 +325,9 @@ extension API : TargetType {
 //                var apiParam : [String : Any] = param
 //                apiParam["new_experience_certificate[]"] = ""
 //                return .requestData(apiParam.toJsonData())
-                return .requestData(param.toJsonData())
+                return .requestData(apiParam.toJsonData())
             } else {
-                return .uploadCompositeMultipart(multiData, urlParameters: param)
+                return .uploadCompositeMultipart(multiData, urlParameters: apiParam)
             }
         case .forgetPasswordOTPRequest(let param):
             return .requestData(param.toJsonData())
