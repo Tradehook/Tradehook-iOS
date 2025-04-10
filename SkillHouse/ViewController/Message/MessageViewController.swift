@@ -67,6 +67,7 @@ class MessageViewController: UIViewController {
     
     func setupNavNotificationCount() {
         self.notificationCounterLabel.text = String(notificationCounter)
+        self.notificationCounterLabel.isHidden = notificationCounter > 0 ? false : true
     }
     
     @objc func textFieldDidChange(textField: UITextField){

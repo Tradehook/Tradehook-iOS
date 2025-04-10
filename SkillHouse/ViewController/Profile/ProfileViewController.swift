@@ -187,6 +187,7 @@ class ProfileViewController: UIViewController {
     
     func setupNavNotificationCount() {
         self.notificationCounterLabel.text = String(notificationCounter)
+        self.notificationCounterLabel.isHidden = notificationCounter > 0 ? false : true
     }
     
     func setupRefreshControl() {
@@ -547,6 +548,7 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func postButtonAction(_ sender: Any) {
+        postTableView.setContentOffset(CGPoint.zero, animated: true)
         selectedType = 3
         self.addPostButton.isHidden = false
         self.postTableView.isHidden = false
@@ -565,6 +567,7 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func videoButtonAction(_ sender: Any) {
+        gridCollectionView.setContentOffset(.zero, animated: false)
         selectedType = 2
         self.addPostButton.isHidden = true
         self.postTableView.isHidden = true
@@ -585,6 +588,7 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func photoButtonAction(_ sender: Any) {
+        gridCollectionView.setContentOffset(.zero, animated: false)
         selectedType = 1
         self.addPostButton.isHidden = true
         self.postTableView.isHidden = true

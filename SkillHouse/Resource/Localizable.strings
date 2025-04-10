@@ -117,6 +117,7 @@
 "COMEN_MARK_COMPLETED"                                = "Mark as Completed";
 "COMEN_RATE_NOW"                                      = "Rate now";
 "COMEN_HOMEFEED_EMPTY_MESSAGE"                        = "Data not found";
+"COMEN_HOMEFEED_EMPTY_MESSAGE_SCREEN"                 = "Message not found";
 "COMEN_FRIENDLIST_EMPTY_MESSAGE"                      = "No friend found.";
 "COMEN_FRIENDREQUEST_EMPTY_MESSAGE"                   = "No friend request found.";
 "COMEN_PHOTO_VIDEO_EMPTY_MESSAGE"                     = "Photo And Video not available.";

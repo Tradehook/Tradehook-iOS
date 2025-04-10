@@ -90,6 +90,7 @@ class WorkViewController: UIViewController {
     
     func setupNavNotificationCount() {
         self.notificationCounterLabel.text = String(notificationCounter)
+        self.notificationCounterLabel.isHidden = notificationCounter > 0 ? false : true
     }
     
     func setupRefreshControl() {

@@ -123,7 +123,7 @@ class MessageDetailsViewController: UIViewController {
         
         userNameLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.emptyLabel.font = UIFont().regular(for: FontSize.size_16)
-        self.emptyLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
+        self.emptyLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE_SCREEN".localized
         onlineStatusLabel.font = UIFont().regular(for: FontSize.size_13)
         if userDetail.is_logged_in == true {
             onlineStatusLabel.text = "Online"
