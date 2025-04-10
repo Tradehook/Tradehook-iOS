@@ -513,6 +513,7 @@ class OtherUserProfileViewController: UIViewController {
 //    }
     
     @IBAction func postButtonAction(_ sender: Any) {
+        postTableView.setContentOffset(CGPoint.zero, animated: true)
         selectedType = 3
         self.postTableView.isHidden = false
         self.gridCollectionView.isHidden = true
@@ -532,6 +533,7 @@ class OtherUserProfileViewController: UIViewController {
     }
     
     @IBAction func videoButtonAction(_ sender: Any) {
+        gridCollectionView.setContentOffset(.zero, animated: false)
         selectedType = 2
         self.postTableView.isHidden = true
         self.gridCollectionView.isHidden = false
@@ -549,6 +551,7 @@ class OtherUserProfileViewController: UIViewController {
     }
     
     @IBAction func photoButtonAction(_ sender: Any) {
+        gridCollectionView.setContentOffset(.zero, animated: false)
         selectedType = 1
         self.postTableView.isHidden = true
         self.gridCollectionView.isHidden = false
