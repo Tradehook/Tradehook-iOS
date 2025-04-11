@@ -38,6 +38,9 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
         } else if sideMenuType == .help {
             titleLabel.text = "HELP_FEEDBACK".localized
             urlString = "https://docs.google.com/forms/d/e/1FAIpQLSeqGUicas219VNHvdC_5F2RdwYqIYA5U_AdSTiVKo2FwWSRJg/viewform"
+        } else if sideMenuType == .privacy {
+            titleLabel.text = "PRIVACY_POLICY".localized
+            urlString = "https://www.tradehook.com.au/mobile/privacy"
         } else {
             titleLabel.text = "TERMS_CONDITIONS".localized
             urlString = "https://tradehook.com.au/mobile/terms"

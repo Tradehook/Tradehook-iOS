@@ -166,6 +166,7 @@ enum SideMenuWebViewOption : String {
     case help
     case terms
     case contactus
+    case privacy
 }
 
 

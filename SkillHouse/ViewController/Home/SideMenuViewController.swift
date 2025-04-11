@@ -74,7 +74,7 @@ class SideMenuViewController: UIViewController {
 
 extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 5
+        return 6
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -119,6 +119,12 @@ extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
                 return
             }
             vc.sideMenuType = .terms
+            self.navigationController?.pushViewController(vc, animated: true)
+        } else if indexPath.row == 5 {
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
+                return
+            }
+            vc.sideMenuType = .privacy
             self.navigationController?.pushViewController(vc, animated: true)
         }
     }
