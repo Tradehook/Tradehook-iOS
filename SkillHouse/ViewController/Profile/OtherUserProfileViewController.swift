@@ -536,36 +536,50 @@ class OtherUserProfileViewController: UIViewController {
         gridCollectionView.setContentOffset(.zero, animated: false)
         selectedType = 2
         self.postTableView.isHidden = true
-        self.gridCollectionView.isHidden = false
+        self.gridCollectionView.isHidden = true
         setupTopTabbarUI(tabView: self.videoHoldView,tabLabel: videoLabel)
         type = 2
-        if self.postViewModule.otherUserVideoList.count != 0 {
-            self.errorLabel.isHidden = true
-            self.gridCollectionView.isHidden = false
-            self.gridCollectionView.reloadData()
-        } else {
-            self.gridCollectionView.isHidden = true
-            self.errorLabel.isHidden = false
-            self.errorLabel.text = "COMEN_VIDEOS_ERROR_MESSAGE".localized
+        postViewModule.clearVideoData()
+        postViewModule.clearPhotoData()
+        self.gridCollectionView.reloadData()
+//        if self.postViewModule.otherUserVideoList.count != 0 {
+//            self.errorLabel.isHidden = true
+//            self.gridCollectionView.isHidden = false
+//            self.gridCollectionView.reloadData()
+//        } else {
+//            self.gridCollectionView.isHidden = true
+//            self.errorLabel.isHidden = false
+//            self.errorLabel.text = "COMEN_VIDEOS_ERROR_MESSAGE".localized
+//        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.getUserMediaList(type: 2,loaderShow: false) // Video
         }
+        self.setupUI()
     }
     
     @IBAction func photoButtonAction(_ sender: Any) {
         gridCollectionView.setContentOffset(.zero, animated: false)
         selectedType = 1
         self.postTableView.isHidden = true
-        self.gridCollectionView.isHidden = false
+        self.gridCollectionView.isHidden = true
         setupTopTabbarUI(tabView: self.photoHoldView,tabLabel: photoLabel)
         type = 1
-        if self.postViewModule.otherUserImagesList.count != 0 {
-            self.errorLabel.isHidden = true
-            self.gridCollectionView.isHidden = false
-            self.gridCollectionView.reloadData()
-        } else {
-            self.gridCollectionView.isHidden = true
-            self.errorLabel.isHidden = false
-            self.errorLabel.text = "COMEN_PHOTOS_ERROR_MESSAGE".localized
+        postViewModule.clearVideoData()
+        postViewModule.clearPhotoData()
+        self.gridCollectionView.reloadData()
+//        if self.postViewModule.otherUserImagesList.count != 0 {
+//            self.errorLabel.isHidden = true
+//            self.gridCollectionView.isHidden = false
+//            self.gridCollectionView.reloadData()
+//        } else {
+//            self.gridCollectionView.isHidden = true
+//            self.errorLabel.isHidden = false
+//            self.errorLabel.text = "COMEN_PHOTOS_ERROR_MESSAGE".localized
+//        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.getUserMediaList(type: 1,loaderShow: false) // Image
         }
+        self.setupUI()
     }
     
     @IBAction func shareOptionButtonAction(_ sender: Any) {
