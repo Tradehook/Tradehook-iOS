@@ -25,8 +25,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNo
 //
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         IQKeyboardManager.shared.enable = true
-        GMSServices.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
-        GMSPlacesClient.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
+        // Self account keys
+//        GMSServices.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
+//        GMSPlacesClient.provideAPIKey("AIzaSyCW8lWZUy3GAMc7pcYcOSRLTLk_E5yY8sY")
+        
+        // Client account keys
+        GMSServices.provideAPIKey("AIzaSyCXormk8lRSgL2Jv7n2pPN5gX9-Jt-_t4g")
+        GMSPlacesClient.provideAPIKey("AIzaSyCXormk8lRSgL2Jv7n2pPN5gX9-Jt-_t4g")
+
         FirebaseApp.configure()
         UNUserNotificationCenter.current().delegate = self
         setupNotify(application: application)
