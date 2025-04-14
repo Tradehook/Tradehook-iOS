@@ -871,7 +871,8 @@ extension OtherUserProfileViewController:PostDetailsDelegate {
     
     func postOptionTapped(indexPath: IndexPath,moreButton: UIButton) {
         print("Post Option Tapped")
-        let alertController = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        let style: UIAlertController.Style = UIDevice.current.userInterfaceIdiom == .pad ? .alert : .actionSheet
+        let alertController = UIAlertController(title: nil, message: nil, preferredStyle: style)
         
         let cancelAction = UIAlertAction(title: "COMAN_CANCEL".localized, style: .cancel, handler: { (alert: UIAlertAction!) -> Void in
             // cancelAction

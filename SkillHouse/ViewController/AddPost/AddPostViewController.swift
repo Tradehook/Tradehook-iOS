@@ -459,7 +459,9 @@ class AddPostViewController: UIViewController {
     }
     
     func presentTwoStepActionSheet(from viewController: UIViewController) {
-        let alertController = UIAlertController(title: nil, message: "Please select attchment type", preferredStyle: .actionSheet)
+        let style: UIAlertController.Style = UIDevice.current.userInterfaceIdiom == .pad ? .alert : .actionSheet
+        let alertController = UIAlertController(title: nil, message: "Please select attachment type", preferredStyle: style)
+
         var isVideoAttachementRequired: Bool = true
         
         if self.isEditPost == false {

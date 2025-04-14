@@ -160,7 +160,7 @@ class PostDetailsViewController: UIViewController {
 //            self.postMediaCollectionView.isHidden = true
         }
         
-        if homeFeedDetails.post?.is_tagged == true {
+        if homeFeedDetails.post?.is_tagged == true && homeFeedDetails.post?.is_owner == false {
             if self.homeFeedDetails.post?.is_endorsement == true {
                 self.endrosePostButton.isHidden = true
             } else {

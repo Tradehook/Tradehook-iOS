@@ -363,7 +363,22 @@ func shareLink(urlString: String, from viewController: UIViewController) {
         .assignToContact,
         .saveToCameraRoll
     ]
-    
-    // Present the activity view controller
-    viewController.present(activityViewController, animated: true, completion: nil)
+    if (UIDevice.current.userInterfaceIdiom == .pad) {
+        // Present the activity view controller
+        if let popoverController = activityViewController.popoverPresentationController {
+            popoverController.sourceView = viewController.view // or the specific view you want
+            popoverController.sourceRect = CGRect(
+                x: viewController.view.bounds.midX,
+                y: viewController.view.bounds.midY,
+                width: 0,
+                height: 0
+            )
+            popoverController.permittedArrowDirections = []
+        }
+        
+        viewController.present(activityViewController, animated: true, completion: nil)
+    } else {
+            // Present the activity view controller
+            viewController.present(activityViewController, animated: true, completion: nil)
+    }
 }

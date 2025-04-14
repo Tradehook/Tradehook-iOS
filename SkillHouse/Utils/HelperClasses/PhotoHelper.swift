@@ -30,7 +30,8 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
     func presentMediaOptions(on viewController: UIViewController) {
         self.viewController = viewController
         
-        let actionSheet = UIAlertController(title: "Choose Option", message: nil, preferredStyle: .actionSheet)
+        let style: UIAlertController.Style = UIDevice.current.userInterfaceIdiom == .pad ? .alert : .actionSheet
+        let actionSheet = UIAlertController(title: "Choose Option", message: nil, preferredStyle: style)
         
         // Take Photo
         actionSheet.addAction(UIAlertAction(title: "Take Photo", style: .default, handler: { action in
@@ -56,8 +57,8 @@ class MediaPickerHelper: NSObject, UIImagePickerControllerDelegate, UINavigation
     
     func presentCamera(on viewController: UIViewController,isBothSelecred:Bool = false) {
         self.viewController = viewController
-        
-        let actionSheet = UIAlertController(title: "Choose Option", message: nil, preferredStyle: .actionSheet)
+        let style: UIAlertController.Style = UIDevice.current.userInterfaceIdiom == .pad ? .alert : .actionSheet
+        let actionSheet = UIAlertController(title: "Choose Option", message: nil, preferredStyle: style)
         
         // Take Photo
         actionSheet.addAction(UIAlertAction(title: "Take Photo", style: .default, handler: { action in
