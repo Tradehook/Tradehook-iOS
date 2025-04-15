@@ -44,7 +44,8 @@ class RegisterViewController: UIViewController {
     @IBOutlet weak var addressHoldView: UIView!
     @IBOutlet weak var addressTF: UITextField!
     @IBOutlet weak var addressLabel: UILabel!
-    
+    @IBOutlet weak var termsConditionLabel: UILabel!
+
     @IBOutlet weak var abnNumHoldView: UIView!
     @IBOutlet weak var abnNumTF: UITextField!
     @IBOutlet weak var abnNumLabel: UILabel!
@@ -62,6 +63,7 @@ class RegisterViewController: UIViewController {
     //MARK: - Variables
     var userLoginModule = LoginViewModule()
     var addressPostalCode : String = ""
+    var isTermsConditionAccept : Bool = false
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -151,6 +153,17 @@ class RegisterViewController: UIViewController {
         signInLabel.addGestureRecognizer(tapGesture)
         signInLabel.isUserInteractionEnabled = true
         
+        // termsCondition Label
+        let termsAttributedString = NSMutableAttributedString(string: "TERMS_CONDITIONS_STRING".localized)
+        let termsRange = ("TERMS_CONDITIONS_STRING".localized as NSString).range(of: "TERMS_CONDITIONS".localized)
+        let nonTermsRange = ("TERMS_CONDITIONS_STRING".localized as NSString).range(of: "TERMS_CONDITIONS_FIRST_TEXT".localized)
+        termsAttributedString.addAttribute(.foregroundColor, value: UIColor.red, range: termsRange)
+        termsAttributedString.addAttribute(.foregroundColor, value: UIColor.appGrayColor?.cgColor ?? UIColor.black, range: nonTermsRange)
+        termsConditionLabel.attributedText = termsAttributedString
+        let termsTapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTermsConditionsTapOnLabel(_:)))
+        termsConditionLabel.addGestureRecognizer(termsTapGesture)
+        termsConditionLabel.isUserInteractionEnabled = true
+        
         self.firstNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.firstNameErrorLabel.text = "".localized
         
@@ -196,6 +209,16 @@ class RegisterViewController: UIViewController {
     // Function to handle the tap on the label
     @objc func handleTapOnLabel(_ gesture: UITapGestureRecognizer) {
         popViewController()
+    }
+    
+    @objc func handleTermsConditionsTapOnLabel(_ gesture: UITapGestureRecognizer) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
+            return
+        }
+        isTermsConditionAccept = true
+        vc.sourceView = "Register"
+        vc.sideMenuType = .terms
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func hideInfoButtonAction(_ sender: Any) {
@@ -276,6 +299,11 @@ class RegisterViewController: UIViewController {
         emailAddressErrorLabel.text?.isEmpty == false ||
         lastNameErrorLabel.text?.isEmpty == false ||
         firstNameErrorLabel.text?.isEmpty == false  {
+            return
+        }
+        
+        if isTermsConditionAccept == false {
+            self.showAlert(title: "COMEN_ALERT".localized, message: "Please accept terms and condition")
             return
         }
         

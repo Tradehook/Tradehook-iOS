@@ -58,6 +58,9 @@
 "ALREADY_SIGN_IN_MES"                                 = "Already have an Account ? Sign In";
 "COMEN_SIGN_IN"                                       = "Sign In";
 "COMEN_SIGN_IN_FIRST_TEXT"                            = "Already have an Account ?";
+"TERMS_CONDITIONS_STRING"                             = "By clicking on, I agree to the Terms & Conditions";
+"TERMS_CONDITIONS"                                    = "Terms & Conditions";
+"TERMS_CONDITIONS_FIRST_TEXT"                         = "By clicking on, I agree to the";
 "COMEN_ADD_POST"                                      = "Add Post";
 "COMEN_SAVE"                                          = "Save";
 "COMEN_EDIT"                                          = "Edit Post";

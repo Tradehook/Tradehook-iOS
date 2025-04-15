@@ -17,7 +17,8 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
     var sideMenuType : SideMenuWebViewOption = .terms
     var webView: WKWebView!
     var urlString = "https://tradehook.com.au"
-    
+    var sourceView = ""
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -60,10 +61,14 @@ class WebViewConrtoller: UIViewController,WKNavigationDelegate {
     
     
     @IBAction func backButtonAction(_ sender: Any) {
-        for controller in self.navigationController!.viewControllers as Array {
-            if controller.isKind(of: TabbarViewController.self) {
-                self.navigationController!.popToViewController(controller, animated: true)
-                break
+        if sourceView == "Register" {
+            self.navigationController?.popViewController(animated: true)
+        } else {
+            for controller in self.navigationController!.viewControllers as Array {
+                if controller.isKind(of: TabbarViewController.self) {
+                    self.navigationController!.popToViewController(controller, animated: true)
+                    break
+                }
             }
         }
     }
