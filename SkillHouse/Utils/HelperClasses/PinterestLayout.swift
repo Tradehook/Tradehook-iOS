@@ -39,7 +39,7 @@ class PinterestLayout: UICollectionViewFlowLayout {
         for item in 0..<collectionView.numberOfItems(inSection: 0) {
             let indexPath = IndexPath(item: item, section: 0)
 
-            let photoHeight: CGFloat = (item % 2 == 0) ? 200 : 250 // example height logic
+            let photoHeight: CGFloat = (item % 2 == 0) ? (UIDevice.current.userInterfaceIdiom == .pad ? 275 : 200) : (UIDevice.current.userInterfaceIdiom == .pad ? 325 : 250) // example height logic
             let height = cellPadding * 2 + photoHeight
             let frame = CGRect(x: xOffset[column], y: yOffset[column], width: columnWidth, height: height)
             let insetFrame = frame.insetBy(dx: cellPadding, dy: cellPadding)

@@ -43,7 +43,9 @@ class PostTableViewCell: UITableViewCell {
     @IBOutlet weak var companyDetailHoldView: UIView!
     @IBOutlet weak var companyDetailLabel: UILabel!
     @IBOutlet weak var companyProfileImageView: UIImageView!
-    
+    @IBOutlet weak var postHoldImageViewHeight : NSLayoutConstraint!
+    @IBOutlet weak var postHoldViewHeight : NSLayoutConstraint!
+
     var homeFeedDetails = HomeFeedDetailsModel()
     var indexPath = IndexPath()
     var delegate:PostDetailsDelegate?
@@ -60,6 +62,8 @@ class PostTableViewCell: UITableViewCell {
     }
     
     func setupUIForCell(){
+        postHoldViewHeight.constant = UIDevice.current.userInterfaceIdiom == .pad ? 600 : 450
+        postHoldImageViewHeight.constant = UIDevice.current.userInterfaceIdiom == .pad ? 450 : 300
         postWorkTypeHoldView.layer.cornerRadius = postWorkTypeHoldView.frame.height / 2
         userProfileImageView.layer.cornerRadius = userProfileImageView.frame.height / 2
         companyProfileImageView.layer.cornerRadius = companyProfileImageView.frame.height / 2

@@ -885,6 +885,7 @@
                         <outlet property="jobStatusTypeLabel" destination="qgB-cd-fkV" id="jch-xM-Y62"/>
                         <outlet property="locationLabel" destination="sfd-UW-iPG" id="PQ4-BG-aIi"/>
                         <outlet property="mapHoldView" destination="mhT-Rk-N4o" id="br8-C7-bJg"/>
+                        <outlet property="mapHoldViewHeight" destination="nds-cW-bvQ" id="qYb-ke-VDr"/>
                         <outlet property="messageButton" destination="wJc-fn-Y8V" id="ekb-38-Mio"/>
                         <outlet property="noEmployessLabel" destination="THb-Uh-XNd" id="iTy-Lp-h7t"/>
                         <outlet property="noEmployessValueLabel" destination="gFq-Ja-plD" id="9Ps-CG-RzZ"/>

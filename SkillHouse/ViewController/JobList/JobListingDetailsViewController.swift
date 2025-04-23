@@ -69,7 +69,8 @@ class JobListingDetailsViewController: UIViewController {
     @IBOutlet weak var rejectButton: UIButton!
     
     @IBOutlet weak var mapHoldView: GMSMapView!
-    
+    @IBOutlet weak var mapHoldViewHeight : NSLayoutConstraint!
+
     @IBOutlet weak var jobDescripationHoldView: UIView!
     @IBOutlet weak var jobDescriptionLabel: UILabel!
     @IBOutlet weak var jobDescripationValueLabel: UILabel!
@@ -85,6 +86,8 @@ class JobListingDetailsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        mapHoldViewHeight.constant = UIDevice.current.userInterfaceIdiom == .pad ? 400 : 200
         if jobId == 0 {
             setupUI()
         } else {

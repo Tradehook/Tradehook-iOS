@@ -440,7 +440,9 @@
                 <outlet property="moreButton" destination="FlG-jx-Bie" id="4BF-ZI-0IE"/>
                 <outlet property="pageController" destination="Kkk-gx-GIi" id="KFi-5a-UpI"/>
                 <outlet property="postDescriptionLabel" destination="UvS-nA-8gK" id="uyH-ea-jkT"/>
+                <outlet property="postHoldImageViewHeight" destination="MPw-gC-Arb" id="Hi5-g0-lVz"/>
                 <outlet property="postHoldView" destination="e5Z-su-OG0" id="sld-zy-7FE"/>
+                <outlet property="postHoldViewHeight" destination="yFX-Wx-2Dp" id="Dkt-9c-JuA"/>
                 <outlet property="postImageHoldView" destination="DZE-qK-w4h" id="mVE-UP-UhS"/>
                 <outlet property="postPhotoGridCollectionView" destination="x4D-TJ-5kC" id="Gc4-57-zTL"/>
                 <outlet property="postTimeLabel" destination="sKk-jF-aCp" id="dQJ-fq-0wJ"/>
@@ -458,7 +460,7 @@
         <image name="ic_dots" width="15" height="3"/>
         <image name="ic_like" width="24" height="24"/>
         <image name="ic_location_pin_blue" width="11" height="14"/>
-        <image name="ic_profile" width="65" height="65"/>
+        <image name="ic_profile" width="300" height="300"/>
         <image name="ic_share" width="24" height="24"/>
         <image name="ic_unlike" width="24" height="24"/>
         <namedColor name="AppBlue">
