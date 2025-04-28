@@ -234,9 +234,18 @@ class JobListingDetailsViewController: UIViewController {
         } else if jobDetails.status == "Ongoing" {
             if isCurrentDateTimeGreaterThan4PM(receivedDateString: jobDetails.end_date ?? "") {
                 applyWorkButton.setTitle("COMEN_MARK_COMPLETED".localized, for: .normal)
+                if jobDetails.is_marked_complete == 1 {
+                    applyWorkButton.isHidden = true
+                } else {
+                    applyWorkButton.isHidden = false
+                }
                 if jobDetails.is_job_extended == 1 {
                     self.jobExtensionView.isHidden = false
-                    jobExtensionLabel.text = "COMEN_EXTEND".localized
+//                    jobExtensionLabel.text = "COMEN_EXTEND".localized
+
+                    let enddateString = jobDetails.entended_date?.getFormattedDate(date_string: jobDetails.entended_date ?? "", resultDateFormat: "dd MMM yyyy") ?? ""
+                    let messageString = "\(jobDetails.agency?.agency_name ?? "") has extended the work at \(jobDetails.location ?? "") to \(enddateString)."
+                    jobExtensionLabel.text = messageString
                 } else {
                     self.jobExtensionView.isHidden = true
                 }
@@ -244,7 +253,11 @@ class JobListingDetailsViewController: UIViewController {
                 applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
                 if jobDetails.is_job_extended == 1 {
                     self.jobExtensionView.isHidden = false
-                    jobExtensionLabel.text = "COMEN_EXTEND".localized
+//                    jobExtensionLabel.text = "COMEN_EXTEND".localized
+
+                    let enddateString = jobDetails.entended_date?.getFormattedDate(date_string: jobDetails.entended_date ?? "", resultDateFormat: "dd MMM yyyy") ?? ""
+                    let messageString = "\(jobDetails.agency?.agency_name ?? "") has extended the work at \(jobDetails.location ?? "") to \(enddateString)."
+                    jobExtensionLabel.text = messageString
                 } else {
                     self.jobExtensionView.isHidden = true
                 }
@@ -255,6 +268,16 @@ class JobListingDetailsViewController: UIViewController {
             applyWorkButton.setTitle("COMEN_WITHDROW".localized, for: .normal)
             messageButton.isHidden = false
             reportButton.isHidden = true
+            if jobDetails.is_job_extended == 1 {
+                self.jobExtensionView.isHidden = false
+//                    jobExtensionLabel.text = "COMEN_EXTEND".localized
+
+                let enddateString = jobDetails.entended_date?.getFormattedDate(date_string: jobDetails.entended_date ?? "", resultDateFormat: "dd MMM yyyy") ?? ""
+                let messageString = "\(jobDetails.agency?.agency_name ?? "") has extended the work at \(jobDetails.location ?? "") to \(enddateString)."
+                jobExtensionLabel.text = messageString
+            } else {
+                self.jobExtensionView.isHidden = true
+            }
         } else if jobDetails.status == "Completed" {
             if jobDetails.has_rated == true {
                 self.messageButton.isHidden = false
@@ -268,7 +291,12 @@ class JobListingDetailsViewController: UIViewController {
                 reportButton.isHidden = false
                 reportLeadingConts.constant = 23
             }
+        } else if jobDetails.status == "Cancelled" {
+            applyWorkButton.isHidden = true
+            messageButton.isHidden = true
+            reportButton.isHidden = true
         }
+        
         
         // Withdrow Setup
         self.withdrowJobHoldView.layer.cornerRadius = 10
@@ -585,6 +613,8 @@ class JobListingDetailsViewController: UIViewController {
             if data?.status ?? false {
                 self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
                     self.jobExtensionView.isHidden = true
+                    self.applyWorkButton.isHidden = true
+                    self.applyWorkButtonHeightConts.constant = self.applyWorkButton.isHidden == true ? 0 : 48
                 }
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )

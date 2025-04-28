@@ -330,7 +330,8 @@ class AddPostViewController: UIViewController {
             if data?.status ?? false {
                 self.addPostButton.isUserInteractionEnabled = true
                 self.freshPostDetailsSetup()
-                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized) {
+//                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_ADDED_SUCCESS".localized) {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "COMEN_POST_ADDED_SUCCESS".localized) {
                     if self.isEditScreenToMove == false {
                         moveToHome?()
                     } else {
@@ -367,7 +368,8 @@ class AddPostViewController: UIViewController {
                 if let homeFeed = data?.data {
                     self.setPostDetails(homeFeed: homeFeed)
                 }
-                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_UPDATE_SUCCESS".localized ) {
+//                self.showAlert(title: "COMEN_SUCCESS".localized, message: "COMEN_POST_UPDATE_SUCCESS".localized ) {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "COMEN_POST_UPDATE_SUCCESS".localized ) {
                     if self.isEditScreenToMove == false {
                         moveToHome?()
                     } else {
@@ -981,7 +983,7 @@ extension AddPostViewController: PHPickerViewControllerDelegate {
         if fileSize > 25 * 1024 * 1024 {
             DispatchQueue.main.async {
                 hideLoader()
-                self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 25 MB. Please select a smaller file.")
+                self.showAlert(title: "COMEN_ALERT".localized , message: "VIDEO_SIZE_LIMIT_ERROR".localized)
             }
             completion(false, nil) // Call completion with failure
             return

@@ -109,11 +109,14 @@ class NotificationViewController: UIViewController {
             // Move to Work Module
             popViewController()
             moveToWorkTab?()
-        case NotificationType.agencyEndorsementPost.rawValue,  NotificationType.postComment.rawValue, NotificationType.postLike.rawValue, NotificationType.postCommentLike.rawValue:
+        case NotificationType.agencyEndorsementPost.rawValue, NotificationType.EndorsementAccepted.rawValue, NotificationType.EndorsementRejected.rawValue, NotificationType.EndorsementComment.rawValue,  NotificationType.EndorsementPostLike.rawValue, NotificationType.postComment.rawValue, NotificationType.postLike.rawValue, NotificationType.postCommentLike.rawValue:
             guard let vc = self.loadViewController(Storyboard: .home, ViewController: .PostDetailsViewController) as? PostDetailsViewController else {
                 return
             }
             vc.postId = id ?? 0
+            if type == NotificationType.EndorsementComment.rawValue || type == NotificationType.postCommentLike.rawValue || type == NotificationType.postComment.rawValue {
+                vc.postCommentActivity = "YES"
+            }
             self.navigationController?.pushViewController(vc, animated: true)
         case NotificationType.sendFriendRequest.rawValue :
             // Move to Friend Request

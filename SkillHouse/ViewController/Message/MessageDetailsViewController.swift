@@ -595,7 +595,7 @@ extension MessageDetailsViewController: MediaPickerDelegate {
         if fileSize > 25 * 1024 * 1024 {
             DispatchQueue.main.async {
                 hideLoader()
-                self.showAlert(title: "COMEN_ALERT".localized , message: "The video file is larger than 25 MB. Please select a smaller file.")
+                self.showAlert(title: "COMEN_ALERT".localized , message: "VIDEO_SIZE_LIMIT_ERROR".localized)
             }
             completion(false, nil) // Call completion with failure
             return

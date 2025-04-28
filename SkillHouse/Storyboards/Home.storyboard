@@ -1494,7 +1494,7 @@
                                         <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jK4-tW-ee4">
-                                                <rect key="frame" x="24" y="856" width="392" height="48"/>
+                                                <rect key="frame" x="16" y="856" width="196" height="48"/>
                                                 <color key="backgroundColor" name="AppBlue"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="48" id="yod-Aj-U9p"/>
@@ -1505,7 +1505,22 @@
                                                     <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 </state>
                                                 <connections>
-                                                    <action selector="endrosePostButtonAction:" destination="DNH-Vj-kga" eventType="touchUpInside" id="Vtd-f5-EmC"/>
+                                                    <action selector="endorsePostButtonAction:" destination="DNH-Vj-kga" eventType="touchUpInside" id="h4b-ds-uHO"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="W5P-9g-lTq">
+                                                <rect key="frame" x="228" y="856" width="196" height="48"/>
+                                                <color key="backgroundColor" red="0.94509803920000002" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="pqr-Y6-tcG"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" name="ProximaNova-Bold" family="Proxima Nova" pointSize="18"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <connections>
+                                                    <action selector="rejectEndorsePostButtonAction:" destination="DNH-Vj-kga" eventType="touchUpInside" id="hec-wY-RKz"/>
                                                 </connections>
                                             </button>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OQ5-zB-lXy">
@@ -1818,15 +1833,18 @@
                                         </subviews>
                                         <color key="backgroundColor" name="LightGray"/>
                                         <constraints>
+                                            <constraint firstAttribute="bottom" secondItem="W5P-9g-lTq" secondAttribute="bottom" constant="52" id="0F0-xc-GGC"/>
                                             <constraint firstItem="Vsf-4e-wMo" firstAttribute="top" secondItem="NNV-Sb-F26" secondAttribute="top" constant="65" id="C6O-4K-y5e"/>
-                                            <constraint firstItem="jK4-tW-ee4" firstAttribute="leading" secondItem="NNV-Sb-F26" secondAttribute="leading" constant="24" id="Dga-C0-llx"/>
+                                            <constraint firstItem="jK4-tW-ee4" firstAttribute="leading" secondItem="NNV-Sb-F26" secondAttribute="leading" constant="16" id="Dga-C0-llx"/>
                                             <constraint firstItem="jK4-tW-ee4" firstAttribute="top" secondItem="OQ5-zB-lXy" secondAttribute="bottom" id="I0U-cT-Ksg"/>
                                             <constraint firstAttribute="trailing" secondItem="OQ5-zB-lXy" secondAttribute="trailing" id="LVc-d5-ESH"/>
                                             <constraint firstItem="OQ5-zB-lXy" firstAttribute="leading" secondItem="NNV-Sb-F26" secondAttribute="leading" id="ND7-Kq-S8h"/>
-                                            <constraint firstAttribute="trailing" secondItem="jK4-tW-ee4" secondAttribute="trailing" constant="24" id="RN4-gi-udx"/>
+                                            <constraint firstAttribute="centerX" secondItem="jK4-tW-ee4" secondAttribute="trailing" constant="8" id="RN4-gi-udx"/>
+                                            <constraint firstItem="W5P-9g-lTq" firstAttribute="leading" secondItem="NNV-Sb-F26" secondAttribute="centerX" constant="8" id="TnF-v7-8Kx"/>
                                             <constraint firstItem="OQ5-zB-lXy" firstAttribute="top" secondItem="NNV-Sb-F26" secondAttribute="top" id="Ue8-ip-S1A"/>
                                             <constraint firstItem="Vsf-4e-wMo" firstAttribute="leading" secondItem="NNV-Sb-F26" secondAttribute="leading" constant="30" id="b3w-WR-b5k"/>
                                             <constraint firstAttribute="bottom" secondItem="jK4-tW-ee4" secondAttribute="bottom" constant="52" id="kQP-3J-XGJ"/>
+                                            <constraint firstAttribute="trailing" secondItem="W5P-9g-lTq" secondAttribute="trailing" constant="16" id="mWm-Bq-VW4"/>
                                         </constraints>
                                     </view>
                                 </subviews>
@@ -2008,7 +2026,7 @@
                         <outlet property="connectionsHoldView" destination="jTy-Yc-Ra7" id="HhB-kt-A3R"/>
                         <outlet property="connectionsInnerView" destination="Fed-b7-Jia" id="sf8-tT-6ff"/>
                         <outlet property="descriptionHeightConts" destination="bzn-ep-yvM" id="S1e-gR-ldf"/>
-                        <outlet property="endrosePostButton" destination="jK4-tW-ee4" id="iQ4-9M-V0a"/>
+                        <outlet property="endorsePostButton" destination="jK4-tW-ee4" id="lEv-rb-Ph8"/>
                         <outlet property="errorLabel" destination="94h-eX-reU" id="Yvi-Sk-t1m"/>
                         <outlet property="likeButton" destination="pC7-oP-Bxs" id="sKb-kX-X1W"/>
                         <outlet property="locationBottomView" destination="CiE-rF-A5u" id="Vho-JJ-Bk3"/>
@@ -2023,6 +2041,7 @@
                         <outlet property="postUserNameLabel" destination="LoU-HC-TQs" id="RrS-ye-o6z"/>
                         <outlet property="postUserProfileImageView" destination="8a8-Lh-Rrr" id="7IV-l3-UVr"/>
                         <outlet property="profileView" destination="Wqu-J8-TtU" id="rtr-4z-RHJ"/>
+                        <outlet property="rejectEndorsePostButton" destination="W5P-9g-lTq" id="l4O-VO-IS5"/>
                         <outlet property="sendMessageButton" destination="NXi-RV-kdw" id="Aam-kh-Tkv"/>
                         <outlet property="shareButton" destination="XE8-ug-eVQ" id="xL8-lj-bE3"/>
                         <outlet property="workTypeHoldView" destination="E0J-Of-Y48" id="Ouk-Oa-AHb"/>

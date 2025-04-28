@@ -75,8 +75,8 @@
 "COMEN_TRADE_EXPERIENCE_CERTIFICATE_UPDATE"           = "Update Other certificates";
 "COMEN_EDIT_PROFILE"                                  = "Edit Picture";
 "COMEN_SUCCESS"                                       = "Success";
-"COMEN_POST_ADDED_SUCCESS"                            = "Post Added Successfully";
-"COMEN_POST_UPDATE_SUCCESS"                           = "Post Update Successfully";
+"COMEN_POST_ADDED_SUCCESS"                            = "Post added Successfully";
+"COMEN_POST_UPDATE_SUCCESS"                           = "Post updated Successfully";
 "COMAN_ERROR"                                         = "Alert";
 "COMAN_ADD_MORE"                                      = "Add more";
 
@@ -156,7 +156,8 @@
 "UPCOMING"                                            = "Upcoming";
 "NEW"                                                 = "Applied";
 "COMPLATED"                                           = "Completed";
-"ENDROSE_POST"                                        = "Endrose Post";
+"ENDORSE_POST"                                        = "Endorse Post";
+"REJECT_ENDORSE_POST"                                 = "Reject";
 "SEARCH_PLACEHOLDER"                                  = "Search job";
 "SEARCH_CONNECTION_PLACEHOLDER"                       = "Search Connection";
 "ADD_CONNECTION_MESSAGE"                              = "Hey add me to your friend list !";
@@ -235,3 +236,6 @@
 "JOB_NEED_TO_COMPLATED"                               = "You have not marked as completed for completed job. Please do it";
 "SEARCH_FOR_A_CATEGORY"                               = "Search for a skill category";
 "SAVE_SKILL"                                          = "Save preferences";
+
+"VIDEO_SIZE_LIMIT_ERROR"                              = "The video file is larger than 25 MB. Please select a smaller file.";
+"TERMS_AND_CONDITION_ERROR"                           = "Please accept terms and condition";

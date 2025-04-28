@@ -303,7 +303,7 @@ class RegisterViewController: UIViewController {
         }
         
         if isTermsConditionAccept == false {
-            self.showAlert(title: "COMEN_ALERT".localized, message: "Please accept terms and condition")
+            self.showAlert(title: "COMEN_ALERT".localized, message: "TERMS_AND_CONDITION_ERROR".localized)
             return
         }
         

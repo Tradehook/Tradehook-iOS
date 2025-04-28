@@ -41,10 +41,12 @@ struct JobListDetails: Codable {
     var image: String?
     var status: String?
     var is_applied: Int?
+    var is_marked_complete: Int?
     var skill_category: String?
     var agency: JobDetailsAgency?
     var has_rated: Bool?
     var is_job_extended: Int?
+    var entended_date: String?
 }
 
 struct JobDetailsAgency : Codable {

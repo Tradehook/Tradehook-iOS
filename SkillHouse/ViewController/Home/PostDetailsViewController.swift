@@ -28,9 +28,10 @@ class PostDetailsViewController: UIViewController {
     @IBOutlet weak var workTypeHoldView: UIView!
     @IBOutlet weak var workTypeLabel: UILabel!
     @IBOutlet weak var postImagesHoldView: UIView!
-    @IBOutlet weak var endrosePostButton: UIButton!
+    @IBOutlet weak var endorsePostButton: UIButton!
     @IBOutlet weak var locationHoldView: UIView!
     @IBOutlet weak var locationBottomView: UIView!
+    @IBOutlet weak var rejectEndorsePostButton: UIButton!
     
     @IBOutlet weak var connectionsHoldView: UIView!
     @IBOutlet weak var connectionsClearView: UIView!
@@ -49,6 +50,7 @@ class PostDetailsViewController: UIViewController {
     var delegate:PostDetailsViewControllerDeleaget?
     var postId = 0
     var sourceView: String = ""
+    var postCommentActivity: String = ""
     var selectedPostIndex : Int? = nil
     var selectedConnections : [UsersListInfo] = []
 
@@ -58,17 +60,22 @@ class PostDetailsViewController: UIViewController {
             setupUI()
         } else {
             if sourceView == "Profile" {
-                self.endrosePostButton.isHidden = true
+                self.endorsePostButton.isHidden = true
+                self.rejectEndorsePostButton.isHidden = true
             } else {
-                self.endrosePostButton.isHidden = false
+                self.endorsePostButton.isHidden = false
+                self.rejectEndorsePostButton.isHidden = false
             }
             postDetailsAPIs(postId: postId)
         }
     }
     
     func setupUI () {
-        self.endrosePostButton.setTitle("ENDROSE_POST".localized, for: .normal)
-        self.endrosePostButton.layer.cornerRadius = self.endrosePostButton.frame.height / 2
+        self.endorsePostButton.setTitle("ENDORSE_POST".localized, for: .normal)
+        self.endorsePostButton.layer.cornerRadius = self.endorsePostButton.frame.height / 2
+        self.rejectEndorsePostButton.setTitle("REJECT_ENDORSE_POST".localized, for: .normal)
+        self.rejectEndorsePostButton.layer.cornerRadius = self.rejectEndorsePostButton.frame.height / 2
+        
         self.workTypeHoldView.layer.cornerRadius = self.workTypeHoldView.frame.height / 2
         self.postUserProfileImageView.layer.cornerRadius = self.postUserProfileImageView.frame.height / 2
         self.postMediaCollectionView.delegate = self
@@ -162,12 +169,15 @@ class PostDetailsViewController: UIViewController {
         
         if homeFeedDetails.post?.is_tagged == true && homeFeedDetails.post?.is_owner == false {
             if self.homeFeedDetails.post?.is_endorsement == true {
-                self.endrosePostButton.isHidden = true
+                self.endorsePostButton.isHidden = true
+                self.rejectEndorsePostButton.isHidden = true
             } else {
-                self.endrosePostButton.isHidden = false
+                self.endorsePostButton.isHidden = false
+                self.rejectEndorsePostButton.isHidden = false
             }
         } else {
-            self.endrosePostButton.isHidden = true
+            self.endorsePostButton.isHidden = true
+            self.rejectEndorsePostButton.isHidden = true
         }
 //
         connectionSearchTF.delegate = self
@@ -177,6 +187,18 @@ class PostDetailsViewController: UIViewController {
         DispatchQueue.main.async {
             self.descriptionHeightConts.constant = self.calculateLabelHeight(text: self.postDescripationTextView.text ?? "", font: self.postDescripationTextView.font ?? UIFont(), width: self.postDescripationTextView.frame.size.width)
             self.view.layoutIfNeeded()
+            
+            if self.postCommentActivity == "YES" {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .CommentViewController) as? CommentViewController else {
+                    return
+                }
+                vc.modalPresentationStyle = .overFullScreen
+                vc.modalTransitionStyle = .coverVertical
+                if let postId = self.homeFeedDetails.post?.id {
+                    vc.postId = postId
+                }
+                self.present(vc, animated: false, completion: nil)
+            }
         }
     }
     
@@ -210,12 +232,13 @@ class PostDetailsViewController: UIViewController {
     // PostDetails APIs
     func setEndorsement(postId:Int,status:Int){
         showLoder()
-        var param = ["post_id":postId,"status":status]
+        let param = ["post_id":postId,"status":status]
         postViewModule.setEndorsement(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
                 self.homeFeedDetails.post?.is_endorsement = true
-                self.endrosePostButton.isHidden = true
+                self.endorsePostButton.isHidden = true
+                self.rejectEndorsePostButton.isHidden = true
             }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
@@ -298,11 +321,20 @@ class PostDetailsViewController: UIViewController {
         popViewController()
     }
     
-    @IBAction func endrosePostButtonAction(_ sender: Any) {
+    @IBAction func endorsePostButtonAction(_ sender: Any) {
         if postId == 0 {
             setEndorsement(postId: homeFeedDetails.post?.id ?? 0, status: 1)
         } else {
             setEndorsement(postId: postId, status: 1)
+        }
+        
+    }
+    
+    @IBAction func rejectEndorsePostButtonAction(_ sender: Any) {
+        if postId == 0 {
+            setEndorsement(postId: homeFeedDetails.post?.id ?? 0, status: 2)
+        } else {
+            setEndorsement(postId: postId, status: 2)
         }
         
     }
