@@ -24,10 +24,12 @@ class ContextualFilterView: UIView {
     @IBOutlet weak var layoutLabel: UILabel!
     @IBOutlet weak var filterLabel: UILabel!
     @IBOutlet var contentView: UIView!
+    @IBOutlet weak var clearFilterButton: UIButton!
     @IBOutlet weak var filterCollectionView: UICollectionView!
     
     var dismiss:()->Void = {}
     var filterTapped:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
+    var clearFilterTapped:(Bool,[FatchSettingSubInfo])->Void = {_,_ in }
     var skillId = 0
     var experienceId = 0
     var delegate : ContextualFilterViewDelegate?
@@ -79,7 +81,7 @@ class ContextualFilterView: UIView {
         self.mapViewLabel.font = UIFont().regular(for: FontSize.size_16)
         self.listViewLabel.font = UIFont().regular(for: FontSize.size_16)
         self.skillCategoryLabel.font = UIFont().regular(for: FontSize.size_16)
-        
+        self.clearFilterButton.titleLabel?.font = UIFont().regular(for: FontSize.size_16)
         // Create the collection view layout
         let layout = LeftAlignedFlowLayout()
         layout.minimumLineSpacing = 10
@@ -105,6 +107,16 @@ class ContextualFilterView: UIView {
     
     @IBAction func mapButtonAction(_ sender: Any) {
         delegate?.tappedMap()
+    }
+    
+    @IBAction func clearFilterButtonAction(_ sender: Any) {
+        if var skills = userLoginModule.fetchSettingDetails.data?.skills {
+            for i in skills.indices {
+                skills[i].isSelected = false
+            }
+            userLoginModule.fetchSettingDetails.data?.skills = skills
+        }
+        clearFilterTapped(isMapSelected,[FatchSettingSubInfo]())
     }
     
     @IBAction func dismissTapped(_ sender: UIButton) {

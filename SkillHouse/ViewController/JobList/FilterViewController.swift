@@ -25,7 +25,15 @@ class FilterViewController: UIViewController {
         self.filterView.mapAddressLabel.text = self.locationAddress
         self.filterView.dismiss = dismissView
         self.filterView.filterTapped = moveToFilterApplied
+        self.filterView.clearFilterTapped = moveToClearFilterApplied
         self.filterView.delegate = self
+        
+        let selectedSkills = userLoginModule.fetchSettingDetails.data?.skills?.filter( { $0.isSelected == true }) ?? [FatchSettingSubInfo]()
+        if self.locationAddress == "" && selectedSkills.count == 0 {
+            self.filterView.clearFilterButton.isHidden = true
+        } else {
+            self.filterView.clearFilterButton.isHidden = false
+        }
     }
     
     func moveToFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
@@ -33,6 +41,17 @@ class FilterViewController: UIViewController {
             self.filterView.mapAddressLabel.text = self.locationAddress
             filterTypeHandlerAndPresent(isMap, skills, self.coordinates, self.locationAddress)
         }
+    }
+    func moveToClearFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
+        self.filterView.mapAddressLabel.text = ""
+        self.locationAddress = ""
+        dismissAllPresentedControllers {
+            let clearCoordinates = Coordinates()
+            filterTypeHandlerAndPresent(isMap, skills, clearCoordinates, "")
+        }
+//        self.coordinates = Coordinates()
+//        self.filterView.clearFilterButton.isHidden = true
+//        self.filterView.filterCollectionView.reloadData()
     }
 }
 

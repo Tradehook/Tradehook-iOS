@@ -21,6 +21,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ContextualFilterView" customModule="SkillHouse" customModuleProvider="target">
             <connections>
                 <outlet property="applyFilter" destination="dGj-6e-XTK" id="5fT-xn-lVj"/>
+                <outlet property="clearFilterButton" destination="oxp-IK-iXA" id="ea3-q2-VWs"/>
                 <outlet property="contentView" destination="H2x-1x-jaZ" id="pmF-js-UFd"/>
                 <outlet property="filterCollectionView" destination="qrO-Uw-TcP" id="dhv-HO-IyX"/>
                 <outlet property="filterLabel" destination="N9Q-0C-A53" id="aoA-LR-QqY"/>
@@ -67,8 +68,21 @@
                     <color key="textColor" name="DarkGray"/>
                     <nil key="highlightedColor"/>
                 </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oxp-IK-iXA">
+                    <rect key="frame" x="438" y="112" width="96" height="26"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="26" id="SZh-sF-etb"/>
+                    </constraints>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" title="Clear Filters">
+                        <color key="titleColor" systemColor="viewFlipsideBackgroundColor"/>
+                    </state>
+                    <connections>
+                        <action selector="clearFilterButtonAction:" destination="-1" eventType="touchUpInside" id="s3u-ZI-rfV"/>
+                    </connections>
+                </button>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YZR-sb-knQ">
-                    <rect key="frame" x="22" y="148" width="506" height="40"/>
+                    <rect key="frame" x="22" y="153" width="506" height="40"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="wIw-D6-rTO">
                             <rect key="frame" x="0.0" y="0.0" width="506" height="40"/>
@@ -214,21 +228,23 @@
                 <constraint firstItem="zrs-DE-sH1" firstAttribute="leading" secondItem="Bu4-24-zwM" secondAttribute="leading" id="AJb-CL-SZ2"/>
                 <constraint firstItem="jB0-u2-FfR" firstAttribute="leading" secondItem="N9Q-0C-A53" secondAttribute="leading" id="AqE-1A-gGz"/>
                 <constraint firstItem="N9Q-0C-A53" firstAttribute="top" secondItem="JVJ-K1-RnX" secondAttribute="top" constant="18" id="C7r-K7-DOK"/>
-                <constraint firstItem="Bu4-24-zwM" firstAttribute="top" secondItem="wIw-D6-rTO" secondAttribute="bottom" constant="20" id="DcE-rP-kPw"/>
+                <constraint firstItem="Bu4-24-zwM" firstAttribute="top" secondItem="wIw-D6-rTO" secondAttribute="bottom" constant="15" id="DcE-rP-kPw"/>
                 <constraint firstItem="jB0-u2-FfR" firstAttribute="top" secondItem="N9Q-0C-A53" secondAttribute="bottom" constant="20" id="GFt-cD-XRf"/>
                 <constraint firstItem="4Sj-at-2Lo" firstAttribute="centerY" secondItem="N9Q-0C-A53" secondAttribute="centerY" id="HgB-Z1-0OE"/>
                 <constraint firstItem="qrO-Uw-TcP" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="16" id="Hxc-mV-Vf5"/>
                 <constraint firstItem="emx-ZB-Wps" firstAttribute="centerY" secondItem="P8J-RR-5zG" secondAttribute="centerY" id="IRG-oN-kxQ"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="dGj-6e-XTK" secondAttribute="trailing" constant="16" id="MfH-zC-IZ8"/>
-                <constraint firstItem="P8J-RR-5zG" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="N9Q-0C-A53" secondAttribute="trailing" constant="20" id="VZ2-VT-9zG"/>
+                <constraint firstItem="oxp-IK-iXA" firstAttribute="top" secondItem="4Sj-at-2Lo" secondAttribute="bottom" constant="15.5" id="NLN-ss-Jqp"/>
+                <constraint firstItem="P8J-RR-5zG" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="N9Q-0C-A53" secondAttribute="trailing" constant="30" id="VZ2-VT-9zG"/>
                 <constraint firstItem="Bu4-24-zwM" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="20" id="VnH-BI-lKr"/>
                 <constraint firstItem="YZR-sb-knQ" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="22" id="YTx-YT-A9Z"/>
                 <constraint firstItem="N9Q-0C-A53" firstAttribute="leading" secondItem="JVJ-K1-RnX" secondAttribute="leading" constant="16" id="Z5n-Vn-7XP"/>
                 <constraint firstItem="dGj-6e-XTK" firstAttribute="top" secondItem="qrO-Uw-TcP" secondAttribute="bottom" constant="20" id="am7-W4-nZj"/>
-                <constraint firstItem="YZR-sb-knQ" firstAttribute="top" secondItem="jB0-u2-FfR" secondAttribute="bottom" constant="10" id="cor-5C-agF"/>
+                <constraint firstItem="YZR-sb-knQ" firstAttribute="top" secondItem="jB0-u2-FfR" secondAttribute="bottom" constant="15" id="cor-5C-agF"/>
                 <constraint firstItem="emx-ZB-Wps" firstAttribute="leading" secondItem="P8J-RR-5zG" secondAttribute="trailing" constant="7" id="dAj-aQ-JNQ"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="4Sj-at-2Lo" secondAttribute="trailing" constant="28" id="ePJ-06-1Pc"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="qrO-Uw-TcP" secondAttribute="trailing" constant="16" id="eic-Ei-AQ3"/>
+                <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="oxp-IK-iXA" secondAttribute="trailing" constant="16" id="haD-5e-lKk"/>
                 <constraint firstItem="zrs-DE-sH1" firstAttribute="top" secondItem="Bu4-24-zwM" secondAttribute="bottom" constant="13" id="lyG-6R-APT"/>
                 <constraint firstItem="JVJ-K1-RnX" firstAttribute="trailing" secondItem="YZR-sb-knQ" secondAttribute="trailing" constant="22" id="pJp-FF-ueK"/>
                 <constraint firstItem="P8J-RR-5zG" firstAttribute="centerY" secondItem="4Sj-at-2Lo" secondAttribute="centerY" id="ucK-lJ-vsj"/>
@@ -255,6 +271,9 @@
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="viewFlipsideBackgroundColor">
+            <color red="0.12156862745098039" green="0.12941176470588237" blue="0.14117647058823529" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
