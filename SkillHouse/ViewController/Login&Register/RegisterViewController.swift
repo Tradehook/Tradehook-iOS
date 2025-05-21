@@ -45,6 +45,7 @@ class RegisterViewController: UIViewController {
     @IBOutlet weak var addressTF: UITextField!
     @IBOutlet weak var addressLabel: UILabel!
     @IBOutlet weak var termsConditionLabel: UILabel!
+    @IBOutlet weak var termsConditionButton: UIButton!
 
     @IBOutlet weak var abnNumHoldView: UIView!
     @IBOutlet weak var abnNumTF: UITextField!
@@ -154,15 +155,24 @@ class RegisterViewController: UIViewController {
         signInLabel.isUserInteractionEnabled = true
         
         // termsCondition Label
-        let termsAttributedString = NSMutableAttributedString(string: "TERMS_CONDITIONS_STRING".localized)
-        let termsRange = ("TERMS_CONDITIONS_STRING".localized as NSString).range(of: "TERMS_CONDITIONS".localized)
-        let nonTermsRange = ("TERMS_CONDITIONS_STRING".localized as NSString).range(of: "TERMS_CONDITIONS_FIRST_TEXT".localized)
-        termsAttributedString.addAttribute(.foregroundColor, value: UIColor.red, range: termsRange)
-        termsAttributedString.addAttribute(.foregroundColor, value: UIColor.appGrayColor?.cgColor ?? UIColor.black, range: nonTermsRange)
-        termsConditionLabel.attributedText = termsAttributedString
-        let termsTapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTermsConditionsTapOnLabel(_:)))
-        termsConditionLabel.addGestureRecognizer(termsTapGesture)
+        let fullText = "TERMS_CONDITIONS_STRING".localized
+        let termsText = "TERMS_CONDITIONS".localized
+        let prefixText = "TERMS_CONDITIONS_FIRST_TEXT".localized
+
+        let attributedStringTerms = NSMutableAttributedString(string: fullText)
+
+        let termsRange = (fullText as NSString).range(of: termsText)
+        let prefixRange = (fullText as NSString).range(of: prefixText)
+
+        attributedStringTerms.addAttribute(.foregroundColor, value: UIColor.red, range: termsRange)
+        attributedStringTerms.addAttribute(.foregroundColor, value: UIColor.appGrayColor ?? UIColor.black, range: prefixRange)
+
+        termsConditionLabel.attributedText = attributedStringTerms
         termsConditionLabel.isUserInteractionEnabled = true
+        termsConditionLabel.numberOfLines = 0
+        
+        let tapGestureTerms = UITapGestureRecognizer(target: self, action: #selector(handleTermsConditionsTapOnLabel(_:)))
+        termsConditionLabel.addGestureRecognizer(tapGestureTerms)
         
         self.firstNameErrorLabel.font = UIFont().regular(for: FontSize.size_12)
         self.firstNameErrorLabel.text = "".localized
@@ -212,13 +222,77 @@ class RegisterViewController: UIViewController {
     }
     
     @objc func handleTermsConditionsTapOnLabel(_ gesture: UITapGestureRecognizer) {
+        guard let label = gesture.view as? UILabel,
+              let attributedText = label.attributedText else { return }
+
+        // Setup layout
+        let textStorage = NSTextStorage(attributedString: attributedText)
+        let layoutManager = NSLayoutManager()
+        let textContainer = NSTextContainer(size: CGSize(width: label.bounds.width, height: CGFloat.greatestFiniteMagnitude))
+        textContainer.lineFragmentPadding = 0
+        textContainer.maximumNumberOfLines = label.numberOfLines
+        textContainer.lineBreakMode = label.lineBreakMode
+
+        layoutManager.addTextContainer(textContainer)
+        textStorage.addLayoutManager(layoutManager)
+
+        // Match label's font to avoid incorrect layout
+        let fullRange = NSRange(location: 0, length: attributedText.length)
+        textStorage.addAttribute(.font, value: label.font ?? UIFont.systemFont(ofSize: 14), range: fullRange)
+
+        let tapLocation = gesture.location(in: label)
+
+        // Calculate accurate offset (needed for multi-line text alignment)
+        let usedRect = layoutManager.usedRect(for: textContainer)
+        let xOffset: CGFloat
+        switch label.textAlignment {
+        case .center:
+            xOffset = (label.bounds.width - usedRect.width) / 2.0
+        case .right:
+            xOffset = (label.bounds.width - usedRect.width)
+        default:
+            xOffset = 0
+        }
+
+        let yOffset = (label.bounds.height - usedRect.height) / 2.0
+        let adjustedLocation = CGPoint(x: tapLocation.x - xOffset, y: tapLocation.y - yOffset)
+
+        let characterIndex = layoutManager.characterIndex(for: adjustedLocation, in: textContainer, fractionOfDistanceBetweenInsertionPoints: nil)
+
+        // Get range of tappable text
+        let fullString = attributedText.string
+        let tapRange = (fullString as NSString).range(of: "Terms & Conditions")
+
+        if NSLocationInRange(characterIndex, tapRange) {
+            print("✅ Tapped Terms & Conditions only")
+            showTerms()
+        } else {
+            print("❌ Ignored tap outside Terms")
+        }
+    }
+    
+    func showTerms() {
+        // handle T&C tap
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .webViewConrtoller) as? WebViewConrtoller else {
             return
         }
-        isTermsConditionAccept = true
         vc.sourceView = "Register"
         vc.sideMenuType = .terms
         self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    @IBAction func termsConditionButtonclick(_ sender: Any) {
+        // Update image if needed
+        if isTermsConditionAccept == false {
+            isTermsConditionAccept = true
+        } else {
+            isTermsConditionAccept = false
+        }
+        let iconImage = isTermsConditionAccept == true ? UIImage(named: "ic_checkmark.png") : UIImage(named: "ic_uncheckmark.png")!
+        termsConditionButton.setImage(iconImage, for: .normal)
+        termsConditionButton.setImage(iconImage, for: .selected)
+        termsConditionButton.setImage(iconImage, for: .highlighted)
+
     }
     
     @IBAction func hideInfoButtonAction(_ sender: Any) {

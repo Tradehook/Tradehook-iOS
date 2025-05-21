@@ -12,6 +12,7 @@ import GooglePlaces
 import Firebase
 import FirebaseMessaging
 import UserNotifications
+import FirebaseCrashlytics
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate,UNUserNotificationCenterDelegate {

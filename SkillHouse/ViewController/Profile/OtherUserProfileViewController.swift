@@ -260,7 +260,7 @@ class OtherUserProfileViewController: UIViewController {
                     
                     // Verify Profile Tag
                     if userDetails.status != 0 {
-                        self.verifyIcon.isHidden = false
+                        self.verifyIcon.isHidden = true
                     } else {
                         self.verifyIcon.isHidden = true
                     }
