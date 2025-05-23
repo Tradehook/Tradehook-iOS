@@ -50,7 +50,8 @@ class OtherUserProfileViewController: UIViewController {
     @IBOutlet weak var shareButton: UIButton!
     @IBOutlet weak var connectionErrorLabel: UILabel!
     @IBOutlet weak var sendMessageButton: UIButton!
-    
+    @IBOutlet weak var sendInvitationButton: UIButton!
+
     var connectionViewModule = ConnectionViewModule()
     
     var postViewModule = PostViewModule()
@@ -105,6 +106,8 @@ class OtherUserProfileViewController: UIViewController {
         connectionSearchHoldView.layer.masksToBounds = true
         self.shareButton.layer.cornerRadius = 16.0
         self.shareButton.layer.masksToBounds = true
+        self.sendInvitationButton.layer.cornerRadius = 16.0
+        self.sendInvitationButton.layer.masksToBounds = true
         self.sendMessageButton.layer.cornerRadius = 16.0
         self.sendMessageButton.layer.masksToBounds = true
         self.connectionTitleLabel.font = UIFont().Bold(for: FontSize.size_16)
@@ -263,6 +266,13 @@ class OtherUserProfileViewController: UIViewController {
                         self.verifyIcon.isHidden = true
                     } else {
                         self.verifyIcon.isHidden = true
+                    }
+                    if userDetails.is_friend == true {
+                        self.sendInvitationButton.isHidden = true
+                    } else if userDetails.is_request_sent == true {
+                        self.sendInvitationButton.isHidden = true
+                    } else {
+                        self.sendInvitationButton.isHidden = false
                     }
                 }
             }else {
@@ -492,6 +502,15 @@ class OtherUserProfileViewController: UIViewController {
         self.navigationController?.pushViewController(vc, animated: true)
     }
     
+    @IBAction func messageToOtherUserButtonAction(_ sender: Any) {
+        // move to message details
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageDetailsViewController) as? MessageDetailsViewController else {
+            return
+        }
+        vc.userId = userId
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
 //    @IBAction func mapButtonAction(_ sender: Any) {
 //        guard let vc = self.loadViewController(Storyboard: .main, ViewController: .EditViewController) as? EditViewController else {
 //            return
@@ -580,6 +599,21 @@ class OtherUserProfileViewController: UIViewController {
             self.getUserMediaList(type: 1,loaderShow: false) // Image
         }
         self.setupUI()
+    }
+    
+    @IBAction func sendInvitationButtonAction(_ sender: Any) {
+        showLoder()
+        let params: [String: Any] = ["connection_id":userId]
+        connectionViewModule.addConnection(params: params) { data, status, mes in
+            hideLoader()
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+                    self.sendInvitationButton.isHidden = true
+                }
+            }else {
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
     }
     
     @IBAction func shareOptionButtonAction(_ sender: Any) {
@@ -788,19 +822,40 @@ extension OtherUserProfileViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
-        if let userPosts = postViewModule.otherUserPostDetails.data?[indexPath.row] {
+        // Safely dequeue the cell and ensure it's the correct type
+        guard let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as? PostTableViewCell else {
+            fatalError("Could not dequeue PostTableViewCell")
+        }
+
+        // Safely unwrap data and ensure index is within bounds
+        if let posts = postViewModule.otherUserPostDetails.data, indexPath.row < posts.count {
+            let userPosts = posts[indexPath.row]
             cell.userPostSetupUI(homeFeedDetails: userPosts, indexPath: indexPath)
             cell.delegate = self
         }
-        
-        if !postViewModule.otherUserThisAPILastPage {
-            if (indexPath.row + 1) == postViewModule.otherUserPostDetails.data?.count {
-                postViewModule.otherUserPageId += 1
-                getUserPosts()
-            }
+
+        // Trigger pagination only if more pages exist and we're at the end
+        if let count = postViewModule.otherUserPostDetails.data?.count,
+           (indexPath.row + 1) == count,
+           !postViewModule.otherUserThisAPILastPage {
+            postViewModule.otherUserPageId += 1
+            getUserPosts()
         }
         return cell
+        
+//        let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
+//        if let userPosts = postViewModule.otherUserPostDetails.data?[indexPath.row] {
+//            cell.userPostSetupUI(homeFeedDetails: userPosts, indexPath: indexPath)
+//            cell.delegate = self
+//        }
+//        
+//        if !postViewModule.otherUserThisAPILastPage {
+//            if (indexPath.row + 1) == postViewModule.otherUserPostDetails.data?.count {
+//                postViewModule.otherUserPageId += 1
+//                getUserPosts()
+//            }
+//        }
+//        return cell
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {

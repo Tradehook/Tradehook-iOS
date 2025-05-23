@@ -31,6 +31,7 @@ struct UsersListInfo : Codable {
     var is_request_sent: Bool?
     var profile_picture: String?
     var skill_id: FatchSettingSubInfo?
+    var is_friend: Bool?
     
 }
 

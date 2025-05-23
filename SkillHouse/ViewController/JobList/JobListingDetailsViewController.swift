@@ -210,6 +210,7 @@ class JobListingDetailsViewController: UIViewController {
         self.mapHoldView.isHidden = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             self.setupMap()
+            self.coverGoogleLogo()
             self.mapHoldView.isHidden = false
             self.addPinToMap(latitude: Double(self.jobDetails.latitude ?? "") ?? 0.0, longitude: Double(self.jobDetails.longitude ?? "") ?? 0.0,title: self.jobDetails.agency?.agency_name ?? "")
         }
@@ -331,6 +332,12 @@ class JobListingDetailsViewController: UIViewController {
         }
         
         applyWorkButtonHeightConts.constant = applyWorkButton.isHidden == true ? 0 : 48
+    }
+    
+    func coverGoogleLogo() {
+        let button = UIButton(frame: CGRect(x: 5, y: mapHoldView.frame.height - 30, width: 100, height: 30))
+        button.backgroundColor = .clear
+        mapHoldView.addSubview(button)
     }
     
     func calculateLabelHeight(text: String, font: UIFont, width: CGFloat) -> CGFloat {
@@ -481,6 +488,10 @@ class JobListingDetailsViewController: UIViewController {
     }
     
     func addPinToMap(latitude:Double, longitude:Double, title:String) {
+        if latitude != 0.0 &&  longitude != 0.0  {
+            let camera = GMSCameraPosition.camera(withLatitude:latitude , longitude: longitude, zoom: 10.5)
+            mapHoldView.camera = camera
+        }
         // Create a marker
         let marker = GMSMarker()
         marker.position = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
@@ -701,8 +712,32 @@ extension JobListingDetailsViewController : GMSMapViewDelegate {
         
     }
     
+//    func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
+//        return true
+//    }
     func mapView(_ mapView: GMSMapView, didTap marker: GMSMarker) -> Bool {
+        let coordinate = marker.position
+        openInMaps(latitude: coordinate.latitude, longitude: coordinate.longitude, placeName: marker.title)
         return true
+    }
+
+    func openInMaps(latitude: CLLocationDegrees, longitude: CLLocationDegrees, placeName: String?) {
+        let googleMapsScheme = "comgooglemaps://"
+        let coordinateString = "\(latitude),\(longitude)"
+        let name = placeName?.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "Destination"
+
+        if UIApplication.shared.canOpenURL(URL(string: googleMapsScheme)!) {
+            // Open in Google Maps
+            if let url = URL(string: "comgooglemaps://?q=\(name)&center=\(coordinateString)&zoom=14") {
+                UIApplication.shared.open(url)
+            }
+        } else {
+            // Open in Apple Maps
+            let urlString = "http://maps.apple.com/?q=\(name)&ll=\(coordinateString)"
+            if let url = URL(string: urlString) {
+                UIApplication.shared.open(url)
+            }
+        }
     }
 }
 

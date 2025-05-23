@@ -50,8 +50,11 @@ class AddConnectionTableViewCell: UITableViewCell {
             let placeholder = UIImage(named: "ic_profile")
             self.profileImages.sd_setImage(with: URL(string: image), placeholderImage: placeholder, options: [], completed: nil)
         }
-        
-        if users.is_request_sent == true {
+        if users.is_friend == true {
+            inviteButton.setTitle("", for: .normal)
+            widthConst.constant = 0
+            inviteButton.isEnabled = false
+        } else if users.is_request_sent == true {
             inviteButton.setTitle("Already Sent", for: .normal)
             widthConst.constant = 115
             inviteButton.isEnabled = false

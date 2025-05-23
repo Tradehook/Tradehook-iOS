@@ -20,10 +20,16 @@ class AddConnectionDetailsViewController: UIViewController {
     var isSearchConnection : Bool = false
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupUI()
+//        setupUI()
         if isSearchConnection == true {
             searchTF.becomeFirstResponder()
         }
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.connectionViewModule.pageId = 1
+        setupUI()
     }
     
     func setupUI() {

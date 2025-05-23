@@ -861,19 +861,38 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
-        if let userPosts = postViewModule.postDetails.data?[indexPath.row] {
+        
+        guard let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as? PostTableViewCell else {
+            fatalError("Could not dequeue PostTableViewCell")
+        }
+
+        if let posts = postViewModule.postDetails.data, indexPath.row < posts.count {
+            let userPosts = posts[indexPath.row]
             cell.userPostSetupUI(homeFeedDetails: userPosts, indexPath: indexPath)
             cell.delegate = self
         }
-        
-        if !postViewModule.thisAPILastPage {
-            if (indexPath.row + 1) == postViewModule.postDetails.data?.count {
-                postViewModule.pageId += 1
-                getUserPosts()
-            }
+
+        if let count = postViewModule.postDetails.data?.count,
+           (indexPath.row + 1) == count,
+           !postViewModule.thisAPILastPage {
+            postViewModule.pageId += 1
+            getUserPosts()
         }
         return cell
+        
+//        let cell = postTableView.dequeue(cellId: .postTableViewCell, indexPath: indexPath) as! PostTableViewCell
+//        if let userPosts = postViewModule.postDetails.data?[indexPath.row] {
+//            cell.userPostSetupUI(homeFeedDetails: userPosts, indexPath: indexPath)
+//            cell.delegate = self
+//        }
+//        
+//        if !postViewModule.thisAPILastPage {
+//            if (indexPath.row + 1) == postViewModule.postDetails.data?.count {
+//                postViewModule.pageId += 1
+//                getUserPosts()
+//            }
+//        }
+//        return cell
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
