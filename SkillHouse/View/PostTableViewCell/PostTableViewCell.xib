@@ -172,6 +172,12 @@
                                                                     <constraint firstItem="LFB-x4-Ptu" firstAttribute="centerX" secondItem="la4-56-1Kf" secondAttribute="centerX" id="tu0-5S-qm0"/>
                                                                 </constraints>
                                                             </view>
+                                                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gNW-Yr-FiV">
+                                                                <rect key="frame" x="32.666666666666664" y="0.0" width="0.0" height="42"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                                <color key="textColor" red="0.58431372550000005" green="0.59999999999999998" blue="0.63921568630000003" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KOH-md-UhC">
                                                                 <rect key="frame" x="35" y="0.0" width="30" height="42"/>
                                                                 <subviews>
@@ -339,6 +345,12 @@
                                                             <constraint firstItem="HfR-KO-9wE" firstAttribute="centerX" secondItem="SZg-80-i1H" secondAttribute="centerX" id="Il3-DH-PmH"/>
                                                         </constraints>
                                                     </view>
+                                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zed-2Q-X1U">
+                                                        <rect key="frame" x="37.666666666666657" y="0.0" width="0.0" height="30"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <color key="textColor" red="0.58431372549019611" green="0.59999999999999998" blue="0.63921568627450975" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
                                                     <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MAD-L0-MQL">
                                                         <rect key="frame" x="37.666666666666657" y="0.0" width="0.0" height="30"/>
                                                         <subviews>
@@ -435,8 +447,10 @@
                 <outlet property="errorLabel" destination="xk9-Xt-8QR" id="Ysd-c4-UcC"/>
                 <outlet property="holdView" destination="SYM-Vm-mxI" id="HmM-5A-u0E"/>
                 <outlet property="jobLikeButton" destination="HfR-KO-9wE" id="Vx2-ha-e6K"/>
+                <outlet property="jobLikeLabel" destination="Zed-2Q-X1U" id="Q1U-cC-zUi"/>
                 <outlet property="jobLocationLabel" destination="g0J-lb-eqJ" id="du7-cl-ENs"/>
                 <outlet property="likeButton" destination="LFB-x4-Ptu" id="PZz-JJ-byU"/>
+                <outlet property="likeLabel" destination="gNW-Yr-FiV" id="pRT-gE-UAZ"/>
                 <outlet property="moreButton" destination="FlG-jx-Bie" id="4BF-ZI-0IE"/>
                 <outlet property="pageController" destination="Kkk-gx-GIi" id="KFi-5a-UpI"/>
                 <outlet property="postDescriptionLabel" destination="UvS-nA-8gK" id="uyH-ea-jkT"/>

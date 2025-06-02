@@ -288,6 +288,17 @@ class HomeViewController: UIViewController {
                         userLikeDetails.type = likeDetails.type
                         userLikeDetails.user_id = likeDetails.user_id
                         userLikeDetails.id = likeDetails.id
+                        if type == 2 {
+                            let likeCount = (self.homeModule.homeFeedDetails.data?[index].post?.like_count ?? 0) - 1
+                            if likeCount > 0 {
+                                self.homeModule.homeFeedDetails.data?[index].post?.like_count = likeCount
+                            } else{
+                                self.homeModule.homeFeedDetails.data?[index].post?.like_count = 0
+                            }
+                        } else {
+                            let likeCount = (self.homeModule.homeFeedDetails.data?[index].post?.like_count ?? 0) + 1
+                            self.homeModule.homeFeedDetails.data?[index].post?.like_count = likeCount
+                        }
                         self.homeModule.homeFeedDetails.data?[index].post?.user_like = userLikeDetails
 //                        self.postTableView.reloadData()
                     }
@@ -309,6 +320,17 @@ class HomeViewController: UIViewController {
                         userLikeDetails.type = likeDetails.type
                         userLikeDetails.user_id = likeDetails.user_id
                         userLikeDetails.id = likeDetails.id
+                        if type == 2 {
+                            let likeCount = (self.homeModule.homeFeedDetails.data?[index].job?.like_count ?? 0) - 1
+                            if likeCount > 0 {
+                                self.homeModule.homeFeedDetails.data?[index].job?.like_count = likeCount
+                            } else{
+                                self.homeModule.homeFeedDetails.data?[index].job?.like_count = 0
+                            }
+                        } else {
+                            let likeCount = (self.homeModule.homeFeedDetails.data?[index].job?.like_count ?? 0) + 1
+                            self.homeModule.homeFeedDetails.data?[index].job?.like_count = likeCount
+                        }
                         self.homeModule.homeFeedDetails.data?[index].job?.user_likes = userLikeDetails
 //                        self.postTableView.reloadData()
                     }

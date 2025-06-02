@@ -19,6 +19,7 @@ class PostDetailsViewController: UIViewController {
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postMediaCollectionView: UICollectionView!
     @IBOutlet weak var likeButton: UIButton!
+    @IBOutlet weak var likeLabel: UILabel!
     @IBOutlet weak var postUserProfileImageView: UIImageView!
     @IBOutlet weak var postTImeLabel: UILabel!
     @IBOutlet weak var postUserNameLabel: UILabel!
@@ -108,6 +109,8 @@ class PostDetailsViewController: UIViewController {
             self.workTypeLabel.isHidden = true
             self.workTypeHoldView.isHidden = true
         }
+        self.likeLabel.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
+        self.likeLabel.text = "\( self.homeFeedDetails.post?.like_count ?? 0)"
         self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
         
         var usersNameDisplay = ""
@@ -221,6 +224,7 @@ class PostDetailsViewController: UIViewController {
             if data?.status ?? false {
                 if let details = data?.data {
                     self.homeFeedDetails.post = details
+                    
                     self.setupUI()
                 }
             }else {
@@ -255,10 +259,24 @@ class PostDetailsViewController: UIViewController {
                         // Like
                         self.likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
                         self.likeButton.isSelected = true
+                        let likeCount = (self.homeFeedDetails.post?.like_count ?? 0) + 1
+                        self.likeLabel.text = "\(likeCount)"
+                        self.likeLabel.isHidden = false
+                        self.homeFeedDetails.post?.like_count = likeCount
                     } else {
                         // Unlike
                         self.likeButton.setImage(UIImage(named: "ic_heartWhite"), for: .normal)
                         self.likeButton.isSelected = false
+                        let likeCount = (self.homeFeedDetails.post?.like_count ?? 0) - 1
+                        if likeCount > 0 {
+                            self.likeLabel.text = "\(likeCount)"
+                            self.likeLabel.isHidden = false
+                            self.homeFeedDetails.post?.like_count = likeCount
+                        } else{
+                            self.likeLabel.text = "\(0)"
+                            self.likeLabel.isHidden = true
+                            self.homeFeedDetails.post?.like_count = 0
+                        }
                     }
                     self.homeFeedDetails.post?.user_like?.type = type
                 }

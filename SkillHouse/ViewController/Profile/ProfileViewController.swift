@@ -444,6 +444,21 @@ class ProfileViewController: UIViewController {
             if data?.status ?? false {
                 if let likeDetails = data?.data {
                     if let index = self.postViewModule.postDetails.data?.firstIndex(where: { $0.id == postId }) {
+                        var userLikeDetails = UserLikeDetails()
+                        userLikeDetails.type = likeDetails.type
+                        userLikeDetails.user_id = likeDetails.user_id
+                        userLikeDetails.id = likeDetails.id
+                        if type == 2 {
+                            let likeCount = (self.postViewModule.postDetails.data?[index].like_count ?? 0) - 1
+                            if likeCount > 0 {
+                                self.postViewModule.postDetails.data?[index].like_count = likeCount
+                            } else{
+                                self.postViewModule.postDetails.data?[index].like_count = 0
+                            }
+                        } else {
+                            let likeCount = (self.postViewModule.postDetails.data?[index].like_count ?? 0) + 1
+                            self.postViewModule.postDetails.data?[index].like_count = likeCount
+                        }
                         self.postViewModule.postDetails.data?[index].user_like?.type = likeDetails.type
 //                        self.postTableView.reloadData()
                     }

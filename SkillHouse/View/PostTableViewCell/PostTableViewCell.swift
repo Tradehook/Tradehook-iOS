@@ -29,6 +29,7 @@ class PostTableViewCell: UITableViewCell {
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postPhotoGridCollectionView: UICollectionView!
     @IBOutlet weak var likeButton: UIButton!
+    @IBOutlet weak var likeLabel: UILabel!
     @IBOutlet weak var postDescriptionLabel: UILabel!
     @IBOutlet weak var holdView: UIView!
     @IBOutlet weak var postHoldView: UIView!
@@ -40,6 +41,7 @@ class PostTableViewCell: UITableViewCell {
     @IBOutlet weak var userNameLabel: UILabel!
     @IBOutlet weak var jobLocationLabel: UILabel!
     @IBOutlet weak var jobLikeButton: UIButton!
+    @IBOutlet weak var jobLikeLabel: UILabel!
     @IBOutlet weak var companyDetailHoldView: UIView!
     @IBOutlet weak var companyDetailLabel: UILabel!
     @IBOutlet weak var companyProfileImageView: UIImageView!
@@ -91,6 +93,8 @@ class PostTableViewCell: UITableViewCell {
         self.homeFeedDetails = homeFeedDetails
         self.indexPath = indexPath
         if homeFeedDetails.type == 2 { // type == 2 ( Post ) || type == 1 ( Job )
+            self.likeLabel.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
+            self.likeLabel.text = "\( self.homeFeedDetails.post?.like_count ?? 0)"
             self.companyDetailHoldView.isHidden = true
             self.postHoldView.isHidden = false
             // Post
@@ -144,6 +148,8 @@ class PostTableViewCell: UITableViewCell {
                 errorLabel.isHidden = false
             }
         } else {
+            self.jobLikeLabel.isHidden = self.homeFeedDetails.job?.like_count ?? 0 > 0 ? false : true
+            self.jobLikeLabel.text = "\( self.homeFeedDetails.job?.like_count ?? 0)"
 //            Steel Bilders required 10 painters experience range from 2-4 years
             self.companyDetailHoldView.isHidden = false
             self.postHoldView.isHidden = true
@@ -183,6 +189,8 @@ class PostTableViewCell: UITableViewCell {
         pageController.numberOfPages = homeFeedDetails.galleries?.count ?? 0
         self.homeFeedDetails.post = homeFeedDetails
         self.indexPath = indexPath
+        self.likeLabel.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
+        self.likeLabel.text = "\( self.homeFeedDetails.post?.like_count ?? 0)"
         self.companyDetailHoldView.isHidden = true
         self.postHoldView.isHidden = false
         // Post
@@ -257,9 +265,23 @@ class PostTableViewCell: UITableViewCell {
         if likeButton.isSelected == true {
             likeButton.isSelected = false
             likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+            let likeCount = (self.homeFeedDetails.post?.like_count ?? 0) - 1
+            if likeCount > 0 {
+                self.likeLabel.text = "\(likeCount)"
+                self.likeLabel.isHidden = false
+                self.homeFeedDetails.post?.like_count = likeCount
+            } else{
+                self.likeLabel.text = "\(0)"
+                self.likeLabel.isHidden = true
+                self.homeFeedDetails.post?.like_count = 0
+            }
         } else {
             likeButton.isSelected = true
             likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+            let likeCount = (self.homeFeedDetails.post?.like_count ?? 0) + 1
+            self.likeLabel.text = "\(likeCount)"
+            self.likeLabel.isHidden = false
+            self.homeFeedDetails.post?.like_count = likeCount
         }
         delegate?.postLikeTapped(indexPath: indexPath)
     }
@@ -277,9 +299,23 @@ class PostTableViewCell: UITableViewCell {
         if jobLikeButton.isSelected == true {
             jobLikeButton.isSelected = false
             jobLikeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
+            let likeCount = (self.homeFeedDetails.job?.like_count ?? 0) - 1
+            if likeCount > 0 {
+                self.jobLikeLabel.text = "\(likeCount)"
+                self.jobLikeLabel.isHidden = false
+                self.homeFeedDetails.job?.like_count = likeCount
+            } else{
+                self.jobLikeLabel.text = "\(0)"
+                self.jobLikeLabel.isHidden = true
+                self.homeFeedDetails.job?.like_count = 0
+            }
         } else {
             jobLikeButton.isSelected = true
             jobLikeButton.setImage(UIImage(named: "ic_like"), for: .normal)
+            let likeCount = (self.homeFeedDetails.job?.like_count ?? 0) + 1
+            self.jobLikeLabel.text = "\(likeCount)"
+            self.jobLikeLabel.isHidden = false
+            self.homeFeedDetails.job?.like_count = likeCount
         }
         delegate?.jobLikeTapped(indexPath: indexPath)
     }
