@@ -19,7 +19,10 @@ class PostDetailsViewController: UIViewController {
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postMediaCollectionView: UICollectionView!
     @IBOutlet weak var likeButton: UIButton!
-    @IBOutlet weak var likeLabel: UILabel!
+    @IBOutlet weak var likeCountButton: UIButton!
+    @IBOutlet weak var commentCountButton: UIButton!
+
+    
     @IBOutlet weak var postUserProfileImageView: UIImageView!
     @IBOutlet weak var postTImeLabel: UILabel!
     @IBOutlet weak var postUserNameLabel: UILabel!
@@ -72,6 +75,9 @@ class PostDetailsViewController: UIViewController {
     }
     
     func setupUI () {
+        likeCountButton.contentEdgeInsets = UIEdgeInsets(top: 4, left: 2, bottom: 4, right: 2)
+        commentCountButton.contentEdgeInsets = UIEdgeInsets(top: 4, left: 2, bottom: 4, right: 2)
+
         self.endorsePostButton.setTitle("ENDORSE_POST".localized, for: .normal)
         self.endorsePostButton.layer.cornerRadius = self.endorsePostButton.frame.height / 2
         self.rejectEndorsePostButton.setTitle("REJECT_ENDORSE_POST".localized, for: .normal)
@@ -109,8 +115,13 @@ class PostDetailsViewController: UIViewController {
             self.workTypeLabel.isHidden = true
             self.workTypeHoldView.isHidden = true
         }
-        self.likeLabel.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
-        self.likeLabel.text = "\( self.homeFeedDetails.post?.like_count ?? 0)"
+        self.likeCountButton.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
+        self.likeCountButton.setTitle("\( self.homeFeedDetails.post?.like_count ?? 0)", for: .normal)
+        self.likeCountButton.setTitle("\( self.homeFeedDetails.post?.like_count ?? 0)", for: .selected)
+     
+        self.commentCountButton.isHidden = self.homeFeedDetails.post?.comment_count ?? 0 > 0 ? false : true
+        self.commentCountButton.setTitle("\( self.homeFeedDetails.post?.comment_count ?? 0)", for: .normal)
+        self.commentCountButton.setTitle("\( self.homeFeedDetails.post?.comment_count ?? 0)", for: .selected)
         self.postTImeLabel.text = timeAgoSince(dateString: homeFeedDetails.post?.created_at ?? "")
         
         var usersNameDisplay = ""
@@ -260,8 +271,9 @@ class PostDetailsViewController: UIViewController {
                         self.likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
                         self.likeButton.isSelected = true
                         let likeCount = (self.homeFeedDetails.post?.like_count ?? 0) + 1
-                        self.likeLabel.text = "\(likeCount)"
-                        self.likeLabel.isHidden = false
+                        self.likeCountButton.setTitle("\(likeCount)", for: .normal)
+                        self.likeCountButton.setTitle("\(likeCount)", for: .selected)
+                        self.likeCountButton.isHidden = false
                         self.homeFeedDetails.post?.like_count = likeCount
                     } else {
                         // Unlike
@@ -269,12 +281,14 @@ class PostDetailsViewController: UIViewController {
                         self.likeButton.isSelected = false
                         let likeCount = (self.homeFeedDetails.post?.like_count ?? 0) - 1
                         if likeCount > 0 {
-                            self.likeLabel.text = "\(likeCount)"
-                            self.likeLabel.isHidden = false
+                            self.likeCountButton.setTitle("\(likeCount)", for: .normal)
+                            self.likeCountButton.setTitle("\(likeCount)", for: .selected)
+                            self.likeCountButton.isHidden = false
                             self.homeFeedDetails.post?.like_count = likeCount
                         } else{
-                            self.likeLabel.text = "\(0)"
-                            self.likeLabel.isHidden = true
+                            self.likeCountButton.setTitle("\(0)", for: .normal)
+                            self.likeCountButton.setTitle("\(0)", for: .selected)
+                            self.likeCountButton.isHidden = true
                             self.homeFeedDetails.post?.like_count = 0
                         }
                     }
@@ -356,6 +370,38 @@ class PostDetailsViewController: UIViewController {
         }
         
     }
+    @IBAction func likeCountButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .LikesViewController) as? LikesViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        
+        if postId == 0 {
+            vc.postId = homeFeedDetails.post?.id ?? 0
+        } else {
+            vc.postId = self.postId
+        }
+        
+        vc.didSelectUserLike = { userId in
+            var loginModel = LoginModel()
+            loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+            if userId == loginModel.data?.id ?? 0 {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ProfileViewController) as? ProfileViewController else {
+                    return
+                }
+                vc.selectedUserId = userId
+                self.navigationController?.pushViewController(vc, animated: true)
+            } else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                    return
+                }
+                vc.userId = userId
+                self.navigationController?.pushViewController(vc, animated: true)
+            }
+        }
+        present(vc, animated: false, completion: nil)
+    }
     
     @IBAction func likeButtonAction(_ sender: Any) {
         
@@ -373,6 +419,18 @@ class PostDetailsViewController: UIViewController {
     }
     
     @IBAction func commentButtonAction(_ sender: Any) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .CommentViewController) as? CommentViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        if let postId = homeFeedDetails.post?.id {
+            vc.postId = postId
+        }
+        present(vc, animated: false, completion: nil)
+    }
+    
+    @IBAction func commentCountButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .home, ViewController: .CommentViewController) as? CommentViewController else {
             return
         }

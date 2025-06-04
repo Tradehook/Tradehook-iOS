@@ -1022,6 +1022,60 @@ extension OtherUserProfileViewController:PostDetailsDelegate {
         present(vc, animated: false, completion: nil)
     }
     
+    func postLikeCountTapped(indexPath: IndexPath) {
+        
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .LikesViewController) as? LikesViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        if let postId = postViewModule.otherUserPostDetails.data?[indexPath.row].id {
+            vc.postId = postId
+        }
+        vc.didSelectUserLike = { userId in
+            var loginModel = LoginModel()
+            loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+            if userId == loginModel.data?.id ?? 0 {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .ProfileViewController) as? ProfileViewController else {
+                    return
+                }
+                vc.selectedUserId = userId
+                self.navigationController?.pushViewController(vc, animated: true)
+            } else if userId == self.userId  {
+                
+            } else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                    return
+                }
+                vc.userId = userId
+                self.navigationController?.pushViewController(vc, animated: true)
+            }
+        }
+        present(vc, animated: false, completion: nil)
+        
+    }
+    
+    func jobLikeCountTapped(indexPath: IndexPath) {
+
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .LikesViewController) as? LikesViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        if let postId = postViewModule.otherUserPostDetails.data?[indexPath.row].id {
+            vc.postId = postId
+        }
+        vc.didSelectUserLike = { userId in
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                return
+            }
+            vc.userId = userId
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        present(vc, animated: false, completion: nil)
+        
+    }
+    
     func postShareTapped(indexPath: IndexPath) {
         selectedConnections.removeAll()
         sharedLinkType = "Post"

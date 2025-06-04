@@ -275,6 +275,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Get Post Likes
+    func getPostLikes( postId: Int,completion:@escaping(Result<AllLikesModel,Error>)->Void) {
+        provider.request(.getPostLikesList(postId: postId)) { (result) in
+            self.handleDecode(result: result, aliasName: "getPostLikesList", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Post Comment Like or Unlike
     func postCommentLikeUnlike( params: [String:Any],completion:@escaping(Result<AddCommentModel,Error>)->Void) {
         provider.request(.commentLikeDislike(params: params)) { (result) in

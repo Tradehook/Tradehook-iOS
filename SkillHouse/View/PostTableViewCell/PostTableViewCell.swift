@@ -10,6 +10,8 @@ import UIKit
 protocol PostDetailsDelegate: AnyObject {
     func postOptionTapped(indexPath: IndexPath,moreButton: UIButton)
     func postLikeTapped(indexPath: IndexPath)
+    func postLikeCountTapped(indexPath: IndexPath)
+    func jobLikeCountTapped(indexPath: IndexPath)
     func postCometTapped(indexPath: IndexPath)
     func postShareTapped(indexPath: IndexPath)
     func userProfileTapped(indexPath: IndexPath)
@@ -29,7 +31,9 @@ class PostTableViewCell: UITableViewCell {
     @IBOutlet weak var pageController: UIPageControl!
     @IBOutlet weak var postPhotoGridCollectionView: UICollectionView!
     @IBOutlet weak var likeButton: UIButton!
-    @IBOutlet weak var likeLabel: UILabel!
+    @IBOutlet weak var likeCountButton: UIButton!
+    @IBOutlet weak var commentCountButton: UIButton!
+
     @IBOutlet weak var postDescriptionLabel: UILabel!
     @IBOutlet weak var holdView: UIView!
     @IBOutlet weak var postHoldView: UIView!
@@ -41,7 +45,9 @@ class PostTableViewCell: UITableViewCell {
     @IBOutlet weak var userNameLabel: UILabel!
     @IBOutlet weak var jobLocationLabel: UILabel!
     @IBOutlet weak var jobLikeButton: UIButton!
-    @IBOutlet weak var jobLikeLabel: UILabel!
+    @IBOutlet weak var jobLikeCountButton: UIButton!
+    @IBOutlet weak var jobCommentCountButton: UIButton!
+
     @IBOutlet weak var companyDetailHoldView: UIView!
     @IBOutlet weak var companyDetailLabel: UILabel!
     @IBOutlet weak var companyProfileImageView: UIImageView!
@@ -86,6 +92,14 @@ class PostTableViewCell: UITableViewCell {
         
         pageController.currentPage = 0              // Start at the first page
         pageController.hidesForSinglePage = true
+        likeCountButton.titleLabel?.font = UIFont().regular(for: FontSize.size_16)
+        jobLikeCountButton.titleLabel?.font = UIFont().regular(for: FontSize.size_16)
+        commentCountButton.titleLabel?.font = UIFont().regular(for: FontSize.size_16)
+        jobCommentCountButton.titleLabel?.font = UIFont().regular(for: FontSize.size_16)
+        likeCountButton.contentEdgeInsets = UIEdgeInsets(top: 4, left: 2, bottom: 4, right: 2)
+        jobLikeCountButton.contentEdgeInsets = UIEdgeInsets(top: 4, left: 2, bottom: 4, right: 2)
+        commentCountButton.contentEdgeInsets = UIEdgeInsets(top: 4, left: 2, bottom: 4, right: 2)
+        jobCommentCountButton.contentEdgeInsets = UIEdgeInsets(top: 4, left: 2, bottom: 4, right: 2)
     }
     
     func setupUI(indexPath: IndexPath,homeFeedDetails:HomeFeedDetailsModel) {
@@ -93,8 +107,14 @@ class PostTableViewCell: UITableViewCell {
         self.homeFeedDetails = homeFeedDetails
         self.indexPath = indexPath
         if homeFeedDetails.type == 2 { // type == 2 ( Post ) || type == 1 ( Job )
-            self.likeLabel.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
-            self.likeLabel.text = "\( self.homeFeedDetails.post?.like_count ?? 0)"
+            self.likeCountButton.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
+            self.likeCountButton.setTitle("\( self.homeFeedDetails.post?.like_count ?? 0)", for: .normal)
+            self.likeCountButton.setTitle("\( self.homeFeedDetails.post?.like_count ?? 0)", for: .selected)
+            
+            self.commentCountButton.isHidden = self.homeFeedDetails.post?.comment_count ?? 0 > 0 ? false : true
+            self.commentCountButton.setTitle("\( self.homeFeedDetails.post?.comment_count ?? 0)", for: .normal)
+            self.commentCountButton.setTitle("\( self.homeFeedDetails.post?.comment_count ?? 0)", for: .selected)
+            
             self.companyDetailHoldView.isHidden = true
             self.postHoldView.isHidden = false
             // Post
@@ -148,8 +168,14 @@ class PostTableViewCell: UITableViewCell {
                 errorLabel.isHidden = false
             }
         } else {
-            self.jobLikeLabel.isHidden = self.homeFeedDetails.job?.like_count ?? 0 > 0 ? false : true
-            self.jobLikeLabel.text = "\( self.homeFeedDetails.job?.like_count ?? 0)"
+            self.jobLikeCountButton.isHidden = self.homeFeedDetails.job?.like_count ?? 0 > 0 ? false : true
+            self.jobLikeCountButton.setTitle("\( self.homeFeedDetails.job?.like_count ?? 0)", for: .normal)
+            self.jobLikeCountButton.setTitle("\( self.homeFeedDetails.job?.like_count ?? 0)", for: .selected)
+            
+            self.jobCommentCountButton.isHidden = self.homeFeedDetails.job?.comment_count ?? 0 > 0 ? false : true
+            self.jobCommentCountButton.setTitle("\( self.homeFeedDetails.job?.comment_count ?? 0)", for: .normal)
+            self.jobCommentCountButton.setTitle("\( self.homeFeedDetails.job?.comment_count ?? 0)", for: .selected)
+            
 //            Steel Bilders required 10 painters experience range from 2-4 years
             self.companyDetailHoldView.isHidden = false
             self.postHoldView.isHidden = true
@@ -189,8 +215,14 @@ class PostTableViewCell: UITableViewCell {
         pageController.numberOfPages = homeFeedDetails.galleries?.count ?? 0
         self.homeFeedDetails.post = homeFeedDetails
         self.indexPath = indexPath
-        self.likeLabel.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
-        self.likeLabel.text = "\( self.homeFeedDetails.post?.like_count ?? 0)"
+        self.likeCountButton.isHidden = self.homeFeedDetails.post?.like_count ?? 0 > 0 ? false : true
+        self.likeCountButton.setTitle("\( self.homeFeedDetails.post?.like_count ?? 0)", for: .normal)
+        self.likeCountButton.setTitle("\( self.homeFeedDetails.post?.like_count ?? 0)", for: .selected)
+     
+        self.commentCountButton.isHidden = self.homeFeedDetails.post?.comment_count ?? 0 > 0 ? false : true
+        self.commentCountButton.setTitle("\( self.homeFeedDetails.post?.comment_count ?? 0)", for: .normal)
+        self.commentCountButton.setTitle("\( self.homeFeedDetails.post?.comment_count ?? 0)", for: .selected)
+        
         self.companyDetailHoldView.isHidden = true
         self.postHoldView.isHidden = false
         // Post
@@ -261,26 +293,45 @@ class PostTableViewCell: UITableViewCell {
         delegate?.postCometTapped(indexPath: indexPath)
     }
     
+    @IBAction func commentCountButtonAction(_ sender: Any) {
+        delegate?.postCometTapped(indexPath: indexPath)
+    }
+    
+    @IBAction func jobCommentCountButtonAction(_ sender: Any) {
+        delegate?.postCometTapped(indexPath: indexPath)
+    }
+    
+    @IBAction func postLikeCountButtonAction(_ sender: Any) {
+        delegate?.postLikeCountTapped(indexPath: indexPath)
+    }
+    
+    @IBAction func jobLikeCountButtonAction(_ sender: Any) {
+        delegate?.jobLikeCountTapped(indexPath: indexPath)
+    }
+    
     @IBAction func likeButtonAction(_ sender: Any) {
         if likeButton.isSelected == true {
             likeButton.isSelected = false
             likeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
             let likeCount = (self.homeFeedDetails.post?.like_count ?? 0) - 1
             if likeCount > 0 {
-                self.likeLabel.text = "\(likeCount)"
-                self.likeLabel.isHidden = false
+                self.likeCountButton.setTitle("\(likeCount)", for: .normal)
+                self.likeCountButton.setTitle("\(likeCount)", for: .selected)
+                self.likeCountButton.isHidden = false
                 self.homeFeedDetails.post?.like_count = likeCount
             } else{
-                self.likeLabel.text = "\(0)"
-                self.likeLabel.isHidden = true
+                self.likeCountButton.setTitle("\(0)", for: .normal)
+                self.likeCountButton.setTitle("\(0)", for: .selected)
+                self.likeCountButton.isHidden = true
                 self.homeFeedDetails.post?.like_count = 0
             }
         } else {
             likeButton.isSelected = true
             likeButton.setImage(UIImage(named: "ic_like"), for: .normal)
             let likeCount = (self.homeFeedDetails.post?.like_count ?? 0) + 1
-            self.likeLabel.text = "\(likeCount)"
-            self.likeLabel.isHidden = false
+            self.likeCountButton.setTitle("\(likeCount)", for: .normal)
+            self.likeCountButton.setTitle("\(likeCount)", for: .selected)
+            self.likeCountButton.isHidden = false
             self.homeFeedDetails.post?.like_count = likeCount
         }
         delegate?.postLikeTapped(indexPath: indexPath)
@@ -301,20 +352,23 @@ class PostTableViewCell: UITableViewCell {
             jobLikeButton.setImage(UIImage(named: "ic_unlike"), for: .normal)
             let likeCount = (self.homeFeedDetails.job?.like_count ?? 0) - 1
             if likeCount > 0 {
-                self.jobLikeLabel.text = "\(likeCount)"
-                self.jobLikeLabel.isHidden = false
+                self.jobLikeCountButton.setTitle("\(likeCount)", for: .normal)
+                self.jobLikeCountButton.setTitle("\(likeCount)", for: .selected)
+                self.jobLikeCountButton.isHidden = false
                 self.homeFeedDetails.job?.like_count = likeCount
             } else{
-                self.jobLikeLabel.text = "\(0)"
-                self.jobLikeLabel.isHidden = true
+                self.jobLikeCountButton.setTitle("\(0)", for: .normal)
+                self.jobLikeCountButton.setTitle("\(0)", for: .selected)
+                self.jobLikeCountButton.isHidden = true
                 self.homeFeedDetails.job?.like_count = 0
             }
         } else {
             jobLikeButton.isSelected = true
             jobLikeButton.setImage(UIImage(named: "ic_like"), for: .normal)
             let likeCount = (self.homeFeedDetails.job?.like_count ?? 0) + 1
-            self.jobLikeLabel.text = "\(likeCount)"
-            self.jobLikeLabel.isHidden = false
+            self.jobLikeCountButton.setTitle("\(likeCount)", for: .normal)
+            self.jobLikeCountButton.setTitle("\(likeCount)", for: .selected)
+            self.jobLikeCountButton.isHidden = false
             self.homeFeedDetails.job?.like_count = likeCount
         }
         delegate?.jobLikeTapped(indexPath: indexPath)

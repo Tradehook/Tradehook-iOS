@@ -11,6 +11,7 @@ class ProfileViewController: UIViewController {
 
     @IBOutlet weak var notificationCounterLabel: UILabel!
     @IBOutlet weak var errorLabel: UILabel!
+    @IBOutlet weak var menuButton: UIButton!
     @IBOutlet weak var addPostButton: UIButton!
     @IBOutlet weak var badgeLabel: UILabel!
     @IBOutlet weak var skillLabel: UILabel!
@@ -63,6 +64,7 @@ class ProfileViewController: UIViewController {
     var selectedPostIndex : Int? = nil
     var selectedConnections : [UsersListInfo] = []
     var sharedLinkType : String = ""
+    var selectedUserId = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -74,6 +76,13 @@ class ProfileViewController: UIViewController {
     }
     
     override func viewWillAppear(_ animated: Bool) {
+        if selectedUserId != 0 {
+            self.menuButton.setImage(UIImage.init(named: "ic_backButton"), for: .normal)
+            self.menuButton.setImage(UIImage.init(named: "ic_backButton"), for: .selected)
+        } else {
+            self.menuButton.setImage(UIImage.init(named: "ic_white_side_menu"), for: .normal)
+            self.menuButton.setImage(UIImage.init(named: "ic_white_side_menu"), for: .selected)
+        }
         setupUI()
     }
     
@@ -551,15 +560,20 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func sideMenuButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SideMenuViewController) as? SideMenuViewController else {
-            return
+        
+        if selectedUserId != 0 {
+            self.navigationController?.popViewController(animated: true)
+        } else {
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SideMenuViewController) as? SideMenuViewController else {
+                return
+            }
+            let transition = CATransition()
+            transition.duration = 0.3
+            transition.type = CATransitionType.moveIn
+            transition.subtype = CATransitionSubtype.fromLeft
+            self.navigationController?.view.layer.add(transition, forKey: nil)
+            self.navigationController?.pushViewController(vc, animated: true)
         }
-        let transition = CATransition()
-        transition.duration = 0.3
-        transition.type = CATransitionType.moveIn
-        transition.subtype = CATransitionSubtype.fromLeft
-        self.navigationController?.view.layer.add(transition, forKey: nil)
-        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func postButtonAction(_ sender: Any) {
@@ -1070,6 +1084,54 @@ extension ProfileViewController:PostDetailsDelegate {
             vc.postId = postId
         }
         present(vc, animated: false, completion: nil)
+    }
+    
+    func postLikeCountTapped(indexPath: IndexPath) {
+
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .LikesViewController) as? LikesViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        if let postId = postViewModule.postDetails.data?[indexPath.row].id {
+            vc.postId = postId
+        }
+        vc.didSelectUserLike = { userId in
+            var loginModel = LoginModel()
+            loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+            if userId == loginModel.data?.id ?? 0 {
+                
+            } else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                    return
+                }
+                vc.userId = userId
+                self.navigationController?.pushViewController(vc, animated: true)
+            }
+        }
+        present(vc, animated: false, completion: nil)
+        
+    }
+    
+    func jobLikeCountTapped(indexPath: IndexPath) {
+
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .LikesViewController) as? LikesViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        if let postId = postViewModule.postDetails.data?[indexPath.row].id {
+            vc.postId = postId
+        }
+        vc.didSelectUserLike = { userId in
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                return
+            }
+            vc.userId = userId
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        present(vc, animated: false, completion: nil)
+        
     }
     
     func postShareTapped(indexPath: IndexPath) {

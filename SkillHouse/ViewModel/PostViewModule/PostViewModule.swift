@@ -20,6 +20,7 @@ class PostViewModule{
     var otherUserVideoList = [UserMediaInfo]()
     var postLikeDetails = PostLikesModel()
     var allCommentDetails = AllCommentModel()
+    var allLikesDetails = AllLikesModel()
     var postDetail = AddPostFeedModel()
     
     init() {
@@ -324,6 +325,19 @@ class PostViewModule{
             switch response {
             case .success(let response):
                 self.allCommentDetails = response
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
+    //MARK: - Get Likes in Post
+    func getPostLikes(postId: Int, completion: @escaping ( AllLikesModel? ,String? , String?) -> Void) {
+        NetworkManager.share.getPostLikes(postId: postId){ (response) in
+            switch response {
+            case .success(let response):
+                self.allLikesDetails = response
                 completion(response ,"","")
             case .failure(let err) :
                 completion(nil, err.localizedDescription, "")

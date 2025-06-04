@@ -721,6 +721,51 @@ extension HomeViewController:PostDetailsDelegate {
         present(vc, animated: false, completion: nil)
     }
     
+    func postLikeCountTapped(indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .LikesViewController) as? LikesViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        if let postId = homeModule.homeFeedDetails.data?[indexPath.row].post?.id {
+            vc.postId = postId
+        }
+        vc.didSelectUserLike = { userId in
+            var loginModel = LoginModel()
+            loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+            if userId == loginModel.data?.id ?? 0 {
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: "MoveToProfileScreenTab"), object: nil)
+            } else {
+                guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                    return
+                }
+                vc.userId = userId
+                self.navigationController?.pushViewController(vc, animated: true)
+            }
+
+        }
+        present(vc, animated: false, completion: nil)
+    }
+    
+    func jobLikeCountTapped(indexPath: IndexPath) {
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .LikesViewController) as? LikesViewController else {
+            return
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .coverVertical
+        if let postId = homeModule.homeFeedDetails.data?[indexPath.row].post?.id {
+            vc.postId = postId
+        }
+        vc.didSelectUserLike = { userId in
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .otherUserProfileViewController) as? OtherUserProfileViewController else {
+                return
+            }
+            vc.userId = userId
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        present(vc, animated: false, completion: nil)
+    }
+    
     func postShareTapped(indexPath: IndexPath) {
         selectedConnections.removeAll()
         sharedLinkType = "Post"

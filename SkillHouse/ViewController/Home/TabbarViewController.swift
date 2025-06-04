@@ -40,6 +40,20 @@ class TabbarViewController: UIViewController {
         super.viewDidLoad()
         setOnlineStatus(status: 1) // Online
         setupUI()
+        
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "MoveToProfileScreenTab"), object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(MoveToProfileScreenTab(notification:)),
+                                               name: NSNotification.Name(rawValue: "MoveToProfileScreenTab"),
+                                               object: nil)
+    }
+    
+    @objc func MoveToProfileScreenTab(notification: NSNotification) {
+        setupTabbarView(tabView: self.profileHoldVIew)
+        profileIcon.image = UIImage(named: "ic_selected_profile")
+        profileVC?.refreshProfileScreenData()
+        hideContainer(hideView: profileContainerView)
+        isAddPostSelected = false
     }
     
     func setupUI () {

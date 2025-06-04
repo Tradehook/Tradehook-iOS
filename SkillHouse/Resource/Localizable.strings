@@ -206,6 +206,7 @@
 "COMAN_SUBMIT"                                        = "Submit";
 "COMAN_CANCEL"                                        = "Cancel";
 "COMAN_COMMENTS"                                      = "Comments";
+"COMAN_LIKES"                                         = "Likes";
 "ADD_TAG"                                             = "Add Tag";
 "COMAN_UNFOLLOW"                                      = "Unfollow";
 "COMAN_REPORT"                                        = "Report";
