@@ -366,6 +366,13 @@ class NetworkManager: NSObject {
         }
     }
     
+    //MARK: - Feedback For App
+    func feedbackForApp(params: [String:Any],completion:@escaping(Result<SuccessModel,Error>)->Void) {
+        provider.request(.feedbackForApp(params: params)) { (result) in
+            self.handleDecode(result: result, aliasName: "feedbackForApp", valueToDecode: completion)
+        }
+    }
+    
     //MARK: - Mark Complated Job Rateus
     func markComplatedJob(jobId: Int,completion:@escaping(Result<SuccessModel,Error>)->Void) {
         provider.request(.markComplatedJob(jobId: jobId)) { (result) in

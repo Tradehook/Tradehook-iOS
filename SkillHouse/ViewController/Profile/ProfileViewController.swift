@@ -292,6 +292,7 @@ class ProfileViewController: UIViewController {
                     
                     var loginModel = LoginModel()
                     loginModel = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) ?? LoginModel()
+                    loginModel.data?.isFeedbackSurvey = data?.data?.isFeedbackSurvey
                     loginModel.data?.notification_status = data?.data?.notification_status
                     UserDefaultsHelper.share.storeModelToUserDefault(userData: loginModel, key: .userDetail)
                     

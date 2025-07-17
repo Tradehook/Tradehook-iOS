@@ -466,6 +466,18 @@ class PostViewModule{
         }
     }
     
+    //MARK: - Feedback For App
+    func feedbackForApp(params: [String: Any], completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
+        NetworkManager.share.feedbackForApp(params: params){ (response) in
+            switch response {
+            case .success(let response):
+                completion(response ,"","")
+            case .failure(let err) :
+                completion(nil, err.localizedDescription, "")
+            }
+        }
+    }
+    
     //MARK: - Mark Complated Job Rateus
     func markComplatedJob(jobId: Int, completion: @escaping ( SuccessModel? ,String? , String?) -> Void) {
         NetworkManager.share.markComplatedJob(jobId: jobId){ (response) in

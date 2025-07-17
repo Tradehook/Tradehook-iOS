@@ -33,5 +33,6 @@ struct UserDetails: Codable {
     var token_type: String?
     var expires_at: String?
     var notification_status: Int?
+    var isFeedbackSurvey: Bool?
 }
 

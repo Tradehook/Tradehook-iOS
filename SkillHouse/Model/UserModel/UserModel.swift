@@ -38,6 +38,7 @@ struct UserModelInfo: Codable {
     var notification_status: Int?
     var is_request_sent: Bool?
     var is_friend: Bool?
+    var isFeedbackSurvey: Bool?
 }
 
 struct ExperienceCertificateInfo : Codable {

@@ -29,6 +29,10 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var connectionErrorLabel: UILabel!
     @IBOutlet weak var sendMessageButton: UIButton!
     
+    @IBOutlet weak var feedbackHoldView: UIView!
+    @IBOutlet weak var feedbackView: FeedbackView!
+    @IBOutlet weak var closeFeedbackViewButton: UIButton!
+
     var chatViewModule = ChatViewModule()
     var homeModule = JobViewModule()
     var postViewModule = PostViewModule()
@@ -38,9 +42,11 @@ class HomeViewController: UIViewController {
     var selectedPostIndex : Int? = nil
     var selectedConnections : [UsersListInfo] = []
     var sharedLinkType : String = ""
+    var isViewDidLoad : Bool = false
+
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        isViewDidLoad = true
         setupUI()
         NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "RefreshHomeFeedData"), object: nil)
         NotificationCenter.default.addObserver(self,
@@ -52,6 +58,11 @@ class HomeViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         jobNeedToComplated()
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        isViewDidLoad = false
     }
     
     func setupUI () {
@@ -89,6 +100,16 @@ class HomeViewController: UIViewController {
             } else {
                 self.mapFilterSetup(isMap: isMap, skils: skils)
             }
+        }
+        
+        // Feedback View Setup
+        self.feedbackView.layer.cornerRadius = 10
+        feedbackView.dismiss =  {
+            self.feedbackHoldView.isHidden = true
+        }
+        
+        feedbackView.submitTapped =  { rateusComment , rating in
+            self.userAppFeedback(resone: rateusComment, rating: rating)
         }
         
         self.reportView.layer.cornerRadius = 10
@@ -238,6 +259,10 @@ class HomeViewController: UIViewController {
             }else {
 //                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
+            
+            if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.isFeedbackSurvey == true && self.isViewDidLoad == true{
+                self.feedbackHoldView.isHidden = false
+            }
         }
     }
     
@@ -272,6 +297,23 @@ class HomeViewController: UIViewController {
             }else {
                 self.reportHoldView.isHidden = true
                 self.reportView.reportTextView.text = ""
+                self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
+            }
+        }
+    }
+    
+    // User App Feeback
+    func userAppFeedback(resone:String,rating:Double){
+        showLoder()
+        let param = ["rating":rating,"comment":resone] as [String : Any]
+        postViewModule.feedbackForApp(params: param) { data, status, mes in
+            hideLoader()
+            self.feedbackHoldView.isHidden = true
+            if data?.status ?? false {
+                self.showAlert(title: "COMEN_SUCCESS".localized, message: data?.message ?? "") {
+//                    self.feedbackHoldView.isHidden = true
+                }
+            }else {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
@@ -359,6 +401,10 @@ class HomeViewController: UIViewController {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
+    }
+    
+    @IBAction func closeFeedbackViewButtonAction(_ sender: Any) {
+        self.feedbackHoldView.isHidden = true
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {

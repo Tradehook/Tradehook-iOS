@@ -214,6 +214,7 @@
 "COMAN_DELETE_CHAT"                                   = "Delete Conversation";
 "COMAN_WITHDROW"                                      = "Withdraw reason";
 "COMAN_RATE_US"                                       = "Rate Us";
+"COMAN_FEEDBACK_INFO"                                 = "Share your experience with us !";
 "COMAN_DESCRIPTION"                                   = "Description";
 "COMAN_REASON"                                        = "Reason";
 "COMAN_REVIEW"                                        = "Review";
@@ -221,6 +222,9 @@
 "COMAN_WITHDROW_EMPTY"                                = "Please enter Withdraw reason";
 "COMAN_RATEUS_EMPTY"                                  = "Please enter Review description";
 "COMAN_RATEUS_RATING_EMPTY"                           = "Please enter rating";
+"COMAN_FEEDBACK_INFO_EMPTY"                           = "Please enter your experience";
+"COMAN_FEEDBACK_EMPTY"                                = "Please enter feedback message";
+"COMAN_FEEDBACK_RATING_EMPTY"                         = "Please enter feedback rating";
 "COMAN_EDIT_POST"                                     = "Edit Post";
 "COMAN_DELETE_POST"                                   = "Delete Post";
 "BID_VALIDATION"                                      = "Please enter an amount between minimum and maximum.";
