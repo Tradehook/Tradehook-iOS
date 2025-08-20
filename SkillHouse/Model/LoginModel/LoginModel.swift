@@ -34,5 +34,6 @@ struct UserDetails: Codable {
     var expires_at: String?
     var notification_status: Int?
     var isFeedbackSurvey: Bool?
+    var postal_code: String?
 }
 

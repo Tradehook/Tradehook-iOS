@@ -125,11 +125,13 @@ extension API : TargetType {
         case .logout:
             return "/api/v1/user/logout"
         case .register:
-            return "/api/v1/user/register"
+            return "/api/v1/user/register-new"
+//            return "/api/v1/user/register"
         case .updateUserDeviceInfo:
             return "/api/v1/user/update-device-token"
         case .userProfileEdit:
-            return "/api/v1/profile/edit"
+//            return "/api/v1/profile/edit"
+            return "/api/v1/profile/update-new"
 //            return "/api/v1/profile/update"
         case .userProfileImageUpload:
             return "/api/v1/user/profile-image"

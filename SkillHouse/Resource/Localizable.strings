@@ -160,6 +160,7 @@
 "REJECT_ENDORSE_POST"                                 = "Reject";
 "SEARCH_PLACEHOLDER"                                  = "Search job";
 "SEARCH_CONNECTION_PLACEHOLDER"                       = "Search Connection";
+"SEARCH_JOB_PLACEHOLDER"                              = "Search Job";
 "ADD_CONNECTION_MESSAGE"                              = "Hey add me to your friend list !";
   
 // Profile Section

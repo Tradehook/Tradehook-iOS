@@ -324,11 +324,11 @@ class RegisterViewController: UIViewController {
             self.emailAddressErrorLabel.text = ""
         }
         
-        if phoneNumberTF.text?.isEmpty == true {
-            phoneNumberErrorLabel.text = "COMEN_PHONE_NO_EMPTY".localized
-        } else {
+//        if phoneNumberTF.text?.isEmpty == true {
+//            phoneNumberErrorLabel.text = "COMEN_PHONE_NO_EMPTY".localized
+//        } else {
             self.phoneNumberErrorLabel.text = ""
-        }
+//        }
         
 //        if phoneNumberTF.text?.isValidPhone() == false {
 //            phoneNumberErrorLabel.text = "COMEN_PHONE_NO_VALIDATION".localized
@@ -336,23 +336,23 @@ class RegisterViewController: UIViewController {
 //            self.phoneNumberErrorLabel.text = ""
 //        }
         
-        if addressTF.text?.isEmpty == true {
-            addressErrorLabel.text = "COMEN_ADDRESS_EPMTY".localized
-        } else {
+//        if addressTF.text?.isEmpty == true {
+//            addressErrorLabel.text = "COMEN_ADDRESS_EPMTY".localized
+//        } else {
             self.addressErrorLabel.text = ""
-        }
+//        }
         
-        if addressPostalCode == "" {
-            addressErrorLabel.text = "COMEN_ADDRESS_VALID".localized
-        } else {
+//        if addressPostalCode == "" {
+//            addressErrorLabel.text = "COMEN_ADDRESS_VALID".localized
+//        } else {
             self.addressErrorLabel.text = ""
-        }
-        
-        if abnNumTF.text?.count ?? 0 < 9 || abnNumTF.text?.count ?? 0 > 11 {
-            abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
-        } else {
+//        }
+//        
+//        if abnNumTF.text?.count ?? 0 < 9 || abnNumTF.text?.count ?? 0 > 11 {
+//            abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
+//        } else {
             self.abnErrorLabel.text = ""
-        }
+//        }
         
         if passwordNumTF.text?.isEmpty == true {
             passwordErrorLabel.text = "COMEN_PASSWORD_ADDRESS_EMPTY".localized
@@ -367,14 +367,21 @@ class RegisterViewController: UIViewController {
 //        }
         
         if passwordErrorLabel.text?.isEmpty == false ||
-        abnErrorLabel.text?.isEmpty == false ||
-        addressErrorLabel.text?.isEmpty == false ||
-        phoneNumberErrorLabel.text?.isEmpty == false ||
         emailAddressErrorLabel.text?.isEmpty == false ||
         lastNameErrorLabel.text?.isEmpty == false ||
         firstNameErrorLabel.text?.isEmpty == false  {
             return
         }
+        
+//        if passwordErrorLabel.text?.isEmpty == false ||
+//        abnErrorLabel.text?.isEmpty == false ||
+//        addressErrorLabel.text?.isEmpty == false ||
+//        phoneNumberErrorLabel.text?.isEmpty == false ||
+//        emailAddressErrorLabel.text?.isEmpty == false ||
+//        lastNameErrorLabel.text?.isEmpty == false ||
+//        firstNameErrorLabel.text?.isEmpty == false  {
+//            return
+//        }
         
         if isTermsConditionAccept == false {
             self.showAlert(title: "COMEN_ALERT".localized, message: "TERMS_AND_CONDITION_ERROR".localized)
