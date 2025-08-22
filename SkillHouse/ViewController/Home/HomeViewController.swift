@@ -174,25 +174,27 @@ class HomeViewController: UIViewController {
     
     func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo],coordinates: Coordinates = Coordinates(),address: String = "") {
         if isMap {
-            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MapListingViewController) as? MapListingViewController else {
                 return
             }
-            vc.modalPresentationStyle = .overFullScreen
-            vc.modalTransitionStyle = .coverVertical
+//            vc.modalPresentationStyle = .overFullScreen
+//            vc.modalTransitionStyle = .coverVertical
             vc.skils = skils
             vc.coordinates = coordinates
             vc.locationAddress = address
-            self.present(vc, animated: false, completion: nil)
+//            self.present(vc, animated: false, completion: nil)
+            self.navigationController?.pushViewController(vc, animated: true)
         } else {
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingViewController) as? JobListingViewController else {
                 return
             }
-            vc.modalPresentationStyle = .overFullScreen
-            vc.modalTransitionStyle = .coverVertical
+//            vc.modalPresentationStyle = .overFullScreen
+//            vc.modalTransitionStyle = .coverVertical
             vc.skils = skils
             vc.coordinates = coordinates
             vc.locationAddress = address
-            self.present(vc, animated: false, completion: nil)
+//            self.present(vc, animated: false, completion: nil)
+            self.navigationController?.pushViewController(vc, animated: true)
         }
     }
     
@@ -416,7 +418,12 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
-        mapFilterSetup(isMap: isMapSelected, skils: [FatchSettingSubInfo]())
+//        mapFilterSetup(isMap: isMapSelected, skils: [FatchSettingSubInfo]())
+        
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageViewController) as? MessageViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func sideMenuButtonAction(_ sender: Any) {

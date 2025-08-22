@@ -37,10 +37,13 @@ class FilterViewController: UIViewController {
     }
     
     func moveToFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
-        dismissAllPresentedControllers {
-            self.filterView.mapAddressLabel.text = self.locationAddress
-            filterTypeHandlerAndPresent(isMap, skills, self.coordinates, self.locationAddress)
-        }
+//        dismissAllPresentedControllers {
+//            self.filterView.mapAddressLabel.text = self.locationAddress
+//            filterTypeHandlerAndPresent(isMap, skills, self.coordinates, self.locationAddress)
+//        }
+        self.filterView.mapAddressLabel.text = self.locationAddress
+        filterTypeHandlerAndPresent(isMap, skills, self.coordinates, self.locationAddress)
+        dismissView()
     }
     func moveToClearFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
         self.filterView.mapAddressLabel.text = ""
