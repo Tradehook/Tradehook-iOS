@@ -14,9 +14,9 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/RegisterViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "447"
-            endingLineNumber = "447"
-            landmarkName = "wasCancelled(_:)"
+            startingLineNumber = "454"
+            endingLineNumber = "454"
+            landmarkName = "viewController(_:didAutocompleteWith:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
@@ -190,8 +190,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "209"
-            endingLineNumber = "209"
+            startingLineNumber = "211"
+            endingLineNumber = "211"
             landmarkName = "setupUI()"
             landmarkType = "7">
          </BreakpointContent>
@@ -206,8 +206,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "368"
-            endingLineNumber = "368"
+            startingLineNumber = "372"
+            endingLineNumber = "372"
             landmarkName = "setupUI()"
             landmarkType = "7">
          </BreakpointContent>
@@ -222,8 +222,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "366"
-            endingLineNumber = "366"
+            startingLineNumber = "370"
+            endingLineNumber = "370"
             landmarkName = "setupUI()"
             landmarkType = "7">
          </BreakpointContent>
@@ -238,8 +238,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "451"
-            endingLineNumber = "451"
+            startingLineNumber = "456"
+            endingLineNumber = "456"
             landmarkName = "getUserDetails()"
             landmarkType = "7">
          </BreakpointContent>
@@ -254,8 +254,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "231"
-            endingLineNumber = "231"
+            startingLineNumber = "235"
+            endingLineNumber = "235"
             landmarkName = "setupUI()"
             landmarkType = "7">
          </BreakpointContent>
@@ -270,8 +270,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "232"
-            endingLineNumber = "232"
+            startingLineNumber = "236"
+            endingLineNumber = "236"
             landmarkName = "setupUI()"
             landmarkType = "7">
          </BreakpointContent>
@@ -286,8 +286,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "212"
-            endingLineNumber = "212"
+            startingLineNumber = "215"
+            endingLineNumber = "215"
             landmarkName = "setupUI()"
             landmarkType = "7">
          </BreakpointContent>
@@ -302,9 +302,9 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "503"
-            endingLineNumber = "503"
-            landmarkName = "userProfilEdit(email:firstName:lastName:mobile:abn_acn:skill_category_id:badge_id:trader_licence:address:otherSkill:experienceCertificate:isEditProfile:)"
+            startingLineNumber = "508"
+            endingLineNumber = "508"
+            landmarkName = "userProfilEdit(email:firstName:lastName:mobile:abn_acn:skill_category_id:badge_id:trader_licence:address:otherSkill:experienceCertificate:isEditProfile:postalCode:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
@@ -318,9 +318,9 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "505"
-            endingLineNumber = "505"
-            landmarkName = "userProfilEdit(email:firstName:lastName:mobile:abn_acn:skill_category_id:badge_id:trader_licence:address:otherSkill:experienceCertificate:isEditProfile:)"
+            startingLineNumber = "510"
+            endingLineNumber = "510"
+            landmarkName = "userProfilEdit(email:firstName:lastName:mobile:abn_acn:skill_category_id:badge_id:trader_licence:address:otherSkill:experienceCertificate:isEditProfile:postalCode:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
@@ -398,8 +398,8 @@
             filePath = "SkillHouse/Network/NetworkConstant.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "284"
-            endingLineNumber = "284"
+            startingLineNumber = "286"
+            endingLineNumber = "286"
             landmarkName = "task"
             landmarkType = "24">
          </BreakpointContent>
@@ -462,8 +462,8 @@
             filePath = "SkillHouse/Network/NetworkConstant.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "336"
-            endingLineNumber = "336"
+            startingLineNumber = "338"
+            endingLineNumber = "338"
             landmarkName = "task"
             landmarkType = "24">
          </BreakpointContent>
@@ -478,8 +478,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "753"
-            endingLineNumber = "753"
+            startingLineNumber = "762"
+            endingLineNumber = "762"
             landmarkName = "saveButtonAction(_:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -494,8 +494,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "751"
-            endingLineNumber = "751"
+            startingLineNumber = "760"
+            endingLineNumber = "760"
             landmarkName = "saveButtonAction(_:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -510,8 +510,8 @@
             filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "783"
-            endingLineNumber = "783"
+            startingLineNumber = "792"
+            endingLineNumber = "792"
             landmarkName = "saveButtonAction(_:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -526,8 +526,8 @@
             filePath = "SkillHouse/ViewController/JobList/JobListingDetailsViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "641"
-            endingLineNumber = "641"
+            startingLineNumber = "645"
+            endingLineNumber = "645"
             landmarkName = "extendJobRequest(status:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -542,8 +542,8 @@
             filePath = "SkillHouse/ViewController/JobList/JobListingDetailsViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "639"
-            endingLineNumber = "639"
+            startingLineNumber = "643"
+            endingLineNumber = "643"
             landmarkName = "extendJobRequest(status:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -894,10 +894,17 @@
             filePath = "SkillHouse/ViewController/Home/HomeViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
+<<<<<<< HEAD
             startingLineNumber = "468"
             endingLineNumber = "468"
             landmarkName = "sendMessageButtonAction(_:)"
             landmarkType = "7">
+=======
+            startingLineNumber = "461"
+            endingLineNumber = "461"
+            landmarkName = "HomeViewController"
+            landmarkType = "3">
+>>>>>>> 967effc (Update for new Signup)
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -926,9 +933,15 @@
             filePath = "SkillHouse/ViewController/Home/HomeViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
+<<<<<<< HEAD
             startingLineNumber = "467"
             endingLineNumber = "467"
             landmarkName = "sendMessageButtonAction(_:)"
+=======
+            startingLineNumber = "460"
+            endingLineNumber = "460"
+            landmarkName = "shareOptionButtonAction(_:)"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
@@ -1751,22 +1764,33 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
+<<<<<<< HEAD
             uuid = "A02C2687-1F28-4804-A60C-717AF1B50890"
+=======
+            uuid = "E4018BF8-6534-43BA-921F-B5BAAEE68F5F"
+>>>>>>> 967effc (Update for new Signup)
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "SkillHouse/ViewController/Home/HomeViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
+<<<<<<< HEAD
             startingLineNumber = "175"
             endingLineNumber = "175"
             landmarkName = "mapFilterSetup(isMap:skils:coordinates:address:)"
+=======
+            startingLineNumber = "419"
+            endingLineNumber = "419"
+            landmarkName = "mapButtonAction(_:)"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
+<<<<<<< HEAD
             uuid = "7420480D-AD20-4563-9AA6-C1912C26AB9E"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -1777,12 +1801,25 @@
             startingLineNumber = "176"
             endingLineNumber = "176"
             landmarkName = "mapFilterSetup(isMap:skils:coordinates:address:)"
+=======
+            uuid = "71C36F1C-16ED-44E0-A58A-F17BCFF9E5BF"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "SkillHouse/ViewController/JobList/JobListingDetailsViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "334"
+            endingLineNumber = "334"
+            landmarkName = "setupUI()"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
+<<<<<<< HEAD
             uuid = "004E021C-7B7E-4E41-B04F-BB899E658239"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -1793,12 +1830,25 @@
             startingLineNumber = "148"
             endingLineNumber = "148"
             landmarkName = "messageButtonAction(_:)"
+=======
+            uuid = "08AAC39D-9A27-4120-991A-489729A5DA50"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "SkillHouse/ViewController/JobList/JobListingDetailsViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "335"
+            endingLineNumber = "335"
+            landmarkName = "setupUI()"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
+<<<<<<< HEAD
             uuid = "2327095A-FA0E-422C-BAF0-E7A127BBD05D"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -1809,12 +1859,25 @@
             startingLineNumber = "151"
             endingLineNumber = "151"
             landmarkName = "messageButtonAction(_:)"
+=======
+            uuid = "482945E3-DB61-42E7-B465-D4DBDCF2A8E0"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "SkillHouse/ViewController/JobList/JobListingDetailsViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "337"
+            endingLineNumber = "337"
+            landmarkName = "setupUI()"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
+<<<<<<< HEAD
             uuid = "360703DF-18E1-4483-A15C-1C69B5322223"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -1825,12 +1888,25 @@
             startingLineNumber = "141"
             endingLineNumber = "141"
             landmarkName = "friendRequestMoveButtonAction(_:)"
+=======
+            uuid = "7FCC5DE6-D76E-427D-BB7F-7CE2A985D67D"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "213"
+            endingLineNumber = "213"
+            landmarkName = "setupUI()"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
+<<<<<<< HEAD
             uuid = "935867CF-06EB-411A-BFB0-648ADE1DCCE4"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -1841,12 +1917,25 @@
             startingLineNumber = "144"
             endingLineNumber = "144"
             landmarkName = "friendRequestMoveButtonAction(_:)"
+=======
+            uuid = "BD8A4F88-63E6-45DF-B657-DF3694D3A068"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "811"
+            endingLineNumber = "811"
+            landmarkName = "saveButtonAction(_:)"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
+<<<<<<< HEAD
             uuid = "C2F39F2F-EBDE-44F5-A432-C6F88059BBC6"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -1857,12 +1946,25 @@
             startingLineNumber = "76"
             endingLineNumber = "76"
             landmarkName = "viewController(_:didAutocompleteWith:)"
+=======
+            uuid = "5578A280-51FF-4198-AFF4-A947AA60285C"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "452"
+            endingLineNumber = "452"
+            landmarkName = "getUserDetails()"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
+<<<<<<< HEAD
             uuid = "8B2DDE3E-9DF9-4B0A-855C-41A5CF6168C7"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -1921,6 +2023,18 @@
             startingLineNumber = "263"
             endingLineNumber = "263"
             landmarkName = "filterButtonAction(_:)"
+=======
+            uuid = "DDAE3F52-6328-48E4-AE39-E5021637574A"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "SkillHouse/ViewController/Login&amp;Register/EditViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "221"
+            endingLineNumber = "221"
+            landmarkName = "setupUI()"
+>>>>>>> 967effc (Update for new Signup)
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

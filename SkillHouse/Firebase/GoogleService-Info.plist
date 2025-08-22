@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyCXormk8lRSgL2Jv7n2pPN5gX9-Jt-_t4g</string>
+	<string>AIzaSyDbOQk-sLETSeiyGcyRr5MK3vunwMs3LKI</string>
 	<key>GCM_SENDER_ID</key>
 	<string>576586155931</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>au.com.tradehook.tradehookapp</string>
+	<string>au.com.tradehook.tradehook</string>
 	<key>PROJECT_ID</key>
 	<string>tradehook-d3670</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:576586155931:ios:0d14e901090879998dc33e</string>
+	<string>1:576586155931:ios:c958bbb6bab960de8dc33e</string>
 </dict>
 </plist>

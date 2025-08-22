@@ -39,6 +39,7 @@ struct UserModelInfo: Codable {
     var is_request_sent: Bool?
     var is_friend: Bool?
     var isFeedbackSurvey: Bool?
+    var postal_code: String?
 }
 
 struct ExperienceCertificateInfo : Codable {

@@ -331,6 +331,10 @@ class JobListingDetailsViewController: UIViewController {
             self.jobReport(reportComment: reportComment)
         }
         
+        if UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.abn_acn == "" || UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)?.data?.abn_acn == nil {
+            applyWorkButton.isHidden = true
+        }
+        
         applyWorkButtonHeightConts.constant = applyWorkButton.isHidden == true ? 0 : 48
     }
     

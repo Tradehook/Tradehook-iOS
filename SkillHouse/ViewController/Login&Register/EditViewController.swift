@@ -109,6 +109,8 @@ class EditViewController: UIViewController {
     var userId: Int?
     var experienceImage: Int = 0
     var selectedSkillText = ""
+    var addressPostalCode : String = ""
+
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -208,13 +210,15 @@ class EditViewController: UIViewController {
         if userProfileVisit {
             getUserDetails()
         } else {
-            if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail) {
+            if let userData = UserDefaultsHelper.share.getModelDataFromUserDefults(key: .userDetail)
+            {
                 firstNameTF.text = userData.data?.first_name ?? ""
                 lastNameTF.text = userData.data?.last_name ?? ""
                 emailTF.text = userData.data?.email ?? ""
                 phoneNoTF.text = userData.data?.mobile ?? ""
                 addressTF.text = userData.data?.address ?? ""
                 abnNoTF.text = userData.data?.abn_acn ?? ""
+                addressPostalCode = userData.data?.postal_code ?? ""
                 
                 if userData.data?.experience_certificate?.isEmpty == false {
                     experienceCertificateSelectedFileLabel.text = userData.data?.experience_certificate
@@ -400,8 +404,8 @@ class EditViewController: UIViewController {
 //                    self.experienceCertificateSelectedHeightConts.constant = 0
                     
                     self.emailView.isUserInteractionEnabled = false
-                    self.addressView.isUserInteractionEnabled = false
-                    self.abnDetailHoldView.isUserInteractionEnabled = false
+                    self.addressView.isUserInteractionEnabled = true
+                    self.abnDetailHoldView.isUserInteractionEnabled = true
                     self.backButton.isHidden = false
                 }
                 
@@ -445,6 +449,7 @@ class EditViewController: UIViewController {
                     self.abnNoTF.text = userDetails.abn_acn ?? ""
                     self.skillId =  userDetails.skill_id?.id ?? 0
                     self.skillTF.text =  userDetails.skill_id?.name ?? ""
+                    self.addressPostalCode = userDetails.postal_code ?? ""
                     
                     self.experienceId =  userDetails.badge_id?.id ?? 0
 //                    self.experienceTF.text =  userDetails.badge_id?.name ?? ""
@@ -455,7 +460,6 @@ class EditViewController: UIViewController {
                     }
                     
 //                    self.abnDetailHoldView.isHidden = true
-                    self.abnDetailHoldView.isUserInteractionEnabled = false
                     self.trandImagesHoldView.isHidden = true
                     self.trandImagesHoldHeightConst.constant = 0
                     
@@ -468,11 +472,12 @@ class EditViewController: UIViewController {
                     self.addressView.isUserInteractionEnabled = false
                     self.firstNameTF.isUserInteractionEnabled = false
                     self.lastNameTF.isUserInteractionEnabled = false
-                    self.addressTF.isUserInteractionEnabled = false
+                    self.addressTF.isUserInteractionEnabled = true
                     self.phoneNoTF.isUserInteractionEnabled = false
                     self.skillHoldView.isUserInteractionEnabled = false
                     self.experienceHoldView.isUserInteractionEnabled = false
-                    
+                    self.abnDetailHoldView.isUserInteractionEnabled = true
+
                     self.backButton.isHidden = false
 //                    self.saveButton.isHidden = true
                     self.editProfileLabel.isHidden = true
@@ -490,14 +495,14 @@ class EditViewController: UIViewController {
 
     
     // User Profile Edit API Calling
-    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,otherSkill:String,experienceCertificate:[Data],isEditProfile:Bool = false){
+    func userProfilEdit(email : String,firstName : String,lastName : String,mobile: String,abn_acn:String,skill_category_id: Int,badge_id: Int,trader_licence: Data,address:String,otherSkill:String,experienceCertificate:[Data],isEditProfile:Bool = false, postalCode: String){
         showLoder()
         
         var params : [String : Any] = [:]
         if otherSkill == "" {
-            params  = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address]
+            params  = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address,"pincode": postalCode]
         } else {
-            params  = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address, "other_skill": otherSkill]
+            params  = ["email" : email,"first_name":firstName,"last_name": lastName,"mobile": mobile,"abn_acn": abn_acn,"skill_category_id":skill_category_id,"badge_id":badge_id,"address":address, "other_skill": otherSkill,"pincode": postalCode]
         }
         print(params)
         userLoginModule.userProfileEdit(params: params,imageData: trader_licence, isEditProfile: isEditProfile, experienceCertificate: experienceCertificate) { data, status, mes in
@@ -513,6 +518,7 @@ class EditViewController: UIViewController {
                     loginModel.data?.profile_picture = data?.data?.profile_picture
                     loginModel.data?.email = data?.data?.email
                     loginModel.data?.address = data?.data?.address
+                    loginModel.data?.postal_code = data?.data?.postal_code
                     loginModel.data?.mobile = data?.data?.mobile
                     loginModel.data?.skill_id = data?.data?.skill_id
                     loginModel.data?.badge_id = data?.data?.badge_id
@@ -532,6 +538,9 @@ class EditViewController: UIViewController {
                     loginModel.data?.skill_id = data?.data?.skill_id
                     loginModel.data?.id = data?.data?.id
                     loginModel.data?.badge_id = data?.data?.badge_id
+                    loginModel.data?.address = data?.data?.address
+                    loginModel.data?.postal_code = data?.data?.postal_code
+                    loginModel.data?.mobile = data?.data?.mobile
                     loginModel.data?.abn_acn = data?.data?.abn_acn
                     loginModel.data?.profile_picture = data?.data?.profile_picture
                     loginModel.data?.status = data?.data?.status
@@ -762,11 +771,11 @@ class EditViewController: UIViewController {
                 self.emailErrorLabel.text = ""
             }
             
-            if abnNoTF.text?.count ?? 0 < 9 || abnNoTF.text?.count ?? 0 > 11 {
-                self.abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
-            } else {
-                self.abnErrorLabel.text = ""
-            }
+//            if abnNoTF.text?.count ?? 0 < 9 || abnNoTF.text?.count ?? 0 > 11 {
+//                self.abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
+//            } else {
+//                self.abnErrorLabel.text = ""
+//            }
             
 //            if tradeLicense.isEmpty {
 //                self.selectedFileErrorLabel.text = "COMEN_TREADE_LICENSE".localized
@@ -796,9 +805,14 @@ class EditViewController: UIViewController {
         }
         
         if addressTF.text?.isEmpty == true {
-            self.addressErrorLabel.text = "COMEN_ADDRESS_EPMTY".localized
+//            self.addressErrorLabel.text = "COMEN_ADDRESS_EPMTY".localized
         } else {
             self.addressErrorLabel.text = ""
+            if addressPostalCode == "" {
+                addressErrorLabel.text = "COMEN_ADDRESS_VALID".localized
+            } else {
+                self.addressErrorLabel.text = ""
+            }
         }
         
 //        if  addressErrorLabel.text?.isEmpty == false ||
@@ -815,7 +829,6 @@ class EditViewController: UIViewController {
 //        }
         
         if  addressErrorLabel.text?.isEmpty == false ||
-            abnErrorLabel.text?.isEmpty == false ||
             emailErrorLabel.text?.isEmpty == false ||
             experienceErrorLabel.text?.isEmpty == false ||
             skillErrorLabel.text?.isEmpty == false ||
@@ -825,6 +838,18 @@ class EditViewController: UIViewController {
             otherSkillErrorLabel.text?.isEmpty == false{
             return
         }
+        
+//        if  addressErrorLabel.text?.isEmpty == false ||
+//            abnErrorLabel.text?.isEmpty == false ||
+//            emailErrorLabel.text?.isEmpty == false ||
+//            experienceErrorLabel.text?.isEmpty == false ||
+//            skillErrorLabel.text?.isEmpty == false ||
+//            phoneNoErrorLabel.text?.isEmpty == false ||
+//            lastNameErrorLabel.text?.isEmpty == false ||
+//            firstNameErrorLabel.text?.isEmpty == false ||
+//            otherSkillErrorLabel.text?.isEmpty == false{
+//            return
+//        }
         
         var experienceImageArray : [Data] = []
         if experienceCertificate.isEmpty != true {
@@ -836,7 +861,7 @@ class EditViewController: UIViewController {
         if experienceCertificate3.isEmpty != true {
             experienceImageArray.append(experienceCertificate3)
         }
-        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", otherSkill: otherSkillTF.text ?? "", experienceCertificate: experienceImageArray,isEditProfile: true)
+        userProfilEdit(email: emailTF.text ?? "", firstName: (firstNameTF.text ?? "").capitalized, lastName: (lastNameTF.text ?? "").capitalized, mobile: (phoneNoTF.text ?? "").replacingOccurrences(of: " ", with: ""), abn_acn: abnNoTF.text ?? "", skill_category_id: skillId, badge_id: experienceId, trader_licence: tradeLicense,address: addressTF.text ?? "", otherSkill: otherSkillTF.text ?? "", experienceCertificate: experienceImageArray,isEditProfile: true, postalCode: addressPostalCode)
     }
     
     @IBAction func experienceEyeButtonAction(_ sender: Any) {
@@ -1075,6 +1100,13 @@ extension EditViewController : UITextFieldDelegate {
 extension EditViewController: GMSAutocompleteViewControllerDelegate {
     func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
         dismiss(animated: true, completion: nil)
+        if let postalCode = getPostalCode(from: place.addressComponents ?? []) {
+            print("Postal Code: \(postalCode)")
+            addressPostalCode = postalCode
+        } else {
+            addressPostalCode = ""
+            print("Postal Code not found")
+        }
         addressTF.text = place.formattedAddress ?? ""
     }
     
@@ -1085,5 +1117,14 @@ extension EditViewController: GMSAutocompleteViewControllerDelegate {
     
     func wasCancelled(_ viewController: GMSAutocompleteViewController) {
         dismiss(animated: true, completion: nil)
+    }
+    
+    func getPostalCode(from addressComponents: [GMSAddressComponent]) -> String? {
+        for component in addressComponents {
+            if component.types.contains("postal_code") {
+                return component.name
+            }
+        }
+        return nil
     }
 }
