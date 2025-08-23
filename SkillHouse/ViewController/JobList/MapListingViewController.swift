@@ -94,18 +94,31 @@ class MapListingViewController: UIViewController {
         self.mapView.isHidden = true
         self.errorLabel.font = UIFont().regular(for: FontSize.size_16)
         self.errorLabel.text = "COMEN_HOMEFEED_EMPTY_MESSAGE".localized
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            if self.coordinates?.latitude != nil {
-                self.mapView.isHidden = false
-                self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
-                self.setupMap(logitude: self.coordinates?.longitude ?? 0.0, latitude: self.coordinates?.latitude ?? 0.0)
-                self.addPinToMap(latitude: self.coordinates?.latitude ?? 0, longitude: self.coordinates?.longitude ?? 0, title: "")
-                
-            } else {
-                if let location = self.locationManagerHalper.currentLocation {
+        if listView.isHidden == true {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                if self.coordinates?.latitude != nil {
                     self.mapView.isHidden = false
-                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
-                    self.setupMap(logitude: location.coordinate.longitude, latitude: location.coordinate.latitude)
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+                    self.setupMap(logitude: self.coordinates?.longitude ?? 0.0, latitude: self.coordinates?.latitude ?? 0.0)
+                    self.addPinToMap(latitude: self.coordinates?.latitude ?? 0, longitude: self.coordinates?.longitude ?? 0, title: "")
+                    
+                } else {
+                    if let location = self.locationManagerHalper.currentLocation {
+                        self.mapView.isHidden = false
+                        self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                        self.setupMap(logitude: location.coordinate.longitude, latitude: location.coordinate.latitude)
+                    }
+                }
+            }
+        } else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                let skillIds = self.skils.map { $0.id }
+                if self.coordinates?.latitude != nil {
+                    self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+                } else {
+                    if let location = self.locationManagerHalper.currentLocation {
+                        self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                    }
                 }
             }
         }
@@ -180,10 +193,10 @@ class MapListingViewController: UIViewController {
             self.jobListTableView.reloadData()
             let skillIds = self.skils.map { $0.id }
             if self.coordinates?.latitude != nil {
-                self.getJobListingView(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+                self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
             } else {
                 if let location = self.locationManagerHalper.currentLocation {
-                    self.getJobListingView(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                    self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
                 }
             }
         }
@@ -261,7 +274,10 @@ class MapListingViewController: UIViewController {
             self.coordinates = coordinates
             self.locationAddress = address
             if isMap {
+                self.searchTF.text = ""
                 self.listView.isHidden = true
+                self.homeModule.clearData()
+                self.jobListCollectionView.reloadData()
                 let skillIds = self.skils.map { $0.id }
                 if coordinates?.latitude != nil {
                     self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: coordinates?.longitude ?? 0.0,latitude: coordinates?.latitude ?? 0.0)
@@ -271,13 +287,16 @@ class MapListingViewController: UIViewController {
                     }
                 }
             } else  {
+                self.listingViewSearchTF.text = ""
                 self.listView.isHidden = false
+                self.homeModule.clearData()
+                self.jobListTableView.reloadData()
                 let skillIds = self.skils.map { $0.id }
                 if coordinates?.latitude != nil {
-                    self.getJobListingView(search: self.searchTF.text ?? "", skillId: skillIds,logitude: coordinates?.longitude ?? 0.0,latitude: coordinates?.latitude ?? 0.0)
+                    self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: coordinates?.longitude ?? 0.0,latitude: coordinates?.latitude ?? 0.0)
                 } else {
                     if let location = self.locationManagerHalper.currentLocation {
-                        self.getJobListingView(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                        self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
                     }
                 }
             }
@@ -365,10 +384,10 @@ extension MapListingViewController: UITableViewDelegate , UITableViewDataSource 
                 homeModule.pageId += 1
                 let skillIds = self.skils.map { $0.id }
                 if self.coordinates?.latitude != nil {
-                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+                    self.getJobListing(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
                 } else {
                     if let location = self.locationManagerHalper.currentLocation {
-                        self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                        self.getJobListing(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
                     }
                 }
             }

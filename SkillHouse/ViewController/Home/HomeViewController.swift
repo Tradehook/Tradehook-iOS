@@ -94,13 +94,13 @@ class HomeViewController: UIViewController {
         postTableView.showsVerticalScrollIndicator = false
         postTableView.showsHorizontalScrollIndicator = false
         
-        filterTypeHandlerAndPresent = { isMap, skils, coordinates, address in
-            if let coordinates = coordinates {
-                self.mapFilterSetup(isMap: isMap, skils: skils, coordinates: coordinates, address: address)
-            } else {
-                self.mapFilterSetup(isMap: isMap, skils: skils)
-            }
-        }
+//        filterTypeHandlerAndPresent = { isMap, skils, coordinates, address in
+//            if let coordinates = coordinates {
+//                self.mapFilterSetup(isMap: isMap, skils: skils, coordinates: coordinates, address: address)
+//            } else {
+//                self.mapFilterSetup(isMap: isMap, skils: skils)
+//            }
+//        }
         
         // Feedback View Setup
         self.feedbackView.layer.cornerRadius = 10
