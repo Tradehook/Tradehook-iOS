@@ -27,6 +27,8 @@ class MapListingViewController: UIViewController {
     @IBOutlet weak var jobListTableView: UITableView!
     @IBOutlet weak var listingViewNotificationCounterLabel: UILabel!
 
+    @IBOutlet weak var jobDetailsContainerView: UIView!
+
     var homeModule = JobViewModule()
     var WorkItem : DispatchWorkItem?
     var skils = [FatchSettingSubInfo]()
@@ -34,11 +36,16 @@ class MapListingViewController: UIViewController {
     var coordinates : Coordinates?
     var locationAddress : String?
     var marker = GMSMarker()
-    
+    var isTabBarClicked: Bool?
+
     override func viewDidLoad() {
         super.viewDidLoad()
-
         
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "JobsTabbarClicked"), object: nil)
+        NotificationCenter.default.addObserver(self,
+            selector: #selector(JobsTabbarClicked(_:)),
+            name: NSNotification.Name("JobsTabbarClicked"),
+            object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -129,6 +136,119 @@ class MapListingViewController: UIViewController {
         self.notificationCounterLabel.isHidden = notificationCounter > 0 ? false : true
         self.listingViewNotificationCounterLabel.text = String(notificationCounter)
         self.listingViewNotificationCounterLabel.isHidden = notificationCounter > 0 ? false : true
+    }
+    
+    @objc func JobsTabbarClicked(_ notification: Notification) {
+        isTabBarClicked = true
+        // 👉 Show details as child only if more than one job exists
+        if self.homeModule.jobListDetails.count >= 1 && self.isTabBarClicked == true {
+            self.jobDetailsContainerView.isHidden = false
+            self.showJobDetailsAsChild()
+        } else {
+            self.jobDetailsContainerView.isHidden = true
+        }
+    }
+    
+    func showJobDetailsAsChild(for jobIndex: Int = 0) {
+        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobDetailsViewController) as? JobDetailsViewController else {
+            return
+        }
+        UserDefaults.standard.set(false, forKey: "SkipOverlayScreen")  // store flag
+
+        vc.isFlowMaping = true
+        vc.jobId = homeModule.jobListDetails[jobIndex].id ?? 0
+        vc.jobDetails = homeModule.jobListDetails[jobIndex]
+
+        // 👉 Hide tab bar
+        NotificationCenter.default.post(name: NSNotification.Name("HideCustomTabbar"), object: true)
+
+        // Add as child
+        addChild(vc)
+        vc.view.frame = jobDetailsContainerView.bounds
+        jobDetailsContainerView.addSubview(vc.view)
+        vc.didMove(toParent: self)
+    }
+    
+    func removeChildVC() {
+        // 👉 Show tab bar again
+        NotificationCenter.default.post(name: NSNotification.Name("HideCustomTabbar"), object: false)
+        
+        if let child = children.first(where: { $0 is JobDetailsViewController }) {
+            child.willMove(toParent: nil)
+            child.view.removeFromSuperview()
+            child.removeFromParent()
+        }
+        self.jobDetailsContainerView.isHidden = true
+
+    }
+    
+//    func showOtherJobDetailsAsChild(for jobIndex: Int = 0) {
+//        removeOtherChildVC()
+//
+//        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobDetailsViewController) as? JobDetailsViewController else { return }
+//
+//        vc.isFlowMaping = true
+//        let job = homeModule.jobListDetails[jobIndex]
+//        vc.jobId = job.id ?? 0
+//        vc.jobDetails = job
+//
+//        addChild(vc)
+//        vc.view.frame = jobDetailsContainerView.bounds
+//        jobDetailsContainerView.addSubview(vc.view)
+//        vc.didMove(toParent: self)
+//
+//        // Directly set up UI without waiting for API
+//        vc.setupUI()
+//    }
+    
+    func showOtherJobDetailsAsChild(for jobIndex: Int, direction: UISwipeGestureRecognizer.Direction) {
+        guard let newVC = self.loadViewController(Storyboard: .jobList, ViewController: .JobDetailsViewController) as? JobDetailsViewController else { return }
+        
+        let job = homeModule.jobListDetails[jobIndex]
+        newVC.isFlowMaping = true
+        newVC.jobId = job.id ?? 0
+        newVC.jobDetails = job
+        
+        addChild(newVC)
+        newVC.view.frame = jobDetailsContainerView.bounds.offsetBy(
+            dx: direction == .left ? jobDetailsContainerView.bounds.width : -jobDetailsContainerView.bounds.width,
+            dy: 0
+        )
+        jobDetailsContainerView.addSubview(newVC.view)
+        
+        // Animate transition
+        if let oldVC = children.first(where: { $0 is JobDetailsViewController }) {
+            UIView.animate(withDuration: 0.3, animations: {
+                newVC.view.frame = self.jobDetailsContainerView.bounds
+                oldVC.view.frame = self.jobDetailsContainerView.bounds.offsetBy(
+                    dx: direction == .left ? -self.jobDetailsContainerView.bounds.width : self.jobDetailsContainerView.bounds.width,
+                    dy: 0
+                )
+            }, completion: { _ in
+                oldVC.willMove(toParent: nil)
+                oldVC.view.removeFromSuperview()
+                oldVC.removeFromParent()
+                newVC.didMove(toParent: self)
+                newVC.setupUI()
+            })
+        } else {
+            // First load
+            newVC.view.frame = jobDetailsContainerView.bounds
+            jobDetailsContainerView.addSubview(newVC.view)
+            newVC.didMove(toParent: self)
+            newVC.setupUI()
+        }
+    }
+    
+    func removeOtherChildVC() {
+        // 👉 Show tab bar again
+//        NotificationCenter.default.post(name: NSNotification.Name("HideCustomTabbar"), object: false)
+        
+        if let child = children.first(where: { $0 is JobDetailsViewController }) {
+            child.willMove(toParent: nil)
+            child.view.removeFromSuperview()
+            child.removeFromParent()
+        }
     }
     
     //MARK: - Map Method
@@ -358,15 +478,18 @@ extension MapListingViewController: UICollectionViewDelegate, UICollectionViewDa
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
-            return
-        }
-        let navController = UINavigationController(rootViewController: vc)
-        navController.modalPresentationStyle = .fullScreen  // Optional
-        vc.isFlowMaping = true
-        vc.jobId = homeModule.jobListDetails[indexPath.row].id ?? 0
-        vc.jobDetails = homeModule.jobListDetails[indexPath.row]
-        present(navController, animated: true, completion: nil)
+//        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+//            return
+//        }
+//        let navController = UINavigationController(rootViewController: vc)
+//        navController.modalPresentationStyle = .fullScreen  // Optional
+//        vc.isFlowMaping = true
+//        vc.jobId = homeModule.jobListDetails[indexPath.row].id ?? 0
+//        vc.jobDetails = homeModule.jobListDetails[indexPath.row]
+//        present(navController, animated: true, completion: nil)
+        
+        self.jobDetailsContainerView.isHidden = false
+        self.showJobDetailsAsChild(for: indexPath.row)
     }
 }
 
@@ -384,10 +507,10 @@ extension MapListingViewController: UITableViewDelegate , UITableViewDataSource 
                 homeModule.pageId += 1
                 let skillIds = self.skils.map { $0.id }
                 if self.coordinates?.latitude != nil {
-                    self.getJobListing(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
+                    self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: self.coordinates?.longitude ?? 0.0,latitude: self.coordinates?.latitude ?? 0.0)
                 } else {
                     if let location = self.locationManagerHalper.currentLocation {
-                        self.getJobListing(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                        self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
                     }
                 }
             }
@@ -401,15 +524,18 @@ extension MapListingViewController: UITableViewDelegate , UITableViewDataSource 
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
-        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
-            return
-        }
-        let navController = UINavigationController(rootViewController: vc)
-        navController.modalPresentationStyle = .fullScreen  // Optional
-        vc.isFlowMaping = true
-        vc.jobId = homeModule.jobListDetails[indexPath.row].id ?? 0
-        vc.jobDetails = homeModule.jobListDetails[indexPath.row]
-        present(navController, animated: true, completion: nil)
+//        guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingDetailsViewController) as? JobListingDetailsViewController else {
+//            return
+//        }
+//        let navController = UINavigationController(rootViewController: vc)
+//        navController.modalPresentationStyle = .fullScreen  // Optional
+//        vc.isFlowMaping = true
+//        vc.jobId = homeModule.jobListDetails[indexPath.row].id ?? 0
+//        vc.jobDetails = homeModule.jobListDetails[indexPath.row]
+//        present(navController, animated: true, completion: nil)
+        
+        self.jobDetailsContainerView.isHidden = false
+        self.showJobDetailsAsChild(for: indexPath.row)
     }
 }
 

@@ -28,7 +28,8 @@ class TabbarViewController: UIViewController {
     @IBOutlet weak var workLabel: UILabel!
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var homeLabel: UILabel!
-    
+    @IBOutlet weak var tabbarHoldViewHeight : NSLayoutConstraint!
+
     var homeVC : HomeViewController?
 //    var messageVC : MessageViewController?
     var mapListingVC : MapListingViewController?
@@ -47,6 +48,19 @@ class TabbarViewController: UIViewController {
                                                selector: #selector(MoveToProfileScreenTab(notification:)),
                                                name: NSNotification.Name(rawValue: "MoveToProfileScreenTab"),
                                                object: nil)
+        
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "HideCustomTabbar"), object: nil)
+        NotificationCenter.default.addObserver(self,
+            selector: #selector(handleTabbarVisibility(_:)),
+            name: NSNotification.Name("HideCustomTabbar"),
+            object: nil)
+        
+        
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "MoveToJobsScreenTab"), object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(MoveToJobsScreenTab(notification:)),
+                                               name: NSNotification.Name(rawValue: "MoveToJobsScreenTab"),
+                                               object: nil)
     }
     
     @objc func MoveToProfileScreenTab(notification: NSNotification) {
@@ -55,6 +69,16 @@ class TabbarViewController: UIViewController {
         profileVC?.refreshProfileScreenData()
         hideContainer(hideView: profileContainerView)
         isAddPostSelected = false
+    }
+    
+    @objc func MoveToJobsScreenTab(notification: NSNotification) {
+        self.messageButtonAction(self)
+    }
+    
+    @objc func handleTabbarVisibility(_ notification: Notification) {
+        if let hide = notification.object as? Bool {
+            setTabbar(hidden: hide)
+        }
     }
     
     func setupUI () {
@@ -291,6 +315,10 @@ class TabbarViewController: UIViewController {
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
+        if messageIcon.image == UIImage(named: "ic_selected_job") {
+            return
+        }
+        NotificationCenter.default.post(name: NSNotification.Name("JobsTabbarClicked"), object: nil)
         setupTabbarView(tabView: self.messageHoldView)
 //        messageIcon.image = UIImage(named: "ic_message_selected")
         messageIcon.image = UIImage(named: "ic_selected_job")
@@ -336,5 +364,18 @@ class TabbarViewController: UIViewController {
         profileContainerView.isHidden = true
         addPostContainersView.isHidden = true
         hideView.isHidden = false
+    }
+    
+    func setTabbar(hidden: Bool, animated: Bool = true) {
+        self.tabbarHoldViewHeight.constant = hidden == true ? -60 : 40
+        if animated {
+            UIView.animate(withDuration: 0.3) {
+                self.tabbarHoldView.alpha = hidden ? 0 : 1
+            } completion: { _ in
+                self.tabbarHoldView.isHidden = hidden
+            }
+        } else {
+            tabbarHoldView.isHidden = hidden
+        }
     }
 }

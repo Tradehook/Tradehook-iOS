@@ -28,7 +28,8 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var shareButton: UIButton!
     @IBOutlet weak var connectionErrorLabel: UILabel!
     @IBOutlet weak var sendMessageButton: UIButton!
-    
+    @IBOutlet weak var findJobsButton: UIButton!
+
     @IBOutlet weak var feedbackHoldView: UIView!
     @IBOutlet weak var feedbackView: FeedbackView!
     @IBOutlet weak var closeFeedbackViewButton: UIButton!
@@ -85,6 +86,9 @@ class HomeViewController: UIViewController {
         self.sendMessageButton.layer.masksToBounds = true
         self.connectionTitleLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.connectionTitleLabel.text = "COMEN_CONNECTION_MESSAGE".localized
+        
+        self.findJobsButton.layer.cornerRadius = 16.0
+        self.findJobsButton.layer.masksToBounds = true
         
         self.postTableView.delegate = self
         self.postTableView.dataSource = self
@@ -403,6 +407,11 @@ class HomeViewController: UIViewController {
                 self.showAlert(title: "COMEN_ALERT".localized, message: status ?? "" )
             }
         }
+    }
+    
+    @IBAction func findJobsButtonAction(_ sender: Any) {
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "MoveToJobsScreenTab"), object: nil)
+
     }
     
     @IBAction func closeFeedbackViewButtonAction(_ sender: Any) {

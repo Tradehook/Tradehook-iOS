@@ -804,6 +804,22 @@ class EditViewController: UIViewController {
 //            }
         }
         
+        if abnNoTF.text?.count ?? 0 < 9 || abnNoTF.text?.count ?? 0 > 11 {
+//            self.abnErrorLabel.text = "COMEN_ABN_NO_VALIDATION".localized
+        } else {
+            self.abnErrorLabel.text = ""
+            if addressTF.text?.isEmpty == true {
+                self.addressErrorLabel.text = "COMEN_ADDRESS_EPMTY".localized
+            } else {
+                self.addressErrorLabel.text = ""
+                if addressPostalCode == "" {
+                    addressErrorLabel.text = "COMEN_ADDRESS_VALID".localized
+                } else {
+                    self.addressErrorLabel.text = ""
+                }
+            }
+        }
+        
         if addressTF.text?.isEmpty == true {
 //            self.addressErrorLabel.text = "COMEN_ADDRESS_EPMTY".localized
         } else {

@@ -60,7 +60,7 @@ class ChatViewModule {
     }
     
     //MARK: - Set Online Status
-    func setOnlineStatus(params: [String:Any], completion: @escaping ( ActiveModel? ,String? , String?) -> Void) {
+    func setOnlineStatus(params: [String:Any], completion: @escaping ( OnlineStatusModel? ,String? , String?) -> Void) {
         NetworkManager.share.setOnlineStatus(params: params) { (response) in
             switch response {
             case .success(let response) :

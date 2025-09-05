@@ -28,3 +28,7 @@ struct Base64Model: Codable {
 struct ActiveModel: Codable {
     let status : Int?
 }
+
+struct OnlineStatusModel: Codable {
+    let status : Bool?
+}
