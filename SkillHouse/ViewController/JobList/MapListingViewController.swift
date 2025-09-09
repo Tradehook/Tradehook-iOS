@@ -140,12 +140,31 @@ class MapListingViewController: UIViewController {
     
     @objc func JobsTabbarClicked(_ notification: Notification) {
         isTabBarClicked = true
+        self.jobDetailsContainerView.isHidden = true
         // 👉 Show details as child only if more than one job exists
-        if self.homeModule.jobListDetails.count >= 1 && self.isTabBarClicked == true {
-            self.jobDetailsContainerView.isHidden = false
-            self.showJobDetailsAsChild()
-        } else {
-            self.jobDetailsContainerView.isHidden = true
+//        if self.homeModule.jobListDetails.count >= 1 && self.isTabBarClicked == true {
+//            self.jobDetailsContainerView.isHidden = false
+//            self.showJobDetailsAsChild()
+//        } else {
+//            self.jobDetailsContainerView.isHidden = true
+//        }
+        
+        if listView.isHidden == false {
+//            self.skils = skils
+//            self.coordinates = coordinates
+//            self.locationAddress = address
+            self.searchTF.text = ""
+            self.listView.isHidden = true
+            self.homeModule.clearData()
+            self.jobListCollectionView.reloadData()
+            let skillIds = self.skils.map { $0.id }
+            if coordinates?.latitude != nil {
+                self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: coordinates?.longitude ?? 0.0,latitude: coordinates?.latitude ?? 0.0)
+            } else {
+                if let location = self.locationManagerHalper.currentLocation {
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                }
+            }
         }
     }
     
@@ -385,6 +404,11 @@ class MapListingViewController: UIViewController {
         }
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .coverVertical
+        if listView.isHidden == true {
+            isMapSelected = true
+        } else {
+            isMapSelected = false
+        }
         if coordinates?.latitude != nil && coordinates?.longitude != nil {
             vc.coordinates = coordinates ?? Coordinates()
             vc.locationAddress = locationAddress ?? ""
