@@ -404,7 +404,7 @@ class NetworkManager: NSObject {
     }
     
     //MARK: - Set Online Status
-    func setOnlineStatus(params: [String:Any],completion:@escaping(Result<ActiveModel,Error>)->Void) {
+    func setOnlineStatus(params: [String:Any],completion:@escaping(Result<OnlineStatusModel,Error>)->Void) {
         provider.request(.setOnlineStatus(params: params)) { (result) in
             self.handleDecode(result: result, aliasName: "setOnlineStatus", valueToDecode: completion)
         }

@@ -1,5 +1,5 @@
 {
-  "originHash" : "341f2762e8bd46783a240c1b199f7cd10f918599bd8487aa5e5463f8e8701ca9",
+  "originHash" : "b706fc10b50fc14cd92c608ad2801ed9d963cff44b4c25055afe6ab7302a47ce",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -204,8 +204,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ReactiveX/RxSwift.git",
       "state" : {
-        "revision" : "b06a8c8596e4c3e8e7788e08e720e3248563ce6a",
-        "version" : "6.7.1"
+        "revision" : "5dd1907d64f0d36f158f61a466bab75067224893",
+        "version" : "6.9.0"
       }
     },
     {

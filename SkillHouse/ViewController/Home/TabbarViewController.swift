@@ -28,9 +28,11 @@ class TabbarViewController: UIViewController {
     @IBOutlet weak var workLabel: UILabel!
     @IBOutlet weak var messageLabel: UILabel!
     @IBOutlet weak var homeLabel: UILabel!
-    
+    @IBOutlet weak var tabbarHoldViewHeight : NSLayoutConstraint!
+
     var homeVC : HomeViewController?
-    var messageVC : MessageViewController?
+//    var messageVC : MessageViewController?
+    var mapListingVC : MapListingViewController?
     var addPostVC : AddPostViewController?
     var workVC : WorkViewController?
     var profileVC : ProfileViewController?
@@ -46,6 +48,19 @@ class TabbarViewController: UIViewController {
                                                selector: #selector(MoveToProfileScreenTab(notification:)),
                                                name: NSNotification.Name(rawValue: "MoveToProfileScreenTab"),
                                                object: nil)
+        
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "HideCustomTabbar"), object: nil)
+        NotificationCenter.default.addObserver(self,
+            selector: #selector(handleTabbarVisibility(_:)),
+            name: NSNotification.Name("HideCustomTabbar"),
+            object: nil)
+        
+        
+        NotificationCenter.default.removeObserver(self, name: NSNotification.Name(rawValue: "MoveToJobsScreenTab"), object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(MoveToJobsScreenTab(notification:)),
+                                               name: NSNotification.Name(rawValue: "MoveToJobsScreenTab"),
+                                               object: nil)
     }
     
     @objc func MoveToProfileScreenTab(notification: NSNotification) {
@@ -54,6 +69,16 @@ class TabbarViewController: UIViewController {
         profileVC?.refreshProfileScreenData()
         hideContainer(hideView: profileContainerView)
         isAddPostSelected = false
+    }
+    
+    @objc func MoveToJobsScreenTab(notification: NSNotification) {
+        self.messageButtonAction(self)
+    }
+    
+    @objc func handleTabbarVisibility(_ notification: Notification) {
+        if let hide = notification.object as? Bool {
+            setTabbar(hidden: hide)
+        }
     }
     
     func setupUI () {
@@ -67,7 +92,8 @@ class TabbarViewController: UIViewController {
         workHoldView.layer.cornerRadius = self.workHoldView.frame.height / 2
         
         homeLabel.text = "HOME".localized
-        messageLabel.text = "MESSAGE".localized
+//        messageLabel.text = "MESSAGE".localized
+        messageLabel.text = "JOBS".localized
         workLabel.text = "WORK".localized
         profileLabel.text = "PROFILE".localized
         
@@ -79,8 +105,11 @@ class TabbarViewController: UIViewController {
         }
         
         for childViewController in self.children {
-            if let messageVC = childViewController as? MessageViewController {
-                self.messageVC = messageVC
+//            if let messageVC = childViewController as? MessageViewController {
+//                self.messageVC = messageVC
+//            }
+            if let mapListingVC = childViewController as? MapListingViewController {
+                self.mapListingVC = mapListingVC
             }
         }
         
@@ -104,7 +133,8 @@ class TabbarViewController: UIViewController {
         
         notificationCounterHandler = {
             self.homeVC?.setupNavNotificationCount()
-            self.messageVC?.setupNavNotificationCount()
+//            self.messageVC?.setupNavNotificationCount()
+            self.mapListingVC?.setupNavNotificationCount()
             self.workVC?.setupNavNotificationCount()
             self.profileVC?.setupNavNotificationCount()
         }
@@ -112,7 +142,8 @@ class TabbarViewController: UIViewController {
         // Message Button Tapped Handler
         messageButtonTappedCloaser = {
             self.setupTabbarView(tabView: self.messageHoldView)
-            self.messageIcon.image = UIImage(named: "ic_message_selected")
+//            self.messageIcon.image = UIImage(named: "ic_message_selected")
+            self.messageIcon.image = UIImage(named: "ic_selected_job")
             self.hideContainer(hideView: self.messageContainerView)
         }
         fatchSetting()
@@ -128,7 +159,8 @@ class TabbarViewController: UIViewController {
             notificationMarkUnReadCounter { success, error in
                 if success == true{
                     self.homeVC?.setupNavNotificationCount()
-                    self.messageVC?.setupNavNotificationCount()
+//                    self.messageVC?.setupNavNotificationCount()
+                    self.mapListingVC?.setupNavNotificationCount()
                     self.workVC?.setupNavNotificationCount()
                     self.profileVC?.setupNavNotificationCount()
                 }
@@ -153,7 +185,8 @@ class TabbarViewController: UIViewController {
             self.profileIcon.image = UIImage(named: "ic_profile_unselected")
             self.homeIcon.image = UIImage(named: "ic_unselected_home")
             self.workIcon.image = UIImage(named: "ic_unselected_work")
-            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+//            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+            self.messageIcon.image = UIImage(named: "ic_unselected_job")
             UIView.animate(withDuration: 1.0) {
                 self.homeHoldView.backgroundColor = .clear
                 self.profileHoldVIew.backgroundColor = .clear
@@ -171,7 +204,8 @@ class TabbarViewController: UIViewController {
             self.profileIcon.image = UIImage(named: "ic_selected_profile")
             self.homeIcon.image = UIImage(named: "ic_unselected_home")
             self.workIcon.image = UIImage(named: "ic_unselected_work")
-            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+//            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+            self.messageIcon.image = UIImage(named: "ic_unselected_job")
             UIView.animate(withDuration: 1.0) {
                 self.homeHoldView.backgroundColor = .clear
                 self.profileHoldVIew.backgroundColor = .clear
@@ -190,7 +224,8 @@ class TabbarViewController: UIViewController {
             self.profileIcon.image = UIImage(named: "ic_profile_unselected")
             self.homeIcon.image = UIImage(named: "ic_unselected_home")
             self.workIcon.image = UIImage(named: "ic_unselected_work")
-            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+//            self.messageIcon.image = UIImage(named: "ic_message_unselected")
+            self.messageIcon.image = UIImage(named: "ic_unselected_job")
             self.addPostVC?.isEditScreenToMove = isProfileToEdit
             UIView.animate(withDuration: 1.0) {
                 self.homeHoldView.backgroundColor = .clear
@@ -230,10 +265,11 @@ class TabbarViewController: UIViewController {
     func messageTabSelection() {
         moveToMessageTab = {
             self.setupTabbarView(tabView: self.messageHoldView)
-            self.messageIcon.image = UIImage(named: "ic_message_selected")
+//            self.messageIcon.image = UIImage(named: "ic_message_selected")
+            self.messageIcon.image = UIImage(named: "ic_selected_job")
             self.hideContainer(hideView: self.messageContainerView)
             self.isAddPostSelected = false
-            self.messageVC?.chatWithFriendUserList(search: "")
+//            self.messageVC?.chatWithFriendUserList(search: "")
         }
     }
     
@@ -255,7 +291,8 @@ class TabbarViewController: UIViewController {
         profileIcon.image = UIImage(named: "ic_profile_unselected")
         homeIcon.image = UIImage(named: "ic_unselected_home")
         workIcon.image = UIImage(named: "ic_unselected_work")
-        messageIcon.image = UIImage(named: "ic_message_unselected")
+//        messageIcon.image = UIImage(named: "ic_message_unselected")
+        messageIcon.image = UIImage(named: "ic_unselected_job")
         if isAddPostSelected == false {
             self.addPostVC?.freshPostDetailsSetup()
         }
@@ -278,8 +315,13 @@ class TabbarViewController: UIViewController {
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
+        if messageIcon.image == UIImage(named: "ic_selected_job") {
+            return
+        }
+        NotificationCenter.default.post(name: NSNotification.Name("JobsTabbarClicked"), object: nil)
         setupTabbarView(tabView: self.messageHoldView)
-        messageIcon.image = UIImage(named: "ic_message_selected")
+//        messageIcon.image = UIImage(named: "ic_message_selected")
+        messageIcon.image = UIImage(named: "ic_selected_job")
         hideContainer(hideView: messageContainerView)
         isAddPostSelected = false
     }
@@ -303,7 +345,8 @@ class TabbarViewController: UIViewController {
         profileIcon.image = UIImage(named: "ic_profile_unselected")
         homeIcon.image = UIImage(named: "ic_unselected_home")
         workIcon.image = UIImage(named: "ic_unselected_work")
-        messageIcon.image = UIImage(named: "ic_message_unselected")
+//        messageIcon.image = UIImage(named: "ic_message_unselected")
+        messageIcon.image = UIImage(named: "ic_unselected_job")
         UIView.animate(withDuration: 1.0) {
             self.homeHoldView.backgroundColor = .clear
             self.profileHoldVIew.backgroundColor = .clear
@@ -321,5 +364,18 @@ class TabbarViewController: UIViewController {
         profileContainerView.isHidden = true
         addPostContainersView.isHidden = true
         hideView.isHidden = false
+    }
+    
+    func setTabbar(hidden: Bool, animated: Bool = true) {
+        self.tabbarHoldViewHeight.constant = hidden == true ? -60 : 40
+        if animated {
+            UIView.animate(withDuration: 0.3) {
+                self.tabbarHoldView.alpha = hidden ? 0 : 1
+            } completion: { _ in
+                self.tabbarHoldView.isHidden = hidden
+            }
+        } else {
+            tabbarHoldView.isHidden = hidden
+        }
     }
 }

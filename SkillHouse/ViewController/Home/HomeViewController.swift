@@ -28,7 +28,8 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var shareButton: UIButton!
     @IBOutlet weak var connectionErrorLabel: UILabel!
     @IBOutlet weak var sendMessageButton: UIButton!
-    
+    @IBOutlet weak var findJobsButton: UIButton!
+
     @IBOutlet weak var feedbackHoldView: UIView!
     @IBOutlet weak var feedbackView: FeedbackView!
     @IBOutlet weak var closeFeedbackViewButton: UIButton!
@@ -86,6 +87,9 @@ class HomeViewController: UIViewController {
         self.connectionTitleLabel.font = UIFont().Bold(for: FontSize.size_16)
         self.connectionTitleLabel.text = "COMEN_CONNECTION_MESSAGE".localized
         
+        self.findJobsButton.layer.cornerRadius = 16.0
+        self.findJobsButton.layer.masksToBounds = true
+        
         self.postTableView.delegate = self
         self.postTableView.dataSource = self
         postTableView.register(cellId: .postTableViewCell)
@@ -94,13 +98,13 @@ class HomeViewController: UIViewController {
         postTableView.showsVerticalScrollIndicator = false
         postTableView.showsHorizontalScrollIndicator = false
         
-        filterTypeHandlerAndPresent = { isMap, skils, coordinates, address in
-            if let coordinates = coordinates {
-                self.mapFilterSetup(isMap: isMap, skils: skils, coordinates: coordinates, address: address)
-            } else {
-                self.mapFilterSetup(isMap: isMap, skils: skils)
-            }
-        }
+//        filterTypeHandlerAndPresent = { isMap, skils, coordinates, address in
+//            if let coordinates = coordinates {
+//                self.mapFilterSetup(isMap: isMap, skils: skils, coordinates: coordinates, address: address)
+//            } else {
+//                self.mapFilterSetup(isMap: isMap, skils: skils)
+//            }
+//        }
         
         // Feedback View Setup
         self.feedbackView.layer.cornerRadius = 10
@@ -174,25 +178,27 @@ class HomeViewController: UIViewController {
     
     func mapFilterSetup (isMap: Bool,skils:[FatchSettingSubInfo],coordinates: Coordinates = Coordinates(),address: String = "") {
         if isMap {
-            guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .MapListingViewController) as? MapListingViewController else {
+            guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MapListingViewController) as? MapListingViewController else {
                 return
             }
-            vc.modalPresentationStyle = .overFullScreen
-            vc.modalTransitionStyle = .coverVertical
+//            vc.modalPresentationStyle = .overFullScreen
+//            vc.modalTransitionStyle = .coverVertical
             vc.skils = skils
             vc.coordinates = coordinates
             vc.locationAddress = address
-            self.present(vc, animated: false, completion: nil)
+//            self.present(vc, animated: false, completion: nil)
+            self.navigationController?.pushViewController(vc, animated: true)
         } else {
             guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .JobListingViewController) as? JobListingViewController else {
                 return
             }
-            vc.modalPresentationStyle = .overFullScreen
-            vc.modalTransitionStyle = .coverVertical
+//            vc.modalPresentationStyle = .overFullScreen
+//            vc.modalTransitionStyle = .coverVertical
             vc.skils = skils
             vc.coordinates = coordinates
             vc.locationAddress = address
-            self.present(vc, animated: false, completion: nil)
+//            self.present(vc, animated: false, completion: nil)
+            self.navigationController?.pushViewController(vc, animated: true)
         }
     }
     
@@ -403,6 +409,11 @@ class HomeViewController: UIViewController {
         }
     }
     
+    @IBAction func findJobsButtonAction(_ sender: Any) {
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "MoveToJobsScreenTab"), object: nil)
+
+    }
+    
     @IBAction func closeFeedbackViewButtonAction(_ sender: Any) {
         self.feedbackHoldView.isHidden = true
     }
@@ -416,7 +427,12 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func mapButtonAction(_ sender: Any) {
-        mapFilterSetup(isMap: isMapSelected, skils: [FatchSettingSubInfo]())
+//        mapFilterSetup(isMap: isMapSelected, skils: [FatchSettingSubInfo]())
+        
+        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .MessageViewController) as? MessageViewController else {
+            return
+        }
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func sideMenuButtonAction(_ sender: Any) {

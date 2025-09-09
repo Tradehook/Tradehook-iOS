@@ -163,16 +163,19 @@ class MessageViewController: UIViewController {
     }
     
     @IBAction func sideBarButtonAction(_ sender: Any) {
-        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SideMenuViewController) as? SideMenuViewController else {
-            return
-        }
-        let transition = CATransition()
-        transition.duration = 0.3
-        transition.type = CATransitionType.moveIn
-        transition.subtype = CATransitionSubtype.fromLeft
-        self.navigationController?.view.layer.add(transition, forKey: nil)
-        self.navigationController?.pushViewController(vc, animated: true)
+        self.popViewController()
     }
+//    @IBAction func sideBarButtonAction(_ sender: Any) {
+//        guard let vc = self.loadViewController(Storyboard: .home, ViewController: .SideMenuViewController) as? SideMenuViewController else {
+//            return
+//        }
+//        let transition = CATransition()
+//        transition.duration = 0.3
+//        transition.type = CATransitionType.moveIn
+//        transition.subtype = CATransitionSubtype.fromLeft
+//        self.navigationController?.view.layer.add(transition, forKey: nil)
+//        self.navigationController?.pushViewController(vc, animated: true)
+//    }
 }
 
 extension MessageViewController : UITableViewDelegate,UITableViewDataSource {
