@@ -9,6 +9,7 @@ import UIKit
 import GoogleMaps
 import MapKit
 import CoreLocation
+import GooglePlaces
 
 class MapListingViewController: UIViewController {
 
@@ -19,6 +20,7 @@ class MapListingViewController: UIViewController {
     @IBOutlet weak var searchTF: UITextField!
     @IBOutlet weak var jobListCollectionView: UICollectionView!
     @IBOutlet weak var notificationCounterLabel: UILabel!
+    @IBOutlet weak var mapLocationButton: UIButton!
 
     @IBOutlet weak var listView: UIView!
     @IBOutlet weak var listingViewSearchHoldView: UIView!
@@ -26,7 +28,7 @@ class MapListingViewController: UIViewController {
     @IBOutlet weak var errorLabel: UILabel!
     @IBOutlet weak var jobListTableView: UITableView!
     @IBOutlet weak var listingViewNotificationCounterLabel: UILabel!
-
+    @IBOutlet weak var listLocationButton: UIButton!
     @IBOutlet weak var jobDetailsContainerView: UIView!
 
     var homeModule = JobViewModule()
@@ -37,6 +39,7 @@ class MapListingViewController: UIViewController {
     var locationAddress : String?
     var marker = GMSMarker()
     var isTabBarClicked: Bool?
+    var markers: [GMSMarker] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -298,6 +301,20 @@ class MapListingViewController: UIViewController {
             marker.icon = UIImage(named: "ic_map_blue_pin")
         }
         marker.map = mapView
+        markers.append(marker)  // keep reference
+    }
+    
+    func removeAllPins() {
+        for marker in markers {
+            marker.map = nil  // removes marker from map
+        }
+        markers.removeAll()
+    }
+
+    func removeLastPin() {
+        if let marker = markers.popLast() {
+            marker.map = nil
+        }
     }
     
     // GMSMapViewDelegate - Custom Info Window
@@ -357,6 +374,7 @@ class MapListingViewController: UIViewController {
         homeModule.jobListingForMap(params: param) { data, status, mes in
             hideLoader()
             if data?.status ?? false {
+                self.removeAllPins()
                 if data?.data?.isEmpty == false {
                     for index in 0...(self.homeModule.jobListDetails.count - 1) {
                         self.addPinToMap(latitude: Double(self.homeModule.jobListDetails[index].latitude ?? "") ?? 0.0, longitude: Double(self.homeModule.jobListDetails[index].longitude ?? "") ?? 0.0, title: self.homeModule.jobListDetails[index].agency?.agency_name ?? "")
@@ -398,6 +416,96 @@ class MapListingViewController: UIViewController {
         }
     }
     
+    func filterJobsBasedOnLocation(location: Coordinates?,address : String) {
+        self.coordinates = location
+        self.locationAddress = address
+        if listView.isHidden == true {
+            self.searchTF.text = ""
+            self.listView.isHidden = true
+            self.homeModule.clearData()
+            self.jobListCollectionView.reloadData()
+            let skillIds = self.skils.map { $0.id }
+            if coordinates?.latitude != nil {
+                self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: coordinates?.longitude ?? 0.0,latitude: coordinates?.latitude ?? 0.0)
+            } else {
+                if let location = self.locationManagerHalper.currentLocation {
+                    self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                }
+            }
+        } else  {
+            self.listingViewSearchTF.text = ""
+            self.listView.isHidden = false
+            self.homeModule.clearData()
+            self.jobListTableView.reloadData()
+            let skillIds = self.skils.map { $0.id }
+            if coordinates?.latitude != nil {
+                self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: coordinates?.longitude ?? 0.0,latitude: coordinates?.latitude ?? 0.0)
+            } else {
+                if let location = self.locationManagerHalper.currentLocation {
+                    self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
+                }
+            }
+        }
+    }
+    
+    @IBAction func mapLocationButtonAction(_ sender: Any) {
+        let autocompleteController = GMSAutocompleteViewController()
+        autocompleteController.delegate = self
+        present(autocompleteController, animated: true) { [weak self] in
+            guard let self = self,
+                  let address = self.locationAddress,
+                  !address.isEmpty else { return }
+
+            // Retry setting text until the field is ready
+            self.trySetSearchText(on: autocompleteController, text: address, attempts: 8)
+        }
+    }
+    
+    @IBAction func listLocationButtonAction(_ sender: Any) {
+        let autocompleteController = GMSAutocompleteViewController()
+        autocompleteController.delegate = self
+        present(autocompleteController, animated: true) { [weak self] in
+            guard let self = self,
+                  let address = self.locationAddress,
+                  !address.isEmpty else { return }
+
+            // Retry setting text until the field is ready
+            self.trySetSearchText(on: autocompleteController, text: address, attempts: 8)
+        }
+    }
+    
+    private func trySetSearchText(on controller: GMSAutocompleteViewController, text: String, attempts: Int) {
+            guard attempts > 0 else { return }
+
+            if let tf = findSearchTextField(in: controller.view) {
+                tf.text = text
+                tf.becomeFirstResponder()
+
+                // Move cursor to end
+                if let end = tf.endOfDocument as UITextPosition? {
+                    tf.selectedTextRange = tf.textRange(from: end, to: end)
+                }
+            } else {
+                // Retry after a short delay
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.07) { [weak self] in
+                    self?.trySetSearchText(on: controller, text: text, attempts: attempts - 1)
+                }
+            }
+        }
+
+        private func findSearchTextField(in view: UIView) -> UITextField? {
+            if let tf = view as? UITextField {
+                return tf
+            }
+            for subview in view.subviews {
+                if let found = findSearchTextField(in: subview) {
+                    return found
+                }
+            }
+            return nil
+        }
+
+    
     @IBAction func filterButtonAction(_ sender: Any) {
         guard let vc = self.loadViewController(Storyboard: .jobList, ViewController: .FilterViewController) as? FilterViewController else {
             return
@@ -413,7 +521,15 @@ class MapListingViewController: UIViewController {
             vc.coordinates = coordinates ?? Coordinates()
             vc.locationAddress = locationAddress ?? ""
         }
-        filterTypeHandlerAndPresent = { isMap, skils, coordinates, address in
+        filterTypeHandlerAndPresent = { isMap, skils, coordinates, address, isClearFilter in
+            
+            if isClearFilter || address == "" {
+                self.mapLocationButton.setBackgroundImage(UIImage.init(named:"unSelectedLocationIcon"), for: .normal)
+                self.listLocationButton.setBackgroundImage(UIImage.init(named:"unSelectedLocationIcon"), for: .normal)
+            } else {
+                self.mapLocationButton.setBackgroundImage(UIImage.init(named:"SelectedLocationIcon"), for: .normal)
+                self.listLocationButton.setBackgroundImage(UIImage.init(named:"SelectedLocationIcon"), for: .normal)
+            }
             self.skils = skils
             self.coordinates = coordinates
             self.locationAddress = address
@@ -424,12 +540,32 @@ class MapListingViewController: UIViewController {
                 self.jobListCollectionView.reloadData()
                 let skillIds = self.skils.map { $0.id }
                 if coordinates?.latitude != nil {
+                    
+                    let cameraUpdate = GMSCameraUpdate.setCamera(
+                        GMSCameraPosition.camera(
+                            withLatitude: coordinates?.latitude ?? 0.0,
+                            longitude: coordinates?.longitude ?? 0.0,
+                            zoom: 10.5
+                        )
+                    )
+                    self.mapView.animate(with: cameraUpdate)
                     self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: coordinates?.longitude ?? 0.0,latitude: coordinates?.latitude ?? 0.0)
+                    
                 } else {
                     if let location = self.locationManagerHalper.currentLocation {
+                        
+                        let cameraUpdate = GMSCameraUpdate.setCamera(
+                            GMSCameraPosition.camera(
+                                withLatitude: location.coordinate.latitude,
+                                longitude: location.coordinate.longitude,
+                                zoom: 10.5
+                            )
+                        )
+                        self.mapView.animate(with: cameraUpdate)
                         self.getJobListing(search: self.searchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
                     }
                 }
+                
             } else  {
                 self.listingViewSearchTF.text = ""
                 self.listView.isHidden = false
@@ -437,9 +573,27 @@ class MapListingViewController: UIViewController {
                 self.jobListTableView.reloadData()
                 let skillIds = self.skils.map { $0.id }
                 if coordinates?.latitude != nil {
+                    
+                    let cameraUpdate = GMSCameraUpdate.setCamera(
+                        GMSCameraPosition.camera(
+                            withLatitude: coordinates?.latitude ?? 0.0,
+                            longitude: coordinates?.longitude ?? 0.0,
+                            zoom: 10.5
+                        )
+                    )
+                    self.mapView.animate(with: cameraUpdate)
                     self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: coordinates?.longitude ?? 0.0,latitude: coordinates?.latitude ?? 0.0)
                 } else {
                     if let location = self.locationManagerHalper.currentLocation {
+                        
+                        let cameraUpdate = GMSCameraUpdate.setCamera(
+                            GMSCameraPosition.camera(
+                                withLatitude: location.coordinate.latitude,
+                                longitude: location.coordinate.longitude,
+                                zoom: 10.5
+                            )
+                        )
+                        self.mapView.animate(with: cameraUpdate)
                         self.getJobListingView(search: self.listingViewSearchTF.text ?? "", skillId: skillIds,logitude: location.coordinate.longitude,latitude: location.coordinate.latitude)
                     }
                 }
@@ -580,3 +734,52 @@ extension MapListingViewController: LocationManagerDelegate {
     }
 }
 
+extension MapListingViewController: GMSAutocompleteViewControllerDelegate {
+    func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace) {
+        let updatedCoordinates = Coordinates(
+            latitude: place.coordinate.latitude,
+            longitude: place.coordinate.longitude
+        )
+        // Retrieve the formatted address
+        if let address = place.formattedAddress {
+            locationAddress = address
+        }
+        if updatedCoordinates.latitude != nil {
+            let cameraUpdate = GMSCameraUpdate.setCamera(
+                GMSCameraPosition.camera(
+                    withLatitude: updatedCoordinates.latitude ?? 0.0,
+                    longitude: updatedCoordinates.longitude ?? 0.0,
+                    zoom: 10.5
+                )
+            )
+            self.mapView.animate(with: cameraUpdate)
+        }
+        self.mapLocationButton.setBackgroundImage(UIImage.init(named:"SelectedLocationIcon"), for: .normal)
+        self.listLocationButton.setBackgroundImage(UIImage.init(named:"SelectedLocationIcon"), for: .normal)
+        self.filterJobsBasedOnLocation(location: updatedCoordinates, address: locationAddress ?? "")
+        self.dismiss(animated: true, completion: nil)
+        
+    }
+    
+    func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: any Error) {
+        dismiss(animated: true, completion: nil)
+        print("Error: ", error.localizedDescription)
+    }
+    
+    func wasCancelled(_ viewController: GMSAutocompleteViewController) {
+        if let location = self.locationManagerHalper.currentLocation {
+            let cameraUpdate = GMSCameraUpdate.setCamera(
+                GMSCameraPosition.camera(
+                    withLatitude: location.coordinate.latitude,
+                    longitude: location.coordinate.longitude,
+                    zoom: 10.5
+                )
+            )
+            self.mapView.animate(with: cameraUpdate)
+        }
+        self.mapLocationButton.setBackgroundImage(UIImage.init(named:"unSelectedLocationIcon"), for: .normal)
+        self.listLocationButton.setBackgroundImage(UIImage.init(named:"unSelectedLocationIcon"), for: .normal)
+        self.filterJobsBasedOnLocation(location: nil, address: "")
+        self.dismiss(animated: true, completion: nil)
+    }
+}

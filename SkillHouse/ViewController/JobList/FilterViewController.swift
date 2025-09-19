@@ -42,7 +42,7 @@ class FilterViewController: UIViewController {
 //            filterTypeHandlerAndPresent(isMap, skills, self.coordinates, self.locationAddress)
 //        }
         self.filterView.mapAddressLabel.text = self.locationAddress
-        filterTypeHandlerAndPresent(isMap, skills, self.coordinates, self.locationAddress)
+        filterTypeHandlerAndPresent(isMap, skills, self.coordinates, self.locationAddress, false)
         dismissView()
     }
     func moveToClearFilterApplied (isMap: Bool,skills: [FatchSettingSubInfo]) {
@@ -50,7 +50,7 @@ class FilterViewController: UIViewController {
         self.locationAddress = ""
         dismissAllPresentedControllers {
             let clearCoordinates = Coordinates()
-            filterTypeHandlerAndPresent(isMap, skills, clearCoordinates, "")
+            filterTypeHandlerAndPresent(isMap, skills, clearCoordinates, "", true)
         }
 //        self.coordinates = Coordinates()
 //        self.filterView.clearFilterButton.isHidden = true
