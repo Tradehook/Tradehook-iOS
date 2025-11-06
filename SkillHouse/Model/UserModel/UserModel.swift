@@ -1,8 +1,8 @@
 //
 //  UserModel.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 03/10/24.
+//  Created by Parveen Tyagi on 03/10/24.
 //
 
 import Foundation

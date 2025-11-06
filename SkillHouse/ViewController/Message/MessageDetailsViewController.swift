@@ -1,8 +1,8 @@
 //
 //  MessageDetailsViewController.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 08/10/24.
+//  Created by Parveen Tyagi on 08/10/24.
 //
 
 import UIKit

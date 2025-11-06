@@ -1,8 +1,8 @@
 //
 //  SettingsViewController.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 25/09/24.
+//  Created by Parveen Tyagi on 25/09/24.
 //
 
 import UIKit

@@ -2,7 +2,7 @@
 //  OTP.swift
 //  Betr
 //
-//  Created by Jigar Sojitra on 13/02/23.
+//  Created by Parveen Tyagi on 13/02/23.
 //
 
 import Foundation

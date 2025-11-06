@@ -1,8 +1,8 @@
 //
 //  FatchSettingModel.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 02/10/24.
+//  Created by Parveen Tyagi on 02/10/24.
 //
 
 import Foundation

@@ -1,8 +1,8 @@
 //
 //  AddPostViewController.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 27/09/24.
+//  Created by Parveen Tyagi on 27/09/24.
 //
 
 import UIKit

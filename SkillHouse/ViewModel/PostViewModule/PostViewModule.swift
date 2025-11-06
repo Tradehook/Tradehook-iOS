@@ -1,8 +1,8 @@
 //
 //  PostViewModule.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 11/10/24.
+//  Created by Parveen Tyagi on 11/10/24.
 //
 
 import Foundation

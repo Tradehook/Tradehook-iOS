@@ -1,8 +1,8 @@
 //
 //  ChatViewModule.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 05/12/24.
+//  Created by Parveen Tyagi on 05/12/24.
 //
 
 import Foundation

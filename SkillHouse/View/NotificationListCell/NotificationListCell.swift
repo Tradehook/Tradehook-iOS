@@ -1,8 +1,8 @@
 //
 //  NotificationListCell.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 24/10/24.
+//  Created by Parveen Tyagi on 24/10/24.
 //
 
 import UIKit

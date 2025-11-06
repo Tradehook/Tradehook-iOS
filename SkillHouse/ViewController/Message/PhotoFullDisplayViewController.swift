@@ -1,8 +1,8 @@
 //
 //  PhotoFullDisplayViewController.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 11/12/24.
+//  Created by Parveen Tyagi on 11/12/24.
 //
 
 import UIKit

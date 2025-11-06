@@ -1,8 +1,8 @@
 //
 //  OtherUserProfileViewController.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 18/12/24.
+//  Created by Parveen Tyagi on 18/12/24.
 //
 
 import UIKit

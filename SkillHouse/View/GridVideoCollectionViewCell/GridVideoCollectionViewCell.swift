@@ -1,8 +1,8 @@
 //
 //  GridVideoCollectionViewCell.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 23/10/24.
+//  Created by Parveen Tyagi on 23/10/24.
 //
 
 import UIKit

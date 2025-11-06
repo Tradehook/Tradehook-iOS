@@ -1,8 +1,8 @@
 //
 //  RegisterViewController.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 23/09/24.
+//  Created by Parveen Tyagi on 23/09/24.
 //
 
 import UIKit

@@ -9,14 +9,24 @@ import Foundation
 import UIKit
 
 /// Font name
+//enum FontName: String {
+//    case Black                                     = "Proxima Nova Black"
+//    case Bold                                      = "Proxima Nova Bold"
+//    case extraBold                                 = "Proxima Nova Extrabold"
+//    case light                                     = "Proxima Nova Light"
+//    case Regular                                   = "Proxima Nova Regular"
+//    case semiBold                                  = "Proxima Nova Semibold"
+//    case thin                                      = "Proxima Nova Thin"
+//}
+
 enum FontName: String {
-    case Black                                     = "Proxima Nova Black"
-    case Bold                                      = "Proxima Nova Bold"
-    case extraBold                                 = "Proxima Nova Extrabold"
-    case light                                     = "Proxima Nova Light"
-    case Regular                                   = "Proxima Nova Regular"
-    case semiBold                                  = "Proxima Nova Semibold"
-    case thin                                      = "Proxima Nova Thin"
+    case Black                                     = "Montserrat-Black"
+    case Bold                                      = "Montserrat-Bold"
+    case extraBold                                 = "Montserrat-Extrabold"
+    case light                                     = "Montserrat-Light"
+    case Regular                                   = "Montserrat-Regular"
+    case semiBold                                  = "Montserrat-Semibold"
+    case thin                                      = "Montserrat-Thin"
 }
 
 /// Font size

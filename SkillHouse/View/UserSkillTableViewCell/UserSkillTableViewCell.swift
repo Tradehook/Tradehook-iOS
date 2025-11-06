@@ -1,8 +1,8 @@
 //
 //  UserTagTableViewCell.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 19/10/24.
+//  Created by Parveen Tyagi on 19/10/24.
 //
 
 import UIKit

@@ -1,8 +1,8 @@
 //
 //  FriendRequestTableViewCell.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 19/11/24.
+//  Created by Parveen Tyagi on 19/11/24.
 //
 
 import UIKit

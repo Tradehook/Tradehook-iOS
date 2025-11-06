@@ -1,8 +1,8 @@
 //
 //  ChatTableViewCell.swift
-//  SkillHouse
+//  Tradehook
 //
-//  Created by Jigar Sojitra on 04/12/24.
+//  Created by Parveen Tyagi on 04/12/24.
 //
 
 import UIKit
